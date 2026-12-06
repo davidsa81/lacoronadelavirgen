@@ -128,6 +128,10 @@ const ITEMS={
  lista:['Lista de la escuadra','Tiradores que salen hoy con el Capitán en el Paseo: Ramón Gil, Luis Martínez, Julián Ortega (sobrino de Lorenzo, el platero de la calle Corredera) y Manuel Soler.'],
  cena:['Recuerdo del camarero','Bar El Arcabuz, cena de la escuadra del día 4. Julián y Manuel se fueron antes de las once de la noche; Ramón y Luis se quedaron hasta la una.'],
  notaj:['Nota de Julián','«Tío Lorenzo: dale la corona a quien te traiga esta nota. Ya está todo contado. Julián.»'],
+ recado:['Recado de Encarna','«El manto azul celeste de la Bajada no ha llegado. Lo tenía Pilar, la bordadora de la calle Corredera, para coserle el ribete de oro. Tiene que estar en el camarín antes de las 9:00.»'],
+ albaran:['Albarán de Pilar','Bordados Pilar. «Entregar a primera hora en la iglesia, a la atención del sacristán. 1 paquete: cinta azul celeste, sello de la Corte de Honor, etiqueta n.º 1.»'],
+ rocio:['Lo que cuenta Rocío','Rocío llegó a Yecla hace una semana. Desde la plaza subió una cuesta hasta una iglesia grande de piedra con torre; la puerta principal estaba cerrada, pero la del lado estaba abierta y un señor mayor con un manojo de llaves le recogió el paquete y lo dejó en una mesa con otros.'],
+ manto:['Manto de la Bajada','Manto azul celeste con el ribete de oro recién cosido, atado con cinta azul celeste y sellado con el lacre de la Corte de Honor.'],
  corona:['La corona de la Virgen','Reparada: la estrella que se soltaba vuelve a estar en su sitio. Hay que devolverla al camarín.'],
  testimonio:['Testimonio del tío Fulgencio','Anoche, sobre las 23:00, una linterna bajaba por el Paseo Barco de Ávila. Llevaba una bolsa amarilla de ferretería.']
 };
@@ -150,6 +154,8 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
   Object.assign(f,{ch2:1,rosa:1,pascual:1,paco:1,tomas1:1,molde:1,ded2:1});dar(['plano','encargo','molde']);save();renderHUD();toast('[Desarrollo] Capítulo 2 resuelto.');return win2()}
  if(!f.ch3)return startCh3();
  if(!f.fin){Object.assign(f,{capitan:1,zurdo:1,t_ramon:1,t_lucia:1,t_julian:1,t_maribel:1,ded3:1,julian:1});dar(['lista','cena','notaj']);save();renderHUD();toast('[Desarrollo] Capítulo 3 resuelto.');return finale()}
+ if(!f.ch4)return startCh4();
+ if(!f.fin4){Object.assign(f,{e4:1,pilar:1,ded4:1,anselmo:1,manto:1});dar(['recado','albaran','rocio','manto']);save();renderHUD();toast('[Desarrollo] Capítulo 4 resuelto.');return finale4()}
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 function falloDeduccion(){S.vidas=vidas()-1;save();renderHUD();beep(220);
  if(S.vidas>0)return ' Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.');
@@ -173,6 +179,7 @@ const CARDS={
  ayuntamiento:['El Ayuntamiento','Cada 5 de diciembre, la Asociación de Mayordomos pide aquí el Beneplácito a la primera autoridad municipal para empezar las fiestas; después se izan las banderas y se disparan 15 cohetes. El día 7, durante la Bajada, la primera autoridad dedica a la Virgen los «3 Vivas» desde el Ayuntamiento.'],
  iglesiavieja:['La Iglesia Vieja','La Iglesia Vieja, de la Asunción, albergó a la Virgen hasta 1868. Por eso, en la Bajada del día 7, la Virgen se detiene ante ella antes de seguir hacia el Ayuntamiento y el Atrio de la Basílica.'],
  beso:['El Paseo','La tarde del 6 de diciembre la Compañía recorre las calles de Yecla en el Paseo, con el Capitán, el Alférez y su Bandera, y los tiradores con sus arcabuces de mecha. Ese día llega también el Beso de la Bandera, uno de los momentos más emotivos de las fiestas.'],
+ alborada:['La Alborada','El 7 de diciembre, a las '+CFG.alborada+', la Alborada en el Atrio de la Basílica abre el día grande de las fiestas. Después, la Compañía sube al Santuario para acompañar a la Virgen en la Bajada.'],
  bajada:['La Bajada','El 7 de diciembre la Compañía sube al Santuario y, tras saludar a la Imagen y disparar las Arcas Cerradas, comienza la Bajada. La Virgen se detiene ante la Iglesia Vieja, que la albergó hasta 1868. En el Ayuntamiento, la primera autoridad le dedica los «3 Vivas», y llega al Atrio de la Basílica entre el estruendo de las Arcas Cerradas.']
 };
 function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t]=CARDS[k];talk([['narr',c+'. '+t]]);
@@ -182,6 +189,14 @@ function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t
 let paused=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+ if(f.ch4){const q=quedan(),qq=q?' <small>(quedan '+q+' para la Bajada)</small>':'';
+  if(f.fin4)return '<b>Capítulo 4 completado.</b> La Virgen ha bajado con su corona y su manto.';
+  if(!f.e4)return '<b>Capítulo 4 · La Bajada.</b> Habla con <b>Encarna</b> en el Santuario.'+qq;
+  if(!f.pilar)return 'Baja al centro en coche y busca a <b>Pilar</b>, la bordadora, en la <b>calle Corredera</b>.'+qq;
+  if(!has('rocio'))return 'Busca a <b>Rocío</b>, la aprendiza de Pilar, en la <b>Plaza Mayor</b>.'+qq;
+  if(!f.ded4)return 'Tienes pistas suficientes. Pulsa <b>Deducir</b>.'+qq;
+  if(!has('manto'))return 'Ve a la <b>Iglesia Vieja</b> y habla con <b>Anselmo</b>, el sacristán, junto a la puerta.'+qq;
+  return 'Sube en coche al <b>Santuario</b> y lleva el manto a <b>Encarna</b>. Tu coche está aparcado en la calle del Concejal Sebastián Pérez.'+qq}
  if(!f.encarna)return 'Habla con <b>Encarna</b>, de la Corte de Honor, junto a la puerta del Santuario.';
  if(!f.spot)return 'Compara la <b>foto de ayer</b> con el camarín de hoy (habla con Encarna).';
  if(!f.urna||!has('cera'))return 'Examina el <b>camarín</b> al fondo del Santuario. Busca algo que no encaje.';
@@ -205,7 +220,7 @@ function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al
  if(!t4.every(k=>f['t_'+k]))return 'Habla con los <b>cuatro tiradores</b> de la escuadra y fíjate en qué mano llevan la mecha ('+t4.filter(k=>f['t_'+k]).length+'/4).';
  if(!f.ded3)return 'Tienes pistas suficientes. Pulsa <b>Deducir</b>.';
  if(!f.julian)return 'Habla con <b>Julián</b> antes del Beso de la Bandera.';
- if(f.fin)return '<b>Fin.</b> La Virgen bajará el día 7 con su corona.';
+ if(f.fin)return '<b>Capítulo 3 completado.</b> Habla con <b>Encarna</b> en el Santuario para empezar el <b>capítulo 4</b>.';
  if(!has('corona'))return 'Lleva la nota de Julián a la <b>Platería Lorenzo</b>, en la calle Corredera.';
  if(!f.fin)return 'Devuelve la corona al <b>camarín del Santuario</b>. Tu coche está aparcado en la calle del Concejal Sebastián Pérez.';
  return '<b>Fin.</b> La Virgen bajará el día 7 con su corona.'}
@@ -218,9 +233,9 @@ function renderHUD(){
  $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
  $('#obj').innerHTML=objective();
  renderBag();posPrompt();
- $('#bded').hidden=S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
+ $('#bded').hidden=S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
 }
-const WHO={'Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
+const WHO={'Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
 function dialog(name,role,text,opts,o={}){paused=true;$('#dlg').style.display='block';$('#inv').style.visibility='hidden';$('#dn').textContent=name;$('#dr').textContent=role;$('#dt').innerHTML=text;
  const lines=[];if(pendingSay){lines.push(['alex',pendingSay]);pendingSay=null}if(WHO[name])lines.push([WHO[name],text,o.clip]);if(lines.length)talk(lines);
  const ol=$('#opts');ol.innerHTML='';opts.forEach((op,i)=>{const b=document.createElement('button');b.innerHTML=(i+1)+'. '+op[0];
@@ -237,7 +252,7 @@ function showEvidence(cb){ // elegir prueba del inventario
 
 // ---------- PERSONAJES Y OBJETOS ----------
 const ACT={
- encarna(){const n='Encarna',r='Camarera de la Corte de Honor';
+ encarna(){const n='Encarna',r='Camarera de la Corte de Honor';if(S.f.ch4)return ACT.encarna4();if(S.f.fin)return ch4Prompt();
   if(!S.f.encarna){S.f.encarna=1;adv(5);
    return dialog(n,r,'¡Menos mal que has venido! Esta mañana he subido a preparar el ajuar de la Virgen para la Bajada y… la corona no está. No hay ni una puerta forzada. No quiero que se entere todo el pueblo hasta saber algo más: hoy es el Beneplácito y, si esto se sabe, se nos cae la fiesta encima.',[
     ['¿Cuándo la viste por última vez?',()=>dialog(n,r,'Ayer por la tarde. Le hice una foto con el móvil, como siempre que la vestimos. Mírala bien y compárala con lo que hay hoy en el camarín. A lo mejor tú ves algo que a mí se me escapa.',[['Ver la foto',()=>{give('foto');spot()}]]),true],
@@ -461,13 +476,94 @@ function finale(){S.inv=S.inv.filter(i=>i!=='corona');S.f.fin=1;adv(10);for(let 
  modal(`<div class="kick">Capítulo 3 completado · ${S.day} de diciembre, ${hm(S.t)}</div><h2>La corona vuelve a su sitio</h2>
  <p>Con Encarna a tu lado, colocas la corona sobre la imagen de la Purísima. La estrella que se soltaba ya está firme. Julián ha contado a los Mayordomos lo que hizo: cogió la corona sin permiso porque nadie le creyó cuando avisó de que una estrella estaba a punto de caerse, y su tío la arregló a tiempo.</p>
  <p>Mañana, 7 de diciembre, a las ${CFG.bajada}, la Virgen bajará del Castillo entre el estruendo de los arcabuces. Con su corona.</p>
- <div class="note"><b>Fin.</b> Gracias por jugar a <i>La Corona del Castillo</i>.</div>
+ <div class="note"><b>Capítulo 4 · El manto de la Bajada.</b> 7 de diciembre, de madrugada. Encarna vuelve a necesitarte.</div>
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
- <div class="row"><button class="btn pri" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
+ <div class="row"><button class="btn pri" id="go4c">Capítulo 4 · La Bajada</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
+ $('#go4c').onclick=()=>{closeModal();startCh4()};
  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
 
+// ---------- CAPÍTULO 4 · EL MANTO DE LA BAJADA ----------
+function quedan(){const m=9*60-S.t;return S.day===7&&m>0?(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'):null}
+function startCh4(){fadeMsg('7 de diciembre · 6:30 · Día de la Bajada',()=>{S.day=7;S.t=6*60+30;S.f.ch4=1;hide3();spawn4();
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);syncDyn();delete S.park;if(self.C2)self.C2.visible=false;
+  Object.assign(P,{x:38.5,z:-4,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.1});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>card('alborada',()=>toast('Todavía es de noche. Encarna te espera en el Santuario: dice que es urgente.')),700)},3200)}
+function ch4Prompt(){modal(`<div class="kick">Capítulo 4</div><h2>El manto de la Bajada</h2><p>Amanece el 7 de diciembre, el día grande. A las ${CFG.bajada} la Virgen bajará del Castillo. De madrugada, Encarna te llama otra vez: algo falta en el camarín… y esta vez no es la corona.</p><div class="row"><button class="btn pri" id="go4">Empezar el capítulo 4</button><button class="btn" data-x>Ahora no</button></div>`);$('#go4').onclick=()=>{closeModal();startCh4()}}
+// la Compañía del capítulo 3 se va de la Plaza Mayor
+let C3H=[];function hide3(){if(!C3ON)return;for(const h of C3H){h.visible=false;const i=COL.indexOf(h.userData.col);if(i>=0)COL.splice(i,1);const k=INT.findIndex(t=>t.obj===h);if(k>=0)INT.splice(k,1)}C3H=[]}
+let C4ON=false;function spawn4(){if(C4ON)return;C4ON=true;
+ const D4={pilar:[-7.25,48.6,-Math.PI/2,{top:0x7a2e4a,bottom:0x2b2d35,skirt:0x2b2d35,hair:0xb9b2a8,longHair:true,glasses:true,h:.93},'Hablar con Pilar, la bordadora'],
+  rocio:[-1.2,13.2,Math.PI*.15,{top:0xe0c04a,bottom:0x3a4a6a,hair:0x2b1d14,longHair:true,h:.95},'Hablar con Rocío, la aprendiza'],
+  anselmo:[-63.6,-3.6,Math.PI/2,{top:0x1b1b22,bottom:0x1b1b22,hair:0xd8d4cc,h:.93},'Hablar con Anselmo, el sacristán']};
+ for(const k in D4){const [lx,z,r,o,lab]=D4[k];const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;
+  if(k==='anselmo'){const ll=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,6,12),M({color:0xb8932c,metalness:.7,roughness:.3}));ll.position.set(.3,.85,.05);h.add(ll)}
+  if(k==='pilar'){const cj=new THREE.Mesh(new THREE.BoxGeometry(.32,.1,.22),M({color:0x9a6a3a}));cj.position.set(0,1.02,.25);h.add(cj)}
+  sc.add(h);DYN.push(h);COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62)}
+ syncDyn()}
+const ACT4={
+ encarna4(){const n='Encarna',r='Camarera de la Corte de Honor';
+  if(has('manto'))return dialog(n,r,'¡El manto! Azul celeste, con su ribete de oro… y la cinta de la Corte. Es él. Corre, que vamos a vestirla.',[['Vamos',finale4,'Vamos, Encarna. Todavía llegamos.']]);
+  if(!S.f.e4){S.f.e4=1;adv(5);give('recado');renderHUD();
+   return dialog(n,r,'Perdona que te saque de la cama otra vez. Esta noche Pilar, la bordadora, tenía que devolvernos el <b>manto azul celeste</b> de la Bajada: le estaba cosiendo el ribete de oro. Me dijo que lo mandaba a primera hora «a la iglesia», con su aprendiza. Aquí no ha llegado nada. A las '+CFG.bajada+' la Virgen tiene que salir vestida. ¿Me ayudas?',[
+    ['Bajo ahora mismo a ver a Pilar',null,'Tranquila, Encarna. Bajo ahora mismo a ver a Pilar.'],['¿Dónde está la mercería?',()=>dialog(n,r,'En la calle Corredera, cerca de la platería de Lorenzo. Tu coche sigue aquí, en la explanada. Te he escrito un recado con todo.',[['Voy',null,true]])]])}
+  dialog(n,r,['Pilar tiene la mercería en la calle Corredera. Te lo he apuntado en el recado.','Cada vez se oyen más cohetes en el pueblo. Date prisa, por favor.','Si el manto no aparece, la sacaremos con el de diario… pero no sería lo mismo.'][S.t%3],[['Voy',null]])},
+ pilar(){const n='Pilar',r='Mercería y Bordados Pilar';adv(3);
+  if(!S.f.e4)return dialog(n,r,'Buenos días. Hoy abro tarde, que es la Bajada.',[['Perdone',null]]);
+  if(S.f.pilar)return dialog(n,r,'Rocío estará por la Plaza Mayor, que quería ver salir a la Compañía. Llévate el albarán, que ahí pone todo.',[['Gracias, Pilar',null]]);
+  S.f.pilar=1;give('albaran');renderHUD();
+  dialog(n,r,'¿Que no ha llegado? ¡Si lo terminé anoche a las dos! Lo envolví yo misma, con <b>cinta azul celeste</b>, el color de la Purísima, y el <b>sello de la Corte</b> en el lacre. Esta mañana se lo di a Rocío, mi aprendiza, con el albarán: «a la iglesia, al sacristán». Ay, Señor… La pobre llegó de Murcia la semana pasada y todavía no conoce el pueblo.',[
+   ['¿Dónde está Rocío?',()=>dialog(n,r,'En la Plaza Mayor, seguro: quería ver formar a la Compañía. Toma la copia del albarán.',[['Voy a buscarla',null,true]]),true],
+   ['¿Qué iglesia quería decir?',()=>dialog(n,r,'Pues la Basílica, hija, donde llega la Virgen… Aunque, pensándolo bien, en el albarán solo puse «la iglesia». Con las prisas. Habla con Rocío, que ella sabrá dónde lo dejó.',[['Voy a buscarla',null,true]]),true]])},
+ rocio(){const n='Rocío',r='Aprendiza de Pilar';adv(3);
+  if(!S.f.pilar)return dialog(n,r,'¡Buenos días! Estoy esperando a que salga la Compañía. Es mi primera Bajada.',[['Que la disfrutes',null]]);
+  if(has('rocio'))return dialog(n,r,'Ya te lo he dicho: subí la cuesta, una iglesia de piedra con torre, la puerta del lado y un señor mayor con muchas llaves. Lo siento muchísimo.',[['No pasa nada',null]]);
+  give('rocio');renderHUD();
+  dialog(n,r,'¿El paquete del manto? ¡Lo entregué! Pilar me dijo «a la iglesia, al sacristán». Salí de la plaza, <b>subí una cuesta</b> por una calle con casas antiguas y encontré una <b>iglesia grande de piedra con una torre</b>. La puerta principal estaba cerrada, pero <b>la del lado estaba abierta</b> y un <b>señor mayor con un manojo de llaves</b> me lo recogió. ¿Me equivoqué de iglesia?',[
+   ['Puede ser. ¿Te dio algún papel?',()=>dialog(n,r,'No… Me dijo «déjalo con los otros, que hoy no paran de traer cosas». Había más paquetes en una mesa.',[['Gracias, Rocío',null,true]]),true],
+   ['Tranquila, lo encontraremos',()=>dialog(n,r,'Gracias. Si Pilar se entera de que lo he perdido… Había más paquetes en una mesa, eso sí lo recuerdo.',[['Gracias, Rocío',null,true]]),true]])},
+ anselmo(){const n='Anselmo',r='Sacristán de la Iglesia Vieja';adv(3);
+  if(has('manto'))return dialog(n,r,'Que la Virgen luzca ese manto. Hoy se detendrá aquí delante, como cada año: esta fue su casa hasta 1868.',[['Gracias, Anselmo',null]]);
+  if(!S.f.ded4)return dialog(n,r,'Buenos días. Hoy la Virgen se para aquí delante en la Bajada, así que llevo desde las cinco recibiendo flores, cirios y no sé cuántas cosas más. ¿Buscas algo?',[['Todavía no lo sé',null]]);
+  S.f.anselmo=1;dialog(n,r,'¿Un paquete de la mercería de Pilar? Pues aquí ha llegado de todo esta mañana: las flores de la Cofradía, la ropa de los pajes, los encargos de la Corte… Una chiquilla morena me dejó uno, sí. Lo puse en la mesa con los demás. Pasa y mira cuál es, que yo con tanto bulto ya no sé ni lo que tengo.',[['Ver los paquetes',paquetes]])}};
+// puzle: ¿cuál de los paquetes es el manto?
+function paqSVG(c){const seal=c.s==='corte'?'<circle cx="100" cy="58" r="13" fill="#9b1c2c"/><path d="M92 58l4-7 4 5 4-5 4 7z" fill="#f1d27a"/>':'<circle cx="100" cy="58" r="13" fill="#4a3a8a"/><path d="M100 49v18M93 56h14" stroke="#f1d27a" stroke-width="3"/>';
+ return `<svg viewBox="0 0 200 110" width="100%"><rect x="20" y="22" width="160" height="72" rx="6" fill="#d8c3a0" stroke="#8a6f48" stroke-width="2"/><rect x="92" y="22" width="16" height="72" fill="${c.c}"/><rect x="20" y="50" width="160" height="16" fill="${c.c}"/>${seal}<rect x="134" y="72" width="38" height="18" rx="3" fill="#fff" stroke="#555"/><text x="153" y="86" font-size="14" text-anchor="middle" font-family="Arial" fill="#222">${c.n}</text></svg>`}
+function paquetes(){const PK=[{c:'#8fc3ec',s:'cofradia',n:'7'},{c:'#f4f1ea',s:'corte',n:'7'},{c:'#8fc3ec',s:'corte',n:'1'},{c:'#1f3c7a',s:'corte',n:'7'}],OK=2;
+ const draw=msg=>{modal(`<div class="kick">Iglesia Vieja · Puzle</div><h2>¿Cuál es el paquete del manto?</h2>
+ <p>Sobre la mesa de la sacristía hay cuatro bultos parecidos. Repasa el albarán de Pilar y lo que te han contado antes de abrir ninguno.</p>
+ <div class="opt" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${PK.map((c,i)=>`<button data-p="${i}" aria-label="Paquete ${'ABCD'[i]}"><b>${'ABCD'[i]}</b>${paqSVG(c)}</button>`).join('')}</div>
+ <p style="color:#a3291f;font-weight:600;min-height:1.4em">${msg||''}</p><div class="row"><button class="btn" data-x>Pensarlo luego</button></div>`);
+  $('#mbox').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{adv(2);if(+b.dataset.p===OK){closeModal();beep(990);give('manto');S.f.manto=1;renderHUD();
+   dialog('Anselmo','Sacristán de la Iglesia Vieja','Cinta azul celeste y el sello de la Corte: ese es. Mira, si hasta asoma el ribete de oro. Corre al Santuario, que la Compañía ya estará subiendo.',[['Gracias, Anselmo',null,'Gracias, Anselmo. Me lo llevo ahora mismo.']])}
+   else{adv(4);draw('Anselmo carraspea: «Ese no lo abras, que es de otros». Repasa la cinta y el sello: el número no te va a ayudar.')}})};
+ draw()}
+function deduce4(){const a={};
+ const Q=[['¿Dónde dejó Rocío el manto?',['En la Basílica de la Purísima','En la Iglesia Vieja','En el Santuario del Castillo'],1],
+  ['¿Por qué allí?',['Pilar le dio mal la dirección a propósito','Rocío es nueva en Yecla: el albarán solo decía «la iglesia» y entró en la primera iglesia de piedra con torre que encontró subiendo la cuesta','Alguien se lo pidió por el camino'],1],
+  ['¿Quién tiene ahora el paquete?',['El sacristán, el señor mayor de las llaves, que recibe los encargos por la puerta lateral','Pascual, el Tío de la Puncha','La propia Pilar'],0]];
+ const draw=msg=>{modal(`<div class="kick">Tablero de investigación · Capítulo 4</div><h2>Une las pistas</h2>
+ ${Q.map((q,i)=>`<h3 style="font-size:22px;margin-top:14px">${q[0]}</h3><div class="opt">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a[i]===j?'sel':''}">${o}</button>`).join('')}</div>`).join('')}
+ <p style="color:#a3291f;font-weight:600">${msg||''}</p><div class="row"><button class="btn pri" id="ok">Resolver</button><button class="btn" data-x>Volver a investigar</button></div>`);
+  $('#mbox').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{a[b.dataset.q]=+b.dataset.o;draw()});
+  $('#ok').onclick=()=>{if(Q.every((q,i)=>a[i]===q[2])){S.f.ded4=1;adv(8);closeModal();renderHUD();toast('El manto está en la Iglesia Vieja. Habla con Anselmo, el sacristán, junto a la puerta.')}else{adv(6);const v=falloDeduccion();if(v!==null)draw('Algo no encaja. Repasa el cuaderno: el albarán de Pilar y lo que te contó Rocío de la cuesta, la torre y la puerta del lado.'+v)}}};
+ draw()}
+function finale4(){S.inv=S.inv.filter(i=>i!=='manto');S.f.fin4=1;const tarde=S.t>9*60,hora=hm(S.t);adv(10);closeDlg();
+ fadeMsg('7 de diciembre · '+CFG.bajada+' · La Bajada',()=>{if(S.t<9*60)S.t=9*60;renderHUD();
+  for(let i=0;i<16;i++)setTimeout(()=>{shot(0.45+Math.random()*.4)},400+i*320);
+  modal(`<div class="kick">Capítulo 4 completado · 7 de diciembre, ${hora}</div><h2>La Virgen baja vestida de azul</h2>
+  <p>${tarde?'Llegas con el tiempo justo y la Compañía ya espera en la explanada, pero':'Llegas antes de que la Compañía alcance la explanada y'} Encarna y las camareras visten a la Virgen con el manto azul celeste. El ribete de oro brilla con la primera luz.</p>
+  <p>Rocío no se separa de Pilar: ha aprendido que en Yecla «la iglesia» puede ser la Iglesia Vieja, la Basílica o el Santuario. Anselmo ha prometido poner un cartel en la puerta del lado.</p>
+  <p>Suenan las Arcas Cerradas y la Virgen del Castillo empieza la Bajada, con su corona y su manto, rodeada por la Compañía y los arcabuces.</p>
+  <div class="note"><b>Fin del capítulo 4.</b> Gracias por jugar a <i>La Corona del Castillo</i>.</div>
+  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+  <div class="row"><button class="btn pri" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
+  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
+  setTimeout(()=>card('bajada'),600);save()},3200)}
+
+Object.assign(ACT,ACT4);
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -494,7 +590,7 @@ function notebook(){const f=S.f;
 
 // ---------- VOCES ----------
 // Grabaciones profesionales (ElevenLabs) para las frases clave; el resto, voz del navegador en español de España.
-const SPK={alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
+const SPK={pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
 const VO={on:true,tok:0,audio:null,who:null};
 try{VO.on=localStorage.getItem('corona-voz')!=='0'}catch(e){}
 let VOICES=[];const syn=window.speechSynthesis;
@@ -557,7 +653,7 @@ const AMB=(()=>{let on=localStorage.getItem('corona1-amb')!=='0',A=null,master=n
   tB-=dt;if(tB<=0){tB=inC?rnd(4,11):rnd(1.5,5);if(!noche&&!(inC&&!dia&&Math.random()<.6))pajaro(!inC&&Math.random()<.5)}
   tP-=dt;if(tP<=0){tP=rnd(14,30);if(plaza&&dia)paloma()}
   // arcabuces: durante el Paseo (día 6 por la tarde) se oyen salvas por el centro
-  tS-=dt;if(tS<=0){tS=rnd(18,45);if(S.day===6&&h>=960&&h<1290){const d=inC?rnd(40,160):rnd(260,500),n=Math.random()<.4?Math.floor(rnd(3,6)):1;for(let i=0;i<n;i++)tiro(d,i*rnd(.25,.7))}}
+  tS-=dt;if(tS<=0){tS=rnd(18,45);if((S.day===6&&h>=960&&h<1290)||(S.day===7&&h>=480&&h<660)){const d=inC?rnd(40,160):rnd(260,500),n=Math.random()<.4?Math.floor(rnd(3,6)):1;for(let i=0;i<n;i++)tiro(d,i*rnd(.25,.7))}}
   // campanadas de la Torre del Reloj a cada hora en punto
   const hh=Math.floor(h/60);if(lastH!==null&&hh!==lastH&&h%60<10){campana(Math.max(1,hh%12||12),inC?1:.35)}lastH=hh}
  function start(){if(!A&&!build())return;ok=true;dk=null;master.gain.cancelScheduledValues(A.currentTime);master.gain.setTargetAtTime(1,A.currentTime,.8)}
@@ -1828,8 +1924,8 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='capitan'){const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);const pm=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M({color:0xd4af37,metalness:.7}));pm.position.set(.32,1.22,-.1);h.add(pm)}
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
-  sc.add(h);DYN.push(h);COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62)}}
-if(S.f.ch3)spawn3();
+  sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
 function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
