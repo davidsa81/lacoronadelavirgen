@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 
 <canvas id="c"></canvas>
 <div class="hud" id="tl"><div class="pill"><div id="clock"></div><div id="obj"></div></div></div>
-<div class="hud" id="tr"><button class="btn" id="bgq">Gráficos: alto</button><button class="btn" id="bvo">Voces: sí</button><button class="btn" id="bmus">Música: sí</button><button class="btn" id="bnb">Cuaderno (N)</button><button class="btn" id="bded" hidden>Deducir</button></div>
+<div class="hud" id="tr"><button class="btn" id="bgq">Gráficos: alto</button><button class="btn" id="bvo">Voces: sí</button><button class="btn" id="bmus">Ambiente: sí</button><button class="btn" id="bnb">Cuaderno (N)</button><button class="btn" id="bded" hidden>Deducir</button></div>
 <div class="hud" id="cross"></div>
 <div class="hud" id="prompt"></div>
 <div class="hud" id="toast"></div>
@@ -516,31 +516,56 @@ function setVoice(on){VO.on=on;try{localStorage.setItem('corona-voz',on?'1':'0')
 
 // ---------- AUDIO DE AMBIENTE ----------
 let AC;function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}return AC}
-// ---------- MÚSICA: pasodoble festivo generado con WebAudio (sin archivos), se enciende y apaga con el botón ----------
-const MUS=(()=>{let on=localStorage.getItem('corona1-mus')!=='0',bus=null,timer=null,next=0,step=0;
- const BPM=108,SP=60/BPM/2;// corcheas
- const f=n=>440*Math.pow(2,(n-69)/12);
- // progresión en La menor con cadencia andaluza y paso a La mayor (16 compases de 2/4, 4 corcheas por compás)
- const CH=[[57,60,64],[57,60,64],[55,59,62],[55,59,62],[53,57,60],[53,57,60],[52,56,59],[52,56,59],[57,61,64],[57,61,64],[62,66,69],[62,66,69],[52,56,59],[52,56,59],[57,61,64],[57,61,64]];
- const BASS=[45,45,43,43,41,41,40,40,45,45,50,50,40,40,45,45];
- // melodía: 4 corcheas por compás (0 = silencio)
- const MEL=[76,0,74,72,71,72,74,0,72,71,69,0,68,0,64,0, 69,71,73,74,76,0,78,76,74,73,71,0,73,0,69,0];
- const MEL2=[81,0,79,77,76,77,79,0,77,76,74,0,76,0,71,0, 73,74,76,78,81,0,78,76,74,73,71,73,69,0,0,0];
- function nota(a,t,fr,dur,vol,tipo,dest){const o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(dest);o.start(t);o.stop(t+dur+.05)}
- function caja(a,t,vol){const n=a.sampleRate*.08,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),g=a.createGain(),hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;s.buffer=b;g.gain.value=vol;s.connect(hp).connect(g).connect(bus);s.start(t)}
- function prog(a){while(next<a.currentTime+.25){const t=next,bar=Math.floor(step/4)%16,b4=step%4,vuelta=Math.floor(step/64)%2,M=vuelta?MEL2:MEL;
-   // bajo en tiempo fuerte y acorde en contratiempo (ritmo de pasodoble)
-   if(b4===0||b4===2)nota(a,t,f(BASS[bar]+(b4===2?-5:0)),SP*1.6,.16,'triangle',bus);
-   if(b4===1||b4===3)for(const n of CH[bar])nota(a,t,f(n),SP*.9,.035,'sawtooth',bus);
-   const mn=M[(bar*4+b4)%32];if(mn)nota(a,t,f(mn),SP*1.8,.07,'square',bus);
-   if(b4===1||b4===3)caja(a,t,.05);
-   next+=SP;step++}}
- function start(){const a=ac();if(!a||timer)return;bus=a.createGain();const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;bus.gain.value=0;bus.connect(lp).connect(a.destination);bus.gain.linearRampToValueAtTime(.55,a.currentTime+1.5);next=a.currentTime+.1;step=0;timer=setInterval(()=>prog(a),90)}
- function stop(){if(!timer)return;clearInterval(timer);timer=null;const a=ac(),b=bus;if(a&&b){b.gain.cancelScheduledValues(a.currentTime);b.gain.setValueAtTime(b.gain.value,a.currentTime);b.gain.linearRampToValueAtTime(0,a.currentTime+.4);setTimeout(()=>b.disconnect(),600)}}
- function set(v){on=v;localStorage.setItem('corona1-mus',v?'1':'0');const bt=$('#bmus');if(bt)bt.textContent='Música: '+(v?'sí':'no');if(v)start();else stop()}
- // la música baja de volumen mientras se habla o se conduce, para que se oigan las voces y el motor
- let dk=null;function duck(v){if(!bus||!AC||dk===v)return;dk=v;bus.gain.setTargetAtTime(v?.18:.55,AC.currentTime,.4)}
- return {get on(){return on},set,start,stop,duck}})();
+// ---------- SONIDO AMBIENTE: pájaros, murmullo, coches, campanas del reloj y arcabuces (todo generado con WebAudio); se enciende y apaga con el botón ----------
+const AMB=(()=>{let on=localStorage.getItem('corona1-amb')!=='0',A=null,master=null,ok=false,dk=null;
+ let mur=null,eng=null,tB=2,tS=20,tP=30,lastH=null;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function ruido(a,sec){const b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+ function bucle(a,buf,dest){const s=a.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=0;s.connect(dest);s.start(a.currentTime+Math.random()*.1,Math.random()*3);return s}
+ function pan(a,v,dest){if(!a.createStereoPanner)return dest;const p=a.createStereoPanner();p.pan.value=v;p.connect(dest);return p}
+ function build(){const a=ac();if(!a)return false;A=a;master=a.createGain();master.gain.value=0;master.connect(a.destination);const nb=ruido(a,4);
+  // murmullo de gente: varias bandas de ruido con forma de voz que suben y bajan como sílabas
+  mur={g:a.createGain(),v:[]};mur.g.gain.value=0;mur.g.connect(master);
+  for(let i=0;i<5;i++){const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=rnd(350,1100);f.Q.value=rnd(3,6);const g=a.createGain();g.gain.value=0;bucle(a,nb,f);f.connect(g).connect(pan(a,rnd(-.7,.7),mur.g));mur.v.push({f,g,t:0})}
+  // motor del coche de tráfico más cercano
+    eng={g:a.createGain(),o:a.createOscillator(),p:a.createStereoPanner?a.createStereoPanner():null};eng.o.type='sawtooth';eng.o.frequency.value=48;{const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;eng.g.gain.value=0;eng.o.connect(lp).connect(eng.g);if(eng.p){eng.g.connect(eng.p);eng.p.connect(master)}else eng.g.connect(master);eng.o.start()}
+  return true}
+ // un pájaro: serie de trinos rápidos con barridos de frecuencia
+ function pajaro(near){const a=A,t0=a.currentTime+.05,n=Math.floor(rnd(2,7)),f0=rnd(2600,5200),pv=rnd(-.9,.9),v=(near?.05:.022)*rnd(.6,1),tipo=Math.random();const dest=pan(a,pv,master);
+  for(let i=0;i<n;i++){const t=t0+i*rnd(.09,.17),o=a.createOscillator(),g=a.createGain();o.type='sine';const f=f0*rnd(.92,1.08);
+   if(tipo<.5){o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.45,t+.05);o.frequency.exponentialRampToValueAtTime(f*.85,t+.09)}else{o.frequency.setValueAtTime(f*1.3,t);o.frequency.exponentialRampToValueAtTime(f*.75,t+.07)}
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+.1);o.connect(g).connect(dest);o.start(t);o.stop(t+.12)}}
+ // palomas en la plaza: arrullo grave
+ function paloma(){const a=A,t=a.currentTime+.05,dest=pan(a,rnd(-.6,.6),master);for(let k=0;k<3;k++){const o=a.createOscillator(),g=a.createGain(),tt=t+k*.45,f=rnd(340,400);o.type='sine';o.frequency.setValueAtTime(f,tt);o.frequency.linearRampToValueAtTime(f*.82,tt+.32);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.03,tt+.06);g.gain.exponentialRampToValueAtTime(.0005,tt+.35);o.connect(g).connect(dest);o.start(tt);o.stop(tt+.4)}}
+ // tiro de arcabuz: chasquido de pólvora, golpe grave y eco entre las fachadas
+ function tiro(dist,cuando){const a=A,t=a.currentTime+.05+(cuando||0),v=Math.max(.06,.55-dist/260),dest=pan(a,rnd(-.6,.6),master),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.max(700,5200-dist*30);
+  const dl=a.createDelay(1),fb=a.createGain();dl.delayTime.value=rnd(.22,.38);fb.gain.value=.32;lp.connect(dest);lp.connect(dl);dl.connect(fb).connect(dl);fb.connect(dest);
+  const s=a.createBufferSource(),g=a.createGain();s.buffer=ruido(a,1);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(g).connect(lp);s.start(t);s.stop(t+.5);
+  const o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(38,t+.3);og.gain.setValueAtTime(v*1.2,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og).connect(lp);o.start(t);o.stop(t+.45);setTimeout(()=>{fb.gain.value=0},3000)}
+ // campana de la Torre del Reloj: parciales inarmónicos con caída larga
+ function campana(n,vol){const a=A;for(let k=0;k<n;k++){const t=a.currentTime+.1+k*2.2;for(const [m,v,d] of[[1,1,4.5],[2.01,.5,3],[2.42,.35,2.5],[3.0,.25,2],[4.07,.15,1.4],[.5,.4,5]]){const o=a.createOscillator(),g=a.createGain();o.frequency.value=392*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v*.06,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.1)}}}
+ function tick(dt){if(!on||!ok)return;const a=A,T=a.currentTime;
+  const inC=(DRV.on?DRV.x:P.x)>400,lx=(DRV.on?DRV.x:P.x)-CX,pz=DRV.on?DRV.z:P.z,h=((S.t%1440)+1440)%1440,dia=h>480&&h<1080,noche=h<450||h>1110,plaza=inC&&lx>-8&&lx<30&&pz>-12&&pz<22;
+  const tc=.4;
+  // murmullo: en el centro, más en la plaza y por la tarde; casi nada de noche
+  const mv=inC?(plaza?.045:.022)*(noche?.25:1)*(S.day===6&&h>960&&h<1260?1.8:1):.0;mur.g.gain.setTargetAtTime(mv,T,tc);
+  for(const v of mur.v){v.t-=dt;if(v.t<=0){v.t=rnd(.08,.3);v.g.gain.setTargetAtTime(Math.random()<.55?rnd(.2,1):0,T,.04);if(Math.random()<.2)v.f.frequency.setTargetAtTime(rnd(350,1100),T,.1)}}
+  // tráfico: motor del coche de tráfico más cercano, solo cuando pasa cerca
+  const w=TRAF.yo?TRAF.yo():{x:0,z:0};let best=1e9,bc=null;for(const c of TRAF.cars){if(!c.on)continue;const d=Math.hypot(c.x-w.x,c.z-w.z);if(d<best){best=d;bc=c}}
+  if(bc&&best<45){const k=1-best/45;eng.g.gain.setTargetAtTime(.05*k*k*(.4+Math.min(1,bc.v/7)),T,.15);eng.o.frequency.setTargetAtTime(38+bc.v*5,T,.2);if(eng.p){const ang=Math.atan2(bc.x-w.x,bc.z-w.z)-((P.yaw||0)+Math.PI);eng.p.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,-Math.sin(ang))),T,.2)}}else eng.g.gain.setTargetAtTime(0,T,.3);
+  // pájaros (de día; más en el cerro y la carretera), palomas en la plaza
+  tB-=dt;if(tB<=0){tB=inC?rnd(4,11):rnd(1.5,5);if(!noche&&!(inC&&!dia&&Math.random()<.6))pajaro(!inC&&Math.random()<.5)}
+  tP-=dt;if(tP<=0){tP=rnd(14,30);if(plaza&&dia)paloma()}
+  // arcabuces: durante el Paseo (día 6 por la tarde) se oyen salvas por el centro
+  tS-=dt;if(tS<=0){tS=rnd(18,45);if(S.day===6&&h>=960&&h<1290){const d=inC?rnd(40,160):rnd(260,500),n=Math.random()<.4?Math.floor(rnd(3,6)):1;for(let i=0;i<n;i++)tiro(d,i*rnd(.25,.7))}}
+  // campanadas de la Torre del Reloj a cada hora en punto
+  const hh=Math.floor(h/60);if(lastH!==null&&hh!==lastH&&h%60<10){campana(Math.max(1,hh%12||12),inC?1:.35)}lastH=hh}
+ function start(){if(!A&&!build())return;ok=true;dk=null;master.gain.cancelScheduledValues(A.currentTime);master.gain.setTargetAtTime(1,A.currentTime,.8)}
+ function stop(){if(!A)return;ok=false;master.gain.cancelScheduledValues(A.currentTime);master.gain.setTargetAtTime(0,A.currentTime,.3)}
+ function set(v){on=v;localStorage.setItem('corona1-amb',v?'1':'0');const bt=$('#bmus');if(bt)bt.textContent='Ambiente: '+(v?'sí':'no');if(v)start();else stop()}
+ // baja mientras se habla, para que se oigan las voces
+ function duck(v){if(!ok||dk===v)return;dk=v;master.gain.setTargetAtTime(v?.45:1,A.currentTime,.4)}
+ return {get on(){return on},set,start,stop,duck,tick,tiro:(d)=>A&&tiro(d||30)}})();
 
 function beep(f){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.3)}
 // ---- SONIDO DEL COCHE: motor con cambios de marcha, chirrido de frenada, roce, golpes y claxon ----
@@ -574,11 +599,38 @@ const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xcfd9e8,90,460);
 const cam=new THREE.PerspectiveCamera(62,1,.05,1400);
-const SKY=(new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=max(p.y,0.);vec3 c=mix(vec3(.86,.89,.93),vec3(.25,.48,.85),pow(h,.5));gl_FragColor=vec4(c,1.);}'})));
+const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new THREE.Color(.25,.48,.85)},hor:{value:new THREE.Color(.86,.89,.93)},sunD:{value:new THREE.Vector3(-.4,.6,.6).normalize()},sunC:{value:new THREE.Color(1,.95,.85)},tm:{value:0},night:{value:0},cl:{value:.55}},
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 p;uniform vec3 top,hor,sunD,sunC;uniform float tm,night,cl;
+ float h2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+ float h3(vec3 q){return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453);}
+ float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 q){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(q);q=q*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+ void main(){float h=max(p.y,0.);
+  vec3 c=mix(hor,top,pow(h,.45));
+  float sd=max(dot(p,sunD),0.);
+  // resplandor del sol en el horizonte (atardecer) y disco solar
+  c+=sunC*(pow(sd,6.)*.35*(1.-night)+pow(sd,900.)*6.*step(-.02,sunD.y));
+  // estrellas
+  if(night>.01&&p.y>0.){vec3 g=floor(p*260.);float st=step(.9975,h3(g));c+=vec3(st*night*(.6+.4*sin(tm*2.+h3(g+1.)*30.)));}
+  // nubes: ruido fractal proyectado sobre una bóveda, que se desplaza con el viento
+  if(p.y>0.){vec2 uv=p.xz/(p.y+.15)*1.3+vec2(tm*.006,tm*.002);float n=fbm(uv);float k=smoothstep(1.-cl,1.15-cl*.5,n)*smoothstep(.0,.25,p.y);
+   vec3 cc=mix(vec3(.95,.96,1.),sunC,.35+.4*(1.-sunD.y))*mix(1.,.18,night)*(.85+.25*sd);
+   vec3 sh=mix(cc*.72,cc,smoothstep(.3,.9,fbm(uv*1.6+3.)));c=mix(c,sh,k*.9);}
+  if(p.y<0.)c=hor*mix(.9,.55,min(1.,-p.y*4.));
+  gl_FragColor=vec4(c,1.);}`}));
 sc.add(SKY);
-sc.add(new THREE.HemisphereLight(0xdde8ff,0x6b5a44,.7));
+const HEMI=new THREE.HemisphereLight(0xdde8ff,0x6b5a44,.7);sc.add(HEMI);
 const sun=new THREE.DirectionalLight(0xfff0d4,1.7);sun.position.set(-30,55,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
 Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:200});sc.add(sun);
+// ---- BANDERAS AL VIENTO ----
+const WAVE=[];function ondea(m,anc,amp){const g=m.geometry,p=g.attributes.position;g.userData.b=Float32Array.from(p.array);g.computeBoundingBox();const bb=g.boundingBox;WAVE.push({m,g,anc,amp:amp||.12,x0:bb.min.x,x1:bb.max.x,ph:Math.random()*6})}
+function viento(t){for(const w of WAVE){if(!w.m.visible)continue;const p=w.g.attributes.position,b=w.g.userData.b,W=w.x1-w.x0;
+ for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],k=w.anc<0?(x-w.x0)/W:(w.x1-x)/W,d=k*W;
+  p.array[i*3+2]=b[i*3+2]+(Math.sin(d*3.2-t*5.5+w.ph+y*.8)*.6+Math.sin(d*5.1-t*8.3+w.ph)*.25)*w.amp*k*(1+W*.15)}
+ p.needsUpdate=true;w.g.computeVertexNormals()}}
+
 
 const TEXS=[];function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);const t=new THREE.CanvasTexture(c);TEXS.push(t);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 const noise=(g,w,h,base,v,n=4000)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){const k=(Math.random()-.5)*v;g.fillStyle=`rgba(${k>0?255:0},${k>0?255:0},${k>0?240:0},${Math.abs(k)})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3)}};
@@ -1055,6 +1107,14 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  {const c=plano(-11.4,-6.6,-12,64,mAdoq,.02);c.material=mAdoq.clone();c.material.map=mAdoq.map.clone();c.material.map.repeat.set(1.2,18);c.material.map.needsUpdate=true;
   for(const x of[-10.45,-7.55]){const l=plano(x-.06,x+.06,10.5,64,M({color:0xe0b22e}),.03)}
   for(const x of[-11.1,-6.9])for(let z=19;z<64;z+=2.4){const b=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,.75,8),mHierroC);b.position.set(W(x),.37,z);sc.add(b)}}
+ // la Corredera sigue recta hacia los dos lados, entre filas de casas, hasta perderse en el horizonte
+ {const mk=(z1,z2)=>{const c=plano(-11.4,-6.6,z1,z2,mAdoq.clone(),.02);c.material.map=mAdoq.map.clone();c.material.map.repeat.set(1.2,Math.round((z2-z1)/4.2));c.material.map.needsUpdate=true};mk(64,262);mk(-202,-12);
+  const V=[['#efe6d8',['shop','balc','win'],9],['#e8cfa0',['door','balc','balc'],10.5],['#f0e6d6',['shop','win','win'],8.5],['#e3c189',['door','balc','win'],9.5],['#f2ece0',['shop','balc','balc','win'],12],['#e7d2ad',['door','win'],7.5]];
+  const FM=V.map(([b,f,h])=>{const t=facTex(8,h,{base:b,floors:f,cols:2,plinth:'#b9ad99'});const m=M({map:t,emissiveMap:t.em,emissive:0xffffff,emissiveIntensity:0,roughness:.9});m.userData.win=1;return m});
+  const SD=V.map(v=>M({color:v[0]})),RF=M({color:0x9a4a32,roughness:.95});
+  const fila=(x1,x2,z1,z2,face)=>{let n=0;for(let z=z1;z<z2-.5;z+=8){const k=(n++*5+Math.round(Math.abs(z1)))%V.length,h=V[k][2],L=Math.min(8,z2-z),mats=[SD[k],SD[k],RF,SD[k],SD[k],SD[k]];mats[face==='x+'?0:1]=FM[k];
+   const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,h,L),mats);b.position.set(W((x1+x2)/2),h/2,z+L/2);b.receiveShadow=true;sc.add(b);COL.push({x1:W(x1),x2:W(x2),z1:z,z2:z+L})}};
+  fila(-19,-11.4,60,262,'x+');fila(-6.6,1,60,262,'x-');fila(-20.4,-11.4,-202,-19,'x+');fila(-6.6,1,-202,-19,'x-')}
  // calle del Concejal Sebastián Pérez: sube hacia el oeste
  {const L=38.5,g=new THREE.PlaneGeometry(L,10.7,24,4);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const lx=p.getX(i)-31,lz=p.getZ(i)+5.2;p.setXYZ(i,W(lx),CY(lx,lz)+.02,lz)}g.computeVertexNormals();const m=new THREE.Mesh(g,mAdoq);m.receiveShadow=true;sc.add(m)}
  // barrio de la Iglesia Vieja (plano de situación): se llega por detrás de la iglesia, se la bordea por la izquierda (queda a la derecha del coche) y se gira a la izquierda hacia la Plaza Mayor; de frente sale la calle de la Iglesia hacia el Arco
@@ -1062,22 +1122,23 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  {const t=new THREE.Mesh(new THREE.BoxGeometry(80,2.6,74),mSill);t.position.set(W(-90.2),1.29,5);sc.add(t)}
 
  // fachada pintada: plantas de abajo arriba ('door','shop','balc','win','arch','none'), columnas, color de fondo y zócalo
- function facTex(Wm,Hm,o){return tex(Math.round(Wm*K),Math.round(Hm*K),(g,w,h)=>{noise(g,w,h,o.base,.07,Math.round(Wm*Hm*6));
+ function facTex(Wm,Hm,o){const ec=document.createElement('canvas');ec.width=Math.round(Wm*K);ec.height=Math.round(Hm*K);const e=ec.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,ec.width,ec.height);const lit=(x,y,ww,hh,p)=>{if(Math.random()<p){e.fillStyle=Math.random()<.5?'#ffc66e':'#ffdca0';e.fillRect(x,y,ww,hh)}};
+  const tx=tex(Math.round(Wm*K),Math.round(Hm*K),(g,w,h)=>{noise(g,w,h,o.base,.07,Math.round(Wm*Hm*6));
   const fh=(Hm-(o.cornice||.6))/o.floors.length*K,cols=o.cols||Math.max(1,Math.round(Wm/3.2));
   if(o.plinth){g.fillStyle=o.plinth;g.fillRect(0,h-1.1*K,w,1.1*K)}
   g.fillStyle=o.trim||'rgba(255,255,255,.55)';g.fillRect(0,0,w,.35*K);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,.35*K,w,.08*K);
   o.floors.forEach((kind,i)=>{const y1=h-(i+1)*fh,yb=h-i*fh;
    for(let c=0;c<cols;c++){const cx=(c+.5)*w/cols;
-    const win=(ww,wh,y)=>{g.fillStyle=o.frame||'#f4efe3';g.fillRect(cx-ww/2*K-4,y-4,ww*K+8,wh*K+8);g.fillStyle=o.glass||'#3b3f46';g.fillRect(cx-ww/2*K,y,ww*K,wh*K);g.fillStyle=o.shutter||'#6b4a2e';g.fillRect(cx-ww/2*K+3,y+3,ww*K/2-5,wh*K-6);g.fillRect(cx+2,y+3,ww*K/2-5,wh*K-6);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=2;for(let yy=y+8;yy<y+wh*K;yy+=7){g.beginPath();g.moveTo(cx-ww/2*K+4,yy);g.lineTo(cx+ww/2*K-4,yy);g.stroke()}};
+    const win=(ww,wh,y)=>{g.fillStyle=o.frame||'#f4efe3';g.fillRect(cx-ww/2*K-4,y-4,ww*K+8,wh*K+8);g.fillStyle=o.glass||'#3b3f46';g.fillRect(cx-ww/2*K,y,ww*K,wh*K);g.fillStyle=o.shutter||'#6b4a2e';g.fillRect(cx-ww/2*K+3,y+3,ww*K/2-5,wh*K-6);g.fillRect(cx+2,y+3,ww*K/2-5,wh*K-6);lit(cx-ww/2*K,y,ww*K,wh*K,.42);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=2;for(let yy=y+8;yy<y+wh*K;yy+=7){g.beginPath();g.moveTo(cx-ww/2*K+4,yy);g.lineTo(cx+ww/2*K-4,yy);g.stroke()}};
     if(kind==='win')win(1,1.35,yb-fh*.75);
     else if(kind==='balc'){win(1.05,2.1,yb-2.35*K);g.fillStyle='#24262b';g.fillRect(cx-.85*K,yb-.95*K,1.7*K,.08*K);for(let x=cx-.8*K;x<=cx+.8*K;x+=.16*K)g.fillRect(x,yb-.95*K,2,.85*K);g.fillStyle='#55534f';g.fillRect(cx-.9*K,yb-.15*K,1.8*K,.15*K)}
     else if(kind==='door'){if(c%2===0){g.fillStyle='#e9e1d0';g.fillRect(cx-.65*K,yb-2.45*K,1.3*K,2.45*K);g.fillStyle=o.doorC||'#6b4226';g.fillRect(cx-.55*K,yb-2.35*K,1.1*K,2.35*K);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(cx-.02*K,yb-2.35*K,.04*K,2.35*K)}else win(.9,1.2,yb-1.9*K)}
-    else if(kind==='shop'){g.fillStyle='#2a2d33';g.fillRect(cx-1.2*K,yb-2.5*K,2.4*K,2.5*K);g.fillStyle='rgba(170,200,220,.35)';g.fillRect(cx-1.1*K,yb-2.4*K,2.2*K,1.6*K)}
+    else if(kind==='shop'){g.fillStyle='#2a2d33';g.fillRect(cx-1.2*K,yb-2.5*K,2.4*K,2.5*K);g.fillStyle='rgba(170,200,220,.35)';g.fillRect(cx-1.1*K,yb-2.4*K,2.2*K,1.6*K);lit(cx-1.1*K,yb-2.4*K,2.2*K,1.6*K,.8)}
    }});
- },1,1)}
+ },1,1);const et=new THREE.CanvasTexture(ec);et.encoding=THREE.sRGBEncoding;tx.em=et;return tx}
  // edificio: caja con fachada pintada hacia la calle y tejado de teja o azotea
  function casa(lx1,lz1,lx2,lz2,H,o){const w=lx2-lx1,d=lz2-lz1,y0=o.y0||0;const plain=M({color:o.side||o.base});
-  const fw=(o.face==='x+'||o.face==='x-')?d:w;const fm=M({map:facTex(fw,H,o),roughness:.9});
+  const fw=(o.face==='x+'||o.face==='x-')?d:w;const ft=facTex(fw,H,o),fm=M({map:ft,emissiveMap:ft.em,emissive:0xffffff,emissiveIntensity:0,roughness:.9});fm.userData.win=1;
   const mats=[plain,plain,plain,plain,plain,plain];mats[{'x+':0,'x-':1,'z+':4,'z-':5}[o.face]]=fm;
   const b=new THREE.Mesh(new THREE.BoxGeometry(w,H,d),mats);b.position.set(W((lx1+lx2)/2),y0+H/2,(lz1+lz2)/2);b.castShadow=b.receiveShadow=true;sc.add(b);SOLID.push(b);
   if(o.col!==false)COL.push({x1:W(lx1),x2:W(lx2),z1:lz1,z2:lz2});
@@ -1114,7 +1175,7 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
   balcon(x0-.4,5,-4.3,5.8,Math.PI/2);balcon(x0-.4,5,1.3,4.6,Math.PI/2);
   // escudo y banderas
   const es=new THREE.Mesh(new THREE.CircleGeometry(.55,16),M({color:0xb9a27c}));es.rotation.y=Math.PI/2;es.position.set(W(x0-.36),4.9,-2);sc.add(es);
-  const flag=(z,c1,c2,c3)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(.9,.6),M({map:tex(48,32,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);if(c2){g.fillStyle=c2;g.fillRect(0,h/4,w,h/2)}if(c3){g.fillStyle=c3;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.fillRect(24+Math.cos(a)*9,16+Math.sin(a)*9,2,2)}}}),side:THREE.DoubleSide}));f.position.set(W(x0+.45),6.55,z);f.rotation.y=Math.PI/2+.4;sc.add(f);const p=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.6,5),mHierroC);p.position.set(W(x0+.1),6.2,z-.4);p.rotation.x=.6;sc.add(p)};
+  const flag=(z,c1,c2,c3)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(.9,.6,10,4),M({map:tex(48,32,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);if(c2){g.fillStyle=c2;g.fillRect(0,h/4,w,h/2)}if(c3){g.fillStyle=c3;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.fillRect(24+Math.cos(a)*9,16+Math.sin(a)*9,2,2)}}}),side:THREE.DoubleSide}));f.position.set(W(x0+.45),6.55,z);f.rotation.y=Math.PI/2+.4;sc.add(f);ondea(f,1,.06);const p=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.6,5),mHierroC);p.position.set(W(x0+.1),6.2,z-.4);p.rotation.x=.6;sc.add(p)};
   flag(-3,'#c8102e','#f1bf00');flag(-1.2,'#9b1c2c');flag(.6,'#1f3c96',null,'#f4d33a');
   // cornisa y tejado
   const co=new THREE.Mesh(new THREE.BoxGeometry(8.6,.35,14.6),M({color:0xc4ae88}));co.position.set(W(-16.4),10.6,-1);sc.add(co);
@@ -1128,10 +1189,10 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
   tag(up,'ayto','El Ayuntamiento',5);
   // mástil con la bandera de España sobre su losa oscura
   plano(-9.5,-5.5,-3,1,M({color:0x5d5f63,roughness:.8}),.02);const ms=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,12,8),M({color:0x9aa0a6,metalness:.6}));ms.position.set(W(-7.5),6,-1);sc.add(ms);COL.push({x1:W(-7.7),x2:W(-7.3),z1:-1.2,z2:-.8});
-  const bf=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),M({map:tex(48,32,(g,w,h)=>{g.fillStyle='#c8102e';g.fillRect(0,0,w,h);g.fillStyle='#f1bf00';g.fillRect(0,h/4,w,h/2)}),side:THREE.DoubleSide}));bf.position.set(W(-6.3),11,-1);sc.add(bf)}
+  const bf=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6,18,6),M({map:tex(48,32,(g,w,h)=>{g.fillStyle='#c8102e';g.fillRect(0,0,w,h);g.fillStyle='#f1bf00';g.fillRect(0,h/4,w,h/2)}),side:THREE.DoubleSide}));bf.position.set(W(-6.3),11,-1);sc.add(bf);ondea(bf,-1,.16)}
  // casa al norte del ayuntamiento y casa blanca de tejado al fondo de la plaza
  casa(-6,-19,6.2,-12,8.5,{face:'z+',base:'#efe7d8',floors:['door','win','win'],cols:4,roof:'teja',plinth:'#c9bea9'});
- casa(-12.4,-19,-6,-12.6,7.5,{face:'z+',base:'#e6d3b0',floors:['door','win'],cols:2,roof:'teja'});
+ ;
  casa(-20.4,-19,-12.4,-13.3,9,{face:'z+',base:'#eee5d2',floors:['door','balc','win'],cols:2,roof:'teja'});
  // calle que sale al norte entre la casa blanca y la casa amarilla, con escalones
 
@@ -1198,7 +1259,6 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  for(const [z1,z2,h,b,f] of OESTE)casa(-.5,z1,6.6,z2,h,{face:'x+',base:b,floors:f,roof:h>10?'plano':'teja',plinth:'#b9ad99'});
  const ESTE=[[26.2,33,9,'#e3c189',['shop','balc','balc']],[33,42,11,'#efe9df',['door','balc','balc','win']],[42,52,8.5,'#e8d7b6',['shop','balc','win']],[52,60,10,'#f1e3c4',['door','balc','balc']]];
  for(const [z1,z2,h,b,f] of ESTE)casa(11.4,z1,18,z2,h,{face:'x-',base:b,floors:f,roof:h>10?'plano':'teja',plinth:'#b9ad99'});
- casa(-.5,60,18,68,12,{face:'z-',base:'#efe6d8',floors:['shop','balc','balc','win'],cols:6,roof:'plano'});
  for(const z of[13,21,29.5,37,45,54]){if(z>17.5)balcon(6.6,3.6,z,1.6,Math.PI/2);if(z+3>27)balcon(11.4,3.6,z+3,1.6,-Math.PI/2)}
  // rótulos de comercios
  const rotulo=(lx,z,ry,txt,bg,fg)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(3,.5),M({map:tex(240,40,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font='bold 22px Arial';g.textAlign='center';g.fillText(txt,w/2,28)}),roughness:.5}));p.position.set(W(lx),2.85,z);p.rotation.y=ry;sc.add(p);return p};
@@ -1349,7 +1409,7 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  // (el monte del Castillo ya no es un decorado: es el cerro de verdad, al que se sube por la carretera)
  // relleno del pueblo alrededor (tejados), sin tapar las calles jugables
  {const cols=['#efe6d6','#e9d3ad','#f2ede4','#d9a77a','#e6c48e','#efe0c4'];const near=(lx,lz,m)=>CRECTS.some(r=>lx>r[0]-m&&lx<r[1]+m&&lz>r[2]-m&&lz<r[3]+m);
-  let n=0;for(let gx=-150;gx<=70;gx+=11)for(let gz=-70;gz<=110;gz+=11){if(gx<-118||near(gx,gz,12)||(gx<-42&&gx>-136&&gz>-36&&gz<46)||(gx>-26&&gx<42&&gz>-24&&gz<72))continue;if(Math.random()<.25)continue;n++;
+  let n=0;for(let gx=-150;gx<=70;gx+=11)for(let gz=-70;gz<=110;gz+=11){if(gx<-118||(gx>-32&&gx<12)||near(gx,gz,12)||(gx<-42&&gx>-136&&gz>-36&&gz<46)||(gx>-26&&gx<42&&gz>-24&&gz<72))continue;if(Math.random()<.25)continue;n++;
    const h=6+Math.random()*7,w=8+Math.random()*2.5,d=8+Math.random()*2.5,c=cols[n%cols.length];const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M({map:facTex(8,h,{base:c,floors:h>10?['door','win','win','win']:['door','win','win'],cols:3})}));b.position.set(W(gx),h/2-.05,gz);sc.add(b);
    if(Math.random()<.6){const r=new THREE.Mesh(new THREE.ConeGeometry(Math.SQRT1_2,1,4),mTeja);r.rotation.y=Math.PI/4;r.scale.set(w+.4,1.8,d+.4);r.position.set(W(gx),h+.9-.05,gz);sc.add(r)}}}
  // final de la calle Isabel la Católica: se llega por detrás de la iglesia; a la izquierda casas, a la derecha murete con barandilla y cipreses
@@ -1576,19 +1636,21 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
  const cen=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(CX+x+TV.x,0,z+TV.z)),false,'centripetal',.5);const n=Math.max(2,Math.round(c.getLength()));return c.getSpacedPoints(n).map(v=>{const lx=v.x-TV.x-CX,z=v.z-TV.z;return new THREE.Vector3(v.x,wy(lx,z),v.z)})};
  // tramo de la carretera: carril a la derecha del sentido de la marcha
  const ruta=(i0,i1,off)=>{const o=[],st=i1>i0?1:-1;for(let i=i0;st>0?i<=i1:i>=i1;i+=st){const h=RT.h[Math.min(i,RT.N-1)];o.push(new THREE.Vector3(RT.x[i]+Math.cos(h)*off,RT.y[i],RT.z[i]-Math.sin(h)*off))}return o};
- const BAJA=[[-122,-15.9],[-90,-15.9],[-62,-15.9],[-56.6,-13],[-55.2,-6],[-55.2,2.5],[-53.4,6.2],[-50,6.9],[-30,6.9],[-15,6.9],[-11,8.2],[-9.1,11.5],[-9,20],[-9,40],[-9,52],[-9,58.5]];
+ const BAJA=[[-122,-15.9],[-90,-15.9],[-62,-15.9],[-56.6,-13],[-55.3,-6],[-55.3,2.5],[-53.4,6.2],[-50,6.9],[-30,6.9],[-15,6.9],[-11.2,5.9],[-9.3,3.2],[-9,-2],[-9,-30],[-9,-80],[-9,-190]];
  const mkPath=(arr,vmax)=>{const P=[];for(const p of arr)if(!P.length||P[P.length-1].distanceTo(p)>.3)P.push(p);const s=[0],lim=[];for(let i=1;i<P.length;i++)s.push(s[i-1]+P[i].distanceTo(P[i-1]));
   // velocidad máxima según lo cerrada que sea la curva en los 6 m siguientes
   for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-3)],b=P[i],c=P[Math.min(P.length-1,i+6)];const h1=Math.atan2(b.x-a.x,b.z-a.z),h2=Math.atan2(c.x-b.x,c.z-b.z);let d=Math.abs(Math.atan2(Math.sin(h2-h1),Math.cos(h2-h1)));lim.push(Math.max(2.6,vmax*(1-Math.min(.75,d*1.1))))}
   return {P,s,lim,L:s[s.length-1]}};
  const paths={
-  // del Santuario al centro: baja la carretera, cruza el centro y sale por la Corredera
+  // del Santuario al centro: baja la carretera, rodea la Iglesia Vieja, baja la calle del Concejal y gira a la derecha por la Corredera
   baja:Object.assign(mkPath([...ruta(14,RT.N,-1.25),...cen(BAJA)],8.5),{every:[26,40],max:2}),
   // del centro al Santuario: por la calle de la Iglesia, detrás de la Iglesia Vieja y carretera arriba (suben menos coches)
-  sube:Object.assign(mkPath([...cen([[-54.25,44],[-54.25,30],[-53.6,13],[-51.8,7],[-51.8,-10],[-55,-18.6],[-62,-19.2],[-100,-19.2],[-123,-18.8]]),...ruta(RT.N,14,1.25)],8),{every:[45,70],max:1}),
-  // vuelta corta del centro: calle de la Iglesia, calle del Concejal abajo y calle Corredera
-  corr:Object.assign(mkPath(cen([[-54.25,44],[-54.25,30],[-54.25,14],[-53.2,9],[-50,6.9],...BAJA.slice(BAJA.findIndex(p=>p[0]===-30))]),6.5),{every:[6,11],max:4})};
- const cars=[];let id=0;for(let i=0;i<8;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
+  sube:Object.assign(mkPath([...cen([[-54.25,44],[-54.25,30],[-54,13],[-52,7],[-51.8,-10],[-55,-18.6],[-62,-19.2],[-100,-19.2],[-123,-18.8]]),...ruta(RT.N,14,1.25)],8),{every:[45,70],max:1}),
+  // vuelta corta del centro: sale de la calle de la Iglesia, baja la calle del Concejal y gira a la derecha por la Corredera
+  corr:Object.assign(mkPath(cen([[-54.25,44],[-54.25,30],[-54.25,14],[-53,9.4],[-49.5,6.9],...BAJA.slice(BAJA.findIndex(p=>p[0]===-30))]),6.5),{every:[8,13],max:4}),
+  // de punta a punta de la Corredera, sin girar
+  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190]]),7),{every:[9,15],max:3})};
+ const cars=[];let id=0;for(let i=0;i<10;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
  for(const k in paths)paths[k].t=k==='corr'?1:k==='baja'?8:20;
  const fr=new THREE.Frustum(),pm=new THREE.Matrix4();
  const visto=(p)=>{const w=yo();return Math.hypot(p.x-w.x,p.z-w.z)<55&&fr.containsPoint(p)};
@@ -1639,9 +1701,46 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   if(S.vidas>0)toast('¡Te ha atropellado un coche! Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.')+' Cruza por donde te vean y no te quedes en la calzada.');
   else sinVidas('Te ha atropellado un coche y te has quedado sin vidas.')}
  // reparte unos coches por el recorrido al empezar
- function init(){for(const k of['corr','corr','baja','sube']){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
+ function init(){for(const k of['corr','corr','recta','recta','baja','sube']){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
  function reset(){const w=yo();for(const c of cars)if(c.on&&Math.hypot(c.x-w.x,c.z-w.z)<25){c.on=false;c.m.visible=false}}
- return {tick,init,reset,cars,paths}})();
+ return {tick,init,reset,cars,paths,yo}})();
+// ---- LUZ SEGÚN LA HORA: sol, cielo, niebla, farolas y ventanas siguen el reloj del juego (diciembre en Yecla: sale ~8:15, se pone ~17:50) ----
+const LUZ=(()=>{const KF=[
+  {e:-14,top:0x060b1e,hor:0x17213c,fog:0x151c31,sun:0x9fb4ff,si:.2,hs:0x4a5a8c,hg:0x15151c,hi:.34},
+  {e:-5,top:0x1d2b57,hor:0x6e5470,fog:0x463f55,sun:0xb6a2d6,si:.28,hs:0x7a7aa8,hg:0x2a2430,hi:.4},
+  {e:1,top:0x3a5a9a,hor:0xf0a070,fog:0xbf8f80,sun:0xff8a4a,si:.95,hs:0xffc9a0,hg:0x5a4a3c,hi:.5},
+  {e:9,top:0x3f6cc0,hor:0xf2c8a0,fog:0xd6c3b4,sun:0xffb070,si:1.4,hs:0xf0dcc8,hg:0x6b5a44,hi:.6},
+  {e:20,top:0x3f7ad9,hor:0xdbe3ec,fog:0xcfd9e8,sun:0xfff0d4,si:1.7,hs:0xdde8ff,hg:0x6b5a44,hi:.7}];
+ const ca=new THREE.Color(),cb=new THREE.Color();
+ const mix=(k,a,b,t)=>ca.setHex(a[k]).lerp(cb.setHex(b[k]),t);
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ const L=new THREE.Vector3(-.4,.7,.55).normalize(),SD=new THREE.Vector3();
+ const lamps=[],wins=[],pos=[],PL=[];let cur=null,on=0,pT=0,ready=false;
+ for(let i=0;i<4;i++){const l=new THREE.PointLight(0xffc27a,0,16,2);sc.add(l);PL.push(l)}
+ function init(){const warm=[0xffd890,0xffe2a0,0xfff0c0,0xfff4dd];const seen=new Set();
+  sc.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.emissive||Array.isArray(m))return;if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&!seen.has(m)){seen.add(m);m.userData.e0=m.emissiveIntensity;lamps.push(m)}
+   if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&o.geometry&&o.geometry.type==='CylinderGeometry'){const v=new THREE.Vector3();o.getWorldPosition(v);pos.push(v)}
+   if(m.userData.win)wins.push(m)});
+  // los faros de los coches también se encienden
+  for(const c of TRAF.cars)c.m.traverse(o=>{if(o.isMesh&&o.material.emissive&&o.material.emissive.getHex()===0xfff0c0&&!seen.has(o.material)){seen.add(o.material);o.material.userData.e0=o.material.emissiveIntensity;lamps.push(o.material)}});
+  ready=true}
+ function tick(dt,wx,wy,wz){const tt=((S.t%1440)+1440)%1440;if(cur===null||Math.abs(tt-cur)>45)cur=tt;else cur+=(tt-cur)*Math.min(1,dt*.6);
+  const u=(cur-495)/575,e=Math.max(-30,32*Math.sin(Math.PI*u)),az=Math.atan2(-30,40)+(u-.5)*2.4,er=e*Math.PI/180;
+  SD.set(Math.sin(az)*Math.cos(er),Math.sin(er),Math.cos(az)*Math.cos(er));
+  let i=0;while(i<KF.length-2&&e>KF[i+1].e)i++;const a=KF[i],b=KF[i+1],t=Math.max(0,Math.min(1,(e-a.e)/(b.e-a.e)));
+  const U=SKY.material.uniforms;U.top.value.copy(mix('top',a,b,t));U.hor.value.copy(mix('hor',a,b,t));U.sunD.value.copy(SD);U.sunC.value.copy(mix('sun',a,b,t));
+  U.night.value=ss(-2,-11,e);U.tm.value=performance.now()/1000;
+  sc.fog.color.copy(mix('fog',a,b,t));sun.color.copy(mix('sun',a,b,t));sun.intensity=a.si+(b.si-a.si)*t;
+  HEMI.color.copy(mix('hs',a,b,t));HEMI.groundColor.copy(mix('hg',a,b,t));HEMI.intensity=a.hi+(b.hi-a.hi)*t;
+  // de noche la luz direccional es la luna, alta y del lado contrario
+  if(e>-3){const el=Math.max(e,5)*Math.PI/180;L.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))}else{const el=40*Math.PI/180;L.set(-Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))}
+  // farolas, ventanas y faros
+  on=1-ss(-1,7,e);if(!ready)return;
+  for(const m of lamps)m.emissiveIntensity=m.userData.e0+on*2.4;for(const m of wins)m.emissiveIntensity=on*.95;
+  pT-=dt;if(pT<=0){pT=.5;const p=new THREE.Vector3(wx,wy,wz);const near=on>.02?pos.map(v=>[v.distanceToSquared(p),v]).sort((x,y)=>x[0]-y[0]).slice(0,PL.length):[];
+   PL.forEach((l,k)=>{const n=near[k];if(n&&n[0]<45*45){l.position.copy(n[1]);l.position.y-=.3;l.visible=true}else l.visible=false})}
+  for(const l of PL)l.intensity=on*1.8}
+ return {init,tick,L,get on(){return on}}})();
 // ---- VIDAS ESCONDIDAS: tres corazones por el pueblo (cerro del Santuario, mirador del Paso de la Bandera y tras el Arco de los Reyes Católicos) ----
 const VEXTRA=[];{const sh=new THREE.Shape();sh.moveTo(0,-.5);sh.bezierCurveTo(-.15,-.3,-.55,-.1,-.55,.2);sh.bezierCurveTo(-.55,.48,-.2,.55,0,.3);sh.bezierCurveTo(.2,.55,.55,.48,.55,.2);sh.bezierCurveTo(.55,-.1,.15,-.3,0,-.5);
  const g=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});g.center();const mat=M({color:0xe0242c,emissive:0xff2a2a,emissiveIntensity:.55,roughness:.3,metalness:.2});
@@ -1752,7 +1851,7 @@ cv.addEventListener('pointerup',e=>{if(drag&&drag.m<6&&e.pointerType!=='touch')u
  j.addEventListener('pointermove',e=>{if(e.pointerId===jid)mv(e)});
  const end=()=>{jid=null;joy={x:0,y:0};k.style.transform=''};j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
  function mv(e){const r=j.getBoundingClientRect();let x=(e.clientX-r.left-60)/50,y=(e.clientY-r.top-60)/50;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy={x,y};k.style.transform=`translate(${x*40}px,${y*40}px)`}}
-$('#ubtn').onclick=use;$('#bnb').onclick=notebook;$('#bag').onclick=()=>toggleBag();$('#bded').onclick=deduce;$('#bvo').onclick=()=>setVoice(!VO.on);setVoice(VO.on);$('#bmus').onclick=()=>MUS.set(!MUS.on);$('#bmus').textContent='Música: '+(MUS.on?'sí':'no');
+$('#ubtn').onclick=use;$('#bnb').onclick=notebook;$('#bag').onclick=()=>toggleBag();$('#bded').onclick=deduce;$('#bvo').onclick=()=>setVoice(!VO.on);setVoice(VO.on);$('#bmus').onclick=()=>AMB.set(!AMB.on);$('#bmus').textContent='Ambiente: '+(AMB.on?'sí':'no');
 
 let hover=null;
 function pick(){hover=null;if(DRV.on){const p=$('#prompt');p.style.display=paused?'none':'block';const hp=Math.round(DRV.hp),hc=hp>60?'#5cc46a':hp>30?'#e8b92a':'#e2453c';p.innerHTML=Math.round(Math.abs(DRV.v)*3.6)+' km/h · Coche <span style="display:inline-block;width:90px;height:9px;border-radius:5px;background:rgba(255,255,255,.2);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:'+hp+'%;background:'+hc+'"></span></span> '+hp+' % · <span style="color:#ff6b6b">❤</span> '+vidas();return}if(paused){$('#prompt').style.display='none';return}
@@ -1779,7 +1878,7 @@ let last=performance.now(),saveT=0,ambT=8;
 function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  const open=isOpen();if(!open&&fp.on){fp.on=false;fp.target=null}
  let moving=0;
- if(!paused)vivo(dt,t);if(!paused&&!open)TRAF.tick(dt);MUS.duck(open||DRV.on||$('#dlg').style.display==='block');engTick(DRV.on&&!paused&&!open&&!DRV.dead,dt);
+ if(!paused)vivo(dt,t);if(!paused&&!open)TRAF.tick(dt);AMB.duck(open||$('#dlg').style.display==='block');if(!paused)AMB.tick(dt);engTick(DRV.on&&!paused&&!open&&!DRV.dead,dt);
  if(DRV.on){if(!paused&&!open)drive(dt)}
  else if(!paused&&!fp.on){let f=0,s=0;if(K.KeyW||K.ArrowUp)f++;if(K.KeyS||K.ArrowDown)f--;if(K.KeyA)s--;if(K.KeyD)s++;if(K.ArrowLeft)P.yaw+=1.8*dt;if(K.ArrowRight)P.yaw-=1.8*dt;
   f-=joy.y;s+=joy.x;const run=K.ShiftLeft||K.ShiftRight,l=Math.hypot(f,s);if(l>1){f/=l;s/=l}
@@ -1808,14 +1907,14 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  const inC=P.x>400;if(inC){cam.position.add(JT.TV);cam.lookAt(tmpV.copy(camLook).add(JT.TV))}
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
- {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);sun.position.set(wx-30,wy+55,wz+40);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
+ {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
  markTarget();pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
-$('#start').onclick=()=>{ac();if(MUS.on)MUS.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
+$('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
  if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.')};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
-TRAF.init();renderHUD();requestAnimationFrame(loop);
+TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 }
 </script>
 </body>
