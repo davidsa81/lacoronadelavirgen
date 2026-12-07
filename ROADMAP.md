@@ -4,7 +4,7 @@ Estado del juego y lo que queda por hacer.
 
 ## Hecho
 
-### Historia (6 capítulos)
+### Historia (7 capítulos)
 
 | Capítulo | Día | Resumen |
 |---|---|---|
@@ -14,6 +14,7 @@ Estado del juego y lo que queda por hacer.
 | 4 · El manto de la Bajada | 7 de diciembre, de madrugada | El manto de la Bajada no aparece. Hay que encontrarlo antes de que la Virgen baje del Castillo. |
 | 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y calle España. La Virgen entra en el atrio, el Mayordomo de la Bandera rueda la bandera ante ella con los pajes y la Virgen entra por la puerta del crucero. Por el camino ayudas a Dani a reencontrarse con su yaya. |
 | 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. En la calle San Francisco, cuesta arriba, el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica. |
+| 7 · El Museo Arqueológico | 9 de diciembre, por la mañana | En la Casa de Cultura de la calle España, las cartelas de la vitrina nueva «Yecla a través del tiempo» se han caído. Con Carmen (directora), Amparo (guía), Nuria (becaria), Rafa (conserje) y las vitrinas de la sala hay que ordenar seis piezas, del sílex a la moneda de Felipe IV, y poner a cada una su cartela: Prehistoria, Edad del Bronce, íberos, Roma (villa de Los Torrejones), Hisn Yakka y siglo XVII. |
 
 Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
@@ -49,6 +50,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Los personajes te miran de frente al hablar y gesticulan; al escuchar asienten.
 - Tras la Bajada el camarín del Santuario queda vacío: la Virgen está en la Basílica.
 - Partida guardada en el navegador y botón para saltar una misión.
+- **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
 
 ## Pendiente
 
@@ -60,7 +62,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Ideas para siguientes capítulos (por confirmar)
 
 - **Capítulos que faltan, hasta la Subida del domingo siguiente:**
-  - 7 · Museo Arqueológico: el pasado íbero y romano. Puzle: ordenar piezas y una cronología.
   - 8 · Una bodega: el vino de la Denominación de Origen Yecla. Puzle: un acertijo con las añadas.
   - 9 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
   - 10 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.

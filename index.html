@@ -78,6 +78,9 @@ button{font:inherit;cursor:pointer}
 #use{right:18px;bottom:80px;display:none;pointer-events:auto}
 #use button{width:84px;height:84px;border-radius:50%;background:var(--oro);color:#1b1404;border:0;font-weight:700}
 @media(pointer:coarse){#joy,#use{display:block}}
+#mapa{left:14px;bottom:max(14px,env(safe-area-inset-bottom));border-radius:50%;border:2px solid var(--oro);box-shadow:0 4px 18px #0007;pointer-events:auto;cursor:pointer;touch-action:none}
+#mapa.big{left:50%;bottom:50%;transform:translate(-50%,50%);border-radius:14px;z-index:6}
+@media(pointer:coarse){#joy{left:146px}}
 @media(max-width:600px){#tl{max-width:calc(100vw - 150px)}#tr{flex-direction:column;align-items:stretch;max-width:none;width:122px;gap:6px}#tr .btn{min-height:40px;font-size:12px}.nb,.spot{grid-template-columns:minmax(0,1fr)}#clock{font-size:19px}#obj{font-size:14px}#tr .btn{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
@@ -89,7 +92,7 @@ button{font:inherit;cursor:pointer}
 <div class="sub">Capítulo 1 · El día del Beneplácito</div>
 <p>Yecla, 5 de diciembre. Hoy comienzan las Fiestas de la Virgen. Esta mañana, en el Santuario del Castillo, una camarera de la Corte de Honor ha descubierto que la corona de la Purísima ha desaparecido. Tienes hasta la Bajada del día 7 para devolverla a su sitio.</p>
 <div class="row" style="justify-content:center"><button class="btn pri" id="start">Empezar la investigación</button><button class="btn" id="reset" hidden>Borrar partida guardada</button></div>
-<div class="keys">Ordenador: W A S D para andar (Mayús para correr) · arrastra el ratón para girar la cámara · E para hablar o examinar · N cuaderno<br>Móvil: joystick para andar · desliza para girar · botón Usar · Con sonido: los personajes hablan</div>
+<div class="keys">Ordenador: W A S D para andar (Mayús para correr) · arrastra el ratón para girar la cámara · E para hablar o examinar · N cuaderno · M mapa grande<br>Móvil: joystick para andar · desliza para girar · botón Usar · toca el mapa para agrandarlo · Con sonido: los personajes hablan</div>
 <p class="src" style="color:#8b97b8">Prototipo con escenario provisional. Los personajes son ficticios. Datos de las fiestas: fiestasdelavirgenyecla.es</p>
 </div></div>
 
@@ -141,6 +144,10 @@ const ITEMS={
  lola6:['Lo que recuerda Lola','Ayer, en la terraza del quiosco de la Plaza de España, Joaquín, Andrés y Ramiro se quitaron las bandas por el sol y las dejaron en el respaldo de la misma silla. Andrés se fue el primero, con prisa, y cogió una banda del montón sin mirar.'],
  ramiro6:['Lo que cuenta Ramiro','Ramiro se fue el último: su banda lleva el nombre bordado por dentro. Joaquín se llevó la otra que quedaba. La banda de Andrés es nueva, de un celeste muy vivo: la estrena este año, tras haber sido Mayordomo del Bastón el año pasado.'],
  medalla:['La medalla de Joaquín','Medalla de oro de Mayordomo, prendida en una banda celeste vieja y descolorida. Andrés la tenía sin saberlo.'],
+ ficha7:['Ficha del montaje','«Vitrina "Yecla a través del tiempo": seis piezas, de la más antigua (a la izquierda, mirando desde la puerta) a la más reciente. La primera es de cuando aún no se trabajaba el metal; la última, del siglo en que los 61 yeclanos de Martín Soriano Zaplana marcharon a Cataluña (1642).»'],
+ amparo7:['Lo que explica Amparo','La punta de flecha es de sílex, de cuando aún no se trabajaba el metal. Lo hecho a mano, sin torno, es más antiguo que lo hecho a torno: la vasija lisa y bruñida es de la Edad del Bronce; el torno de alfarero llegó con los íberos.'],
+ panel7:['Vitrina de Roma','La villa romana de Los Torrejones, en el término de Yecla, estuvo habitada desde el siglo I hasta el final del Imperio; de allí proceden restos de mosaicos. Los romanos llegaron cuando los íberos ya vivían en estas tierras.'],
+ nuria7:['Lo que cuenta Nuria','Hisn Yakka, el castillo y poblado andalusí del cerro del Castillo, estuvo habitado entre los siglos XI y XIII; de Yakka viene Yecla. El candil verde de piquera es de allí: posterior a los romanos y mucho más antiguo que la moneda de Felipe IV.'],
  testimonio:['Testimonio del tío Fulgencio','Anoche, sobre las 23:00, una linterna bajaba por el Paseo Barco de Ávila. Llevaba una bolsa amarilla de ferretería.']
 };
 const base={t:11*60+40,day:5,inv:[],f:{},cards:[]};
@@ -169,6 +176,9 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
  if(!f.ch6)return startCh6();
  if(!f.proc6){Object.assign(f,{e6:1,joaquin:1,ded6:1,andres:1});dar(['foto6','firma6','lola6','ramiro6','medalla']);swapBandas();save();renderHUD();toast('[Desarrollo] Medalla encontrada.');return finale6()}
  if(!f.fin6){f.cast6=1;save();toast('[Desarrollo] Capítulo 6 resuelto.');return finale6b()}
+ if(!f.ch7)return startCh7();
+ if(!f.ded7){Object.assign(f,{e7:1,rafa7:1,ded7:1});dar(['ficha7','amparo7','panel7','nuria7']);if(self.MUS7){MUS7.orden([0,1,2,3,4,5]);MUS7.cartelas()}save();renderHUD();toast('[Desarrollo] Vitrina montada.');return finale7()}
+ if(!f.fin7)return finale7b();
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 // ---------- CAPÍTULOS: los terminados se pueden volver a jugar; los que faltan, no ----------
 const CAPS=[
@@ -177,18 +187,19 @@ const CAPS=[
  {t:'El Beso de la Bandera',d:'6 de diciembre · El Paseo',hecho:f=>f.fin,F:{ch3:1,capitan:1,zurdo:1,t_ramon:1,t_lucia:1,t_julian:1,t_maribel:1,ded3:1,julian:1,fin:1},I:['lista','cena','notaj']},
  {t:'El manto de la Bajada',d:'7 de diciembre, de madrugada',hecho:f=>f.fin4,F:{ch4:1,e4:1,pilar:1,ded4:1,anselmo:1,manto:1,fin4:1},I:['recado','albaran','rocio']},
  {t:'La Bajada',d:'7 de diciembre · De la Iglesia Vieja a la Basílica',hecho:f=>f.fin5,F:{ch5:1,e5:1,dani:1,ded5:1,remedios:1,vivas:1,fin5:1},I:['pista_dani','pista_ans','estampa']},
- {t:'La medalla del Mayordomo',d:'8 de diciembre · Día de la Purísima',hecho:f=>f.fin6,F:{ch6:1,e6:1,joaquin:1,ded6:1,andres:1,medalla6:1,proc6:1,cast6:1,fin6:1},I:['foto6','firma6','lola6','ramiro6']}];
+ {t:'La medalla del Mayordomo',d:'8 de diciembre · Día de la Purísima',hecho:f=>f.fin6,F:{ch6:1,e6:1,joaquin:1,ded6:1,andres:1,medalla6:1,proc6:1,cast6:1,fin6:1},I:['foto6','firma6','lola6','ramiro6']},
+ {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']}];
 // capítulos que faltan, hasta la Subida del domingo siguiente
-const PROX=[['El Museo Arqueológico','El pasado íbero y romano de Yecla'],['La bodega','El vino de la Denominación de Origen Yecla'],['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
+const PROX=[['La bodega','El vino de la Denominación de Origen Yecla'],['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
- const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
+ const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
  modal(`<div class="kick">La Corona del Castillo</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
  ${PROX.map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);opacity:.55"><div style="flex:1"><b>Capítulo ${CAPS.length+i+1} · ${c[0]}</b><br><small>${c[1]}</small><br><small style="font-weight:600">Próximamente</small></div><button class="btn" disabled>🔒</button></div>`).join('')}</div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
- {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}
+ {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
@@ -223,15 +234,22 @@ const CARDS={
  basilica:['La Basílica de la Purísima','Al final de la Bajada, la Virgen entra en la Basílica de la Purísima, donde pasa las fiestas antes de volver al Castillo. Su fachada principal da a la Plaza de España y su cúpula, de franjas azules y blancas, se ve desde buena parte del pueblo.'],
  purisima:['El 8 de diciembre','El día de la Purísima es el día grande de las fiestas. A las 18:00 sale de la Basílica la solemne procesión con la imagen de la Purísima Concepción. Al llegar a la Placeta de San Cayetano se dispara un castillo de fuegos artificiales, «Los Castillicos». La procesión sigue por la calle San José hasta la de San Francisco, donde el Alférez, Mayordomo de la Bandera, acompañado del Capitán, Mayordomo del Bastón, juega la bandera ante la Patrona entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.'],
  castillicos:['Los Castillicos','Tras la llegada de la Virgen a la Placeta de San Cayetano, el 8 de diciembre hacia las 20:00, se dispara un monumental castillo de fuegos artificiales, popularmente conocido como «Los Castillicos». La placeta y las calles de alrededor se llenan de gente para verlo.'],
+ museo7:['El Museo Arqueológico','El Museo Arqueológico Municipal «Cayetano de Mergelina», en la Casa Municipal de Cultura de la calle España, guarda lo que la tierra de Yecla ha ido devolviendo: útiles de sílex de la Prehistoria, cerámicas de la Edad del Bronce y de los íberos, restos de la villa romana de Los Torrejones y objetos de Hisn Yakka, el castillo andalusí del cerro del Castillo, de cuyo nombre viene el de Yecla.','Museo Arqueológico Municipal de Yecla, en la Casa Municipal de Cultura'],
  bajada:['La Bajada','El 7 de diciembre la Compañía sube al Santuario y, tras saludar a la Imagen y disparar las Arcas Cerradas, comienza la Bajada. La Virgen se detiene ante la Iglesia Vieja, que la albergó hasta 1868. En el Ayuntamiento, la primera autoridad le dedica los «3 Vivas», y llega al Atrio de la Basílica entre el estruendo de las Arcas Cerradas.']
 };
-function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t]=CARDS[k];talk([['narr',c+'. '+t]]);
- modal(`<div class="kick">¿Sabías que…?</div><h2>${c}</h2><p>${t}</p><p class="src">Fuente: Asociación de Mayordomos de la Purísima Concepción (fiestasdelavirgenyecla.es)</p><div class="row"><button class="btn pri" data-x>Seguir</button></div>`,after)}
+function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t,src]=CARDS[k];talk([['narr',c+'. '+t]]);
+ modal(`<div class="kick">¿Sabías que…?</div><h2>${c}</h2><p>${t}</p><p class="src">${src?'Fuente: '+src:'Fuente: Asociación de Mayordomos de la Purísima Concepción (fiestasdelavirgenyecla.es)'}</p><div class="row"><button class="btn pri" data-x>Seguir</button></div>`,after)}
 
 // ---------- INTERFAZ ----------
 let paused=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+ if(f.ch7){if(f.fin7)return '<b>Capítulo 7 completado.</b> La vitrina «Yecla a través del tiempo» ya está inaugurada.';
+  if(f.ded7)return 'Las piezas ya están en orden. Avisa a <b>Carmen</b>.';
+  if(!f.e7)return 'Entra en la <b>Casa de Cultura</b>, en la calle España, y habla con <b>Carmen</b>, la directora del Museo Arqueológico.';
+  const fal=[!has('amparo7')&&'<b>Amparo</b>, la guía (junto a la vitrina de los íberos)',!has('panel7')&&'la <b>vitrina de Roma</b>',!has('nuria7')&&'<b>Nuria</b>, la becaria (junto a la vitrina de Hisn Yakka)'].filter(Boolean);
+  if(fal.length)return 'Averigua el orden de las seis piezas. Te falta: '+fal.join(', ')+'.';
+  return 'Ya sabes lo necesario: ordena las piezas y las cartelas en la <b>mesa del montaje</b>.'}
  if(f.ch6){if(f.fin6)return '<b>Capítulo 6 completado.</b> La Purísima ha vuelto a entrar en su Basílica.';
   if(f.proc6){const c=C5;if(!f.cast6)return '<b>La procesión de la Purísima.</b> Acompaña a la Virgen por la calle San Francisco y la <b>calle San Antonio</b> hasta la <b>Placeta de San Cayetano</b>, donde se dispararán los <b>Castillicos</b>.';
    if(c&&c.fuegos)return '¡Los <b>Castillicos</b>! Mira al cielo de la <b>Placeta de San Cayetano</b>.';
@@ -292,12 +310,12 @@ function toggleBag(v){const p=$('#invp');v=v===undefined?p.style.display!=='bloc
 function posPrompt(){$('#prompt').style.bottom=($('#inv').offsetHeight+26)+'px'}addEventListener('resize',()=>posPrompt());
 function renderHUD(){try{virgen.visible=!(S.f.fin4||S.f.ch5)}catch(e){}try{capHechos()}catch(e){}
  const left=(7-S.day)*1440+CFG.bajadaMin-S.t;const h=Math.floor(left/60);
- $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
+ $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=9?'Fiestas de la Virgen · la Subida, el domingo':S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
  $('#obj').innerHTML=objective();
  renderBag();posPrompt();
- $('#bded').hidden=S.f.ch6?(!(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6'))||!!S.f.ded6):S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
+ $('#bded').hidden=S.f.ch7?true:S.f.ch6?(!(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6'))||!!S.f.ded6):S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
 }
-const WHO={'Joaquín':'joaquin','Matías':'matias','Lola':'lola','Ramiro':'ramiro','Andrés':'andres','Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
+const WHO={'Carmen':'carmen7','Rafa':'rafa7','Amparo':'amparo7','Nuria':'nuria7','Joaquín':'joaquin','Matías':'matias','Lola':'lola','Ramiro':'ramiro','Andrés':'andres','Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
 function dialog(name,role,text,opts,o={}){paused=true;$('#dlg').style.display='block';$('#inv').style.visibility='hidden';$('#dn').textContent=name;$('#dr').textContent=role;$('#dt').innerHTML=text;DLG.t=performance.now()/1000;DLG.len=plain(text).length;
  const lines=[];if(pendingSay){lines.push(['alex',pendingSay]);pendingSay=null}if(WHO[name])lines.push([WHO[name],text,o.clip]);if(lines.length)talk(lines);
  const ol=$('#opts');ol.innerHTML='';opts.forEach((op,i)=>{const b=document.createElement('button');b.innerHTML=(i+1)+'. '+op[0];
@@ -1025,13 +1043,116 @@ function finale6b(){S.f.fin6=1;if(C5){C5.fin5x=1;if(C5.ex==null)C5.ex=80.5;C5.ex
  modal(`<div class="kick">Capítulo 6 completado · 8 de diciembre, ${hm(S.t)}</div><h2>¡Viva la Purísima!</h2>
  <p>La Virgen ha recorrido la calle San Antonio hasta la Placeta de San Cayetano, donde los Castillicos han iluminado el cielo de Yecla. De vuelta por la calle San José, en la calle San Francisco el Alférez ha jugado la bandera ante ella, con el Capitán disparando sus arcabuces, hasta que la Purísima ha entrado en su Basílica.</p>
  <p>Entre los Mayordomos, Joaquín ha hecho todo el camino con su banda descolorida y su medalla a la altura del corazón. A su lado, Andrés no ha parado de pedirle perdón. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.</p>
- <div class="note"><b>Fin del capítulo 6.</b> Próximamente, el capítulo 7: <b>el Museo Arqueológico</b>, y después la bodega, la fábrica de muebles, el Monte Arabí y la Subida de la Virgen al Castillo.</div>
+ <div class="note"><b>Fin del capítulo 6.</b> Te espera el capítulo 7: <b>el Museo Arqueológico</b>. Después vendrán la bodega, la fábrica de muebles, el Monte Arabí y la Subida de la Virgen al Castillo.</div>
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
- <div class="row"><button class="btn pri" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
- $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
+ <div class="row"><button class="btn pri" id="go7b">Empezar el capítulo 7</button><button class="btn" data-x>Seguir explorando</button></div>`);
+ $('#go7b').onclick=()=>{closeModal();startCh7()};renderHUD();save()}
+
+// ---------- CAPÍTULO 7 · EL MUSEO ARQUEOLÓGICO (9 DE DICIEMBRE) ----------
+// La vitrina nueva «Yecla a través del tiempo» se inaugura a las 12:00 con un colegio. Anoche, al cambiar la iluminación, las cartelas se cayeron
+// y nadie sabe en qué orden iban las seis piezas: hay que ordenarlas, de la Prehistoria al siglo XVII, y poner a cada una su cartela.
+let C7=null;
+const PZ7=['Punta de flecha de sílex','Vasija lisa y bruñida, hecha a mano','Vaso pintado con bandas rojas, hecho a torno','Fragmento de mosaico','Candil verde de piquera','Moneda de cobre de Felipe IV'];
+const KC7=['Prehistoria · hace más de 5.000 años','Edad del Bronce · hace unos 4.000 años','Íberos · siglos V–I a. C.','Roma · siglos I–V','Hisn Yakka · siglos XI–XIII','Siglo XVII · Felipe IV, 1642'];
+function startCh7(){if(C5||C6){S.f.ch7=1;S.replay=7;save();return location.reload()}
+ fadeMsg('9 de diciembre · 10:30 · Casa de Cultura',()=>{S.day=9;S.t=10*60+30;S.f.ch7=1;
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
+  spawn7();syncDyn();
+  Object.assign(P,{x:CX+80.4,z:36,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>toast('Carmen, la directora del Museo Arqueológico, te espera dentro. Sigue el rombo dorado.'),700)},3200)}
+function ch7Prompt(){modal(`<div class="kick">Capítulo 7</div><h2>El Museo Arqueológico</h2><p>9 de diciembre. Las fiestas siguen hasta la Subida del domingo. Esta mañana te llaman de la Casa de Cultura, en la calle España: a las doce se inaugura una vitrina nueva en el Museo Arqueológico… y algo se ha descolocado.</p><div class="row"><button class="btn pri" id="go7">Empezar el capítulo 7</button><button class="btn" data-x>Ahora no</button></div>`);$('#go7').onclick=()=>{closeModal();startCh7()}}
+function spawn7(){if(C7)return;hideEnc();const c={};C7=c;const M7=self.MUS7;
+ M7.abre(true);{const k=INT.findIndex(t=>t.id==='puerta7');if(k>=0)INT.splice(k,1)}
+ if(!CRECTS.some(q=>q[0]===62&&q[1]===76))CRECTS.push([62,76,24.4,47.6]);
+ const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
+  if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
+ c.mk=mk;
+ c.car=mk('carmen7',{top:0x2c3a4a,bottom:0x2b2b30,skirt:0x2b2b30,shirt:0xf4f4f4,jacketOpen:true,hair:0x3a2618,longHair:true,glasses:true,h:.95},70.6,39.8,Math.PI/2+.25,'Hablar con Carmen, la directora del museo');
+ c.raf=mk('rafa7',{top:0x2f3d52,bottom:0x2b2f3a,hair:0x6a625a,h:.98},72,45,Math.PI/2,'Hablar con Rafa, el conserje');
+ c.amp=mk('amparo7',{top:0x7a3a4a,bottom:0x3a3a40,skirt:0x3a3a40,hair:0xd8d4cc,glasses:true,h:.92},64.5,30,Math.PI/2+.4,'Hablar con Amparo, la guía del museo');
+ c.nur=mk('nuria7',{top:0x3c6b3f,bottom:0x2b3a5a,hair:0x2b1d14,longHair:true,h:.93},64.5,43.3,Math.PI/2-.3,'Hablar con Nuria, la becaria');
+ // un carné colgado y una carpeta para la becaria
+ {const cp=new THREE.Mesh(new THREE.BoxGeometry(.26,.34,.03),M({color:0xc9a227}));cp.position.set(.18,.95,.2);c.nur.add(cp)}
+ // visitantes
+ mk(null,{top:0xd8cfc0,bottom:0x46505c,hair:0x8a8580,h:.97},63.7,27,-Math.PI/2);mk(null,{top:0x9a3b5a,bottom:0x23252b,skirt:0x23252b,hair:0x5a4a3a,longHair:true,h:.92},63.9,25.8,-Math.PI/2+.4);
+ mk(null,{top:0x2f5aa8,bottom:0x3a3a40,hair:0x2a2018,h:1},71.6,28.6,Math.PI);
+ if(S.f.ded7){M7.orden([0,1,2,3,4,5]);M7.cartelas();ninos7()}
+ syncDyn()}
+// el colegio llega a ver la vitrina nueva
+function ninos7(){const c=C7;if(!c||c.ninos)return;c.ninos=1;
+ const ropa=[0xe0a030,0x8a3bb0,0x2f8ad8,0xd84a3a,0x3fae6a,0xf2c230,0x4a5bd0,0xe86aa0],pel=[0x2a2018,0x3a2a1e,0x6a4a2a,0xc79a5a,0x2b1d14];
+ const P0=[[71,33.4],[71.2,34.6],[71,37.4],[71.2,38.6],[72.2,33],[72.3,34.2],[72.2,37.8],[72.4,39],[73.3,33.6],[73.4,38.4],[70.2,32.6],[70.2,39.2]];
+ P0.forEach(([lx,z],i)=>{const f=i%2===1;c.mk(null,{top:ropa[i%8],bottom:f?0x2b3a5a:0x23252b,skirt:f?0x2b3a5a:null,hair:pel[i%5],longHair:f,h:.52+(i%3)*.04},lx,z,-Math.PI/2+(36-z)*.12)});
+ c.mk(null,{top:0x6b4a7a,bottom:0x2e2a26,skirt:0x2e2a26,hair:0x3a2618,longHair:true,h:.95},74.2,36.8,-Math.PI/2);syncDyn()}
+const ACT7={
+ puerta7(){toast('La Casa Municipal de Cultura, con el Museo Arqueológico. Ahora está cerrada.')},
+ carmen7(){const n='Carmen',r='Directora del Museo Arqueológico';adv(2);
+  if(S.f.fin7)return dialog(n,r,'Mira qué caras ponen los niños delante de la vitrina. Para eso están los museos. ¡Gracias otra vez!',[['De nada, Carmen',null]]);
+  if(S.f.ded7)return finale7();
+  if(!S.f.e7){S.f.e7=1;give('ficha7');renderHUD();save();
+   return dialog(n,r,'¡Qué bien que hayas venido! Soy Carmen, la directora del museo. Hoy a las doce inauguramos esta vitrina nueva, <b>«Yecla a través del tiempo»</b>, con un colegio entero. Anoche, después de la procesión, vinieron a cambiar la iluminación: sacaron las <b>seis piezas</b> a la mesa y, al mover el cristal, <b>se cayeron las cartelas</b>. Ahora nadie sabe en qué orden van ni qué cartela es de cada una. Yo estoy con la prensa y el concejal… Encarna me ha dicho que tú tienes buen ojo. Toma la <b>ficha del montaje</b>. Amparo, nuestra guía, Nuria, la becaria, y los paneles de la sala te ayudarán.',[
+    ['¿Y el orden de la ficha?',()=>dialog(n,r,'De izquierda a derecha, de la más antigua a la más reciente, mirando la mesa desde la puerta. La ficha dice cuál va la primera y cuál la última; las de en medio tendrás que averiguarlas.',[['Entendido',null,true]]),true],
+    ['Me pongo ahora mismo',()=>toast('Amparo, la guía, está junto a la vitrina de los íberos.'),'Me pongo ahora mismo, Carmen.']])}
+  dialog(n,r,'Seis piezas, seis cartelas y menos de dos horas. Cuando lo tengas claro, colócalas en la <b>mesa del montaje</b>.',[['Sigo con ello',null]])},
+ rafa7(){const n='Rafa',r='Conserje de la Casa de Cultura';adv(1);
+  if(S.f.ded7)return dialog(n,r,'Ya oigo al colegio por la calle España. ¡Menudo jaleo van a traer!',[['Que vengan',null]]);
+  S.f.rafa7=1;save();
+  dialog(n,r,'Anoche, cuando volvió la Virgen a la Basílica, vinieron los electricistas a poner las luces nuevas de la vitrina. Sacaron las piezas a la mesa y, al mover el cristal, las cartelas al suelo. Yo las recogí en esa <b>cajita</b> de la mesa, pero a ver quién sabe ahora cuál va con cuál. De piedras viejas sé poco: lo mío son los <b>muebles</b>, como mi padre, que tuvo taller cuarenta años.',[['Gracias, Rafa',null]])},
+ amparo7(){const n='Amparo',r='Guía del museo';adv(2);
+  if(!S.f.e7)return dialog(n,r,'Buenos días. Esta sala es una maravilla: aquí cabe toda la historia de Yecla.',[['Buenos días',null]]);
+  if(has('amparo7'))return dialog(n,r,'Acuérdate: primero lo hecho a mano y después lo hecho a torno, que el torno lo trajeron los íberos.',[['Gracias, Amparo',null]]);
+  give('amparo7');renderHUD();save();
+  dialog(n,r,'¿Las piezas de la mesa? Te doy un truco de arqueóloga vieja: fíjate en <b>cómo están hechas</b>. La punta de flecha es de <b>sílex</b>, piedra tallada, de cuando todavía no se trabajaba el metal. La vasija lisa y oscura, bruñida, está <b>hecha a mano, sin torno</b>: es de la <b>Edad del Bronce</b>. Y el vaso pintado con bandas rojas está <b>hecho a torno</b>: en estas tierras, el torno de alfarero llegó con los <b>íberos</b>. Así que primero lo hecho a mano y después lo hecho a torno.',[['Muy útil, gracias',null,true]])},
+ nuria7(){const n='Nuria',r='Becaria del museo';adv(2);
+  if(!S.f.e7)return dialog(n,r,'¡Hola! Si tienes alguna pregunta sobre la sala, aquí estoy.',[['Gracias',null]]);
+  if(has('nuria7'))return dialog(n,r,'El candil, después de Roma y antes de Felipe IV. ¡Ya lo tienes!',[['Gracias, Nuria',null]]);
+  give('nuria7');renderHUD();save();
+  dialog(n,r,'¡Hola! Estoy de prácticas, así que pregunta lo que quieras. Esta vitrina es de <b>Hisn Yakka</b>, el castillo y el poblado andalusí que hubo en lo alto del <b>cerro del Castillo</b>, donde hoy está el Santuario de la Virgen. Estuvo habitado entre los <b>siglos XI y XIII</b>, y de «Yakka» viene el nombre de <b>Yecla</b>. El candil verde de la mesa es de allí: un candil de piquera, con su pico para la mecha. Es <b>posterior a los romanos</b>, pero mucho más antiguo que la moneda de Felipe IV.',[['¡Qué interesante!',null,true]])},
+ vit7a(){adv(1);dialog('Vitrina','Prehistoria','Puntas de flecha y útiles de <b>sílex</b> hallados en el término de Yecla. En el <b>Monte Arabí</b>, a pocos kilómetros, se conservan pinturas rupestres en abrigos como los Cantos de la Visera.',[['Seguir',null]])},
+ vit7b(){adv(1);dialog('Vitrina','Los íberos','Vasos de cerámica íbera, <b>hechos a torno</b> y pintados con bandas y semicírculos rojos. Los íberos poblaban estas tierras cuando llegaron los romanos.',[['Seguir',null]])},
+ vit7c(){adv(1);if(S.f.e7&&!has('panel7')){give('panel7');renderHUD();save()}
+  dialog('Vitrina','Roma: la villa de Los Torrejones','En el término de Yecla estuvo la <b>villa romana de Los Torrejones</b>, habitada desde el siglo I hasta el final del Imperio. De allí proceden restos de <b>mosaicos</b>, ánforas y monedas. Los romanos llegaron cuando los íberos ya vivían en estas tierras.',[['Apuntado',null]])},
+ vit7d(){adv(1);dialog('Vitrina','Hisn Yakka','Candiles y jarritas del poblado andalusí del <b>cerro del Castillo</b>, de los siglos XI al XIII. Del nombre del castillo, Hisn Yakka, viene el de Yecla.',[['Seguir',null]])},
+ mosaico7(){adv(1);toast('Réplica de un mosaico romano, como los de la villa de Los Torrejones.')},
+ mesa7(){if(!S.f.e7)return toast('Las piezas de la vitrina nueva. Habla primero con Carmen.');
+  if(S.f.ded7)return toast('Las seis piezas, en orden y con sus cartelas.');
+  const fal=[!has('amparo7')&&'Amparo',!has('panel7')&&'la vitrina de Roma',!has('nuria7')&&'Nuria'].filter(Boolean);
+  if(fal.length)return toast('Aún te falta información para ordenarlas: '+fal.join(', ')+'.');
+  puzzle7()}};
+Object.assign(ACT,ACT7);
+function puzzle7(){const sp=Array(6).fill(null),sk=Array(6).fill(null);let sel=null;const oP=[3,0,5,2,4,1],oK=[4,1,5,0,3,2];
+ const bt='display:block;width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:#fff;font:inherit;font-size:14px;text-align:left;cursor:pointer';
+ const draw=msg=>{modal(`<div class="kick">Museo Arqueológico · Capítulo 7</div><h2>Yecla a través del tiempo</h2>
+ <p style="font-size:15px">Pon cada pieza y cada cartela en su hueco, de la más antigua (1) a la más reciente (6). Toca una pieza o una cartela y luego el hueco; toca un hueco lleno para vaciarlo.</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">${sp.map((_,k)=>`<div style="border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:8px;background:rgba(255,255,255,.5)"><b>${k+1}</b>
+  <button data-sp="${k}" style="${bt};${sp[k]==null?'opacity:.6':''}">${sp[k]==null?'— pieza —':PZ7[sp[k]]}</button><button data-sk="${k}" style="${bt};${sk[k]==null?'opacity:.6':''};font-style:italic">${sk[k]==null?'— cartela —':KC7[sk[k]]}</button></div>`).join('')}</div>
+ ${oP.some(i=>!sp.includes(i))?`<h3 style="font-size:18px;margin-top:12px">Piezas</h3><div class="opt">${oP.filter(i=>!sp.includes(i)).map(i=>`<button data-pp="${i}" class="${sel&&sel.t==='p'&&sel.i===i?'sel':''}">${PZ7[i]}</button>`).join('')}</div>`:''}
+ ${oK.some(i=>!sk.includes(i))?`<h3 style="font-size:18px;margin-top:12px">Cartelas</h3><div class="opt">${oK.filter(i=>!sk.includes(i)).map(i=>`<button data-kk="${i}" class="${sel&&sel.t==='k'&&sel.i===i?'sel':''}">${KC7[i]}</button>`).join('')}</div>`:''}
+ <p style="color:#a3291f;font-weight:600">${msg||''}</p><div class="row"><button class="btn pri" id="ok7">Comprobar</button><button class="btn" data-x>Volver a investigar</button></div>`);
+  const B=$('#mbox');
+  B.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{sel={t:'p',i:+b.dataset.pp};draw()});
+  B.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>{sel={t:'k',i:+b.dataset.kk};draw()});
+  B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sp;if(sel&&sel.t==='p'){sp[k]=sel.i;sel=null}else sp[k]=null;draw()});
+  B.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sk;if(sel&&sel.t==='k'){sk[k]=sel.i;sel=null}else sk[k]=null;draw()});
+  $('#ok7').onclick=()=>{if(sp.includes(null)||sk.includes(null))return draw('Todavía quedan huecos sin pieza o sin cartela.');
+   if(sp.every((v,k)=>v===k)&&sk.every((v,k)=>v===k)){S.f.ded7=1;adv(10);closeModal();const M7=self.MUS7;M7.orden([0,1,2,3,4,5]);M7.cartelas();renderHUD();save();beep(880);
+    talk([['narr','Del sílex a la moneda de Felipe IV: seis piezas en fila y miles de años de historia de Yecla en una sola vitrina.']]);toast('¡Vitrina montada! Avisa a Carmen.');return}
+   adv(5);const a=sp.filter((v,k)=>v===k).length,b=sk.filter((v,k)=>v===k).length;const v=falloDeduccion();
+   if(v!==null)draw(`Algo no encaja: hay ${a} ${a===1?'pieza':'piezas'} y ${b} ${b===1?'cartela':'cartelas'} en su sitio. Repasa la ficha de Carmen, lo que te han contado Amparo y Nuria y la vitrina de Roma.`+v)}};
+ draw()}
+function finale7(){closeDlg();adv(3);ninos7();save();
+ dialog('Carmen','Directora del Museo Arqueológico','¡Perfecto! La punta de sílex, la vasija de la Edad del Bronce, el vaso íbero, el mosaico romano, el candil de Hisn Yakka y la moneda de Felipe IV, del siglo en que los yeclanos marcharon a Cataluña. Y justo a tiempo: ¡mira, ya está aquí el colegio!',[['¡Que pasen!',()=>{toast('Los niños se agolpan alrededor de la vitrina nueva.');setTimeout(()=>card('museo7',finale7b),1800)},'¡Que pasen a verla!']])}
+function finale7b(){S.f.fin7=1;closeDlg();adv(5);
+ modal(`<div class="kick">Capítulo 7 completado · 9 de diciembre, ${hm(S.t)}</div><h2>Yecla a través del tiempo</h2>
+ <p>A las doce en punto, una clase entera de niños yeclanos ha inaugurado la vitrina nueva del Museo Arqueológico: de la punta de flecha de sílex a la moneda de Felipe IV, pasando por los íberos, la villa romana de Los Torrejones y Hisn Yakka, el castillo del cerro donde hoy vive la Virgen.</p>
+ <p>Al salir, Rafa, el conserje, te ha dado un recado: un amigo suyo de una <b>bodega</b> de Yecla anda de cabeza con unas añadas…</p>
+ <div class="note"><b>Fin del capítulo 7.</b> Próximamente, el capítulo 8: <b>la bodega</b>, y después la fábrica de muebles, el Monte Arabí y la Subida de la Virgen al Castillo.</div>
+ <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+ <div class="row"><button class="btn pri" data-x>Seguir explorando</button></div>`);renderHUD();save()}
 
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -1058,7 +1179,7 @@ function notebook(){const f=S.f;
 
 // ---------- VOCES ----------
 // Grabaciones profesionales (ElevenLabs) para las frases clave; el resto, voz del navegador en español de España.
-const SPK={joaquin:{g:'m',pitch:.72,rate:.9,k:2},matias:{g:'m',pitch:.84,rate:.94,k:1},lola:{g:'f',pitch:1.06,rate:1.06,k:2},ramiro:{g:'m',pitch:.9,rate:1,k:0},andres:{g:'m',pitch:1,rate:1.08,k:3},dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
+const SPK={carmen7:{g:'f',pitch:1,rate:1.04,k:1},rafa7:{g:'m',pitch:.88,rate:1,k:1},amparo7:{g:'f',pitch:.84,rate:.94,k:2},nuria7:{g:'f',pitch:1.14,rate:1.08,k:0},joaquin:{g:'m',pitch:.72,rate:.9,k:2},matias:{g:'m',pitch:.84,rate:.94,k:1},lola:{g:'f',pitch:1.06,rate:1.06,k:2},ramiro:{g:'m',pitch:.9,rate:1,k:0},andres:{g:'m',pitch:1,rate:1.08,k:3},dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
 const VO={on:true,tok:0,audio:null,who:null};
 try{VO.on=localStorage.getItem('corona-voz')!=='0'}catch(e){}
 let VOICES=[];const syn=window.speechSynthesis;
@@ -1228,7 +1349,7 @@ const CY=(lx,lz)=>lx<-12?Math.min(2.6,(-12-lx)*.072):0;
 // camino de la Basílica: escaleras de la Plaza Mayor, calle peatonal en cuesta (llana en el cruce con la calle Niño Jesús) y, abajo, la calle España, la Plaza de España y el atrio
 // calles de la procesión del 8 de diciembre: bajan suavemente desde la Basílica hacia la calle San José y hacia San Cayetano
 const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
-const GB=(lx,z)=>{if(lx>15.9){const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(lx>15.9){if(lx>=61.5&&lx<76&&z>23.8&&z<48.2)return -6.15;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<176&&z>-66&&z<262&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 function groundY(x,z){if(x>400)return GB(x-CX,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
@@ -1863,12 +1984,117 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
   for(const [a,b] of[[31,37.5],[37.5,44],[51,57.5],[57.5,64],[64,70],[70,76]]){const y0=gy(b)-.1,H=gy(a)-y0+8+(n%3)*1.5;ca(a,2,b,10.3,'z+',y0,H);ca(a,15.9,b,24,'z-',y0,H+(n%2))}
   for(const [z1,z2] of[[-40,-26],[-26,-12],[-12,2],[24,36],[36,48],[48,60]]){ca(36,z1,44,z2,'x+',YN-.1,9+(n%3)*1.4);ca(51,z1,59,z2,'x-',YN-.1,9.5+(n%2)*1.6)}
   ca(44,-46,51,-40,'z+',YN-.1,10);ca(44,60,51,66,'z-',YN-.1,10);
-  for(const [z1,z2] of[[-46,-34],[-34,-22],[-22,-10],[-10,2],[24,36],[36,48],[48,60],[60,75]])ca(67,z1,76,z2,'x+',YB-.1,11+(n%3)*1.5);
+  for(const [z1,z2] of[[-46,-34],[-34,-22],[-22,-10],[-10,2],[48,60],[60,75]])ca(67,z1,76,z2,'x+',YB-.1,11+(n%3)*1.5);
   ca(67,-54,85,-46,'z+',YB-.1,13);ca(67,75,92,82,'z-',YB-.1,12);
   // Plaza de España: el edificio de ladrillo con arcos al fondo, casas al este, árboles, bancos, columpios y quiosco
   casa(85,-50,120,-40,17,{face:'z+',base:'#a8735a',floors:['shop','win','win','win','win'],y0:YB-.1,roof:'plano',plinth:'#e8dcc6',cols:9,frame:'#efe3cc'});
   for(const [z1,z2] of[[-46,-26],[-26,-8],[-8,10]])ca(124,z1,132,z2,'x-',YB-.1,12);
   casa(91,68,118.3,78,11,{face:'z-',base:'#efe3cf',floors:['door','win','win'],y0:YB-.1,roof:'teja'});
+  // ---- Casa Municipal de Cultura (calle España): Museo Arqueológico Municipal «Cayetano de Mergelina», con su sala visitable (capítulo 7) ----
+  {const X1=61.5,X2=76,Z1=23.8,Z2=48.2,H=12,y0=YB-.1,DZ1=34.6,DZ2=37.4,DH=3.3,FW=Z2-Z1,yS=YB;
+   const fT=tex(1024,512,(g,w,h)=>{const sx=w/FW,sy=h/H,Y=m=>h-m*sy,U=z=>(Z2-z)*sx;
+    g.fillStyle='#efe5d2';g.fillRect(0,0,w,h);noise(g,w,h,'rgba(0,0,0,0)',.04,2500);
+    // planta baja de sillería hasta la imposta
+    g.fillStyle='#cfbd9a';g.fillRect(0,Y(4.4),w,4.4*sy);g.strokeStyle='rgba(105,85,55,.45)';g.lineWidth=2;
+    for(let m=.55;m<4.4;m+=.55){g.beginPath();g.moveTo(0,Y(m));g.lineTo(w,Y(m));g.stroke()}
+    for(let m=0,r=0;m<4.4;m+=.55,r++)for(let x=(r%2)*30;x<w;x+=60){g.beginPath();g.moveTo(x,Y(m));g.lineTo(x,Y(m+.55));g.stroke()}
+    g.fillStyle='#b49c72';g.fillRect(0,Y(4.6),w,.2*sy);
+    // cornisa y pilastras
+    g.fillStyle='#d8c8a8';g.fillRect(0,0,w,.8*sy);g.fillStyle='#9e8c6c';g.fillRect(0,.8*sy,w,4);
+    for(const z of[Z1+.3,DZ1-.2,DZ2+.2,Z2-.3]){g.fillStyle='#e2d4b6';g.fillRect(U(z)-.25*sx,.8*sy,.5*sx,Y(4.6)-.8*sy)}
+    // ventanas con balcón de hierro en las dos plantas altas
+    const win=(z,yb,yt,bal)=>{const x=U(z),ww=1.2*sx;g.fillStyle='#e9dcc0';g.fillRect(x-ww/2-6,Y(yt)-6,ww+12,(yt-yb)*sy+12);
+     g.fillStyle='#2c3440';g.fillRect(x-ww/2,Y(yt),ww,(yt-yb)*sy);g.fillStyle='#6d8aa6';g.fillRect(x-ww/2+4,Y(yt)+4,ww/2-6,(yt-yb)*sy-8);g.fillRect(x+2,Y(yt)+4,ww/2-6,(yt-yb)*sy-8);
+     g.fillStyle='#f4ecda';g.fillRect(x-ww/2-10,Y(yt)-14,ww+20,8);
+     if(bal){g.fillStyle='#3a3d42';g.fillRect(x-ww/2-14,Y(yb)-2,ww+28,6);g.fillRect(x-ww/2-14,Y(yb+.95),ww+28,4);for(let k=x-ww/2-12;k<=x+ww/2+12;k+=7)g.fillRect(k,Y(yb+.95),2,.95*sy)}};
+    for(const z of[26,29.6,33.2,38.8,42.4,46]){win(z,5.4,7.7,true);win(z,8.8,10.6,false)}
+    for(const z of[26.2,30,42,45.8]){const x=U(z),ww=1.1*sx;g.fillStyle='#2c3440';g.fillRect(x-ww/2,Y(3.1),ww,2*sy);g.fillStyle='#1f2024';for(let k=x-ww/2+6;k<x+ww/2;k+=9)g.fillRect(k,Y(3.1),2,2*sy)}
+    // escudo de Yecla en lo alto, sobre la puerta
+    {const x=U(36),y=Y(9.7);g.fillStyle='#c9b48a';g.beginPath();g.ellipse(x,y,.75*sx,.9*sy,0,0,7);g.fill();g.strokeStyle='#8a7550';g.lineWidth=3;g.stroke()}},1,1);
+   const seg=(za,zb,ya,yb)=>{const t=fT.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.repeat.set((zb-za)/FW,(yb-ya)/H);t.offset.set((Z2-zb)/FW,ya/H);return M({map:t,roughness:.9})};
+   const mPl=M({color:0xe6dccb,roughness:.95}),mIn=M({color:0xece6dc,emissive:0xfff3e0,emissiveIntensity:.3,roughness:.95}),mTecho=M({color:0xf6f3ee,emissive:0xfff6ea,emissiveIntensity:.45,roughness:1});
+   const caja=(x1,x2,z1,z2,ya,yb,mats,sol=true,col=false)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,yb-ya,z2-z1),mats);b.position.set(W((x1+x2)/2),(ya+yb)/2,(z1+z2)/2);sc.add(b);if(sol)SOLID.push(b);if(col)COL.push({x1:W(x1),x2:W(x2),z1,z2});return b};
+   const fr=m=>[m,mIn,mPl,mPl,mPl,mPl];
+   // fachada con el hueco de la puerta
+   caja(75.6,76,Z1,DZ1,y0,y0+H,fr(seg(Z1,DZ1,0,H)),true,true);caja(75.6,76,DZ2,Z2,y0,y0+H,fr(seg(DZ2,Z2,0,H)),true,true);
+   caja(75.6,76,DZ1,DZ2,y0+DH,y0+H,fr(seg(DZ1,DZ2,DH,H)),true,false);
+   // muros traseros y laterales (por dentro, encalados) y el bloque de las plantas altas, cuyo fondo es el techo de la sala
+   caja(X1,61.9,Z1,Z2,y0,y0+H,[mIn,mPl,mPl,mPl,mPl,mPl]);caja(X1,75.6,Z1,24.2,y0,y0+H,[mPl,mPl,mPl,mPl,mIn,mPl]);caja(X1,75.6,47.8,Z2,y0,y0+H,[mPl,mPl,mPl,mPl,mPl,mIn]);
+   caja(61.9,75.6,24.2,47.8,yS+4.7,y0+H,[mPl,mPl,M({color:0x8c7a66,roughness:1}),mTecho,mPl,mPl]);
+   // jambas de piedra, rótulos y banderola
+   const mPie=M({color:0xd6c6a4,roughness:.8});for(const z of[DZ1-.15,DZ2+.15])caja(76,76.25,z-.15,z+.15,yS,yS+DH+.2,mPie,false);caja(76,76.25,DZ1-.3,DZ2+.3,yS+DH,yS+DH+.3,mPie,false);
+   const rot=(txt,sub,w,h,bg,fg)=>tex(1024,Math.round(1024*h/w),(g,W2,H2)=>{g.fillStyle=bg;g.fillRect(0,0,W2,H2);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    g.font=`bold ${Math.round(H2*(sub?.42:.6))}px Georgia`;g.fillText(txt,W2/2,H2*(sub?.36:.52),W2*.94);if(sub){g.font=`${Math.round(H2*.26)}px Georgia`;g.fillText(sub,W2/2,H2*.76,W2*.94)}});
+   {const p=new THREE.Mesh(new THREE.PlaneGeometry(7.2,.62),M({map:rot('CASA MUNICIPAL DE CULTURA',null,7.2,.62,'#efe5d2','#5a4a32'),roughness:.9}));p.rotation.y=Math.PI/2;p.position.set(W(76.03),yS+4.0,36);sc.add(p)}
+   {const p=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1),M({map:rot('MUSEO ARQUEOLÓGICO','«Cayetano de Mergelina»',1.5,1,'#7a2e22','#f6ecd8'),roughness:.7}));p.rotation.y=Math.PI/2;p.position.set(W(76.04),yS+2.2,DZ2+1.3);sc.add(p)}
+   // puertas acristaladas: cerradas salvo cuando el museo abre (capítulo 7)
+   const mMarco=M({color:0x2a2c30,metalness:.5,roughness:.4}),mVid=new THREE.MeshPhysicalMaterial({color:0xb8d0e0,transparent:true,opacity:.35,roughness:.05});
+   const hojas=[];for(const s of[-1,1]){const piv=new THREE.Group();piv.position.set(W(75.8),yS,36+s*1.4);sc.add(piv);
+    const g=new THREE.Group();g.position.z=-s*.7;piv.add(g);const v=new THREE.Mesh(new THREE.BoxGeometry(.06,DH-.1,1.36),mVid);v.position.y=(DH-.1)/2;g.add(v);
+    for(const [dy,hh] of[[.05,.1],[DH-.15,.1]]){const m=new THREE.Mesh(new THREE.BoxGeometry(.08,hh,1.4),mMarco);m.position.y=dy;g.add(m)}
+    for(const dz of[-.68,.68]){const m=new THREE.Mesh(new THREE.BoxGeometry(.08,DH-.1,.06),mMarco);m.position.set(0,(DH-.1)/2,dz);g.add(m)}
+    const t=new THREE.Mesh(new THREE.BoxGeometry(.1,.5,.04),M({color:0xc9b06a,metalness:.8,roughness:.3}));t.position.set(.08,1.05,s*.55);g.add(t);hojas.push({piv,s})}
+   const colP={x1:W(75.4),x2:W(76.2),z1:DZ1,z2:DZ2};COL.push(colP);
+   const pu=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),mPie);pu.visible=false;pu.position.set(W(76.3),yS+1.5,36);sc.add(pu);
+   // suelo de la sala: losas de piedra pulida
+   {const f=plano(61.9,75.6,24.2,47.8,M({map:tex(256,256,(g,w,h)=>{for(let y=0;y<h;y+=64)for(let x=0;x<w;x+=64){g.fillStyle=`hsl(36,${8+Math.random()*6}%,${70+Math.random()*8}%)`;g.fillRect(x,y,63,63)}g.fillStyle='rgba(90,80,70,.5)';for(let k=0;k<w;k+=64){g.fillRect(k,0,1,h);g.fillRect(0,k,w,1)}},7,12),roughness:.35,emissive:0x302a24,emissiveIntensity:.25}),yS+.02);f.receiveShadow=false}
+   plano(76,76.6,DZ1,DZ2,mPie,yS+.03);
+   // luminarias del techo
+   {const mL=M({color:0xffffff,emissive:0xfff4dd,emissiveIntensity:1});for(const x of[65,69,73])caja(x-.15,x+.15,26,46,yS+4.62,yS+4.7,mL,false)}
+   // zócalo de madera alrededor de la sala
+   {const mZ=M({color:0x6b4a30,roughness:.6});caja(61.9,62,24.2,47.8,yS,yS+.9,mZ,false);caja(61.9,75.6,24.2,24.3,yS,yS+.9,mZ,false);caja(61.9,75.6,47.7,47.8,yS,yS+.9,mZ,false)}
+   // vitrinas de pared: Prehistoria y Monte Arabí, íberos, Roma (villa de Los Torrejones) y Hisn Yakka
+   const mMue=M({color:0x3b2f27,roughness:.55}),mCris=new THREE.MeshPhysicalMaterial({color:0xddeeff,transparent:true,opacity:.14,roughness:.05}),mBarro=M({color:0xc08a5a,roughness:.8}),mSil=M({color:0xcbb68e,roughness:.5});
+   const vaso=(pts,m,x,y,z,sc2=1)=>{const g=new THREE.LatheGeometry(pts.map(([a,b])=>new THREE.Vector2(a*sc2,b*sc2)),20);const o=new THREE.Mesh(g,m);o.position.set(W(x),y,z);sc.add(o);return o};
+   const VIT=[[27,'PREHISTORIA','Monte Arabí y el término de Yecla','#4f5d3a','vit7a'],[32.4,'LOS ÍBEROS','Cerámica pintada a torno','#7a3a24','vit7b'],[40,'ROMA','La villa de Los Torrejones','#7a2230','vit7c'],[45.4,'HISN YAKKA','El castillo andalusí del cerro del Castillo','#24506a','vit7d']];
+   const vits=[];
+   for(const [z,t1,t2,col,id] of VIT){const base=caja(62,63,z-1.6,z+1.6,yS,yS+.95,mMue,true,true);
+    const cr=new THREE.Mesh(new THREE.BoxGeometry(1,1.35,3.2),mCris);cr.position.set(W(62.5),yS+1.65,z);sc.add(cr);
+    const fondo=new THREE.Mesh(new THREE.PlaneGeometry(3.2,2.5),M({map:rot(t1,t2,3.2,.8,col,'#f6ecd8'),emissive:0x221a14,emissiveIntensity:.4}));fondo.rotation.y=Math.PI/2;fondo.position.set(W(61.93),yS+3.55,z);fondo.scale.y=.32;sc.add(fondo);
+    const pf=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.35),M({color:new THREE.Color(col).lerp(new THREE.Color(0xffffff),.55),emissive:new THREE.Color(col),emissiveIntensity:.25}));pf.rotation.y=Math.PI/2;pf.position.set(W(61.94),yS+1.65,z);sc.add(pf);
+    vits.push([id,base,z,t1])}
+   // contenido de las vitrinas
+   {let z=27;for(let i=0;i<5;i++){const p=new THREE.Mesh(new THREE.ConeGeometry(.05,.17,3),mSil);p.rotation.z=Math.PI/2;p.scale.z=.35;p.position.set(W(62.5),yS+1.02,z-1.1+i*.55);sc.add(p)}
+    const bf=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),mSil);bf.scale.set(.5,.25,1);bf.position.set(W(62.55),yS+1.03,z+1.2);sc.add(bf)}
+   {const mIb=M({map:tex(128,64,(g,w,h)=>{g.fillStyle='#d9b48a';g.fillRect(0,0,w,h);g.fillStyle='#8e2e1c';for(const y of[10,30,52])g.fillRect(0,y,w,4);for(let x=6;x<w;x+=16){g.beginPath();g.arc(x,26,6,Math.PI,0);g.lineWidth=2;g.strokeStyle='#8e2e1c';g.stroke()}}),roughness:.7});
+    [[31.4,1],[32.4,1.25],[33.4,.9]].forEach(([z,k])=>vaso([[0,0],[.08,0],[.1,.04],[.13,.14],[.1,.24],[.06,.28],[.08,.31]],mIb,62.5,yS+.96,z,k))}
+   {vaso([[0,0],[.03,0],[.1,.12],[.13,.3],[.1,.5],[.04,.6],[.035,.7],[.06,.72]],mBarro,62.5,yS+.96,39,1.1);
+    const mo=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.7),M({map:tex(128,128,(g,w,h)=>{for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){const d=Math.hypot(x-64,y-64);g.fillStyle=d<20?'#8e2e1c':d<34?'#e8dcc0':d<44?'#2c3a4a':(x+y)%32<16?'#d9c9a6':'#b88a5a';g.fillRect(x,y,7,7)}}),roughness:.6}));mo.position.set(W(62.1),yS+1.5,40.7);mo.rotation.z=.15;sc.add(mo);
+    for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.008,14),M({color:i%2?0xb87333:0xc9a227,metalness:.7,roughness:.35}));c.position.set(W(62.7),yS+.97,39.6+i*.12);sc.add(c)}}
+   {const mVd=M({color:0x7f8f3a,roughness:.35});for(const [z,k] of[[44.6,1],[45.6,1.2]]){const c=vaso([[0,0],[.05,0],[.07,.03],[.06,.06],[.02,.08]],mVd,62.5,yS+.96,z,k);const pq=new THREE.Mesh(new THREE.ConeGeometry(.025,.12,8),mVd);pq.rotation.x=Math.PI/2;pq.position.set(W(62.5),yS+1.02,z+.1*k);sc.add(pq)}
+    vaso([[0,0],[.05,0],[.08,.08],[.07,.16],[.04,.2],[.045,.24]],M({color:0xe3d2b0,roughness:.6}),62.5,yS+.96,46.4,1.2)}
+   // réplica de un mosaico romano en el suelo, tras un cordón
+   const mosa=new THREE.Mesh(new THREE.PlaneGeometry(4,2.6),M({map:tex(512,333,(g,w,h)=>{g.fillStyle='#e8dcc0';g.fillRect(0,0,w,h);const c=['#8e2e1c','#2c3a4a','#c9a227','#4f5d3a','#e8dcc0'];
+     for(let y=0;y<h;y+=7)for(let x=0;x<w;x+=7){const cx=x-w/2,cy=y-h/2,d=Math.max(Math.abs(cx)/w,Math.abs(cy)/h);let k=4;if(d>.44)k=1;else if(d>.40)k=2;else{const r=Math.hypot(cx,cy*1.3);k=r<40?0:r<60?2:((Math.floor(x/28)+Math.floor(y/28))%2?3:4)}g.fillStyle=c[k];g.fillRect(x,y,6,6)}}),roughness:.6}));
+   mosa.rotation.x=-Math.PI/2;mosa.position.set(W(68.5),yS+.04,26.2);sc.add(mosa);
+   {const mOr=M({color:0xc9a227,metalness:.7,roughness:.3});for(const [x,z] of[[66.3,27.8],[70.7,27.8]]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,.9,8),mOr);p.position.set(W(x),yS+.45,z);sc.add(p)}const c=new THREE.Mesh(new THREE.BoxGeometry(4.4,.03,.03),M({color:0x8a1c1c}));c.position.set(W(68.5),yS+.78,27.8);sc.add(c)}
+   COL.push({x1:W(66.3),x2:W(70.7),z1:24.2,z2:27.9});
+   // mostrador del conserje
+   const most=caja(72.6,73.4,43.2,46.6,yS,yS+1.05,M({color:0x6b4a30,roughness:.5}),true,true);caja(72.5,73.5,43.1,46.7,yS+1.05,yS+1.1,M({color:0xe8e2d6,roughness:.3}),false);
+   // la mesa del montaje, con las seis piezas de la vitrina nueva «Yecla a través del tiempo»
+   const mesa=caja(67.9,69.1,33.7,38.3,yS,yS+.86,M({color:0xe9e5dc,roughness:.4}),true,true);
+   {const p=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.4),M({map:rot('Yecla a través del tiempo',null,1.6,.4,'#2c3a4a','#f6ecd8')}));p.position.set(W(68.5),yS+1.9,32.9);sc.add(p);
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.7,6),mMarco);st.position.set(W(68.5),yS+.85,32.9);sc.add(st)}
+   const yM=yS+.86,mPed=M({color:0x1f1f22,roughness:.5});
+   const pz=[];const pieza=(i,build)=>{const g=new THREE.Group();const pd=new THREE.Mesh(new THREE.BoxGeometry(.2,.08,.2),mPed);pd.position.y=.04;g.add(pd);build(g);g.position.set(W(68.6),yM,36);sc.add(g);pz[i]=g};
+   pieza(0,g=>{const p=new THREE.Mesh(new THREE.ConeGeometry(.05,.17,3),mSil);p.rotation.z=Math.PI/2;p.scale.z=.35;p.position.y=.1;g.add(p)});
+   pieza(1,g=>{const v=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.05,0],[.09,.06],[.1,.13],[.08,.19],[.085,.21]].map(([a,b])=>new THREE.Vector2(a,b)),18),M({color:0x4a3b2e,roughness:.35}));v.position.y=.08;g.add(v)});
+   pieza(2,g=>{const v=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.06,0],[.08,.04],[.1,.12],[.08,.2],[.05,.23],[.065,.25]].map(([a,b])=>new THREE.Vector2(a,b)),18),M({map:tex(128,64,(c,w,h)=>{c.fillStyle='#dcb98e';c.fillRect(0,0,w,h);c.fillStyle='#8e2e1c';for(const y of[8,28,50])c.fillRect(0,y,w,5);c.strokeStyle='#8e2e1c';c.lineWidth=2;for(let x=6;x<w;x+=14){c.beginPath();c.arc(x,24,5,Math.PI,0);c.stroke()}}),roughness:.7}));v.position.y=.08;g.add(v)});
+   pieza(3,g=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.24,.03,.18),M({map:tex(64,64,(c,w,h)=>{for(let y=0;y<h;y+=6)for(let x=0;x<w;x+=6){c.fillStyle=['#8e2e1c','#e8dcc0','#2c3a4a','#c9a227'][(x/6+y/6*3|0)%4];c.fillRect(x,y,5,5)}}),roughness:.6}));m.position.y=.1;m.rotation.z=.25;g.add(m)});
+   pieza(4,g=>{const mv=M({color:0x7f8f3a,roughness:.3});const c=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.05,0],[.07,.03],[.06,.06],[.02,.08]].map(([a,b])=>new THREE.Vector2(a,b)),16),mv);c.position.y=.08;g.add(c);const q=new THREE.Mesh(new THREE.ConeGeometry(.025,.12,8),mv);q.rotation.x=Math.PI/2;q.position.set(0,.13,.08);g.add(q)});
+   pieza(5,g=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.01,20),M({color:0xb06a3a,metalness:.7,roughness:.35}));c.rotation.x=1.2;c.position.y=.14;g.add(c)});
+   // las seis cartelas, todavía en una caja, y su sitio definitivo delante de cada pieza cuando se ordenen
+   const K7T=['Prehistoria','Edad del Bronce','Íberos','Roma','Hisn Yakka','Siglo XVII'],K7S=['hace más de 5.000 años','hace unos 4.000 años','siglos V–I a. C.','siglos I–V','siglos XI–XIII','Felipe IV · 1642'];
+   const carts=K7T.map((t,i)=>{const c=new THREE.Mesh(new THREE.PlaneGeometry(.42,.2),M({map:rot(t,K7S[i],.42,.2,'#f6f1e6','#2c2a26'),roughness:.8}));c.rotation.set(-Math.PI/2+.5,Math.PI/2,0,'YXZ');c.visible=false;c.position.set(W(68.98),yM+.04,36);sc.add(c);return c});
+   const cajaC=caja(68.3,68.8,37.7,38.15,yM,yM+.12,M({color:0xa88a5e,roughness:.8}),false);
+   self.MUS7={hojas,colP,pu,pz,carts,cajaC,yM,
+    orden(o){// o[k] = pieza en el hueco k (de izquierda a derecha, vista desde la entrada)
+     for(let k=0;k<6;k++){const z=37.6-k*.64;this.pz[o[k]].position.set(W(68.55),this.yM,z)}},
+    abre(on){for(const h of this.hojas)h.piv.rotation.y=on?h.s*1.45:0;const i=COL.indexOf(this.colP);if(on&&i>=0)COL.splice(i,1);if(!on&&i<0)COL.push(this.colP)},
+    cartelas(){for(let k=0;k<6;k++){const c=this.carts[k];c.visible=true;c.position.set(W(69.0),this.yM+.04,37.6-k*.64)}this.cajaC.visible=false}};
+   self.MUS7.orden([3,0,5,2,4,1]);
+   const LAB={vit7a:'Vitrina de la Prehistoria',vit7b:'Vitrina de los íberos',vit7c:'Vitrina de Roma: la villa de Los Torrejones',vit7d:'Vitrina de Hisn Yakka'};for(const [id,b] of vits)tag(b,id,LAB[id],yS+1.6);
+   tag(mosa,'mosaico7','Réplica de un mosaico romano',yS+.6);tag(mesa,'mesa7','Mesa del montaje: «Yecla a través del tiempo»',yS+1.1);tag(pu,'puerta7','Casa de Cultura · Museo Arqueológico')}
   // ---- calle San Francisco (sigue a Martínez Corbalán al otro lado de la calle España y baja hasta la calle San José), calle San Antonio, calle San José y Placeta de San Cayetano ----
   {const rampa=(x1,x2,z1,z2,m,dy)=>{const g=new THREE.PlaneGeometry(x2-x1,z2-z1,Math.max(1,Math.ceil((x2-x1)/8)),Math.max(1,Math.ceil((z2-z1)/8)));g.rotateX(-Math.PI/2);const p=g.attributes.position;
     for(let i=0;i<p.count;i++){const lx=p.getX(i)+(x1+x2)/2,lz=p.getZ(i)+(z1+z2)/2;p.setXYZ(i,W(lx),groundY(W(lx),lz)+dy,lz)}g.computeVertexNormals();const o=new THREE.Mesh(g,m);o.receiveShadow=true;sc.add(o);return o};
@@ -2546,10 +2772,10 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6)spawn6();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6&&!S.f.ch7)spawn6();if(S.f.ch7)spawn7();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
- const t=INT.find(i=>i.id===id);if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
+ const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
 // ---------- CONTROL: tercera persona al explorar, primera persona al hablar o examinar ----------
 const P={x:0,z:22,face:Math.PI,yaw:0,pitch:-.12,ph:0,spd:0};let K={},joy={x:0,y:0};
@@ -2629,14 +2855,82 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();pick();R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
- if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6()}
- if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.')};
+ if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7()}
+ if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
 if(S.replay){$('#intro .sub').textContent='Capítulo '+S.replay+' · '+CAPS[S.replay-1].t;$('#start').textContent='Empezar el capítulo '+S.replay}
+// ---------- MAPA GUÍA (abajo a la izquierda): calles y edificios del juego, el objetivo, la ruta a pie por las calles y el rastro del personaje ----------
+// El mapa gira con la cámara: arriba es siempre hacia donde miras. Se agranda tocándolo o con la tecla M.
+var MTGT=null;
+const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.className='hud';cv.setAttribute('aria-label','Mapa guía');document.body.appendChild(cv);
+ const g=cv.getContext('2d');let big=false,last=0,path=null,pKey='',tP=0;const trail=[];let trR=null;
+ cv.addEventListener('pointerdown',e=>{e.stopPropagation();big=!big;cv.classList.toggle('big',big);last=0});
+ addEventListener('keydown',e=>{if(e.code==='KeyM'&&!isOpen()){big=!big;cv.classList.toggle('big',big);last=0}});
+ const LAB=[[5,1,'Plaza Mayor'],[5,-10,'Ayuntamiento'],[-22,19,'Torre del Reloj'],[-31,-7,'Mercado'],[-66,-9,'Iglesia Vieja'],[-9,50,'C/ Corredera'],[-9,-30,'C/ Corredera'],[-34,12,'C/ del Concejal'],[47.5,-24,'C/ Niño Jesús'],[80.5,-30,'C/ España'],[104,-20,'Pl. de España'],[104,44,'Basílica'],[68,40,'Museo'],[141,14,'C/ San Francisco'],[121.9,130,'C/ San Antonio'],[161,130,'C/ San José'],[141,224,'Pl. San Cayetano']].map(([x,z,t])=>[CX+x,z,t])
+  .concat([[0,-14,'Santuario'],[15,-13,'Museo Mariano'],[-4,9,'Pino'],[24,-20,'Hisn Yakka'],[63,2,'Camino del Castillo']]);
+ // rejilla de 1,5 m con las zonas por donde se puede andar en el centro, para calcular la ruta
+ const G={x0:-130,z0:-70,c:1.5,nx:210,nz:228,ok:null,k:''};
+ function grid(){const k=CRECTS.length+'|'+COL.length;if(G.ok&&G.k===k)return;G.k=k;G.ok=new Uint8Array(G.nx*G.nz);
+  const bx=COL.filter(c=>c.x1>400&&(c.x2-c.x1)*(c.z2-c.z1)>.8);
+  for(let i=0;i<G.nx;i++){const lx=G.x0+(i+.5)*G.c,x=CX+lx;for(let j=0;j<G.nz;j++){const z=G.z0+(j+.5)*G.c;
+   if(!CRECTS.some(q=>lx>q[0]+.2&&lx<q[1]-.2&&z>q[2]+.2&&z<q[3]-.2))continue;if(bx.some(c=>x>c.x1-.25&&x<c.x2+.25&&z>c.z1-.25&&z<c.z2+.25))continue;G.ok[i*G.nz+j]=1}}}
+ const cel=(x,z)=>{const i=Math.floor((x-CX-G.x0)/G.c),j=Math.floor((z-G.z0)/G.c);for(let r=0;r<5;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const ii=i+a,jj=j+b;if(ii>=0&&jj>=0&&ii<G.nx&&jj<G.nz&&G.ok[ii*G.nz+jj])return ii*G.nz+jj}return -1};
+ function ruta(s,t){const N=G.nx*G.nz,gS=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),cl=new Uint8Array(N),h=[];
+  const push=(f,i)=>{h.push([f,i]);let k=h.length-1;while(k>0){const p=(k-1)>>1;if(h[p][0]<=h[k][0])break;[h[p],h[k]]=[h[k],h[p]];k=p}};
+  const pop=()=>{const top=h[0],e=h.pop();if(h.length){h[0]=e;let k=0;for(;;){const l=2*k+1,r=l+1;let m=k;if(l<h.length&&h[l][0]<h[m][0])m=l;if(r<h.length&&h[r][0]<h[m][0])m=r;if(m===k)break;[h[m],h[k]]=[h[k],h[m]];k=m}}return top};
+  const ti=(t/G.nz)|0,tj=t%G.nz;gS[s]=0;push(0,s);let it=0;
+  while(h.length&&it++<80000){const c=pop()[1];if(cl[c])continue;cl[c]=1;if(c===t)break;const ci=(c/G.nz)|0,cj=c%G.nz;
+   for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=G.nx||nj>=G.nz)continue;const n=ni*G.nz+nj;
+    if(!G.ok[n]||cl[n])continue;if(di&&dj&&(!G.ok[ci*G.nz+nj]||!G.ok[ni*G.nz+cj]))continue;const ng=gS[c]+(di&&dj?1.414:1);
+    if(ng<gS[n]){gS[n]=ng;from[n]=c;push(ng+Math.hypot(ni-ti,nj-tj),n)}}}
+  if(s!==t&&from[t]<0)return null;const out=[];for(let c=t;c>=0;c=from[c]){out.push([CX+G.x0+((c/G.nz|0)+.5)*G.c,G.z0+(c%G.nz+.5)*G.c]);if(c===s)break}return out.reverse()}
+ function tick(){const now=performance.now();if(now-last<70)return;last=now;
+  const coarse=matchMedia('(pointer:coarse)').matches,SZ=big?Math.round(Math.min(innerWidth,innerHeight)*.78):coarse?118:176,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(SZ*dpr)){cv.width=cv.height=Math.round(SZ*dpr);cv.style.width=cv.style.height=SZ+'px'}
+  const dr=DRV.on,px=dr?DRV.x:P.x,pz=dr?DRV.z:P.z,zC=px>400;
+  const fx=dr?Math.sin(DRV.h):-Math.sin(P.yaw),fz=dr?Math.cos(DRV.h):-Math.cos(P.yaw),rx=-fz,rz=fx;
+  const R2=SZ/2,k=R2/(big?(zC?120:95):dr?95:(zC?48:38)),T=(x,z)=>{const dx=x-px,dz=z-pz;return[R2+(dx*rx+dz*rz)*k,R2-(dx*fx+dz*fz)*k]};
+  const mismo=x=>(x>400)===zC;
+  // rastro
+  if(!dr){if(trR!==zC){trail.length=0;trR=zC}const l=trail[trail.length-1];if(!l||Math.hypot(l[0]-px,l[1]-pz)>1.6){trail.push([px,pz]);if(trail.length>90)trail.shift()}}
+  // objetivo y ruta
+  let tg=MTGT;if(dr)tg=DRV.up?{x:36,z:-4.85}:{x:CX-30,z:5};if(tg&&!mismo(tg.x))tg=null;
+  if(tg&&zC&&!dr){const key=Math.round(tg.x*2)+','+Math.round(tg.z*2)+'|'+Math.round(px/1.5)+','+Math.round(pz/1.5);if(key!==pKey&&now-tP>350){pKey=key;tP=now;grid();const s=cel(px,pz),t=cel(tg.x,tg.z);path=s>=0&&t>=0?ruta(s,t):null}}else{path=null;pKey=''}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,SZ,SZ);g.save();
+  g.beginPath();if(big)g.rect(0,0,SZ,SZ);else g.arc(R2,R2,R2,0,7);g.clip();g.fillStyle='#22304c';g.fillRect(0,0,SZ,SZ);
+  const poly=(pts,fill)=>{g.beginPath();pts.forEach((p,i)=>{const q=T(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fillStyle=fill;g.fill()};
+  const rect=(x1,x2,z1,z2,fill)=>poly([[x1,z1],[x2,z1],[x2,z2],[x1,z2]],fill);
+  const lejos=(x,z,m)=>Math.hypot(x-px,z-pz)*k>R2*1.5+m*k;
+  // carretera del Castillo
+  if(!zC){g.lineCap=g.lineJoin='round';g.strokeStyle='#8c939c';g.lineWidth=Math.max(3,7*k);g.beginPath();for(let i=0;i<=RT.N;i+=2){const q=T(RT.x[i],RT.z[i]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
+  // calles y plazas
+  const piso='#d9d1c0';
+  if(zC){for(const q of CRECTS)rect(CX+q[0],CX+q[1],q[2],q[3],piso)}
+  else{g.beginPath();const o=T(0,0);g.arc(o[0],o[1],35*k,0,7);g.fillStyle=piso;g.fill();rect(30,63,-9.9,.25,piso);rect(-28.3,-23.6,-44.4,-6.2,piso)}
+  // edificios y obstáculos
+  g.fillStyle='#8a7a66';for(const c of COL){if(!mismo(c.x1)||(c.x2-c.x1)*(c.z2-c.z1)<.8)continue;const cx=(c.x1+c.x2)/2,cz=(c.z1+c.z2)/2;if(lejos(cx,cz,Math.max(c.x2-c.x1,c.z2-c.z1)))continue;rect(c.x1,c.x2,c.z1,c.z2,'#8a7a66')}
+  // rastro del personaje
+  g.fillStyle='rgba(255,255,255,.45)';for(const [x,z] of trail){const q=T(x,z);g.beginPath();g.arc(q[0],q[1],1.6,0,7);g.fill()}
+  // ruta hasta el objetivo
+  if(path&&path.length>1){g.setLineDash([5,4]);g.strokeStyle='#ffc63a';g.lineWidth=2.6;g.beginPath();const q0=T(px,pz);g.moveTo(q0[0],q0[1]);for(let i=1;i<path.length;i++){const q=T(path[i][0],path[i][1]);g.lineTo(q[0],q[1])}const qt=T(tg.x,tg.z);g.lineTo(qt[0],qt[1]);g.stroke();g.setLineDash([])}
+  // nombres de calles y lugares
+  g.font=`600 ${big?12:10}px "Source Sans 3",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle='rgba(13,31,73,.9)';g.fillStyle='#f6f1e6';
+  const ocup=[[R2-10,R2-10,R2+10,R2+10]];for(const [x,z,t] of LAB){if(!mismo(x))continue;const q=T(x,z);if(q[0]<14||q[0]>SZ-14||q[1]<10||q[1]>SZ-10)continue;if(!big&&Math.hypot(q[0]-R2,q[1]-R2)>R2-12)continue;
+   const w=g.measureText(t).width/2+3,bx=[q[0]-w,q[1]-8,q[0]+w,q[1]+8];if(ocup.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;ocup.push(bx);g.strokeText(t,q[0],q[1]);g.fillText(t,q[0],q[1])}
+  // la Virgen, durante las procesiones
+  {const c=C5;if(c&&c.andas&&mismo(c.andas.position.x)){let q=T(c.andas.position.x,c.andas.position.z);const d=Math.hypot(q[0]-R2,q[1]-R2),lim=R2-9;if(d>lim)q=[R2+(q[0]-R2)*lim/d,R2+(q[1]-R2)*lim/d];
+   g.beginPath();g.arc(q[0],q[1],6,0,7);g.fillStyle='#6fa6e8';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='bold 8px sans-serif';g.fillText('V',q[0],q[1]+.5)}}
+  // objetivo: rombo dorado (en el borde si queda lejos)
+  if(tg){let q=T(tg.x,tg.z);const d=Math.hypot(q[0]-R2,q[1]-R2),lim=R2-9,fuera=!big&&d>lim;if(fuera)q=[R2+(q[0]-R2)*lim/d,R2+(q[1]-R2)*lim/d];
+   const s=fuera?5:6.5+Math.sin(now/250)*1;g.beginPath();g.moveTo(q[0],q[1]-s);g.lineTo(q[0]+s,q[1]);g.lineTo(q[0],q[1]+s);g.lineTo(q[0]-s,q[1]);g.closePath();g.fillStyle='#ffc63a';g.fill();g.lineWidth=1.5;g.strokeStyle='#3a2a04';g.stroke()}
+  // el personaje (o el coche): flecha blanca hacia donde mira
+  {const ax=dr?fx:Math.sin(P.face),az=dr?fz:Math.cos(P.face),a=Math.atan2(ax*rx+az*rz,ax*fx+az*fz);g.save();g.translate(R2,R2);g.rotate(a);g.beginPath();g.moveTo(0,-8);g.lineTo(6,6);g.lineTo(0,3);g.lineTo(-6,6);g.closePath();g.fillStyle=dr?'#e8735a':'#ffffff';g.fill();g.lineWidth=1.5;g.strokeStyle='#0d1f49';g.stroke();g.restore()}
+  g.restore()}
+ return{tick}})();
 TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 }
 </script>
