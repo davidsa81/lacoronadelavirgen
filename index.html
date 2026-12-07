@@ -704,7 +704,7 @@ function spawn5(){if(C5)return;hideEnc();const m6=!!(S.f.proc6&&!S.f.fin6);
  for(let i=0;i<7;i++){const r=ropa[i];add(mk({top:r[0],bottom:r[1],skirt:i%3===1?r[1]:null,longHair:i%3===1,hair:pel[i%6],h:.92+(i%4)*.025},0,0),-5.6-Math.floor(i/2)*1.4,(i%2?.7:-.7)+(i===6?0:0))}
  // gente esperando en la plaza del Ayuntamiento, en la calle peatonal y ante la Basílica
  if(!m6)for(const [i,[lx,z,r]] of [[-4,-5.5,.6],[12.5,-5.8,-.6],[14,1.5,-1.6],[-4.5,9,2.4],[36,10.8,0],[58,15.4,Math.PI],[83.5,20,-Math.PI/2],[83.6,2,-.6],[90,12.8,Math.PI*.9],[96,11.5,Math.PI],[113,11.6,Math.PI],[117,13,-2.6],[100,2,0],[108,1,.3]].entries()){const q=ropa[i%ropa.length];mk({top:q[0],bottom:q[1],skirt:i%2?q[1]:null,longHair:i%2===1,hair:pel[i%6],h:.9+(i%4)*.03},lx,z,r)}
- gente5(ropa,pel,m6);if(m6){c.j0=L5[13]-1;spawnFin6();syncDyn();tick5(0,0);return}
+ gente5(ropa,pel,m6);if(m6){c.j0=L5[13]-1;spawnFin6();syncDyn();try{tick5(0,0)}catch(e){setTimeout(()=>tick5(0,0),0)};return}
  // Dani, perdido en la esquina de la calle de la Iglesia; su abuela Remedios y dos señoras más junto a la Torre del Reloj y en la plaza
  c.dani=mk({top:0xd23b3b,bottom:0x2b3a5a,hair:0x3a2a1e,h:.62},-53.5,12,Math.PI);tag(c.dani,'dani','Hablar con el niño',1.1);c.daniIt=INT[INT.length-1];
  const ab=(k,lx,z,r,top,pa,ba,lab)=>{const h=abuela(top,pa,ba);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;sc.add(h);DYN.push(h);COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.5);return h};
@@ -713,7 +713,7 @@ function spawn5(){if(C5)return;hideEnc();const m6=!!(S.f.proc6&&!S.f.fin6);
  ab('pura',12,-4,-Math.PI*.8,0x5a4a6a,0xb3261e,true,'Hablar con la señora del pañuelo rojo');
  c.tgt=S.f.vivas?2:S.f.dani?1:0;c.s=ST5[c.tgt];c.yaw=YAW5[c.tgt];c.done=!!S.f.fin5;if(S.f.fin5){c.fin=1;c.ex=91.6;c.exT=91.6;c.rueda=20}
  if(S.f.remedios)Object.assign(c.dani.position,{x:CX-14.8,y:groundY(CX-14.8,12.9),z:12.9});else if(S.f.dani&&P.x>400)Object.assign(c.dani.position,{x:P.x-1,y:groundY(P.x-1,P.z),z:P.z});
- syncDyn();tick5(0,0)}
+ syncDyn();try{tick5(0,0)}catch(e){setTimeout(()=>tick5(0,0),0)}}
 
 // fusiona un personaje en una sola geometría con colores por vértice (para el público, que no se mueve)
 function fundir(root){root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),pos=[],nor=[],col=[];
@@ -736,14 +736,15 @@ function figura(top,bot,falda,pelo,brazo,gorra){const g=new THREE.Group(),mb=c=>
  if(gorra)add(new THREE.CylinderGeometry(.13,.13,.07,8),gorra,0,1.8,0);
  return fundir(g)}
 // el público de la Bajada: filas apretadas a los dos lados del recorrido y la Plaza Mayor, la calle España y los alrededores de la Basílica llenos de gente
-function gente5(ropa,pel,m6){const libre=(lx,z)=>CRECTS.some(q=>lx>q[0]+.3&&lx<q[1]-.3&&z>q[2]+.3&&z<q[3]-.3)&&!COL.some(c=>CX+lx>c.x1-.4&&CX+lx<c.x2+.4&&z>c.z1-.4&&z<c.z2+.4);
+function gente5(ropa,pel,m6){// al cargar una partida, el público se crea antes que la opción de gráficos (GQ): se lee la preferencia guardada
+ const hiQ=(()=>{try{return GQ.hi}catch(e){try{return localStorage.getItem('corona-gq')==='1'}catch(e2){return false}}})();const libre=(lx,z)=>CRECTS.some(q=>lx>q[0]+.3&&lx<q[1]-.3&&z>q[2]+.3&&z<q[3]-.3)&&!COL.some(c=>CX+lx>c.x1-.4&&CX+lx<c.x2+.4&&z>c.z1-.4&&z<c.z2+.4);
  const ROPA=[...ropa,[0x2b2f3a,0x23252b],[0x5a3a2a,0x2b2b30],[0x1d1d24,0x1d1d24],[0x8a7a6a,0x30302f],[0xe8e2d6,0x5a4a3a],[0x3a4a5e,0x2a2a2e],[0x7a5a3a,0x3a3a40],[0x4a1e2a,0x26262b],[0x9aa0a8,0x2e3440]],PEL=[...pel,0xd8d4cc,0x9a7a52,0x141210];
  const N=16,geos=[],pts=[];for(let i=0;i<N;i++){const r=ROPA[(i*7)%ROPA.length],f=i%2===1;geos.push(figura(r[0],r[1],f,PEL[(i*5)%PEL.length],i%5===3,i%7===2?0x2b2b30:i===9?0xb3261e:null))}
  // puntos del recorrido, para dejarlo libre y para que la gente mire hacia él
  const RP=[];for(let s=ST5[0]-16;s<=ST5[2]+26;s+=1){const q=p5(s);RP.push([q.x,q.z])}
  const cerca=(lx,z)=>{let b=1e9,bp=null;for(const p of RP){const d=(p[0]-lx)**2+(p[1]-z)**2;if(d<b){b=d;bp=p}}return [Math.sqrt(b),bp]};
  const occ=new Set(),key=(lx,z)=>Math.round(lx/.62)+','+Math.round(z/.62);
- const pon=(lx,z,tx,tz,h)=>{const k=key(lx,z);if(occ.has(k))return false;if(!GQ.hi&&Math.random()<.28)return false;occ.add(k);pts.push({g:(pts.length*7+(Math.random()*5|0))%N,lx,z,r:Math.atan2(tx-lx,tz-z)+(Math.random()-.5)*.7,h:h||(Math.random()<.12?.58+Math.random()*.12:.9+Math.random()*.14)});return true};
+ const pon=(lx,z,tx,tz,h)=>{const k=key(lx,z);if(occ.has(k))return false;if(!hiQ&&Math.random()<.28)return false;occ.add(k);pts.push({g:(pts.length*7+(Math.random()*5|0))%N,lx,z,r:Math.atan2(tx-lx,tz-z)+(Math.random()-.5)*.7,h:h||(Math.random()<.12?.58+Math.random()*.12:.9+Math.random()*.14)});return true};
  const cerem=(lx,z)=>(lx>82.6&&lx<91.3&&z>42.5&&z<57.5)||(m6&&lx>134&&lx<150&&z>211&&z<223);
  // filas a los lados del recorrido
  for(let s=ST5[0]-14;s<ST5[2]+24;s+=m6?1.25:.8){const q=p5(s);for(const sd of[-1,1]){let first=null;for(const o of[4.4,3.8,3.2,2.6,2.1]){const lx=q.x-q.dz*o*sd,z=q.z+q.dx*o*sd;if(libre(lx,z)&&!cerem(lx,z)){first=o;break}}if(first===null)continue;
