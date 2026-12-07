@@ -38,7 +38,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Sistemas
 
 - Reloj del juego, con luz según la hora (amanecer, atardecer y noche con farolas y ventanas encendidas), cielo con nubes y estrellas, y banderas al viento.
-- Tráfico en la Corredera, la calle del Concejal y la carretera del Castillo, con atropellos y daños al coche. Durante la Bajada se corta el tráfico.
+- Tráfico en la Corredera, la calle del Concejal y la carretera del Castillo, con atropellos y daños al coche. Durante la Bajada y la procesión del 8 de diciembre se corta el tráfico y no hay coches aparcados en las calles por donde pasa la Virgen.
 - Conducción con claxon y vida del coche.
 - Maletín con las pruebas (tecla I) y cuaderno de pistas (tecla N).
 - Voces grabadas para Encarna, Fulgencio y Ginés (carpeta `voces/`).

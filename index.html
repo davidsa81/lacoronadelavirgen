@@ -629,6 +629,8 @@ Object.assign(ACT,ACT4);
 // Recorrido (coordenadas locales del centro): llega por detrás de la Iglesia Vieja, se para ante ella, baja la calle del Concejal, cruza la Corredera,
 // se para ante el Ayuntamiento (tres vivas), baja las escaleras de la Plaza Mayor y la calle peatonal, cruza la calle España y se para ante la fachada de la Basílica.
 let R5=[[-110,-18],[-62,-18],[-57.5,-12],[-57.5,-5],[-52,3],[-45,5.2],[-14,5.2],[-4,3],[4.9,2.5],[4.9,-2],[9,6],[12.5,11.6],[16.5,13.1],[31,13.1],[79,13.1],[80.5,16.5],[80.5,50],[80.5,95]];
+// coches aparcados en la calle del Concejal: durante las procesiones la calle queda libre de coches
+const APARC=[];function aparcados(on){for(const a of APARC){a.k.visible=on;const i=COL.indexOf(a.cl);if(on&&i<0)COL.push(a.cl);if(!on&&i>=0)COL.splice(i,1)}}
 let L5,ST5,YAW5;function ruta(R,idx,yaw){R5=R;L5=[0];for(let i=1;i<R.length;i++)L5.push(L5[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]));ST5=idx.map(i=>L5[i]);YAW5=yaw}
 ruta(R5,[3,9,16],[-Math.PI/2,Math.PI,Math.PI/2]);
 // procesión del 8 de diciembre: sale del atrio, sube la calle España, toma la calle San Francisco y baja por la calle San Antonio hasta la Placeta de San Cayetano (Castillicos);
@@ -653,7 +655,7 @@ function abuela(top,panuelo,baston,h){const m=human({top,bottom:0x2b2b30,skirt:0
  if(baston){const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.95,6),M({color:0x5a3a22,roughness:.6}));b.position.set(.3,.47,.14);b.rotation.z=-.08;m.add(b);const k=new THREE.Mesh(new THREE.TorusGeometry(.06,.016,6,10,Math.PI),M({color:0x5a3a22}));k.position.set(.3,.95,.2);k.rotation.y=Math.PI/2;m.add(k)}
  return m}
 function hideEnc(){const e=NPC.encarna;if(!e.visible)return;e.visible=false;const k=INT.findIndex(t=>t.obj===e);if(k>=0)INT.splice(k,1);const i=COL.findIndex(c=>Math.abs((c.x1+c.x2)/2-e.position.x)<.05&&Math.abs((c.z1+c.z2)/2-e.position.z)<.05);if(i>=0)COL.splice(i,1)}
-function spawn5(){if(C5)return;hideEnc();const m6=!!(S.f.proc6&&!S.f.fin6);
+function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.visible=false;const i=COL.indexOf(self.C2COL);if(i>=0)COL.splice(i,1)}const m6=!!(S.f.proc6&&!S.f.fin6);
  const mk=(o,lx,z,r)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r||0;sc.add(h);DYN.push(h);return h};
  const c={mem:[],s:0,tgt:0,yaw:YAW5[0],puffs:[],m6};C5=c;
  const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a};
@@ -2053,7 +2055,7 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  {const gy=2.62;const t=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.3),M({map:tex(120,116,(g,w,h)=>{g.fillStyle='#8a8f96';g.fillRect(0,0,w,h);g.fillStyle='#737880';for(let y=0;y<h;y+=7)g.fillRect(0,y,w,2);g.fillStyle='#f6f1e2';g.fillRect(34,40,52,34);g.fillStyle='#333';g.font='9px Arial';g.fillText('Estoy en la',40,54);g.fillText('Iglesia Vieja',40,64);g.fillText('— Tomás',46,72)}),roughness:.6}));t.position.set(W(-51.52),gy+1.15,15);t.rotation.y=-Math.PI/2;sc.add(t);
   const r=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.45),M({map:tex(208,36,(g,w,h)=>{g.fillStyle='#1f2b4a';g.fillRect(0,0,w,h);g.fillStyle='#f2c81f';g.font='bold 20px Arial';g.textAlign='center';g.fillText('CERRAJERÍA TOMÁS',w/2,25)})}));r.position.set(W(-51.51),gy+2.75,15);r.rotation.y=-Math.PI/2;sc.add(r);tag(t,'taller','El taller del cerrajero',gy+1.4)}
  // coches aparcados en cordón, naranjos y placa de la calle (vídeo de la bajada)
- for(const [x,c] of[[-46.5,0xe9ecef],[-32,0x5a1f2e],[-38.5,0xd8dadc],[-24.8,0xe9ecef]]){const gy=CY(x,9.3);const k=coche(c);k.position.set(W(x),gy,9.3);k.rotation.y=Math.PI/2;sc.add(k);COL.push({x1:W(x)-2.1,x2:W(x)+2.1,z1:8.2,z2:10.45})}
+ for(const [x,c] of[[-46.5,0xe9ecef],[-32,0x5a1f2e],[-38.5,0xd8dadc],[-24.8,0xe9ecef]]){const gy=CY(x,9.3);const k=coche(c);k.position.set(W(x),gy,9.3);k.rotation.y=Math.PI/2;sc.add(k);const cl={x1:W(x)-2.1,x2:W(x)+2.1,z1:8.2,z2:10.45};COL.push(cl);APARC.push({k,cl})}
  {const mY=M({color:0xe8b92a});const g=new THREE.PlaneGeometry(36,.12,24,1);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const lx=p.getX(i)-31;p.setXYZ(i,W(lx),CY(lx,8)+.035,p.getZ(i)+8)}sc.add(new THREE.Mesh(g,mY));for(const x of[-49,-43,-35.2,-28,-20.5,-13]){const t=new THREE.Mesh(new THREE.PlaneGeometry(.12,2.3),mY);t.rotation.x=-Math.PI/2;t.position.set(W(x),CY(x,9)+.035,9.2);sc.add(t)}}
  {const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.5),M({map:tex(228,60,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.strokeStyle='#1d3f8a';g.lineWidth=5;g.strokeRect(4,4,w-8,h-8);g.fillStyle='#1d3f8a';g.font='bold 15px Georgia';g.textAlign='center';g.fillText('C. del Concejal',w/2,26);g.fillText('Sebastián Pérez',w/2,46)}),roughness:.4}));pl.position.set(W(-22),CY(-22,0)+3.2,-.08);sc.add(pl)}
  // Mercado (a la izquierda según se baja): planta baja blanca y planta alta acristalada con montantes blancos (vídeo «bajada a plaza mayor»)
@@ -2134,7 +2136,7 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
  function placeC2(x,z,h){const k=self.C2,y=groundY(x,z);k.position.set(x,y,z);k.rotation.set(0,h,0);const sn=Math.abs(Math.sin(h)),cs=Math.abs(Math.cos(h)),hx=2.1*sn+1.15*cs,hz=2.1*cs+1.15*sn;Object.assign(self.C2COL,{x1:x-hx,x2:x+hx,z1:z-hz,z2:z+hz});const it=INT.find(o=>o.id==='coche2');if(it)it.c.set(x,y+1.4,z)}
  self.C2.visible=!!S.f.ch2;if(S.park)placeC2(S.park.x,S.park.z,S.park.h);
  // aparcamiento en línea frente al Mercado, línea discontinua central (doble sentido) y plaza libre marcada para aparcar
- {const mB=M({color:0xf2f2ee});for(const [x,c] of[[-39.5,0xb9bec4],[-23,0x9a2b2b]]){const k=coche(c);k.position.set(W(x),CY(x,1.2),1.2);k.rotation.y=Math.PI/2;sc.add(k);COL.push({x1:W(x)-2.1,x2:W(x)+2.1,z1:.05,z2:2.35})}
+ {const mB=M({color:0xf2f2ee});for(const [x,c] of[[-39.5,0xb9bec4],[-23,0x9a2b2b]]){const k=coche(c);k.position.set(W(x),CY(x,1.2),1.2);k.rotation.y=Math.PI/2;sc.add(k);const cl={x1:W(x)-2.1,x2:W(x)+2.1,z1:.05,z2:2.35};COL.push(cl);APARC.push({k,cl})}
   const lin=(x1,x2,z,w)=>{const g=new THREE.PlaneGeometry(x2-x1,w,8,1);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const lx=p.getX(i)+(x1+x2)/2;p.setXYZ(i,W(lx),CY(lx,z)+.037,p.getZ(i)+z)}sc.add(new THREE.Mesh(g,mB))};
   lin(-49,-21,2.45,.12);for(let x=-49;x<-22;x+=3)lin(x,x+1.6,5,.14);for(const x of[-42,-35.4,-25.6,-19.8])lin(x-.06,x+.06,1.2,2.4);
   const g=new THREE.PlaneGeometry(9.4,2.2);g.rotateX(-Math.PI/2);self.PARK=new THREE.Mesh(g,M({color:0x3d8bff,transparent:true,opacity:.35,emissive:0x2a6bff,emissiveIntensity:.5,depthWrite:false}));self.PARK.position.set(W(-30.5),CY(-30.5,1.2)+.05,1.2);self.PARK.visible=false;self.PARK.rotation.z=0;sc.add(self.PARK);
