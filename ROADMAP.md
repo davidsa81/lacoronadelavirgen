@@ -1,0 +1,72 @@
+# Hoja de ruta · La Corona del Castillo
+
+Estado del juego y lo que queda por hacer.
+
+## Hecho
+
+### Historia (5 capítulos)
+
+| Capítulo | Día | Resumen |
+|---|---|---|
+| 1 · El día del Beneplácito | 5 de diciembre | En el Santuario del Castillo falta la corona de la Virgen. Primeras pistas y deducción: alguien hizo una copia de la llave. |
+| 2 · La ferretería | 5 de diciembre | Bajada al centro de Yecla mientras los Tíos de las Punchas recorren las calles. ¿Quién compró la cera para el molde? |
+| 3 · El Beso de la Bandera | 6 de diciembre | La Compañía desfila. Entre los tiradores está quien se llevó la corona; la corona vuelve a su sitio. |
+| 4 · El manto de la Bajada | 7 de diciembre, de madrugada | El manto de la Bajada no aparece. Hay que encontrarlo antes de que la Virgen baje del Castillo. |
+| 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y llegada a la Basílica de la Purísima. Por el camino ayudas a Dani a reencontrarse con su yaya. |
+
+Cada capítulo termina con un tablero de deducción. Cada fallo resta una vida, y sin vidas se reinicia la misión.
+
+### Escenarios
+
+- **Santuario y Castillo:** fachada de sillería con dos torres, Museo Mariano y explanada.
+- **Bajada a pie sin cortes** desde el Castillo hasta la calle del Concejal.
+- **Bajada y subida en coche:** Camino del Castillo, Paso de la Bandera, P.º Barco de Ávila, C. Santo Cristo, C. Isabel la Católica y Plaza de la Asunción.
+- **Centro de Yecla:**
+  - Plaza Mayor, con el Ayuntamiento, la Torre del Reloj, el Auditorio y los soportales.
+  - Calle Corredera, con sus comercios y la ferretería.
+  - Iglesia Vieja.
+- **Nuevo en el capítulo 5, el camino a la Basílica:**
+  - Las escaleras de la Plaza Mayor ya se pueden bajar.
+  - La calle peatonal Martínez Corbalán, que cruza la calle Niño Jesús.
+  - La calle España.
+  - El atrio con bolardos y cadenas.
+  - La Plaza de España, con árboles, bancos, parque infantil, quiosco y el edificio de ladrillo con arcos.
+  - La Basílica de la Purísima: fachada, torre, crucero con óculo y cúpula de franjas azules y blancas en espiral.
+
+### Sistemas
+
+- Reloj del juego, con luz según la hora (amanecer, atardecer y noche con farolas y ventanas encendidas), cielo con nubes y estrellas, y banderas al viento.
+- Tráfico en la Corredera, la calle del Concejal y la carretera del Castillo, con atropellos y daños al coche. Durante la Bajada se corta el tráfico.
+- Conducción con claxon y vida del coche.
+- Maletín con las pruebas (tecla I) y cuaderno de pistas (tecla N).
+- Voces grabadas para Encarna, Fulgencio y Ginés (carpeta `voces/`).
+- Sonido ambiente: pájaros, murmullo, coches, campanas y salvas de arcabuz, con botón para encenderlo o apagarlo. Música de fondo descartada.
+- Procesión animada en el capítulo 5: arcabuceros, Capitán y Alférez con la bandera, andas con la Virgen y su corona, Mayordomos y vecinos.
+- Partida guardada en el navegador y botón para saltar una misión.
+
+## Pendiente
+
+### Mejoras ya pedidas
+
+- **Mejores modelos de coche** (aplazado): carrocerías con más detalle, ruedas y luces.
+- **Mejores gráficos en general:** texturas de fachadas y suelos, y personajes con más detalle.
+
+### Ideas para siguientes capítulos (por confirmar)
+
+- Capítulo 6: los días de la Virgen en la Basílica (8 de diciembre, día de la Purísima).
+- Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
+- Más personajes con voz grabada: de momento solo hablan en voz alta Encarna, Fulgencio y Ginés.
+
+### Calidad
+
+- La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
+- Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
+- Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
+
+## Reglas del proyecto
+
+- Ambientación fiel a las Fiestas de la Virgen de Yecla.
+- Sin violencia y sin robos.
+- Sin obras.
+- Solo los hombres disparan los arcabuces.
+- Sonido ambiente sin música y sin viento.

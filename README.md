@@ -18,3 +18,5 @@ Cada deducción fallida resta una vida; sin vidas se reinicia la misión.
 Hay tráfico por la calle Corredera, la calle del Concejal y la carretera del Castillo: si un coche te atropella a pie pierdes una vida, y chocar conduciendo le resta vida a tu coche.
 
 La luz sigue el reloj del juego: amanecer, atardecer y noche con farolas y ventanas encendidas, cielo con nubes y estrellas, y banderas al viento.
+
+Estado del proyecto y próximos pasos: [ROADMAP.md](ROADMAP.md).
