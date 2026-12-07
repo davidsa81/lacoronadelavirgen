@@ -136,6 +136,11 @@ const ITEMS={
  rocio:['Lo que cuenta Rocío','Rocío llegó a Yecla hace una semana. Desde la plaza subió una cuesta hasta una iglesia grande de piedra con torre; la puerta principal estaba cerrada, pero la del lado estaba abierta y un señor mayor con un manojo de llaves le recogió el paquete y lo dejó en una mesa con otros.'],
  manto:['Manto de la Bajada','Manto azul celeste con el ribete de oro recién cosido, atado con cinta azul celeste y sellado con el lacre de la Corte de Honor.'],
  corona:['La corona de la Virgen','Reparada: la estrella que se soltaba vuelve a estar en su sitio. Hay que devolverla al camarín.'],
+ foto6:['Foto de ayer en el atrio','La nieta de Joaquín le hizo esta foto ayer, cuando la Virgen entraba en la Basílica: la medalla de oro va prendida en su banda celeste, vieja y casi blanca de tantos años.'],
+ firma6:['Libro de la sacristía','«Joaquín, 7 de diciembre, 14:10». Matías, el sacristán, asegura que al salir de la sacristía Joaquín llevaba la medalla en la banda.'],
+ lola6:['Lo que recuerda Lola','Ayer, en la terraza del quiosco de la Plaza de España, Joaquín, Andrés y Ramiro se quitaron las bandas por el sol y las dejaron en el respaldo de la misma silla. Andrés se fue el primero, con prisa, y cogió una banda del montón sin mirar.'],
+ ramiro6:['Lo que cuenta Ramiro','Ramiro se fue el último: su banda lleva el nombre bordado por dentro. Joaquín se llevó la otra que quedaba. La banda de Andrés es nueva, de un celeste muy vivo: es su primer año de Mayordomo.'],
+ medalla:['La medalla de Joaquín','Medalla de oro de Mayordomo, prendida en una banda celeste vieja y descolorida. Andrés la tenía sin saberlo.'],
  testimonio:['Testimonio del tío Fulgencio','Anoche, sobre las 23:00, una linterna bajaba por el Paseo Barco de Ávila. Llevaba una bolsa amarilla de ferretería.']
 };
 const base={t:11*60+40,day:5,inv:[],f:{},cards:[]};
@@ -161,6 +166,8 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
  if(!f.fin4){Object.assign(f,{e4:1,pilar:1,ded4:1,anselmo:1,manto:1});dar(['recado','albaran','rocio','manto']);save();renderHUD();toast('[Desarrollo] Capítulo 4 resuelto.');return finale4()}
  if(!f.ch5)return startCh5();
  if(!f.fin5){Object.assign(f,{e5:1,dani:1,ded5:1,remedios:1,vivas:1});dar(['pista_dani','pista_ans','estampa']);if(C5){C5.tgt=2;C5.s=ST5[2]}save();renderHUD();toast('[Desarrollo] Capítulo 5 resuelto.');return finale5()}
+ if(!f.ch6)return startCh6();
+ if(!f.fin6){Object.assign(f,{e6:1,joaquin:1,ded6:1,andres:1});dar(['foto6','firma6','lola6','ramiro6','medalla']);swapBandas();save();renderHUD();toast('[Desarrollo] Capítulo 6 resuelto.');return finale6()}
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 // ---------- CAPÍTULOS: los terminados se pueden volver a jugar; los que faltan, no ----------
 const CAPS=[
@@ -168,21 +175,23 @@ const CAPS=[
  {t:'La ferretería',d:'5 de diciembre · Centro de Yecla',hecho:f=>f.ded2,F:{ch2:1,rosa:1,pascual:1,paco:1,tomas1:1,molde:1,ded2:1},I:['plano','encargo','molde']},
  {t:'El Beso de la Bandera',d:'6 de diciembre · El Paseo',hecho:f=>f.fin,F:{ch3:1,capitan:1,zurdo:1,t_ramon:1,t_lucia:1,t_julian:1,t_maribel:1,ded3:1,julian:1,fin:1},I:['lista','cena','notaj']},
  {t:'El manto de la Bajada',d:'7 de diciembre, de madrugada',hecho:f=>f.fin4,F:{ch4:1,e4:1,pilar:1,ded4:1,anselmo:1,manto:1,fin4:1},I:['recado','albaran','rocio']},
- {t:'La Bajada',d:'7 de diciembre · De la Iglesia Vieja a la Basílica',hecho:f=>f.fin5,F:{ch5:1,e5:1,dani:1,ded5:1,remedios:1,vivas:1,fin5:1},I:['pista_dani','pista_ans','estampa']}];
+ {t:'La Bajada',d:'7 de diciembre · De la Iglesia Vieja a la Basílica',hecho:f=>f.fin5,F:{ch5:1,e5:1,dani:1,ded5:1,remedios:1,vivas:1,fin5:1},I:['pista_dani','pista_ans','estampa']},
+ {t:'La medalla del Mayordomo',d:'8 de diciembre · Día de la Purísima',hecho:f=>f.fin6,F:{ch6:1,e6:1,joaquin:1,ded6:1,andres:1,fin6:1},I:['foto6','firma6','lola6','ramiro6']}];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
- const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?'<button class="btn pri" data-x>Seguir</button>':'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
+ const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
  modal(`<div class="kick">La Corona del Castillo</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
- <div style="display:flex;align-items:center;gap:12px;padding:10px 0;opacity:.55"><div style="flex:1"><b>Capítulo 6 y siguientes</b><br><small>Próximamente</small></div><button class="btn" disabled>🔒</button></div></div>
+ <div style="display:flex;align-items:center;gap:12px;padding:10px 0;opacity:.55"><div style="flex:1"><b>Capítulo 7 y siguientes</b><br><small>Próximamente</small></div><button class="btn" disabled>🔒</button></div></div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
+ {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
 function rejugar(n){capHechos();const s=structuredClone(base);s.cards=[...S.cards];s.vidas=3;
  for(let k=0;k<n-1;k++){Object.assign(s.f,CAPS[k].F);for(const i of CAPS[k].I)if(!s.inv.includes(i))s.inv.push(i)}
- if(n===2){s.t=13*60}if(n>=3){s.park={x:CX-30,z:1.2,h:Math.PI/2};s.pos={x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.1};s.t=20*60}if(n>=4){s.day=6}
+ if(n===2){s.t=13*60}if(n>=3){s.park={x:CX-30,z:1.2,h:Math.PI/2};s.pos={x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.1};s.t=20*60}if(n>=4){s.day=6}if(n>=6){s.day=7;s.t=13*60}
  if(n>=2)s.replay=n;
  try{localStorage.setItem('corona1',JSON.stringify(s));const c=structuredClone(s);delete c.vidas;delete c.replay;localStorage.setItem('corona1-ck',JSON.stringify(c))}catch(e){}location.reload()}
 function falloDeduccion(){S.vidas=vidas()-1;save();renderHUD();beep(220);
@@ -209,6 +218,7 @@ const CARDS={
  beso:['El Paseo','La tarde del 6 de diciembre la Compañía recorre las calles de Yecla en el Paseo, con el Capitán, el Alférez y su Bandera, y los tiradores con sus arcabuces de mecha. Ese día llega también el Beso de la Bandera, uno de los momentos más emotivos de las fiestas.'],
  alborada:['La Alborada','El 7 de diciembre, a las '+CFG.alborada+', la Alborada en el Atrio de la Basílica abre el día grande de las fiestas. Después, la Compañía sube al Santuario para acompañar a la Virgen en la Bajada.'],
  basilica:['La Basílica de la Purísima','Al final de la Bajada, la Virgen entra en la Basílica de la Purísima, donde pasa las fiestas antes de volver al Castillo. Su fachada principal da a la Plaza de España y su cúpula, de franjas azules y blancas, se ve desde buena parte del pueblo.'],
+ purisima:['El 8 de diciembre','El día de la Purísima es el día grande de las fiestas. A las 18:00 sale de la Basílica la solemne procesión con la imagen de la Purísima Concepción. Al llegar a la Placeta de San Cayetano se dispara un castillo de fuegos artificiales, «Los Castillicos». La procesión sigue por la calle San José hasta la de San Francisco, donde el Alférez, Mayordomo de la Bandera, acompañado del Capitán, Mayordomo del Bastón, juega la bandera ante la Patrona entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.'],
  bajada:['La Bajada','El 7 de diciembre la Compañía sube al Santuario y, tras saludar a la Imagen y disparar las Arcas Cerradas, comienza la Bajada. La Virgen se detiene ante la Iglesia Vieja, que la albergó hasta 1868. En el Ayuntamiento, la primera autoridad le dedica los «3 Vivas», y llega al Atrio de la Basílica entre el estruendo de las Arcas Cerradas.']
 };
 function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t]=CARDS[k];talk([['narr',c+'. '+t]]);
@@ -218,7 +228,13 @@ function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t
 let paused=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
- if(f.ch5){if(f.fin5)return '<b>Capítulo 5 completado.</b> La Virgen ya está en su Basílica.';
+ if(f.ch6){if(f.fin6)return '<b>Capítulo 6 completado.</b> Joaquín sale en la procesión con su medalla.';
+  if(!f.e6)return '<b>Capítulo 6 · La medalla del Mayordomo.</b> Habla con <b>Encarna</b> en el atrio de la <b>Basílica</b>.';
+  if(!f.joaquin)return 'Habla con <b>Joaquín</b>, el Mayordomo de la vara, junto a Encarna en el atrio.';
+  if(!f.ded6)return 'Sigue el camino de Joaquín ayer: la <b>sacristía</b> (Matías, junto a la puerta del crucero), la <b>terraza del quiosco</b> de la Plaza de España (Lola) y los Mayordomos que estaban con él (Ramiro, en los bancos). '+(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6')?'Ya puedes abrir el <b>tablero de deducción</b>.':'');
+  if(!has('medalla'))return 'Busca a <b>Andrés</b>, con sus nietos junto al tobogán de la Plaza de España.';
+  return 'Lleva la medalla a <b>Joaquín</b>, en el atrio de la Basílica. La procesión sale a las 18:00.'}
+ if(f.ch5){if(f.fin5)return '<b>Capítulo 5 completado.</b> La Virgen ya está en su Basílica. <b>Capítulo 6</b> disponible: ábrelo desde el botón <b>Capítulos</b> o habla con Encarna.';
   if(!f.e5)return '<b>Capítulo 5 · La Bajada.</b> Habla con <b>Encarna</b>, junto a la Virgen, ante la <b>Iglesia Vieja</b>.';
   if(!f.dani)return 'Un niño llora solo en la esquina de la <b>calle de la Iglesia</b>. Habla con él.';
   if(!f.remedios&&!has('pista_ans'))return 'Pregunta a <b>Anselmo</b>, en la puerta de la Iglesia Vieja, por la abuela de Dani. Dani va contigo.';
@@ -267,12 +283,12 @@ function toggleBag(v){const p=$('#invp');v=v===undefined?p.style.display!=='bloc
 function posPrompt(){$('#prompt').style.bottom=($('#inv').offsetHeight+26)+'px'}addEventListener('resize',()=>posPrompt());
 function renderHUD(){try{virgen.visible=!(S.f.fin4||S.f.ch5)}catch(e){}try{capHechos()}catch(e){}
  const left=(7-S.day)*1440+CFG.bajadaMin-S.t;const h=Math.floor(left/60);
- $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:'7 de diciembre: día de la Bajada'}</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
+ $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
  $('#obj').innerHTML=objective();
  renderBag();posPrompt();
- $('#bded').hidden=S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
+ $('#bded').hidden=S.f.ch6?(!(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6'))||!!S.f.ded6):S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
 }
-const WHO={'Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
+const WHO={'Joaquín':'joaquin','Matías':'matias','Lola':'lola','Ramiro':'ramiro','Andrés':'andres','Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
 function dialog(name,role,text,opts,o={}){paused=true;$('#dlg').style.display='block';$('#inv').style.visibility='hidden';$('#dn').textContent=name;$('#dr').textContent=role;$('#dt').innerHTML=text;DLG.t=performance.now()/1000;DLG.len=plain(text).length;
  const lines=[];if(pendingSay){lines.push(['alex',pendingSay]);pendingSay=null}if(WHO[name])lines.push([WHO[name],text,o.clip]);if(lines.length)talk(lines);
  const ol=$('#opts');ol.innerHTML='';opts.forEach((op,i)=>{const b=document.createElement('button');b.innerHTML=(i+1)+'. '+op[0];
@@ -630,7 +646,7 @@ function spawn5(){if(C5)return;hideEnc();
  const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a};
  const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),gold=M({color:0xc9a227,metalness:.75,roughness:.3});
  const add=(h,a,l,o={})=>{const m={h,a,l,w:0,ph:Math.random()*6,...o};c.mem.push(m);return m};
- // la Compañía: arcabuceros delante (solo los hombres disparan), el Capitán con su bastón y el Alférez con la Bandera
+ // la Compañía: arcabuceros delante (solo los hombres disparan), el Capitán con su bastón y, detrás, el Alférez (Mayordomo de la Bandera)
  const pel=[0x2a2018,0x3a2a1e,0x1e1a16,0x5a4a3a,0x8a8580,0x2b1d14];
  // escuadras de arcabuceros formadas delante de la Virgen: cada una con su cabo al frente y sus tiradores en dos filas
  const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.BoxGeometry(.07,.12,.55),mArc);cu.position.z=-.2;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.05,8),mCan);ca.rotation.x=Math.PI/2;ca.position.z=.55;g.add(ca);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
@@ -639,8 +655,6 @@ function spawn5(){if(C5)return;hideEnc();
   {const h=mk({...trj,hair:pel[(e+3)%6],h:1},0,0);const bd=new THREE.Mesh(new THREE.BoxGeometry(.46,.09,.36),mBanda);bd.position.set(0,.36,0);bd.rotation.z=.75;h.userData.P.torso.add(bd);arma(h);add(h,a0+4.7,0,{arc:1})}
   for(let r=0;r<4;r++)for(const l of[-.8,.8]){const h=mk({...trj,hair:pel[(nT++)%6],h:.95+((nT*7)%5)*.015},0,0);arma(h);add(h,a0+r*1.15,l,{arc:1})}}
  {const h=mk({...trj,hair:0x8a8580,h:.98},0,0);const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);add(h,4.2,-.85)}
- {const h=mk({...trj,hair:0x3a2a1e},0,0);const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1,10,4),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl);ondea(fl,-1,.1);add(h,4.2,.85)}
  // el Mayordomo de la Bandera (frac y banda celeste) con la bandera blanca bordada, y dos pajes: niño de casaca azul y bicornio, niña de blanco y rosa con su vara
  const mCel=M({color:0x7fb2e6,roughness:.5});const banda=(h,w)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.44*w,.08,.31*w),mCel);b.position.set(0,.36,0);b.rotation.z=-.75;h.userData.P.torso.add(b);const n=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),mCel);n.position.set(-.16,.16,.1);h.userData.P.torso.add(n)};
  {const h=mk({top:0x111114,bottom:0x111114,shirt:0xf4f4f4,jacketOpen:true,hair:0x2b2620,glasses:true,h:1},0,0);banda(h,1);
@@ -783,13 +797,14 @@ function finale5(){S.f.fin5=1;closeDlg();adv(5);if(C5){if(C5.ex==null)C5.ex=80.5
  modal(`<div class="kick">Capítulo 5 completado · 7 de diciembre, ${hm(S.t)}</div><h2>La Virgen, en su Basílica</h2>
  <p>Entre el humo de los arcabuces, las andas cruzan el atrio de la calle España y entran por la puerta de la Basílica de la Purísima. Encarna y las camareras la acompañan dentro; fuera, la calle se llena de gente que no quiere irse todavía.</p>
  <p>Entre la gente ves a Dani de la mano de su yaya Remedios. Te saluda desde lejos y no le suelta la mano ni un momento.</p>
- <div class="note"><b>Fin del capítulo 5.</b> Por ahora la historia termina aquí; pronto habrá más capítulos.</div>
+ <div class="note"><b>Capítulo 6 · La medalla del Mayordomo.</b> 8 de diciembre, día de la Purísima. Encarna vuelve a necesitarte antes de la procesión.</div>
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
- <div class="row"><button class="btn pri" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`,()=>card('basilica'));
+ <div class="row"><button class="btn pri" id="go6b">Capítulo 6 · 8 de diciembre</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`,()=>card('basilica'));
+ $('#go6b').onclick=()=>{closeModal();startCh6()};
  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
 const ACT5={
  encarna5(){const n='Encarna',r='Camarera de la Corte de Honor';
-  if(S.f.fin5)return dialog(n,r,'Ya está en su Basílica. Ahora, a disfrutar de las fiestas.',[['Gracias, Encarna',null]]);
+  if(S.f.fin5)return ch6Prompt();
   if(!S.f.e5){S.f.e5=1;adv(2);renderHUD();
    return dialog(n,r,'¡Mira qué bonita va, con su corona y su manto! Ya hemos hecho la parada ante la Iglesia Vieja. Ahora bajamos al Ayuntamiento y luego, por las escaleras de la plaza, a la Basílica. Oye… ¿ves a ese chiquillo de rojo en la esquina de la calle de la Iglesia? Lleva un rato solo y llorando. Ve a ver qué le pasa; nosotros vamos despacio y nos alcanzas.',[['Voy a ver qué le pasa',null,'Ahora mismo voy, Encarna.']])}
   dialog(n,r,!S.f.remedios?'Busca a la familia de ese niño, que la Virgen va despacio. Nos alcanzas en la plaza.':!S.f.vivas?'En cuanto lleguemos ante el Ayuntamiento, le darán los tres vivas desde el balcón.':'Ahora bajamos por las escaleras de la plaza y la calle peatonal hasta la Basílica. ¡Ya casi estamos!',[['Vamos',null]])},
@@ -827,8 +842,111 @@ function deduce5(){const a={};
   $('#ok').onclick=()=>{if(Q.every((q,i)=>a[i]===q[2])){S.f.ded5=1;adv(5);closeModal();renderHUD();save();toast('Remedios espera junto a la Torre del Reloj: pañuelo verde y bastón. Lleva a Dani con ella.')}else{adv(5);const v=falloDeduccion();if(v!==null)draw('Algo no encaja. Repasa lo que te han contado Dani y Anselmo.')}}};
  draw()}
 
+// ---------- CAPÍTULO 6 · LA MEDALLA DEL MAYORDOMO (8 DE DICIEMBRE, DÍA DE LA PURÍSIMA) ----------
+// Por la tarde, antes de la procesión de las 18:00. Joaquín, Mayordomo veterano, no encuentra su medalla: ayer, en la terraza del quiosco, se cambiaron las bandas sin darse cuenta.
+let C6=null;
+function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return location.reload()}
+ fadeMsg('8 de diciembre · 16:00 · Día de la Purísima',()=>{S.day=8;S.t=16*60;S.f.ch6=1;
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
+  spawn6();syncDyn();
+  Object.assign(P,{x:CX+82.6,z:30,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>card('purisima',()=>toast('Encarna te espera en el atrio de la Basílica. Sigue el rombo dorado.')),700)},3200)}
+function ch6Prompt(){modal(`<div class="kick">Capítulo 6</div><h2>La medalla del Mayordomo</h2><p>8 de diciembre, día de la Purísima. A las 18:00 la Virgen saldrá en procesión desde la Basílica. Por la tarde, Encarna te llama desde el atrio: a uno de los Mayordomos más veteranos le falta algo muy suyo.</p><div class="row"><button class="btn pri" id="go6">Empezar el capítulo 6</button><button class="btn" data-x>Ahora no</button></div>`);$('#go6').onclick=()=>{closeModal();startCh6()}}
+function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
+ const mCel=M({color:0x6fa6e8,roughness:.45}),mVieja=M({color:0xcfdbe6,roughness:.9}),mOro=M({color:0xd4af37,metalness:.75,roughness:.3});
+ const frac=(hair,gl,h)=>({top:0x111114,bottom:0x111114,shirt:0xf4f4f4,jacketOpen:true,hair,glasses:gl,h:h||.97});
+ const banda=(h,m,med)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.44,.08,.31),m);b.position.set(0,.36,0);b.rotation.z=-.75;g.add(b);const n=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),m);n.position.set(-.16,.16,.1);g.add(n);
+  if(med){const d=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.012,14),mOro);d.rotation.x=Math.PI/2;d.position.set(.07,.42,.17);g.add(d)}h.userData.P.torso.add(g);return g};
+ const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
+  if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
+ // la puerta del crucero, abierta: la Virgen está dentro y la gente entra a verla
+ {const PU=self.PUERTA5;if(PU){PU.a=1;PU.it.visible=true;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65}}
+ c.enc=mk('encarna6',{top:0x1b1b22,bottom:0x1b1b22,skirt:0x1b1b22,hair:0x5a4636,longHair:true,shoe:0x111111,h:.95},87.6,40.5,-Math.PI/2,'Hablar con Encarna');
+ // Joaquín lleva hoy, sin saberlo, la banda nueva de Andrés (celeste vivo y sin medalla)
+ c.joa=mk('joaquin',frac(0xd8d4cc,true,.95),87.8,36.8,-Math.PI/2+.3,'Hablar con Joaquín, Mayordomo');c.bJoa=banda(c.joa,mCel,false);
+ const v=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1.5,6),mMadera);v.position.set(.3,.75,.1);c.joa.add(v);
+ c.mat=mk('matias',{top:0x1b1b22,bottom:0x1b1b22,hair:0x8a8580,glasses:true,h:.94},89.9,53.2,-Math.PI/2,'Hablar con Matías, el sacristán de la Basílica');
+ {const ll=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,6,12),M({color:0xb8932c,metalness:.7,roughness:.3}));ll.position.set(.3,.85,.05);c.mat.add(ll)}
+ // terraza del quiosco de la Plaza de España: mesas y sillas
+ const mMesa=M({color:0xdedad2,roughness:.5}),mPata=M({color:0x55585e,metalness:.5,roughness:.5});
+ for(const [lx,z] of[[115.2,-2.2],[112.6,-4.4],[114.8,-6.6]]){const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.04,14),mMesa);t.position.y=.74;g.add(t);const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.74,6),mPata);p.position.y=.37;g.add(p);
+  for(const a of[0,2.1,4.2]){const s=new THREE.Group();const st=new THREE.Mesh(new THREE.BoxGeometry(.4,.04,.4),mPata);st.position.y=.45;s.add(st);const re=new THREE.Mesh(new THREE.BoxGeometry(.4,.42,.03),mPata);re.position.set(0,.68,-.19);s.add(re);s.position.set(Math.sin(a)*.65,0,Math.cos(a)*.65);s.rotation.y=a+Math.PI;g.add(s)}
+  const x=CX+lx;g.position.set(x,groundY(x,z),z);sc.add(g);COL.push({x1:x-.55,x2:x+.55,z1:z-.55,z2:z+.55})}
+ c.lol=mk('lola',{top:0xf2f2f2,bottom:0x2b2b30,skirt:0x2b2b30,hair:0x3a2618,longHair:true,h:.93},117.6,-3.6,-Math.PI*.6,'Hablar con Lola, la del quiosco');
+ {const de=new THREE.Mesh(new THREE.BoxGeometry(.34,.4,.03),M({color:0x2f5aa8}));de.position.set(0,.85,.16);c.lol.add(de)}
+ c.ram=mk('ramiro',frac(0x5a4a3a,false,.98),95.2,-10.6,0,'Hablar con Ramiro, Mayordomo');banda(c.ram,mCel,false);
+ // Andrés, con sus nietos junto al tobogán: lleva la banda vieja de Joaquín, con la medalla prendida
+ c.and=mk('andres',frac(0x2b2620,false,1),110.4,-18.6,Math.PI*.75,'Hablar con Andrés, Mayordomo');c.bAnd=banda(c.and,mVieja,true);
+ const nn=[[0xe0a030,0x2b3a5a,0x6a4a2a,111.6,-20.2,.4],[0x8a3bb0,0xf1c8d2,0xc79a5a,112.6,-18.2,-1.2]];
+ for(const [t,b,hr,lx,z,r] of nn)mk(null,{top:t,bottom:b,hair:hr,longHair:b===0xf1c8d2,skirt:b===0xf1c8d2?b:null,h:.55},lx,z,r);
+ // gente que viene a ver a la Virgen y vecinos por la plaza
+ const ropa=[[0x7a2e2e,0x2b2f3a],[0x2f5aa8,0x3a3a40],[0x3c6b3f,0x2e2a26],[0xd8cfc0,0x46505c],[0x6b4a7a,0x23252b],[0xc78a2c,0x34302b],[0x9a3b5a,0x2a2d35]],pel=[0x2a2018,0x3a2a1e,0x8a8580,0x5a4a3a,0xd8d4cc,0x2b1d14];
+ [[86.6,30,-Math.PI/2],[87,31,-Math.PI/2-.4],[88.8,47.5,-Math.PI/2],[87.6,57,-Math.PI/2+.5],[83,22,Math.PI],[83.4,48,Math.PI/2],[98,-6,.8],[99,-5,-2.4],[104,-28,0],[90,-14,1.2],[106,3,Math.PI],[118,-1.4,Math.PI*.9],[113.4,-2.4,1.4]].forEach(([lx,z,r],i)=>{const q=ropa[i%7];mk(null,{top:q[0],bottom:q[1],skirt:i%2?q[1]:null,longHair:i%2===1,hair:pel[i%6],h:.9+(i%4)*.03},lx,z,r)});
+ if(S.f.andres||has('medalla'))swapBandas();
+ syncDyn()}
+// al devolver la banda, cada uno recupera la suya
+function swapBandas(){const c=C6;if(!c||c.sw)return;c.sw=1;const a=c.bJoa,b=c.bAnd;c.joa.userData.P.torso.add(b);c.and.userData.P.torso.add(a)}
+const ACT6={
+ encarna6(){const n='Encarna',r='Camarera de la Corte de Honor';
+  if(has('medalla'))return dialog(n,r,'¿La has encontrado? ¡Corre a dársela a Joaquín, que está ahí mismo y en nada sale la procesión!',[['Voy',null]]);
+  if(!S.f.e6){S.f.e6=1;adv(3);renderHUD();save();
+   return dialog(n,r,'¡Qué alegría verte! Hoy es el día de la Purísima y a las seis sale la procesión. Pero mira a Joaquín, el de la vara: lleva cincuenta años de Mayordomo y no encuentra su <b>medalla</b>, la que le impusieron el primer año. Dice que ayer la tenía. Sin ella no quiere salir… ¿Hablas con él? Tú tienes buen ojo para estas cosas.',[['Ahora mismo hablo con él',null,'Claro, Encarna. Ahora mismo hablo con él.']])}
+  dialog(n,r,[!S.f.ded6?'Joaquín ha mirado ya en su casa tres veces. Si alguien la encuentra, eres tú.':'¿Ya sabes dónde está? Date prisa, que a las seis sale la Virgen.','La Virgen ya está preparada en el altar. Esta tarde sale con su manto y su corona.'][S.t%2],[['Sigo buscando',null]])},
+ joaquin(){const n='Joaquín',r='Mayordomo de la Purísima';adv(2);
+  if(has('medalla'))return finale6();
+  if(!S.f.e6)return dialog(n,r,'Buenas tardes. Hoy es el día grande de la Purísima.',[['Buenas tardes',null]]);
+  if(!S.f.joaquin){S.f.joaquin=1;give('foto6');renderHUD();save();
+   return dialog(n,r,'Cincuenta años saliendo con mi banda y mi medalla, y hoy… nada. Ayer la llevaba, mira, mi nieta me hizo esta foto en el atrio, cuando entraba la Virgen. La llevo siempre <b>prendida en la banda</b>, que mi banda es la de siempre, ya ves lo descolorida que está, me la cosió mi mujer. Después de entrar la Virgen pasé a la sacristía a <b>firmar en el libro</b>, luego me tomé un refresco en la <b>terraza del quiosco</b> de la Plaza de España con Andrés y Ramiro, y a casa. Por la noche, la medalla ya no estaba.',[
+    ['¿Pudo caerse por la calle?',()=>dialog(n,r,'Eso pensé yo. Esta mañana he hecho el camino dos veces, mirando al suelo como un pasmarote. Ni rastro.',[['Lo miraré yo también',null,true]]),true],
+    ['Empiezo por la sacristía',()=>toast('Matías, el sacristán de la Basílica, está junto a la puerta del crucero.'),'Empiezo por la sacristía. Seguro que alguien la ha visto.']])}
+  if(has('ramiro6')&&!S.f.ded6)return dialog(n,r,'¿Mi banda? Pues aquí la llevo… (se la mira) Hombre, ahora que lo dices, hoy se ve muy celeste. Será la luz de la tarde, ¿no?',[['Será eso…',null]]);
+  dialog(n,r,'Prendida en la banda, siempre en el mismo sitio, a la altura del corazón. Así sale en todas las fotos.',[['Seguiré buscando',null]])},
+ matias(){const n='Matías',r='Sacristán de la Basílica';adv(2);
+  if(!S.f.joaquin)return dialog(n,r,'Pase, pase a ver a la Virgen, que está preciosa. A las seis sale en procesión.',[['Gracias',null]]);
+  if(has('firma6'))return dialog(n,r,'Cuando salió de la sacristía la llevaba, se lo aseguro. Me la enseñó, como cada año.',[['Gracias, Matías',null]]);
+  give('firma6');renderHUD();save();
+  dialog(n,r,'¿La medalla de Joaquín? Ayer la llevaba, de eso estoy seguro. Vino a firmar en el libro de la sacristía, mire: «Joaquín, 7 de diciembre, 14:10». Y me la enseñó, como hace todos los años: «cincuenta años, Matías, cincuenta». Al salir de aquí la llevaba puesta en la banda.',[['Entonces no se perdió aquí',null,true]])},
+ lola(){const n='Lola',r='Quiosco de la Plaza de España';adv(2);
+  if(!S.f.joaquin)return dialog(n,r,'¡Buenas tardes! Hoy la plaza se llena: todo el mundo quiere ver salir a la Virgen.',[['Buenas tardes',null]]);
+  if(has('lola6'))return dialog(n,r,'Las tres bandas en la misma silla, como tres gotas de agua. Y Andrés con prisa, ya te digo.',[['Gracias, Lola',null]]);
+  give('lola6');renderHUD();save();
+  dialog(n,r,'¿Ayer? Sí, aquí se sentaron los tres, en esta mesa: Joaquín, Andrés y Ramiro, todavía con el frac. Hacía un sol de justicia, así que <b>se quitaron las bandas</b> y las dejaron en el respaldo de <b>la misma silla</b>, una encima de otra. Andrés se fue el primero, corriendo, que lo llamaron sus nietos para comer: <b>cogió una banda del montón sin mirar</b> y se fue poniéndosela por la calle. Luego se fueron los otros dos.',[['¿Y medallas? ¿Viste alguna?',()=>dialog(n,r,'Con tanto lío, no me fijé. Pregúntale a Ramiro, que fue el último en irse; está en los bancos de la plaza.',[['Gracias, Lola',null,true]]),true]])},
+ ramiro(){const n='Ramiro',r='Mayordomo de la Purísima';adv(2);
+  if(!S.f.joaquin)return dialog(n,r,'Buenas tardes. Esperando a que salga la Virgen, como todos.',[['Buenas tardes',null]]);
+  if(has('ramiro6'))return dialog(n,r,'La de Andrés era nuevecita, de un celeste que hacía daño a los ojos. La de Joaquín, en cambio, ya casi blanca de tantos años.',[['Gracias, Ramiro',null]]);
+  give('ramiro6');renderHUD();save();
+  dialog(n,r,'¿La medalla de Joaquín? Vaya disgusto. Yo me fui el último del quiosco y solo quedaba mi banda: la reconozco seguro porque mi mujer me <b>bordó el nombre por dentro</b>. Joaquín cogió la otra que quedaba, la de arriba. ¿Que si se parecen? Bueno… la de <b>Andrés es nueva</b>, de este año, que es su <b>primer año de Mayordomo</b>, de un celeste muy vivo.',[['Eso es importante',null,true]])},
+ andres(){const n='Andrés',r='Mayordomo de la Purísima';adv(2);
+  if(has('medalla')||S.f.andres)return dialog(n,r,'Llévasela ya a Joaquín, que no quiero ni pensar el rato que ha pasado. ¡Y que no se me olvide pedirle perdón!',[['Ahora mismo',null]]);
+  if(!S.f.ded6)return dialog(n,r,'¡Buenas tardes! Aquí con mis nietos, que no paran quietos. Mi primer año de Mayordomo, ¿sabe usted? Estoy más nervioso que ellos.',[['Enhorabuena',null]]);
+  S.f.andres=1;give('medalla');swapBandas();renderHUD();save();
+  dialog(n,r,'¿Mi banda? Es esta, la nueva que… (se la mira) ¡Huy! ¡Pero si esta está descolorida! Y aquí, prendida… ¡la medalla de Joaquín! Ayer me fui tan deprisa del quiosco que cogí la primera banda del montón. Y yo pensando esta mañana que el tinte había salido malo. Tenga, tenga, y lleve la mía, que la tendrá él. ¡Qué vergüenza!',[['No pasa nada, Andrés',()=>toast('Lleva la medalla a Joaquín, en el atrio de la Basílica.'),'No pasa nada, Andrés. Ha sido un despiste con las prisas.']])}};
+Object.assign(ACT,ACT6);
+function deduce6(){const a={};
+ const Q=[['¿Dónde se separó la medalla de Joaquín?',['En la sacristía de la Basílica, al firmar en el libro','En la terraza del quiosco, prendida en la banda que dejó en la silla','Por la calle, de vuelta a casa'],1],
+  ['¿Qué pasó con ella?',['Se cayó al suelo y alguien la recogió','Se cambiaron las bandas: Andrés se fue el primero y cogió una sin mirar, la de Joaquín, con la medalla','Lola la guardó en el quiosco'],1],
+  ['¿Cómo lo sabes?',['Joaquín lleva hoy una banda nueva de celeste vivo, la de Andrés; la suya, vieja y descolorida, la tiene Andrés','Ramiro tiene dos bandas','Joaquín no lleva banda'],0]];
+ const draw=msg=>{modal(`<div class="kick">Tablero de investigación · Capítulo 6</div><h2>Une las pistas</h2>
+ ${Q.map((q,i)=>`<h3 style="font-size:22px;margin-top:14px">${q[0]}</h3><div class="opt">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a[i]===j?'sel':''}">${o}</button>`).join('')}</div>`).join('')}
+ <p style="color:#a3291f;font-weight:600">${msg||''}</p><div class="row"><button class="btn pri" id="ok">Resolver</button><button class="btn" data-x>Volver a investigar</button></div>`);
+  $('#mbox').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{a[b.dataset.q]=+b.dataset.o;draw()});
+  $('#ok').onclick=()=>{if(Q.every((q,i)=>a[i]===q[2])){S.f.ded6=1;adv(6);closeModal();renderHUD();save();toast('Andrés tiene la banda de Joaquín. Está con sus nietos junto al tobogán de la Plaza de España.')}else{adv(5);const v=falloDeduccion();if(v!==null)draw('Algo no encaja. Repasa la foto de Joaquín, el libro de Matías y lo que te han contado Lola y Ramiro. Y fíjate en las bandas.'+v)}}};
+ draw()}
+function finale6(){S.inv=S.inv.filter(i=>i!=='medalla');S.f.fin6=1;closeDlg();const hora=hm(S.t);adv(5);
+ dialog('Joaquín','Mayordomo de la Purísima','¡Mi medalla! ¡Y mi banda, la de siempre! (se la prende, despacio, a la altura del corazón) Cincuenta años… y casi me quedo sin salir por un cambio de bandas. Gracias, de verdad.',[['Que disfrute la procesión',()=>{
+  fadeMsg('8 de diciembre · 18:00 · La procesión de la Purísima',()=>{if(S.t<18*60)S.t=18*60;renderHUD();
+   for(let i=0;i<14;i++)setTimeout(()=>shot(0.4+Math.random()*.4),300+i*340);
+   modal(`<div class="kick">Capítulo 6 completado · 8 de diciembre, ${hora}</div><h2>La medalla, en su sitio</h2>
+   <p>A las seis, la Virgen sale de la Basílica en la solemne procesión de la Purísima. Entre los Mayordomos, Joaquín camina con su banda descolorida y su medalla a la altura del corazón; a su lado, Andrés, con su banda nueva, no para de pedirle perdón.</p>
+   <p>Al llegar a la Placeta de San Cayetano se disparan «Los Castillicos». Después, por la calle San José hasta la de San Francisco, el Alférez juega la bandera ante la Patrona, acompañado del Capitán y entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica.</p>
+   <div class="note"><b>Fin del capítulo 6.</b> Pronto podrás recorrer la procesión entera: los Castillicos y el juego de la bandera por la calle San Francisco.</div>
+   <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+   <div class="row"><button class="btn pri" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
+   $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};save()},3200)},'Gracias a usted, Joaquín. Que disfrute la procesión.']])}
+
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -855,7 +973,7 @@ function notebook(){const f=S.f;
 
 // ---------- VOCES ----------
 // Grabaciones profesionales (ElevenLabs) para las frases clave; el resto, voz del navegador en español de España.
-const SPK={dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
+const SPK={joaquin:{g:'m',pitch:.72,rate:.9,k:2},matias:{g:'m',pitch:.84,rate:.94,k:1},lola:{g:'f',pitch:1.06,rate:1.06,k:2},ramiro:{g:'m',pitch:.9,rate:1,k:0},andres:{g:'m',pitch:1,rate:1.08,k:3},dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
 const VO={on:true,tok:0,audio:null,who:null};
 try{VO.on=localStorage.getItem('corona-voz')!=='0'}catch(e){}
 let VOICES=[];const syn=window.speechSynthesis;
@@ -2321,9 +2439,9 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5)spawn5();
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6)spawn6();
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch6?(f.fin6?null:!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
 // ---------- CONTROL: tercera persona al explorar, primera persona al hablar o examinar ----------
@@ -2407,7 +2525,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  markTarget();pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
- if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5()}
+ if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6()}
  if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.')};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
