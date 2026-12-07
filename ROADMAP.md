@@ -12,9 +12,9 @@ Estado del juego y lo que queda por hacer.
 | 2 · La ferretería | 5 de diciembre | Bajada al centro de Yecla mientras los Tíos de las Punchas recorren las calles. ¿Quién compró la cera para el molde? |
 | 3 · El Beso de la Bandera | 6 de diciembre | La Compañía desfila. Entre los tiradores está quien se llevó la corona; la corona vuelve a su sitio. |
 | 4 · El manto de la Bajada | 7 de diciembre, de madrugada | El manto de la Bajada no aparece. Hay que encontrarlo antes de que la Virgen baje del Castillo. |
-| 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y llegada a la Basílica de la Purísima. Por el camino ayudas a Dani a reencontrarse con su yaya. |
+| 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y calle España. La Virgen entra en el atrio, el Mayordomo de la Bandera rueda la bandera ante ella con los pajes y la Virgen entra por la puerta del crucero. Por el camino ayudas a Dani a reencontrarse con su yaya. |
 
-Cada capítulo termina con un tablero de deducción. Cada fallo resta una vida, y sin vidas se reinicia la misión.
+Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
 ### Escenarios
 
@@ -41,7 +41,9 @@ Cada capítulo termina con un tablero de deducción. Cada fallo resta una vida, 
 - Maletín con las pruebas (tecla I) y cuaderno de pistas (tecla N).
 - Voces grabadas para Encarna, Fulgencio y Ginés (carpeta `voces/`).
 - Sonido ambiente: pájaros, murmullo, coches, campanas y salvas de arcabuz, con botón para encenderlo o apagarlo. Música de fondo descartada.
-- Procesión animada en el capítulo 5: arcabuceros, Capitán y Alférez con la bandera, andas con la Virgen y su corona, Mayordomos y vecinos.
+- Procesión animada en el capítulo 5: tres escuadras de arcabuceros formadas delante de la Virgen disparando durante todo el recorrido, Capitán y Alférez, Mayordomo de la Bandera con dos pajes, andas con la Virgen, Mayordomos con banda celeste y cerca de 400 personas de público.
+- Los personajes te miran de frente al hablar y gesticulan; al escuchar asienten.
+- Tras la Bajada el camarín del Santuario queda vacío: la Virgen está en la Basílica.
 - Partida guardada en el navegador y botón para saltar una misión.
 
 ## Pendiente
@@ -55,7 +57,7 @@ Cada capítulo termina con un tablero de deducción. Cada fallo resta una vida, 
 
 - Capítulo 6: los días de la Virgen en la Basílica (8 de diciembre, día de la Purísima).
 - Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
-- Más personajes con voz grabada: de momento solo hablan en voz alta Encarna, Fulgencio y Ginés.
+- **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
 
 ### Calidad
 
