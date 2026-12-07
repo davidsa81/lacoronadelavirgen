@@ -13,7 +13,7 @@ Estado del juego y lo que queda por hacer.
 | 3 · El Beso de la Bandera | 6 de diciembre | La Compañía desfila. Entre los tiradores está quien se llevó la corona; la corona vuelve a su sitio. |
 | 4 · El manto de la Bajada | 7 de diciembre, de madrugada | El manto de la Bajada no aparece. Hay que encontrarlo antes de que la Virgen baje del Castillo. |
 | 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y calle España. La Virgen entra en el atrio, el Mayordomo de la Bandera rueda la bandera ante ella con los pajes y la Virgen entra por la puerta del crucero. Por el camino ayudas a Dani a reencontrarse con su yaya. |
-| 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Termina con la procesión de las 18:00 (por ahora, narrada). |
+| 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. En la calle San Francisco, cuesta arriba, el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica. |
 
 Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
@@ -26,6 +26,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - Plaza Mayor, con el Ayuntamiento, la Torre del Reloj, el Auditorio y los soportales.
   - Calle Corredera, con sus comercios y la ferretería.
   - Iglesia Vieja.
+- **Nuevo en el capítulo 6:** la calle San Francisco hasta la calle San José, la calle San Antonio, la calle San José y la Placeta de San Cayetano, en cuesta suave hacia San Cayetano.
 - **Nuevo en el capítulo 5, el camino a la Basílica:**
   - Las escaleras de la Plaza Mayor ya se pueden bajar.
   - La calle peatonal Martínez Corbalán, que cruza la calle Niño Jesús.
@@ -43,6 +44,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Voces grabadas para Encarna, Fulgencio y Ginés (carpeta `voces/`).
 - Sonido ambiente: pájaros, murmullo, coches, campanas y salvas de arcabuz, con botón para encenderlo o apagarlo. Música de fondo descartada.
 - Procesión animada en el capítulo 5: tres escuadras de arcabuceros formadas delante de la Virgen disparando durante todo el recorrido, Capitán, Alférez (Mayordomo de la Bandera) con dos pajes, andas con la Virgen, Mayordomos con banda celeste y más de 3.000 personas de público en las calles, la Plaza Mayor, la calle España y la Plaza de España (algo menos con «Gráficos: normal»).
+- Fuegos artificiales (los Castillicos): cohetes con estela, palmeras doradas, peonías de colores, brocado de chispas y fuente de chispas en la placeta.
 - La puerta del crucero se abre cuando entra la Virgen y deja ver el interior con las velas.
 - Los personajes te miran de frente al hablar y gesticulan; al escuchar asienten.
 - Tras la Bajada el camarín del Santuario queda vacío: la Virgen está en la Basílica.
@@ -57,7 +59,12 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 ### Ideas para siguientes capítulos (por confirmar)
 
-- **Procesión del 8 de diciembre jugable** (siguiente paso): sale de la Basílica a las 18:00, pasa por la esquina de la Plaza de España y baja por la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde se disparan los Castillicos (fuegos artificiales); vuelve por la calle San José y baja por la calle San Francisco hasta la esquina de la Plaza de España, donde el Alférez (Mayordomo de la Bandera), con el Capitán, juega la bandera ante la Virgen entre los arcabuces hasta que entra en la Basílica. Hay fotos y vídeo de referencia en Drive.
+- **Capítulos que faltan, hasta la Subida del domingo siguiente:**
+  - 7 · Museo Arqueológico: el pasado íbero y romano. Puzle: ordenar piezas y una cronología.
+  - 8 · Una bodega: el vino de la Denominación de Origen Yecla. Puzle: un acertijo con las añadas.
+  - 9 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
+  - 10 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
+  - 11 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
 - Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
 - **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
 
