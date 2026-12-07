@@ -41,7 +41,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Maletín con las pruebas (tecla I) y cuaderno de pistas (tecla N).
 - Voces grabadas para Encarna, Fulgencio y Ginés (carpeta `voces/`).
 - Sonido ambiente: pájaros, murmullo, coches, campanas y salvas de arcabuz, con botón para encenderlo o apagarlo. Música de fondo descartada.
-- Procesión animada en el capítulo 5: tres escuadras de arcabuceros formadas delante de la Virgen disparando durante todo el recorrido, Capitán y Alférez, Mayordomo de la Bandera con dos pajes, andas con la Virgen, Mayordomos con banda celeste y cerca de 400 personas de público.
+- Procesión animada en el capítulo 5: tres escuadras de arcabuceros formadas delante de la Virgen disparando durante todo el recorrido, Capitán y Alférez, Mayordomo de la Bandera con dos pajes, andas con la Virgen, Mayordomos con banda celeste y más de 3.000 personas de público en las calles, la Plaza Mayor, la calle España y la Plaza de España (algo menos con «Gráficos: normal»).
+- La puerta del crucero se abre cuando entra la Virgen y deja ver el interior con las velas.
 - Los personajes te miran de frente al hablar y gesticulan; al escuchar asienten.
 - Tras la Bajada el camarín del Santuario queda vacío: la Virgen está en la Basílica.
 - Partida guardada en el navegador y botón para saltar una misión.
