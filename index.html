@@ -139,7 +139,7 @@ const ITEMS={
  foto6:['Foto de ayer en el atrio','La nieta de Joaquín le hizo esta foto ayer, cuando la Virgen entraba en la Basílica: la medalla de oro va prendida en su banda celeste, vieja y casi blanca de tantos años.'],
  firma6:['Libro de la sacristía','«Joaquín, 7 de diciembre, 14:10». Matías, el sacristán, asegura que al salir de la sacristía Joaquín llevaba la medalla en la banda.'],
  lola6:['Lo que recuerda Lola','Ayer, en la terraza del quiosco de la Plaza de España, Joaquín, Andrés y Ramiro se quitaron las bandas por el sol y las dejaron en el respaldo de la misma silla. Andrés se fue el primero, con prisa, y cogió una banda del montón sin mirar.'],
- ramiro6:['Lo que cuenta Ramiro','Ramiro se fue el último: su banda lleva el nombre bordado por dentro. Joaquín se llevó la otra que quedaba. La banda de Andrés es nueva, de un celeste muy vivo: es su primer año de Mayordomo.'],
+ ramiro6:['Lo que cuenta Ramiro','Ramiro se fue el último: su banda lleva el nombre bordado por dentro. Joaquín se llevó la otra que quedaba. La banda de Andrés es nueva, de un celeste muy vivo: la estrena este año, tras haber sido Mayordomo del Bastón el año pasado.'],
  medalla:['La medalla de Joaquín','Medalla de oro de Mayordomo, prendida en una banda celeste vieja y descolorida. Andrés la tenía sin saberlo.'],
  testimonio:['Testimonio del tío Fulgencio','Anoche, sobre las 23:00, una linterna bajaba por el Paseo Barco de Ávila. Llevaba una bolsa amarilla de ferretería.']
 };
@@ -843,7 +843,7 @@ function deduce5(){const a={};
  draw()}
 
 // ---------- CAPÍTULO 6 · LA MEDALLA DEL MAYORDOMO (8 DE DICIEMBRE, DÍA DE LA PURÍSIMA) ----------
-// Por la tarde, antes de la procesión de las 18:00. Joaquín, Mayordomo veterano, no encuentra su medalla: ayer, en la terraza del quiosco, se cambiaron las bandas sin darse cuenta.
+// Por la tarde, antes de la procesión de las 18:00. Joaquín, antiguo Mayordomo veterano, no encuentra su medalla: ayer, en la terraza del quiosco, se cambiaron las bandas sin darse cuenta.
 let C6=null;
 function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return location.reload()}
  fadeMsg('8 de diciembre · 16:00 · Día de la Purísima',()=>{S.day=8;S.t=16*60;S.f.ch6=1;
@@ -852,7 +852,7 @@ function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return location.reload()}
   Object.assign(P,{x:CX+82.6,z:30,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('purisima',()=>toast('Encarna te espera en el atrio de la Basílica. Sigue el rombo dorado.')),700)},3200)}
-function ch6Prompt(){modal(`<div class="kick">Capítulo 6</div><h2>La medalla del Mayordomo</h2><p>8 de diciembre, día de la Purísima. A las 18:00 la Virgen saldrá en procesión desde la Basílica. Por la tarde, Encarna te llama desde el atrio: a uno de los Mayordomos más veteranos le falta algo muy suyo.</p><div class="row"><button class="btn pri" id="go6">Empezar el capítulo 6</button><button class="btn" data-x>Ahora no</button></div>`);$('#go6').onclick=()=>{closeModal();startCh6()}}
+function ch6Prompt(){modal(`<div class="kick">Capítulo 6</div><h2>La medalla del Mayordomo</h2><p>8 de diciembre, día de la Purísima. A las 18:00 la Virgen saldrá en procesión desde la Basílica. Por la tarde, Encarna te llama desde el atrio: a Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, le falta algo muy suyo.</p><div class="row"><button class="btn pri" id="go6">Empezar el capítulo 6</button><button class="btn" data-x>Ahora no</button></div>`);$('#go6').onclick=()=>{closeModal();startCh6()}}
 function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
  const mCel=M({color:0x6fa6e8,roughness:.45}),mVieja=M({color:0xcfdbe6,roughness:.9}),mOro=M({color:0xd4af37,metalness:.75,roughness:.3});
  const frac=(hair,gl,h)=>({top:0x111114,bottom:0x111114,shirt:0xf4f4f4,jacketOpen:true,hair,glasses:gl,h:h||.97});
@@ -864,7 +864,7 @@ function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
  {const PU=self.PUERTA5;if(PU){PU.a=1;PU.it.visible=true;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65}}
  c.enc=mk('encarna6',{top:0x1b1b22,bottom:0x1b1b22,skirt:0x1b1b22,hair:0x5a4636,longHair:true,shoe:0x111111,h:.95},87.6,40.5,-Math.PI/2,'Hablar con Encarna');
  // Joaquín lleva hoy, sin saberlo, la banda nueva de Andrés (celeste vivo y sin medalla)
- c.joa=mk('joaquin',frac(0xd8d4cc,true,.95),87.8,36.8,-Math.PI/2+.3,'Hablar con Joaquín, Mayordomo');c.bJoa=banda(c.joa,mCel,false);
+ c.joa=mk('joaquin',frac(0xd8d4cc,true,.95),87.8,36.8,-Math.PI/2+.3,'Hablar con Joaquín, antiguo Mayordomo');c.bJoa=banda(c.joa,mCel,false);
  const v=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1.5,6),mMadera);v.position.set(.3,.75,.1);c.joa.add(v);
  c.mat=mk('matias',{top:0x1b1b22,bottom:0x1b1b22,hair:0x8a8580,glasses:true,h:.94},89.9,53.2,-Math.PI/2,'Hablar con Matías, el sacristán de la Basílica');
  {const ll=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,6,12),M({color:0xb8932c,metalness:.7,roughness:.3}));ll.position.set(.3,.85,.05);c.mat.add(ll)}
@@ -875,9 +875,9 @@ function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
   const x=CX+lx;g.position.set(x,groundY(x,z),z);sc.add(g);COL.push({x1:x-.55,x2:x+.55,z1:z-.55,z2:z+.55})}
  c.lol=mk('lola',{top:0xf2f2f2,bottom:0x2b2b30,skirt:0x2b2b30,hair:0x3a2618,longHair:true,h:.93},117.6,-3.6,-Math.PI*.6,'Hablar con Lola, la del quiosco');
  {const de=new THREE.Mesh(new THREE.BoxGeometry(.34,.4,.03),M({color:0x2f5aa8}));de.position.set(0,.85,.16);c.lol.add(de)}
- c.ram=mk('ramiro',frac(0x5a4a3a,false,.98),95.2,-10.6,0,'Hablar con Ramiro, Mayordomo');banda(c.ram,mCel,false);
+ c.ram=mk('ramiro',frac(0x5a4a3a,false,.98),95.2,-10.6,0,'Hablar con Ramiro, antiguo Mayordomo');banda(c.ram,mCel,false);
  // Andrés, con sus nietos junto al tobogán: lleva la banda vieja de Joaquín, con la medalla prendida
- c.and=mk('andres',frac(0x2b2620,false,1),110.4,-18.6,Math.PI*.75,'Hablar con Andrés, Mayordomo');c.bAnd=banda(c.and,mVieja,true);
+ c.and=mk('andres',frac(0x2b2620,false,1),110.4,-18.6,Math.PI*.75,'Hablar con Andrés, Mayordomo del año pasado');c.bAnd=banda(c.and,mVieja,true);
  const nn=[[0xe0a030,0x2b3a5a,0x6a4a2a,111.6,-20.2,.4],[0x8a3bb0,0xf1c8d2,0xc79a5a,112.6,-18.2,-1.2]];
  for(const [t,b,hr,lx,z,r] of nn)mk(null,{top:t,bottom:b,hair:hr,longHair:b===0xf1c8d2,skirt:b===0xf1c8d2?b:null,h:.55},lx,z,r);
  // gente que viene a ver a la Virgen y vecinos por la plaza
@@ -891,13 +891,13 @@ const ACT6={
  encarna6(){const n='Encarna',r='Camarera de la Corte de Honor';
   if(has('medalla'))return dialog(n,r,'¿La has encontrado? ¡Corre a dársela a Joaquín, que está ahí mismo y en nada sale la procesión!',[['Voy',null]]);
   if(!S.f.e6){S.f.e6=1;adv(3);renderHUD();save();
-   return dialog(n,r,'¡Qué alegría verte! Hoy es el día de la Purísima y a las seis sale la procesión. Pero mira a Joaquín, el de la vara: lleva cincuenta años de Mayordomo y no encuentra su <b>medalla</b>, la que le impusieron el primer año. Dice que ayer la tenía. Sin ella no quiere salir… ¿Hablas con él? Tú tienes buen ojo para estas cosas.',[['Ahora mismo hablo con él',null,'Claro, Encarna. Ahora mismo hablo con él.']])}
+   return dialog(n,r,'¡Qué alegría verte! Hoy es el día de la Purísima y a las seis sale la procesión. Pero mira a Joaquín, el de la vara: fue Mayordomo de la Bandera hace cincuenta años, y cada fiesta sale con la <b>medalla</b> que le dieron aquel año. Hoy no la encuentra. Dice que ayer la tenía. Sin ella no quiere salir… ¿Hablas con él? Tú tienes buen ojo para estas cosas.',[['Ahora mismo hablo con él',null,'Claro, Encarna. Ahora mismo hablo con él.']])}
   dialog(n,r,[!S.f.ded6?'Joaquín ha mirado ya en su casa tres veces. Si alguien la encuentra, eres tú.':'¿Ya sabes dónde está? Date prisa, que a las seis sale la Virgen.','La Virgen ya está preparada en el altar. Esta tarde sale con su manto y su corona.'][S.t%2],[['Sigo buscando',null]])},
- joaquin(){const n='Joaquín',r='Mayordomo de la Purísima';adv(2);
+ joaquin(){const n='Joaquín',r='Antiguo Mayordomo';adv(2);
   if(has('medalla'))return finale6();
   if(!S.f.e6)return dialog(n,r,'Buenas tardes. Hoy es el día grande de la Purísima.',[['Buenas tardes',null]]);
   if(!S.f.joaquin){S.f.joaquin=1;give('foto6');renderHUD();save();
-   return dialog(n,r,'Cincuenta años saliendo con mi banda y mi medalla, y hoy… nada. Ayer la llevaba, mira, mi nieta me hizo esta foto en el atrio, cuando entraba la Virgen. La llevo siempre <b>prendida en la banda</b>, que mi banda es la de siempre, ya ves lo descolorida que está, me la cosió mi mujer. Después de entrar la Virgen pasé a la sacristía a <b>firmar en el libro</b>, luego me tomé un refresco en la <b>terraza del quiosco</b> de la Plaza de España con Andrés y Ramiro, y a casa. Por la noche, la medalla ya no estaba.',[
+   return dialog(n,r,'Desde que fui Mayordomo de la Bandera, hace cincuenta años, no he faltado ni una fiesta con mi banda y mi medalla, y hoy… nada. Ayer la llevaba, mira, mi nieta me hizo esta foto en el atrio, cuando entraba la Virgen. La llevo siempre <b>prendida en la banda</b>, que mi banda es la de siempre, ya ves lo descolorida que está, me la cosió mi mujer. Después de entrar la Virgen pasé a la sacristía a <b>firmar en el libro</b>, luego me tomé un refresco en la <b>terraza del quiosco</b> de la Plaza de España con Andrés y Ramiro, y a casa. Por la noche, la medalla ya no estaba.',[
     ['¿Pudo caerse por la calle?',()=>dialog(n,r,'Eso pensé yo. Esta mañana he hecho el camino dos veces, mirando al suelo como un pasmarote. Ni rastro.',[['Lo miraré yo también',null,true]]),true],
     ['Empiezo por la sacristía',()=>toast('Matías, el sacristán de la Basílica, está junto a la puerta del crucero.'),'Empiezo por la sacristía. Seguro que alguien la ha visto.']])}
   if(has('ramiro6')&&!S.f.ded6)return dialog(n,r,'¿Mi banda? Pues aquí la llevo… (se la mira) Hombre, ahora que lo dices, hoy se ve muy celeste. Será la luz de la tarde, ¿no?',[['Será eso…',null]]);
@@ -906,20 +906,20 @@ const ACT6={
   if(!S.f.joaquin)return dialog(n,r,'Pase, pase a ver a la Virgen, que está preciosa. A las seis sale en procesión.',[['Gracias',null]]);
   if(has('firma6'))return dialog(n,r,'Cuando salió de la sacristía la llevaba, se lo aseguro. Me la enseñó, como cada año.',[['Gracias, Matías',null]]);
   give('firma6');renderHUD();save();
-  dialog(n,r,'¿La medalla de Joaquín? Ayer la llevaba, de eso estoy seguro. Vino a firmar en el libro de la sacristía, mire: «Joaquín, 7 de diciembre, 14:10». Y me la enseñó, como hace todos los años: «cincuenta años, Matías, cincuenta». Al salir de aquí la llevaba puesta en la banda.',[['Entonces no se perdió aquí',null,true]])},
+  dialog(n,r,'¿La medalla de Joaquín? Ayer la llevaba, de eso estoy seguro. Vino a firmar en el libro de la sacristía, mire: «Joaquín, 7 de diciembre, 14:10». Y me la enseñó, como hace todos los años: «cincuenta años hace ya que fui Mayordomo, Matías, cincuenta». Al salir de aquí la llevaba puesta en la banda.',[['Entonces no se perdió aquí',null,true]])},
  lola(){const n='Lola',r='Quiosco de la Plaza de España';adv(2);
   if(!S.f.joaquin)return dialog(n,r,'¡Buenas tardes! Hoy la plaza se llena: todo el mundo quiere ver salir a la Virgen.',[['Buenas tardes',null]]);
   if(has('lola6'))return dialog(n,r,'Las tres bandas en la misma silla, como tres gotas de agua. Y Andrés con prisa, ya te digo.',[['Gracias, Lola',null]]);
   give('lola6');renderHUD();save();
   dialog(n,r,'¿Ayer? Sí, aquí se sentaron los tres, en esta mesa: Joaquín, Andrés y Ramiro, todavía con el frac. Hacía un sol de justicia, así que <b>se quitaron las bandas</b> y las dejaron en el respaldo de <b>la misma silla</b>, una encima de otra. Andrés se fue el primero, corriendo, que lo llamaron sus nietos para comer: <b>cogió una banda del montón sin mirar</b> y se fue poniéndosela por la calle. Luego se fueron los otros dos.',[['¿Y medallas? ¿Viste alguna?',()=>dialog(n,r,'Con tanto lío, no me fijé. Pregúntale a Ramiro, que fue el último en irse; está en los bancos de la plaza.',[['Gracias, Lola',null,true]]),true]])},
- ramiro(){const n='Ramiro',r='Mayordomo de la Purísima';adv(2);
+ ramiro(){const n='Ramiro',r='Antiguo Mayordomo';adv(2);
   if(!S.f.joaquin)return dialog(n,r,'Buenas tardes. Esperando a que salga la Virgen, como todos.',[['Buenas tardes',null]]);
   if(has('ramiro6'))return dialog(n,r,'La de Andrés era nuevecita, de un celeste que hacía daño a los ojos. La de Joaquín, en cambio, ya casi blanca de tantos años.',[['Gracias, Ramiro',null]]);
   give('ramiro6');renderHUD();save();
-  dialog(n,r,'¿La medalla de Joaquín? Vaya disgusto. Yo me fui el último del quiosco y solo quedaba mi banda: la reconozco seguro porque mi mujer me <b>bordó el nombre por dentro</b>. Joaquín cogió la otra que quedaba, la de arriba. ¿Que si se parecen? Bueno… la de <b>Andrés es nueva</b>, de este año, que es su <b>primer año de Mayordomo</b>, de un celeste muy vivo.',[['Eso es importante',null,true]])},
- andres(){const n='Andrés',r='Mayordomo de la Purísima';adv(2);
+  dialog(n,r,'¿La medalla de Joaquín? Vaya disgusto. Yo me fui el último del quiosco y solo quedaba mi banda: la reconozco seguro porque mi mujer me <b>bordó el nombre por dentro</b>. Joaquín cogió la otra que quedaba, la de arriba. ¿Que si se parecen? Bueno… la de <b>Andrés es nueva</b>, de este año, que la estrena este año, después de haber sido Mayordomo del Bastón el año pasado: un celeste muy vivo.',[['Eso es importante',null,true]])},
+ andres(){const n='Andrés',r='Antiguo Mayordomo';adv(2);
   if(has('medalla')||S.f.andres)return dialog(n,r,'Llévasela ya a Joaquín, que no quiero ni pensar el rato que ha pasado. ¡Y que no se me olvide pedirle perdón!',[['Ahora mismo',null]]);
-  if(!S.f.ded6)return dialog(n,r,'¡Buenas tardes! Aquí con mis nietos, que no paran quietos. Mi primer año de Mayordomo, ¿sabe usted? Estoy más nervioso que ellos.',[['Enhorabuena',null]]);
+  if(!S.f.ded6)return dialog(n,r,'¡Buenas tardes! Aquí con mis nietos, que no paran quietos. El año pasado fui Mayordomo del Bastón, ¿sabe usted? Este año estreno la banda de antiguo Mayordomo y estoy más nervioso que ellos.',[['Enhorabuena',null]]);
   S.f.andres=1;give('medalla');swapBandas();renderHUD();save();
   dialog(n,r,'¿Mi banda? Es esta, la nueva que… (se la mira) ¡Huy! ¡Pero si esta está descolorida! Y aquí, prendida… ¡la medalla de Joaquín! Ayer me fui tan deprisa del quiosco que cogí la primera banda del montón. Y yo pensando esta mañana que el tinte había salido malo. Tenga, tenga, y lleve la mía, que la tendrá él. ¡Qué vergüenza!',[['No pasa nada, Andrés',()=>toast('Lleva la medalla a Joaquín, en el atrio de la Basílica.'),'No pasa nada, Andrés. Ha sido un despiste con las prisas.']])}};
 Object.assign(ACT,ACT6);
@@ -934,7 +934,7 @@ function deduce6(){const a={};
   $('#ok').onclick=()=>{if(Q.every((q,i)=>a[i]===q[2])){S.f.ded6=1;adv(6);closeModal();renderHUD();save();toast('Andrés tiene la banda de Joaquín. Está con sus nietos junto al tobogán de la Plaza de España.')}else{adv(5);const v=falloDeduccion();if(v!==null)draw('Algo no encaja. Repasa la foto de Joaquín, el libro de Matías y lo que te han contado Lola y Ramiro. Y fíjate en las bandas.'+v)}}};
  draw()}
 function finale6(){S.inv=S.inv.filter(i=>i!=='medalla');S.f.fin6=1;closeDlg();const hora=hm(S.t);adv(5);
- dialog('Joaquín','Mayordomo de la Purísima','¡Mi medalla! ¡Y mi banda, la de siempre! (se la prende, despacio, a la altura del corazón) Cincuenta años… y casi me quedo sin salir por un cambio de bandas. Gracias, de verdad.',[['Que disfrute la procesión',()=>{
+ dialog('Joaquín','Antiguo Mayordomo','¡Mi medalla! ¡Y mi banda, la de siempre! (se la prende, despacio, a la altura del corazón) Cincuenta años desde que fui Mayordomo… y casi me quedo sin salir por un cambio de bandas. Gracias, de verdad.',[['Que disfrute la procesión',()=>{
   fadeMsg('8 de diciembre · 18:00 · La procesión de la Purísima',()=>{if(S.t<18*60)S.t=18*60;renderHUD();
    for(let i=0;i<14;i++)setTimeout(()=>shot(0.4+Math.random()*.4),300+i*340);
    modal(`<div class="kick">Capítulo 6 completado · 8 de diciembre, ${hora}</div><h2>La medalla, en su sitio</h2>
