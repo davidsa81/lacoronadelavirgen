@@ -3158,7 +3158,7 @@ const LUZ=(()=>{const KF=[
   // de noche la luz direccional es la luna, alta y del lado contrario
   if(e>-3){const el=Math.max(e,5)*Math.PI/180;L.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))}else{const el=40*Math.PI/180;L.set(-Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))}
   // farolas, ventanas y faros
-  on=1-ss(-1,7,e);if(!ready)return;
+  on=1-ss(-1,7,e);if(!ready)return;try{ARCOS.tick(on)}catch(x){}
   for(const m of lamps)m.emissiveIntensity=m.userData.e0+on*2.4;for(const m of wins)m.emissiveIntensity=on*.95;
   pT-=dt;if(pT<=0){pT=.5;const p=new THREE.Vector3(wx,wy,wz);const near=on>.02?pos.map(v=>[v.distanceToSquared(p),v]).sort((x,y)=>x[0]-y[0]).slice(0,PL.length):[];
    PL.forEach((l,k)=>{const n=near[k];if(n&&n[0]<45*45){l.position.copy(n[1]);l.position.y-=.3;l.visible=true}else l.visible=false})}
@@ -3567,6 +3567,50 @@ $('#prompt').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true}
  if(req&&(document.fullscreenEnabled!==false||document.webkitFullscreenEnabled)){$('#tr').insertBefore(b,$('#bgq'));
   b.onclick=()=>{try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=req.call(de);const ok=()=>{try{if(TOUCH&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(x){}};if(r&&r.then)r.then(ok).catch(()=>toast('El navegador no permite la pantalla completa aquí. Abre el juego en una pestaña propia y vuelve a probar.'));else ok()}}catch(x){toast('El navegador no permite la pantalla completa aquí.')}};
   document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}}
+// ---- ILUMINACIÓN DE FIESTA: arcos de bombillas de lado a lado de las calles el 7 de diciembre (día de la Bajada) ----
+var ARCOS=(()=>{const G=new THREE.Group();G.visible=false;CG.add(G);
+ const dots=(g,pts,col,step=7,r=2.6)=>{for(let i=1;i<pts.length;i++){const [x1,y1]=pts[i-1],[x2,y2]=pts[i],n=Math.max(1,Math.round(Math.hypot(x2-x1,y2-y1)/step));for(let k=0;k<=n;k++){const x=x1+(x2-x1)*k/n,y=y1+(y2-y1)*k/n;const gr=g.createRadialGradient(x,y,0,x,y,r*3);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=.4;g.fillStyle=gr;g.fillRect(x-r*3,y-r*3,r*6,r*6);g.globalAlpha=1;g.fillStyle=col;g.beginPath();g.arc(x,y,r*.95,0,7);g.fill();g.fillStyle='rgba(255,252,235,.85)';g.beginPath();g.arc(x,y,r*.4,0,7);g.fill()}}};
+ const circ=(cx,cy,r,n=40)=>{const p=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return p};
+ const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+ const ORO='#ffb81f',CEL='#5fe3ff',AZ='#3f5cff',ROJ='#ff2236',ROS='#ff5cc4',BL='#dcecff';
+ // módulo: marco con dos abanicos cruzados y una bola roja colgando debajo (512×350 = 4.4×3 m)
+ const tMod=cv(512,350,(g,w,h)=>{const y0=8,y1=200,x0=6,x1=506;dots(g,[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],ORO);
+  for(const s of[0,1]){const bx=s?x1:x0;for(let i=1;i<=6;i++){const tx=s?x1-i*(x1-x0)/7:x0+i*(x1-x0)/7;dots(g,[[bx,y1],[tx,y0]],ORO)}}
+  const cx=w/2,cy=272;dots(g,[[cx,y1],[cx,cy-62]],ORO,8,2);dots(g,circ(cx,cy,62,44),CEL);for(let y=-50;y<=50;y+=13)for(let x=-50;x<=50;x+=13)if(Math.hypot(x,y)<52)dots(g,[[cx+x+((y/13)%2?6:0),cy+y],[cx+x+((y/13)%2?6:0),cy+y]],ROJ,9,2.3)});
+ // la Virgen coronada, con su manto azul (256×384 = 2×3 m)
+ const tVir=cv(256,384,(g,w,h)=>{const c=w/2;dots(g,[[c-34,92],[c-40,40],[c-20,62],[c,28],[c+20,62],[c+40,40],[c+34,92],[c-34,92]],ORO,6,3);for(let x=-28;x<=28;x+=9)for(let y=52;y<=88;y+=9)dots(g,[[c+x,y],[c+x,y]],ORO,9,2.2);
+  dots(g,circ(c,118,22,24),BL);dots(g,[[c-24,104],[c-70,372],[c+70,372],[c+24,104]],CEL);dots(g,[[c-40,150],[c-56,372]],AZ);dots(g,[[c+40,150],[c+56,372]],AZ);
+  for(let y=160;y<366;y+=14)for(let x=-60;x<=60;x+=14){const half=24+(y-104)*.17;if(Math.abs(x)<half-6)dots(g,[[c+x,y],[c+x,y]],Math.abs(x)<18?BL:AZ,9,2.2)}
+  dots(g,[[c-36,200],[c,226],[c+36,200]],BL,6);dots(g,[[c-20,330],[c,345],[c+20,330]],ORO,6)});
+ // la pareja de la fiesta: el arcabucero con su sombrero y su arcabuz, y la mujer con su mantón (256×384 = 2×3 m)
+ const tPar=cv(256,384,(g,w,h)=>{const a=78,b=180;dots(g,circ(a,92,18,20),BL);dots(g,[[a-36,70],[a+36,70]],BL,6);dots(g,[[a-18,70],[a-14,48],[a+14,48],[a+18,70]],BL,6);
+  dots(g,[[a-26,116],[a+26,116],[a+22,240],[a-22,240],[a-26,116]],CEL);dots(g,[[a-14,240],[a-16,370]],BL);dots(g,[[a+14,240],[a+16,370]],BL);dots(g,[[a-26,124],[a-40,230]],CEL);dots(g,[[a+26,124],[a+50,190]],CEL);
+  dots(g,[[a+44,250],[a+10,80]],ORO,6);dots(g,[[a-26,120],[a+22,236]],ROJ,7);
+  dots(g,circ(b,96,17,20),BL);dots(g,circ(b,76,11,14),ROS,6);dots(g,[[b-22,118],[b+22,118],[b+26,200],[b-26,200],[b-22,118]],ROS);dots(g,[[b-26,200],[b-56,372],[b+56,372],[b+26,200]],CEL);
+  for(let y=214;y<364;y+=16)for(let x=-44;x<=44;x+=16)if(Math.abs(x)<26+(y-200)*.17)dots(g,[[b+x,y],[b+x,y]],y%32?ROS:BL,9,2.2)});
+ const mat=t=>new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:THREE.DoubleSide,color:0x5a554c});
+ const MM=[mat(tMod),mat(tVir),mat(tPar)],Q=[[],[],[]],CAB=[];
+ // cuadrado vertical centrado en (x,y,z), a lo ancho por el eje x (ax=0) o z (ax=1)
+ const quad=(k,x,y,z,ax,w,h)=>{const dx=ax?0:w/2,dz=ax?w/2:0;Q[k].push([x-dx,y,z-dz,x+dx,y,z+dz,x+dx,y+h,z+dz,x-dx,y+h,z-dz])};
+ const rc=new THREE.Raycaster(),O=new THREE.Vector3(),D=new THREE.Vector3();let sol=null,n=0;
+ const pared=(x,y,z,dx,dz)=>{O.set(x,y,z).add(JT.TV);D.set(dx,0,dz);rc.set(O,D);rc.far=12;const h=rc.intersectObjects(sol,false)[0];return h?h.distance:null};
+ function arco(lx,z,ax){const x=CX+lx,gy=groundY(x,z),y=gy+6.2;// ax=0: la calle va de norte a sur y el arco cruza por el eje x
+  const a=ax?pared(x,y,z,0,-1):pared(x,y,z,-1,0),b=ax?pared(x,y,z,0,1):pared(x,y,z,1,0);if(a===null||b===null)return;const sp=a+b;if(sp<4||sp>19)return;
+  const c=(b-a)/2,px=ax?x:x+c,pz=ax?z+c:z,wv=sp-.2,fig=sp>8.5?1.9:0,wf=wv-2*fig,nm=Math.max(1,Math.round(wf/4.4)),mw=wf/nm;
+  for(let i=0;i<nm;i++){const o=-wf/2+mw*(i+.5);quad(0,px+(ax?0:o),y-1,pz+(ax?o:0),ax,mw,3)}
+  if(fig){const o=wv/2-fig/2,s=n%2?1:-1;quad(1,px+(ax?0:o*s),y-.95,pz+(ax?o*s:0),ax,1.9,2.85);if(n%3!==2)quad(2,px-(ax?0:o*s),y-.95,pz-(ax?o*s:0),ax,1.9,2.85)}
+  CAB.push(ax?[px,y+1.95,pz-sp/2,px,y+1.95,pz+sp/2]:[px-sp/2,y+1.95,pz,px+sp/2,y+1.95,pz]);n++}
+ function init(){sol=SOLID.filter(m=>{let p=m.parent;while(p&&p!==CG)p=p.parent;return p===CG});CG.updateMatrixWorld(true);
+  for(const [x1,x2,z1,z2] of CRECTS){const w=x2-x1,d=z2-z1,ax=w>d?1:0,L=Math.max(w,d),A=Math.min(w,d);if(L<A*2.2||A>15)continue;
+   const m=Math.max(1,Math.floor((L-6)/14));for(let i=0;i<=m;i++){const s=(L-6)*(m?i/m:.5)+3;if(ax)arco(x1+s,(z1+z2)/2,1);else arco((x1+x2)/2,z1+s,0)}}
+  Q.forEach((qs,k)=>{if(!qs.length)return;const pos=new Float32Array(qs.length*12),uv=new Float32Array(qs.length*8),ix=[];qs.forEach((q,i)=>{pos.set(q,i*12);uv.set([0,0,1,0,1,1,0,1],i*8);const b=i*4;ix.push(b,b+1,b+2,b,b+2,b+3)});
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);geo.computeBoundingSphere();const me=new THREE.Mesh(geo,MM[k]);me.renderOrder=2;G.add(me)});
+  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(CAB.flat()),3));G.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x2a2a2a})));
+  return n}
+ const cd=new THREE.Color(0x5a554c),cn=new THREE.Color(0xffffff);
+ function tick(on){const v=S.day===7;G.visible=v;if(!v)return;const ad=on>.5;for(const m of MM){m.color.copy(cd).lerp(cn,on);m.opacity=.82+on*.18;if(m.ad!==ad){m.ad=ad;m.blending=ad?THREE.AdditiveBlending:THREE.NormalBlending;m.needsUpdate=true}}}
+ return {init,tick,G,get n(){return n}}})();
+try{ARCOS.init()}catch(e){console.warn(e)}
 renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 }
 </script>
