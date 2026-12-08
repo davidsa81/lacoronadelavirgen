@@ -1242,9 +1242,9 @@ function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return location.r
   setTimeout(()=>toast('Marisa te espera en su bodega, a las afueras. Sube a tu coche (E) y conduce hasta allí.'),700)},3200)}
 // en coche hasta la bodega: se sale del centro al final de la calle del Concejal y se sigue por la carretera entre viñas
 function conducir8(){startSubida();DRV.b8=1;DRV.up=1;renderHUD();toast('Sal del centro por el final de la calle del Concejal Sebastián Pérez (sigue el rombo) y toma la ronda hacia la bodega.')}
-function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
+function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1,p8:null});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
   toast('Sigue la carretera hasta la Bodega La Tinaja, entra en el patio, para y pulsa E para aparcar.')},2400)}
-function aparcar8(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
+function aparcar8(){const D=DRV;if(POL8.on&&!POL8.fin)return toast('La Policía Local te sigue: para el coche y espera al agente.');if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
  if(aparcable(D.x,D.z)!==2){toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Primero sal del centro: conduce hasta el final de la calle del Concejal Sebastián Pérez.');return}
  DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;ENGS.f=0;ENGS.brk=0;S.f.lleg8=1;
  S.park={x:D.x,z:D.z,h:D.h};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
@@ -1272,7 +1272,7 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
  // patio de grava y viñas alrededor
  add(new THREE.PlaneGeometry(270,200),M({map:T.viña}),285,Y-.03,312,{rx:-Math.PI/2,sh:false});
  add(new THREE.PlaneGeometry(B8.x2-B8.x1,B8.z2-B8.z1),M({map:T.grava}),(B8.x1+B8.x2)/2,Y+.005,(B8.z1+B8.z2)/2,{rx:-Math.PI/2,sh:false});
- {const pos=[];for(let z=230;z<=400;z+=3)for(let x=160;x<=420;x+=1.6){if(x>B8.x1-3&&x<B8.x2+3&&z>B8.z1-3&&z<B8.z2+3)continue;if(x<B8.x1+2&&z>300&&z<320)continue;pos.push([x+Math.random()*.3,z])}
+ {const pos=[];for(let z=230;z<=400;z+=3)for(let x=160;x<=420;x+=1.6){if(x>B8.x1-3&&x<B8.x2+3&&z>B8.z1-3&&z<B8.z2+3)continue;if(road8(x,z))continue;pos.push([x+Math.random()*.3,z])}
   const g=new THREE.SphereGeometry(.55,7,5),m=M({color:0x6b5a2c}),im=new THREE.InstancedMesh(g,m,pos.length),o=new THREE.Object3D();
   pos.forEach(([x,z],i)=>{o.position.set(x,Y+.5,z);o.scale.set(1+Math.random()*.4,.8+Math.random()*.3,.7);o.rotation.y=Math.random()*.3;o.updateMatrix();im.setMatrixAt(i,o.matrix)});G.add(im)}
  // carretera asfaltada desde la ronda hasta la entrada del patio
@@ -1280,8 +1280,26 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
  for(let x=170;x<B8.x1-2;x+=6)add(new THREE.PlaneGeometry(3,.15),new THREE.MeshBasicMaterial({color:0xe8e4d8}),x,Y+.03,310,{rx:-Math.PI/2,sh:false});
  for(const z of[304.6,315.4])add(new THREE.PlaneGeometry(B8.x1-168,.15),new THREE.MeshBasicMaterial({color:0xe8e4d8}),(168+B8.x1)/2,Y+.03,z,{rx:-Math.PI/2,sh:false});
  {const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('Bodega La Tinaja',w/2,54);g.font='bold 26px Arial';g.fillText('→  300 m',w/2,96)});
-  for(const [x,z] of[[184,317.2],[246,317.2]]){caja(.1,2.2,.1,M({color:0x777777}),x,Y,z);add(new THREE.PlaneGeometry(2,1),M({map:sg}),x,Y+2.6,z-.08,{ry:Math.PI,sh:false})}}
- {const tr=M({color:0x6a4e34}),cp=M({color:0x6f7d3c});for(let x=178;x<B8.x1-4;x+=11)for(const z of[302.2,317.8]){add(new THREE.CylinderGeometry(.14,.2,1.6,7),tr,x+(z>310?5:0),Y+.8,z);const k=add(new THREE.SphereGeometry(1.5,9,7),cp,x+(z>310?5:0),Y+2.4,z);k.scale.y=.7}}
+  for(const [x,z] of[[184,317.2],[264,317.2]]){caja(.1,2.2,.1,M({color:0x777777}),x,Y,z);add(new THREE.PlaneGeometry(2,1),M({map:sg}),x,Y+2.6,z-.08,{ry:Math.PI,sh:false})}}
+ {const tr=M({color:0x6a4e34}),cp=M({color:0x6f7d3c});for(let x=178;x<B8.x1-4;x+=11)for(const z of[302.2,317.8]){if(road8(x+(z>310?5:0),z+(z>310?3:-3))||road8(x+(z>310?5:0)+3,z+(z>310?3:-3))||road8(x+(z>310?5:0)-3,z+(z>310?3:-3)))continue;add(new THREE.CylinderGeometry(.14,.2,1.6,7),tr,x+(z>310?5:0),Y+.8,z);const k=add(new THREE.SphereGeometry(1.5,9,7),cp,x+(z>310?5:0),Y+2.4,z);k.scale.y=.7}}
+ // ---- cruce con semáforos (calle lateral hacia el sur) y rotonda del Vendimiador ----
+ {const asf=M({color:0x3a3a3e,roughness:.95}),bl=new THREE.MeshBasicMaterial({color:0xe8e4d8});
+  add(new THREE.PlaneGeometry(10,62),asf,200,Y+.02,347,{rx:-Math.PI/2,sh:false});add(new THREE.PlaneGeometry(10,58),asf,242,Y+.021,350,{rx:-Math.PI/2,sh:false});add(new THREE.PlaneGeometry(10,56),asf,242,Y+.021,270,{rx:-Math.PI/2,sh:false});
+  add(new THREE.CircleGeometry(13,40),asf,242,Y+.025,310,{rx:-Math.PI/2,sh:false});
+  for(const [x,z,w,d] of[[194,312.75,.45,5.3],[206,307.25,.45,5.3],[202.6,317.6,4.9,.45]])add(new THREE.PlaneGeometry(w,d),bl,x,Y+.035,z,{rx:-Math.PI/2,sh:false});
+  for(const z of[300,330,350,370])add(new THREE.PlaneGeometry(.15,3),bl,200,Y+.03,z+20>377?z:z+20,{rx:-Math.PI/2,sh:false});
+  // isla de la rotonda con el monumento al vendimiador
+  add(new THREE.CylinderGeometry(5.8,5.8,.3,36),M({color:0xe6e1d4}),242,Y+.15,310);add(new THREE.CylinderGeometry(5.4,5.4,.34,36),M({color:0x5f7a34}),242,Y+.17,310);
+  caja(1.6,1.3,1.6,M({color:0xd8cdb4}),242,Y+.3,310);col(237.8,246.2,305.8,314.2);
+  const br={top:0x8a6a3a,bottom:0x7a5a30,skin:0x9a7642,shoe:0x6a4a24,hair:0x6a4a24,h:1.15};const v=human(br);v.position.set(242,Y+1.6,310);v.rotation.y=-Math.PI/2;v.scale.setScalar(1.15);v.traverse(o=>{if(o.material)o.material=M({color:0x8a6a3a,metalness:.55,roughness:.45})});G.add(v);
+  {const ce=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.3,12),M({color:0x7a5a30,metalness:.5,roughness:.5}));ce.position.set(242-.2,Y+1.6+1.05,310+.45);G.add(ce)}
+  // semáforos: miran al tráfico que llega
+  c.luces=[];const poste=(x,z,dx,dz,k)=>{caja(.12,3.5,.12,M({color:0x3a3d42}),x,Y,z);const h=caja(.36,1.05,.36,M({color:0x1c1e22}),x+dx*.1,Y+2.45,z+dz*.1);
+   const L={k};[['r',3.27],['a',2.97],['v',2.67]].forEach(([n,y])=>{const mat=new THREE.MeshBasicMaterial({color:0x222222});const b=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),mat);b.position.set(x+dx*.3,Y+y,z+dz*.3);G.add(b);L[n]=mat});c.luces.push(L)};
+  poste(193.2,316.6,-1,0,'ew');poste(206.8,303.4,1,0,'ew');poste(205.9,318.4,0,1,'ns');
+  // carteles de dirección
+  const sg=(t1,t2)=>tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 28px Arial';g.fillText(t1,w/2,54);g.font='bold 24px Arial';g.fillText(t2,w/2,96)});
+  for(const [x,z,ry,a,b] of[[208,320,Math.PI,'↓ Polígono','Camino de Jumilla'],[226,318.5,Math.PI,'Rotonda','del Vendimiador'],[249.5,296,0,'↑ Ronda Norte','Centro de Yecla']]){caja(.1,2.2,.1,M({color:0x777777}),x,Y,z);add(new THREE.PlaneGeometry(2,1),M({map:sg(a,b)}),x,Y+2.6,z+(ry?-.08:.08),{ry,sh:false})}}
  // tapia baja del patio, con la entrada por el oeste
  const mTap=M({color:0xd8cdb4});
  caja(B8.x2-B8.x1,.9,.3,mTap,(B8.x1+B8.x2)/2,Y,B8.z1);caja(B8.x2-B8.x1,.9,.3,mTap,(B8.x1+B8.x2)/2,Y,B8.z2);caja(.3,.9,B8.z2-B8.z1,mTap,B8.x2,Y,(B8.z1+B8.z2)/2);
@@ -1348,6 +1366,63 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
  {const t=G.children.find(o=>o.geometry&&o.geometry.type==='LatheGeometry');if(t)tag(t,'tinaja8','Tinaja de barro',Y+1.4)}
  if(S.f.ded8)c.bot.forEach(e=>e.visible=true);
  syncDyn()}
+// ---- carretera de la bodega: semáforos del cruce, policía local y multas ----
+// ciclo de 26 s: la carretera (ew) en verde 0–11, ámbar hasta 13.5; la calle lateral (ns) en verde 14–23.5, ámbar hasta 25.5
+let LUZ8F=null;function luz8(k){if(LUZ8F)return LUZ8F(k);const t=(performance.now()/1000)%26;if(k==='ew')return t<11?'v':t<13.5?'a':'r';return t>=14&&t<23.5?'v':t>=23.5&&t<25.5?'a':'r'}
+const road8=(x,z)=>(x>160&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
+const POL8={on:0,m:null,t:0,cd:0};
+const MULTA8=[
+ ['castillicos','¿Cómo se llama el castillo de fuegos artificiales que se dispara el 8 de diciembre en la Placeta de San Cayetano?',['Los Castillicos','La Mascletá','La Cremà'],'Castillicos'],
+ ['origen','¿En qué año marcharon los sesenta y un yeclanos del capitán Martín Soriano Zaplana a la Guerra de Cataluña?',['1642','1868','1975'],'1642'],
+ ['iglesiavieja','¿Hasta qué año albergó la Iglesia Vieja a la Virgen?',['1868','1642','1975'],'1868'],
+ ['punchas','¿Quiénes recorren las calles la tarde del 5 de diciembre invitando al vecindario a la fiesta?',['Los Tíos de las Punchas','Los pajes de la Bandera','Los Mayordomos de honor'],'Tíos de las Punchas'],
+ ['bandera','¿Qué Mayordomo es el Capitán de la Compañía?',['El Mayordomo del Bastón','El Mayordomo de la Bandera','El Presidente de la Asociación'],'Mayordomo del Bastón'],
+ ['basilica','¿Cómo son las franjas de la cúpula de la Basílica de la Purísima?',['Azules y blancas','Rojas y amarillas','Verdes y doradas'],'azules y blancas'],
+ ['alborada','¿Dónde se celebra la Alborada del 7 de diciembre?',['En el Atrio de la Basílica','En la Plaza Mayor','En la explanada del Santuario'],'Atrio de la Basílica'],
+ ['vino8','¿Cuál es la uva reina de la Denominación de Origen Yecla?',['Monastrell','Tempranillo','Albariño'],'Monastrell'],
+ ['vino8','¿En qué año se reconoció la Denominación de Origen Yecla?',['1975','1642','2001'],'1975'],
+ ['museo7','¿Cómo se llama el Museo Arqueológico Municipal de Yecla?',['«Cayetano de Mergelina»','«Martín Soriano Zaplana»','«Hisn Yakka»'],'Cayetano de Mergelina']].filter(q=>CARDS[q[0]]&&CARDS[q[0]][1].toLowerCase().includes(q[3].toLowerCase()));
+// el coche del jugador cruza una línea de detención con el semáforo en rojo
+function semaforo8(D){const lx=D.x-CX,z=D.z,p=D.p8;D.p8={lx,z};if(!p||POL8.on||performance.now()<POL8.cd)return;
+ let k=null;if(z>303&&z<317){if(p.lx<194&&lx>=194)k='ew';else if(p.lx>206&&lx<=206)k='ew'}if(lx>195&&lx<205&&p.z>317.5&&z<=317.5)k='ns';
+ if(k&&luz8(k)==='r')policia8()}
+function policia8(){const D=DRV;if(!POL8.m){const m=coche(0xf2f4f6);const bl=M({color:0x1f4e9c});for(const x of[-.88,.88]){const s=new THREE.Mesh(new THREE.BoxGeometry(.02,.16,3.9),bl);s.position.set(x,.66,0);m.add(s)}
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(1.1,.1,.3),M({color:0x222222}));bar.position.set(0,1.56,-.1);m.add(bar);
+  const az=new THREE.Mesh(new THREE.BoxGeometry(.48,.14,.28),new THREE.MeshBasicMaterial({color:0x2f6bff})),ro=new THREE.Mesh(new THREE.BoxGeometry(.48,.14,.28),new THREE.MeshBasicMaterial({color:0xff2b2b}));az.position.set(-.27,1.66,-.1);ro.position.set(.27,1.66,-.1);m.add(az,ro);
+  m.userData.az=az;m.userData.ro=ro;m.rotation.order='YXZ';sc.add(m);DYN.push(m);POL8.m=m}
+ const m=POL8.m;Object.assign(POL8,{on:1,stop:0,fin:0,x:CX+200,z:332,h:Math.PI,v:0,aviso:0});m.position.set(POL8.x,groundY(POL8.x,POL8.z),POL8.z);m.rotation.y=POL8.h;m.visible=true;syncDyn();sirena8(true);
+ beep(300);toast('¡Te has saltado un semáforo en rojo! Un coche de la Policía Local sale del cruce detrás de ti.')}
+function sirena8(on){const a=ac();if(!a)return;if(!on){if(POL8.au){try{POL8.au.o.stop()}catch(e){}POL8.au=null}return}if(POL8.au)return;
+ const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1800;g.gain.value=.025;o.connect(f).connect(g).connect(a.destination);
+ const T=a.currentTime;for(let i=0;i<240;i++)o.frequency.setValueAtTime(i%2?960:720,T+i*.55);o.start(T);o.stop(T+132);POL8.au={o,g}}
+function tick8(dt){if(!C8)return;const c=C8;
+ // semáforos
+ if(c.luces){const e=luz8('ew'),n=luz8('ns');if(e!==c.le||n!==c.ln){c.le=e;c.ln=n;for(const L of c.luces){const s=luz8(L.k);L.r.color.setHex(s==='r'?0xff2b20:0x3a0d0b);L.a.color.setHex(s==='a'?0xffb21c:0x3a2a08);L.v.color.setHex(s==='v'?0x2bff6a:0x0b3a18)}}}
+ // aviso del monumento de la rotonda
+ if(DRV.on&&!c.monu&&Math.hypot(DRV.x-CX-242,DRV.z-310)<22){c.monu=1;toast('Rotonda del Vendimiador: «A los hombres y mujeres que vendimian las viñas de Yecla».')}
+ // coche de policía
+ if(!POL8.on)return;const m=POL8.m,t=performance.now()/1000;m.userData.az.visible=Math.floor(t*6)%2===0;m.userData.ro.visible=!m.userData.az.visible;
+ if(POL8.fin){POL8.v=Math.min(12,POL8.v+6*dt);POL8.x+=Math.sin(POL8.h)*POL8.v*dt;POL8.z+=Math.cos(POL8.h)*POL8.v*dt;POL8.t-=dt;if(POL8.t<=0){POL8.on=0;m.visible=false;sirena8(false)}}
+ else if(!POL8.stop){const D=DRV,tx=DRV.on?D.x-Math.sin(D.h)*7:P.x,tz=DRV.on?D.z-Math.cos(D.h)*7:P.z,dx=tx-POL8.x,dz=tz-POL8.z,d=Math.hypot(dx,dz);
+  const hw=Math.atan2(dx,dz);let dh=Math.atan2(Math.sin(hw-POL8.h),Math.cos(hw-POL8.h));POL8.h+=dh*Math.min(1,dt*3);
+  const vt=Math.min(17,d*1.6);POL8.v+=Math.max(-10*dt,Math.min(7*dt,vt-POL8.v));if(d>.5){POL8.x+=Math.sin(POL8.h)*POL8.v*dt;POL8.z+=Math.cos(POL8.h)*POL8.v*dt}
+  const dj=Math.hypot((DRV.on?D.x:P.x)-POL8.x,(DRV.on?D.z:P.z)-POL8.z);
+  if(dj<16&&!POL8.aviso){POL8.aviso=1;toast('¡Policía Local! Detén el coche: frena (S) y espera al agente.')}
+  if(dj<11&&(!DRV.on||Math.abs(D.v)<1.2)&&!isOpen()){POL8.stop=1;POL8.v=0;multa8()}}
+ m.position.set(POL8.x,groundY(POL8.x,POL8.z),POL8.z);m.rotation.y=POL8.h}
+function multa8(){const D=DRV;if(D.on)D.v=0;adv(5);S.f.multas8=(S.f.multas8||0)+1;save();
+ dialog('Agente Navarro','Policía Local de Yecla','Buenos días. Se ha saltado usted el <b>semáforo en rojo</b> del cruce de la carretera de la bodega. Eso son <b>200 euros</b> de multa y cuatro puntos del carné. Aunque… estamos en fiestas, y a la Policía Local le gusta que los conductores conozcan su pueblo. Le propongo un trato: si acierta una <b>pregunta sobre Yecla</b>, lo dejamos en una advertencia. Si falla, la multa la paga con <b>una vida</b>. Puede consultar las <b>tarjetas de la fiesta</b> que ha ido recogiendo.',
+  [['Acepto la pregunta',pregunta8,'Acepto la pregunta, agente.']])}
+function pregunta8(){const tengo=MULTA8.filter(q=>S.cards.includes(q[0])),pool=tengo.length?tengo:MULTA8,q=pool[Math.floor(Math.random()*pool.length)];
+ const op=q[2].map((t,i)=>[t,i===0]).sort(()=>Math.random()-.5);let hecho=false;
+ const mias=S.cards.filter(k=>CARDS[k]);const pistas=(mias.length?mias:[q[0]]).map(k=>`<p style="margin:6px 0;font-size:14px"><b>${CARDS[k][0]}.</b> ${CARDS[k][1]}</p>`).join('');
+ modal(`<div class="kick">Policía Local de Yecla · Boletín de denuncia</div><h2>La pregunta del agente</h2><p>${q[1]}</p>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0">${op.map((o,i)=>`<button class="btn" data-r="${i}" style="text-align:left">${o[0]}</button>`).join('')}</div>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">📓 Consultar tus tarjetas de la fiesta (pistas)</summary><div style="max-height:34vh;overflow:auto;padding-right:6px">${pistas}</div></details>`,()=>{if(!hecho){POL8.stop=0;POL8.aviso=0;toast('El agente sigue detrás de ti: para el coche y contesta a su pregunta.')}});
+ $('#mbox').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{hecho=true;const ok=op[+b.dataset.r][1];closeModal();
+  if(ok){beep(880);toast('«Correcto. Por esta vez, solo una advertencia. ¡Y respete los semáforos, que estamos en fiestas!»')}
+  else{const v=falloDeduccion();if(v!==null)toast('Respuesta incorrecta: era «'+q[2][0]+'». Pagas la multa con una vida.'+v)}
+  POL8.fin=1;POL8.t=5;POL8.h+=Math.PI;POL8.v=0;POL8.cd=performance.now()+20000})}
 const ACT8={
  marisa8(){const n='Marisa',r='Dueña de la Bodega La Tinaja';adv(2);
   if(S.f.fin8)return dialog(n,r,'El Reserva ya va camino de casa del Mayordomo, con su lazo azul celeste. ¡Gracias por salvarnos la mañana!',[['Ha sido un placer',null]]);
@@ -1623,7 +1698,7 @@ const CY=(lx,lz)=>lx<-12?Math.min(2.6,(-12-lx)*.072):0;
 // camino de la Basílica: escaleras de la Plaza Mayor, calle peatonal en cuesta (llana en el cruce con la calle Niño Jesús) y, abajo, la calle España, la Plaza de España y el atrio
 // calles de la procesión del 8 de diciembre: bajan suavemente desde la Basílica hacia la calle San José y hacia San Cayetano
 const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
-const GB=(lx,z)=>{if(lx>15.9){if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(lx>15.9){if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 function groundY(x,z){if(x>400)return GB(x-CX,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
@@ -2891,7 +2966,7 @@ function dano(n,golpe,force){const D=DRV;if(!D.on||(D.x>400&&!force)||D.dead||n<
  if(golpe){const fl=$('#dmg');if(fl){fl.style.transition='none';fl.style.opacity=Math.min(.55,.15+n/40);requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0})}D.shake=.35}
  for(const t of[75,50,25])if(a>t&&D.hp<=t)toast(t===25?'¡El coche está muy dañado! Un golpe más y tendrás que repetir la '+(D.up?'subida.':'bajada.'):'El coche ya acumula desperfectos: '+t+' % de vida. Ve con cuidado.');
  if(D.hp<=0)reiniciaBajada('El coche ha quedado demasiado dañado.',D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.')}
-const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-21,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320]];
+const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-21,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320],[194,206,303,378],[229,255,297,323],[236,248,246,299],[236,248,321,378]];
 function drvY(x,z){if(x>400){const lx=x-CX;if(!DRECTS.some(r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
 function drvOK(x,z){const q=drvY(x,z);if(!q)return null;if((x<66||x>400)&&COL.some(c=>c!==CARCOL&&c!==self.C2COL&&x>c.x1-.95&&x<c.x2+.95&&z>c.z1-.95&&z<c.z2+.95))return null;return q}
 // ---- SUBIDA AL SANTUARIO: desde el coche aparcado en el centro, por la misma carretera y con las mismas reglas ----
@@ -2945,14 +3020,27 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   // capítulo 7: por la calle España hacia el norte y, a la derecha, por la calle que cruza San Antonio y San José
   esp1:Object.assign(mkPath(cen([[112,190.9],[90,190.9],[84,189.8],[80.5,185],[80.5,150],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[11,18],max:2,c7:1}),
   esp2:Object.assign(mkPath(cen([[112,134.1],[92,134.1],[84,133.4],[80.5,128],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[13,21],max:2,c7:1})};
- const cars=[];let id=0;for(let i=0;i<10;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
+ // capítulo 8: carretera de la bodega, con cruce de semáforos y rotonda (sentido contrario a las agujas del reloj)
+ const rg=(a0,a1)=>{const o=[],n=Math.max(3,Math.round(Math.abs(a1-a0)*8.7/2.2));for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([242+8.7*Math.cos(a),310+8.7*Math.sin(a)])}return o};
+ const H=Math.PI/2,EST=[[168,312.5],[190,312.5],[210,312.5],[226,312.5],[230.5,312.3]],OES=[[230,307.6],[220,307.5],[206,307.5],[190,307.5],[168,307.5]];
+ const r8=(pts,st)=>{const pa=Object.assign(mkPath(cen(pts),10.5),{every:[7,13],max:1,b8:1});pa.stops=[];for(const [l,f] of st){const i=pa.P.findIndex(p=>f(p.x-TV.x-CX,p.z-TV.z));if(i>0)pa.stops.push({l,s:pa.s[i]-2.4})}return pa};
+ const eE=[['ew',(x,z)=>x>=194]],eO=[['ew',(x,z)=>x<=206&&z<310]],eN=[['ns',(x,z)=>z<=317.6]];
+ Object.assign(paths,{
+  b8e1:r8([...EST,...rg(Math.PI-.45,H+.4),[239.2,322],[239.5,340],[239.5,377]],eE),
+  b8e2:r8([...EST,...rg(Math.PI-.45,-H+.4),[244.6,298],[244.5,280],[244.5,247]],eE),
+  b8n1:r8([[239.5,247],[239.5,280],[239.5,298],...rg(-H-.3,-Math.PI+.45),...OES],eO),
+  b8s1:r8([[244.5,377],[244.5,340],[244.7,322],...rg(H-.35,-H+.4),[244.6,298],[244.5,247]],[]),
+  b8s2:r8([[244.5,377],[244.5,340],[244.7,322],...rg(H-.35,-Math.PI+.45),...OES],eO),
+  b8c1:r8([[202.5,377],[202.5,340],[202.5,319],[202.3,313],[199.5,309],[195,307.6],[185,307.5],[168,307.5]],eN),
+  b8c2:r8([[202.5,377],[202.5,340],[202.5,319],[203.5,314.2],[207,312.6],[215,312.5],[226,312.5],[230.5,312.3],...rg(Math.PI-.45,H+.4),[239.2,322],[239.5,377]],eN)});
+ const cars=[];let id=0;for(let i=0;i<18;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
  for(const k in paths)paths[k].t=k==='corr'?1:k==='baja'?8:k==='esp1'?2:k==='esp2'?5:20;
  const fr=new THREE.Frustum(),pm=new THREE.Matrix4();
  const visto=(p)=>{const w=yo();return Math.hypot(p.x-w.x,p.z-w.z)<55&&fr.containsPoint(p)};
  function at(c,s){const pa=c.pa,P=pa.P;s=Math.max(0,Math.min(pa.L-.001,s));let lo=c.k||0;while(lo<P.length-2&&pa.s[lo+1]<=s)lo++;while(lo>0&&pa.s[lo]>s)lo--;c.k=lo;const t=(s-pa.s[lo])/Math.max(.001,pa.s[lo+1]-pa.s[lo]);return {p:P[lo].clone().lerp(P[lo+1],t),i:lo}}
  // posición del jugador (a pie o en coche) en coordenadas de mundo
  function yo(){const x=DRV.on?DRV.x:P.x,z=DRV.on?DRV.z:P.z;return x>400?{x:x+TV.x,z:z+TV.z}:{x,z}}
- function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
+ function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(pa.b8&&!(S.f.ch8&&C8))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
   const s=s0||0;c.pa=pa;c.pk=k;c.k=0;const q=at(c,s).p;
   // no aparece delante del jugador ni encima de otro coche
   if(!s0&&visto(q))return false;if(cars.some(o=>o.on&&o.pa===pa&&Math.abs(o.s-s)<14))return false;
@@ -2977,6 +3065,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
    let vt=pa.lim[Math.min(pa.lim.length-1,(c.li||0)+4)],blk=null;const look=4+c.v*1.3;
    for(const o of cars)if(o!==c&&o.on&&delante(c,o.x,o.z,look+2.5,1.9)){if(o.blk===c&&c.id<o.id)continue;blk=o;vt=0}
    for(const o of obs)if(delante(c,o.x,o.z,look,o.a)){vt=0;if(c.v>.5)bocina(c)}
+   if(pa.stops)for(const st of pa.stops){const d=st.s-c.s,L=luz8(st.l);if(d>-.4&&d<5+c.v*1.5&&L!=='v'&&!(L==='a'&&d<c.v*.9))vt=0}
    // el coche del jugador: frena del todo y pita
    if(CAR.visible){const cin=CAR.position.x>400,cwx=CAR.position.x+(cin?TV.x:0),cwz=CAR.position.z+(cin?TV.z:0);
     if(delante(c,cwx,cwz,look+3,2.4)){vt=0;if(D.on&&c.v>.5)bocina(c)}
@@ -2996,7 +3085,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   if(S.vidas>0)toast('¡Te ha atropellado un coche! Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.')+' Cruza por donde te vean y no te quedes en la calzada.');
   else sinVidas('Te ha atropellado un coche y te has quedado sin vidas.')}
  // reparte unos coches por el recorrido al empezar
- function init(){for(const k of['corr','corr','recta','recta','baja','sube']){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
+ function init(){for(const k of[...['corr','corr','recta','recta','baja','sube'],...(S.f.ch8?['b8e1','b8n1','b8s2','b8c1','b8e2']:[])]){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
  function reset(){const w=yo();for(const c of cars)if(c.on&&Math.hypot(c.x-w.x,c.z-w.z)<25){c.on=false;c.m.visible=false}}
  return {tick,init,reset,cars,paths,yo}})();
 // ---- LUZ SEGÚN LA HORA: sol, cielo, niebla, farolas y ventanas siguen el reloj del juego (diciembre en Yecla: sale ~8:15, se pone ~17:50) ----
@@ -3091,6 +3180,7 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  CAR.position.set(D.x,D.y,D.z);CAR.rotation.y=D.h;if(D.shake>0){D.shake-=dt;CAR.rotation.z=Math.sin(performance.now()*.09)*.05*D.shake/.35}else CAR.rotation.z=0;CAR.rotation.x+=(-pit-CAR.rotation.x)*Math.min(1,dt*8);
  cruce(D);P.x=D.x;P.z=D.z;
  if(D.b8&&!D.salido&&D.x>400&&D.x-CX>-12.8&&D.z>3.7&&D.z<10.4&&!D.fade8){D.fade8=1;salida8(D)}
+ if(D.salido&&D.x-CX>150)semaforo8(D);
 
  if(D.up&&D.x<66){D.pk2=Math.abs(D.v)<.8;if(D.pk2&&!D.pkT2){D.pkT2=1;toast('Ya estás en el Santuario: pulsa E para aparcar y bajarte.')}}
  D.pk=D.x>400&&Math.abs(D.v)<.8&&!!aparcable(D.x,D.z);if(D.pk&&!D.pkT){D.pkT=1;toast('Buen sitio para aparcar: pulsa E para bajarte del coche.')}else if(!D.pk&&Math.abs(D.v)>2)D.pkT=0}
@@ -3210,7 +3300,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
  if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8()}
