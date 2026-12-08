@@ -314,7 +314,7 @@ let UIOPEN=-1e9,PDOWN=-1e9;function armUI(){UIOPEN=performance.now();if(!TOUCH)r
 addEventListener('pointerdown',()=>{PDOWN=performance.now()},true);
 addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target.closest('#dlg button,#mbox button,#mbox [data-x],#mbox [data-r]');if(t&&PDOWN<UIOPEN+450){e.stopImmediatePropagation();e.preventDefault()}},true);
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
-function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
+function objective(){if(S.visita){const f=FOTO[S.visita];return '📷 Has venido a hacerte la foto «'+f.t+'». Ponte en la <b>señal azul</b> y pulsa <b>E</b>. Después volverás a tu partida.'}const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
 function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce hasta el final de la <b>calle del Concejal Sebastián Pérez</b> (el rombo) para salir del centro por la ronda.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
  if(f.ch9){if(f.fin9)return '<b>Capítulo 9 completado.</b> La lectura ante el busto de Azorín ha sido todo un éxito.';
   if(f.ded9)return 'La caja está abierta y llegan los alumnos. Avisa a <b>Inés</b>, junto al busto de Azorín.';
@@ -3452,24 +3452,29 @@ const albumCompleto=()=>FOTOS.every(f=>f.prox||ALB[f.k]);
 const albGuardar=()=>{try{localStorage.setItem('corona1-album',JSON.stringify(ALB))}catch(e){}};
 const fotoImg=k=>{try{return localStorage.getItem('corona1-foto-'+k)}catch(e){return null}};
 // cada foto solo se puede hacer durante su capítulo (la del mirador, también al llegar al centro)
-const fotoLista=f=>!f.prox&&(f.k==='mirador'?capActual()<=2:capActual()===f.cap)&&(!f.need||f.need());
+const fotoLista=f=>S.visita?f.k===S.visita:!f.prox&&(f.k==='mirador'?capActual()<=2:capActual()===f.cap)&&(!f.need||f.need());
 // textura de la señal: cámara blanca sobre azul
 const TFOTO=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#1f5fb8';g.beginPath();g.roundRect?g.roundRect(4,4,120,120,18):g.rect(4,4,120,120);g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();
  g.fillStyle='#fff';g.fillRect(22,44,84,54);g.fillRect(44,34,26,14);g.fillStyle='#1f5fb8';g.beginPath();g.arc(64,71,19,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(64,71,11,0,7);g.fill();g.fillStyle='#ffd86a';g.fillRect(88,50,10,7);
  g.fillStyle='#fff';g.font='bold 17px sans-serif';g.textAlign='center';g.fillText('FOTO',64,117);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t})();
+
+// dibujo en el suelo: círculo azul con una cámara blanca y la palabra FOTO
+const TSUELO=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#1f5fb8';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=10;g.strokeStyle='#fff';g.stroke();
+ g.fillStyle='#fff';g.fillRect(58,88,140,90);g.fillRect(96,72,44,20);g.fillStyle='#1f5fb8';g.beginPath();g.arc(128,133,32,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(128,133,19,0,7);g.fill();g.fillStyle='#ffd86a';g.fillRect(170,98,16,11);
+ g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText('FOTO',128,222);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t})();
 const SFOTO=[];
-function senalFoto(f,x,z,y,mira){const g=new THREE.Group(),poste=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,8),M({color:0x8c9096,metalness:.5,roughness:.4}));poste.position.y=1.1;g.add(poste);
- const pl=new THREE.Mesh(new THREE.BoxGeometry(.78,.78,.04),[M({color:0x1f5fb8}),M({color:0x1f5fb8}),M({color:0x1f5fb8}),M({color:0x1f5fb8}),new THREE.MeshBasicMaterial({map:TFOTO}),new THREE.MeshBasicMaterial({map:TFOTO})]);pl.position.y=2.3;g.add(pl);
- const aro=new THREE.Mesh(new THREE.RingGeometry(.55,.75,40),new THREE.MeshBasicMaterial({color:0xe8b92a,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));aro.rotation.x=-Math.PI/2;aro.position.y=.04;g.add(aro);
- g.position.set(x,y,z);g.rotation.y=mira;sc.add(g);const s={f,g,aro,x,z,y};SFOTO.push(s);
- tag(pl,'foto_'+f.k,'📷 Hazte una foto aquí',y+1.6);INT[INT.length-1].on=()=>g.visible;if(x>400){CG.add(g);DYN.push(g)}ACT['foto_'+f.k]=()=>hacerFoto(f.k);return s}
+function senalFoto(f,x,z,y,mira){const g=new THREE.Group();
+ const pl=new THREE.Mesh(new THREE.CircleGeometry(.62,40),new THREE.MeshBasicMaterial({map:TSUELO,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));pl.rotation.x=-Math.PI/2;pl.position.y=.03;pl.renderOrder=2;g.add(pl);
+ const aro=new THREE.Mesh(new THREE.RingGeometry(.74,.86,48),new THREE.MeshBasicMaterial({color:0xe8b92a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));aro.rotation.x=-Math.PI/2;aro.position.y=.035;aro.renderOrder=2;g.add(aro);
+ g.position.set(x,y,z);g.rotation.y=mira+Math.PI;sc.add(g);const s={f,g,aro,x,z,y};SFOTO.push(s);
+ tag(pl,'foto_'+f.k,'📷 Hazte una foto aquí',y+.4);INT[INT.length-1].on=()=>g.visible;ACT['foto_'+f.k]=()=>hacerFoto(f.k);if(x>400){CG.add(g);DYN.push(g)}return s}
 // coloca las señales (las de interiores, cuando existen)
 function fotoPuntos(){for(const f of FOTOS){if(f.prox||f.s0)continue;let x,z,v;
   if(f.k==='mirador'){const E=RT.E;const y=E.h(E.x,E.z),d=new THREE.Vector3(466-E.x,0,285-E.z).normalize();f.s=[E.x+d.x*4,E.z+d.z*4];f.e=[E.x+d.x*19,y+8,E.z+d.z*19];f.v=[466,-82,285];f.sy=y;f.abs=1;f.fov=30;f.cg=1}
   else if(f.k==='adriano'){const it=INT.find(i=>i.id==='adriano7');if(!it)continue;const a=Math.PI/4;f.s=[it.c.x+Math.sin(a)*2.6,it.c.z+Math.cos(a)*2.6];f.e=[f.s[0],groundY(f.s[0],f.s[1])+1.55,f.s[1]];f.v=[it.c.x,it.c.y-.1,it.c.z];f.abs=1;f.fov=50}
   else if(f.k==='barricas'){if(!C8)continue;f.s=[CX+318,309];f.v=[CX+304,1.3,320];f.fov=72}
   f.s0=1;const [sx,sz]=f.s,dx=f.v[0]-sx,dz=f.v[2]-sz,l=Math.hypot(dx,dz)||1,px=-dz/l*1.3,pz=dx/l*1.3;
-  const gx=sx+px,gz=sz+pz;senalFoto(f,gx,gz,f.sy!=null?f.sy:groundY(gx,gz),Math.atan2(dx,dz))}
+  const gx=sx,gz=sz;senalFoto(f,gx,gz,f.sy!=null?f.sy:groundY(gx,gz),Math.atan2(dx,dz))}
  fotoVis()}
 function fotoVis(){for(const s of SFOTO){const ok=fotoLista(s.f);s.g.visible=ok;s.aro.visible=ok&&!ALB[s.f.k]}}
 // saca la foto de verdad: cámara en el sitio del jugador mirando al motivo
@@ -3489,16 +3494,27 @@ function hacerFoto(k){const f=FOTO[k];if(isOpen())return;if(!LIBRO){toast('Neces
   <div class="pol"><div class="ph" style="background-image:url(${url})"></div><div class="pc">${f.t}<small>${fechaFoto(ALB[k])}</small></div></div>`;document.body.appendChild(o);
  setTimeout(()=>{obturador();o.classList.add('clic')},650);setTimeout(()=>o.classList.add('pol-on'),1000);
  const fin=()=>{if(!o.parentNode)return;o.classList.add('vuela');setTimeout(()=>{o.remove();paused=false;const b=$('#balb');b.classList.remove('new');void b.offsetWidth;b.classList.add('new');
-   toast(n>=FOTN?'¡Álbum completo! Tienes las '+FOTN+' fotos de recuerdo.':'Foto guardada en el álbum ('+n+' de '+FOTN+').')},650)};
+   toast(n>=FOTN?'¡Álbum completo! Tienes las '+FOTN+' fotos de recuerdo.':'Foto guardada en el álbum ('+n+' de '+FOTN+').');if(S.visita)setTimeout(volverVisita,1400)},650)};
  setTimeout(fin,3600);o.addEventListener('click',()=>{if(o.classList.contains('pol-on'))fin()})}
+// visita para una foto de un capítulo ya terminado: se carga el escenario de ese capítulo junto a la señal y, tras la foto, se vuelve a la partida guardada
+const VDIA={1:5,2:5,3:6,4:7,5:7,6:8,7:9,8:10,9:11},VINI={2:{ch2:1},3:{ch3:1},4:{ch4:1,e4:1},5:{ch5:1,e5:1},6:{ch6:1,e6:1},7:{ch7:1,e7:1},8:{ch8:1,e8:1,lleg8:1},9:{ch9:1,e9:1}};
+function visitaFoto(k){const f=FOTO[k];if(!f)return;
+ if(k==='mirador'){closeModal();fadeMsg('El mirador del Paso de la Bandera',()=>hacerFoto('mirador'));return}
+ save();try{localStorage.setItem('corona1-visita',localStorage.getItem('corona1'))}catch(e){return}
+ const s=structuredClone(base);s.cards=[...S.cards];s.inv=[...S.inv];s.vidas=vidas();for(let c=0;c<f.cap-1;c++)Object.assign(s.f,CAPS[c].F);Object.assign(s.f,VINI[f.cap]||{});
+ s.day=VDIA[f.cap]||S.day;s.t=12*60;s.visita=k;{const sp=f.s||(k==='barricas'?[CX+318,309]:null),vv=f.v||(k==='barricas'?[CX+304,1.3,320]:null);if(sp&&vv){const dx=vv[0]-sp[0],dz=vv[2]-sp[1],l=Math.hypot(dx,dz)||1,fc=Math.atan2(dx,dz);s.pos={x:sp[0]-dx/l*1.5,z:sp[1]-dz/l*1.5,face:fc,yaw:fc+Math.PI,pitch:-.05}}}if(f.cap>=3)s.park={x:CX-30,z:1.2,h:Math.PI/2};
+ try{localStorage.setItem('corona1',JSON.stringify(s))}catch(e){}location.reload()}
+function volverVisita(){let b=null;try{b=localStorage.getItem('corona1-visita')}catch(e){}if(!b)return;try{localStorage.setItem('corona1',b);localStorage.removeItem('corona1-visita')}catch(e){}fadeMsg('Vuelves a tu partida',()=>location.reload())}
 function renderAlb(){$('#balb').style.display=LIBRO?'':'none';const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;$('#balb').innerHTML='📷 <span class="bl">Álbum · </span>'+n+'/'+FOTN}
 function album(ver){if(!LIBRO){toast('Aún no tienes el libro de fotos. Recógelo en el Ayuntamiento, en la Plaza Mayor.');return}const h=capHechos(),cur=capActual();
  const ficha=f=>{const r=ALB[f.k],img=r&&fotoImg(f.k);
   if(r)return `<button class="af hecha" data-f="${f.k}"><span class="ai" style="${img?`background-image:url(${img})`:''}">${img?'':'📷'}</span><b>${f.t}</b><small>Capítulo ${f.cap} · ${fechaFoto(r)}</small></button>`;
   if(f.prox)return `<div class="af prox"><span class="ai">🔒</span><b>${f.t}</b><small>Capítulo ${f.cap} · Próximamente</small></div>`;
-  const vis=cur>=f.cap||h>=f.cap-1;return `<div class="af falta"><span class="ai">📷</span><b>${vis?f.t:'Por descubrir'}</b><small>Capítulo ${f.cap}${vis?' · '+f.pista:''}</small></div>`};
+  const ahora=fotoLista(f),pasada=!ahora&&h>=f.cap&&cur>f.cap,vis=ahora||pasada||cur>=f.cap||h>=f.cap-1;
+  return `<div class="af falta"><span class="ai">📷</span><b>${vis?f.t:'Por descubrir'}</b><small>Capítulo ${f.cap}${ahora?' · <b style="color:#2e7d32">Puedes hacerla ahora.</b> '+f.pista:pasada?' · <b style="color:#a03a1a">Se te pasó.</b> '+f.pista:vis?' · '+f.pista:''}</small>${pasada&&!S.visita?`<button class="btn" data-vf="${f.k}" style="margin-top:6px;font-size:13px;padding:6px 10px">Ir a hacer la foto</button>`:''}</div>`};
  const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;
- modal(`<div class="kick">Recuerdos de las Fiestas de la Virgen</div><h2 class="albh">📷 Álbum de fotos · ${n} de ${FOTN}</h2><p class="albi" style="margin:4px 0 10px">En cada capítulo hay una <b>señal azul de fotografía</b> 📷 con un círculo dorado en el suelo: acércate y hazte allí la foto. Solo se puede hacer durante su capítulo; si se te pasa, vuelve a jugarlo desde «Capítulos». <b>Para terminar el juego necesitas todas las fotos.</b></p><div class="alb">${FOTOS.map(ficha).join('')}</div><div class="row"><button class="btn" data-x>Cerrar</button></div>`);
+ modal(`<div class="kick">Recuerdos de las Fiestas de la Virgen</div><h2 class="albh">📷 Álbum de fotos · ${n} de ${FOTN}</h2><p class="albi" style="margin:4px 0 10px">En cada capítulo hay una <b>señal azul de fotografía</b> 📷 con un círculo dorado en el suelo: acércate y hazte allí la foto. Se hace durante su capítulo; si se te pasó, pulsa «Ir a hacer la foto»: vas directamente a la señal, sin repetir el capítulo, y luego vuelves a tu partida. <b>Para terminar el juego necesitas todas las fotos.</b></p><div class="alb">${FOTOS.map(ficha).join('')}</div><div class="row">${S.visita?'<button class="btn pri" id="albvv">Volver a mi partida sin la foto</button>':''}<button class="btn" data-x>Cerrar</button></div>`);
+ $('#mbox').querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>visitaFoto(b.dataset.vf));if(S.visita&&$('#albvv'))$('#albvv').onclick=volverVisita;
  $('#mbox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=FOTO[b.dataset.f],img=fotoImg(f.k);modal(`<div class="kick">Capítulo ${f.cap} · ${fechaFoto(ALB[f.k])}</div><h2>${f.t}</h2>${img?`<img src="${img}" alt="${f.t}" style="width:100%;border-radius:10px;border:6px solid #fff;box-shadow:0 6px 20px #0004">`:''}<p>${f.d}</p><div class="row"><button class="btn" id="albv">Volver al álbum</button><button class="btn" data-x>Cerrar</button></div>`);$('#albv').onclick=()=>album()})}
 function vivo(dt,t){
  if(C5)tick5(dt,t);
@@ -3592,7 +3608,7 @@ function spawn3(){if(C3ON)return;C3ON=true;
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
 if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6&&!S.f.ch7)spawn6();if(S.f.ch7&&!S.f.ch8)spawn7();if(S.f.ch8&&!S.f.ch9)spawn8();if(S.f.ch9)spawn9();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=lx<150?new THREE.Vector3(CX-12.2,groundY(CX-12.2,7)+1.2,7):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+function markTarget(){if(S.visita){const t=INT.find(i=>i.id==='foto_'+S.visita);MTGT=t?t.c:null;MTGTL='Hazte una foto aquí';mark.visible=false;return}const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=lx<150?new THREE.Vector3(CX-12.2,groundY(CX-12.2,7)+1.2,7):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
  let id=DRV.on?null:f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
@@ -3682,6 +3698,7 @@ $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSy
  if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
+if(S.visita){$('#intro .sub').textContent='Foto de recuerdo · '+FOTO[S.visita].t;$('#start').textContent='Ir a hacer la foto'}
 if(S.replay){$('#intro .sub').textContent='Capítulo '+S.replay+' · '+CAPS[S.replay-1].t;$('#start').textContent='Empezar el capítulo '+S.replay}
 // ---------- MAPA GUÍA (abajo a la izquierda): calles y edificios del juego, el objetivo, la ruta a pie por las calles y el rastro del personaje ----------
 // El mapa gira con la cámara: arriba es siempre hacia donde miras. Se agranda tocándolo o con la tecla M.
