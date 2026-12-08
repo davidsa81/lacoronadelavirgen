@@ -24,7 +24,8 @@ button{font:inherit;cursor:pointer}
 .hud{position:fixed;z-index:5;pointer-events:none}
 #tl{top:max(12px,env(safe-area-inset-top));left:12px;max-width:min(380px,70vw)}
 .pill{background:#0d1f49d9;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
-#clock{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700}
+#vidas{bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#ff5a5a;font-size:20px;letter-spacing:2px;text-shadow:0 1px 3px #000a,0 0 8px #0006}
+#clock{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:700}
 #clock small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--oro)}
 #obj{margin-top:8px;font-size:15px}#obj b{color:var(--oro);font-weight:600}
 #tr .btn{background:#0d1f49d9;color:#f6f1e6;border-color:#ffffff33}#tr{top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:62vw;pointer-events:auto}
@@ -80,8 +81,8 @@ button{font:inherit;cursor:pointer}
 @media(pointer:coarse){#joy,#use{display:block}}
 #mapa{left:14px;bottom:max(14px,env(safe-area-inset-bottom));border-radius:50%;border:2px solid var(--oro);box-shadow:0 4px 18px #0007;pointer-events:auto;cursor:pointer;touch-action:none}
 #mapa.big{left:50%;bottom:50%;transform:translate(-50%,50%);border-radius:14px;z-index:6}
-@media(pointer:coarse){#joy{left:146px}}
-@media(max-width:600px){#tl{max-width:calc(100vw - 150px)}#tr{flex-direction:column;align-items:stretch;max-width:none;width:122px;gap:6px}#tr .btn{min-height:40px;font-size:12px}.nb,.spot{grid-template-columns:minmax(0,1fr)}#clock{font-size:19px}#obj{font-size:14px}#tr .btn{padding:8px 10px}}
+@media(pointer:coarse){#joy{left:112px}}
+@media(max-width:600px){#tl{max-width:calc(100vw - 150px)}#tr{flex-direction:column;align-items:stretch;max-width:none;width:122px;gap:6px}#tr .btn{min-height:40px;font-size:12px}.nb,.spot{grid-template-columns:minmax(0,1fr)}#clock{font-size:15px}#obj{font-size:14px}#tr .btn{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 /* móvil y pantallas pequeñas: panel del objetivo plegable y botones en un menú */
 #tlt,#bmenu{display:none}
@@ -89,7 +90,7 @@ button{font:inherit;cursor:pointer}
  #tl{max-width:min(48vw,360px)}#tl .pill{pointer-events:auto;cursor:pointer;position:relative;padding:7px 38px 7px 12px}
  #tlt{display:block;position:absolute;right:4px;top:4px;width:30px;height:30px;border:0;border-radius:8px;background:#ffffff1a;color:var(--oro);font-size:16px;line-height:30px;padding:0;cursor:pointer}
  #tlt.pulse{animation:tlp 1s ease 3}@keyframes tlp{50%{background:var(--oro);color:#1b1404}}
- #tl.mini #clock small{display:none}#tl.mini #clock{font-size:16px;line-height:1.2}
+ #tl.mini #clock small{display:none}#tl.mini #clock{font-size:14px;line-height:1.2}
  #tl.mini #obj{margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #tr{flex-direction:column;align-items:flex-end;width:auto;max-width:none;gap:6px}
  #bmenu{display:inline-block}#tr:not(.open) .btn:not(#bmenu):not(#bded){display:none}
@@ -113,7 +114,7 @@ button{font:inherit;cursor:pointer}
 <div id="vid"><video id="vidv" playsinline preload="metadata" src="intro.mp4"></video><button class="btn" id="vskip">Saltar la introducción ⏭</button></div>
 <style>#vid{position:fixed;inset:0;z-index:60;background:#000;display:none;align-items:center;justify-content:center}#vid video{width:100%;height:100%;object-fit:contain}#vskip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:rgba(20,24,40,.75);color:#f6f1e6;border:1px solid rgba(226,184,74,.7);font-size:15px;padding:10px 16px;z-index:61}</style>
 <canvas id="c"></canvas>
-<div class="hud" id="tl"><div class="pill"><div id="clock"></div><div id="obj"></div></div></div>
+<div class="hud" id="vidas" role="img"></div><div class="hud" id="tl"><div class="pill"><div id="clock"></div><div id="obj"></div></div></div>
 <div class="hud" id="tr"><button class="btn" id="bgq">Gráficos: alto</button><button class="btn" id="bvo">Voces: sí</button><button class="btn" id="bmus">Ambiente: sí</button><button class="btn" id="bcap">Capítulos</button><button class="btn" id="bnb">Cuaderno (N)</button><button class="btn" id="bded" hidden>Deducir</button></div>
 <div class="hud" id="cross"></div>
 <div class="hud" id="prompt"></div>
@@ -340,7 +341,8 @@ function toggleBag(v){const p=$('#invp');v=v===undefined?p.style.display!=='bloc
 function posPrompt(){$('#prompt').style.bottom=($('#inv').offsetHeight+26)+'px'}addEventListener('resize',()=>posPrompt());
 function renderHUD(){try{virgen.visible=!(S.f.fin4||S.f.ch5)}catch(e){}try{capHechos()}catch(e){}
  const left=(7-S.day)*1440+CFG.bajadaMin-S.t;const h=Math.floor(left/60);
- $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=9?'Fiestas de la Virgen · la Subida, el domingo':S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small><small style="color:#ff8a80">${'❤'.repeat(vidas())} ${vidas()} ${vidas()===1?'vida':'vidas'} · extra encontradas: ${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</small>`;
+ $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=9?'Fiestas de la Virgen · la Subida, el domingo':S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small>`;
+ {const v=vidas(),e=$('#vidas');e.textContent='❤'.repeat(Math.max(0,v));e.setAttribute('aria-label',v+(v===1?' vida':' vidas'));e.title=e.getAttribute('aria-label')}
  $('#obj').innerHTML=objective();
  renderBag();posPrompt();
  $('#bded').hidden=S.f.ch7?true:S.f.ch6?(!(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6'))||!!S.f.ded6):S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
@@ -3242,7 +3244,7 @@ const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.class
     if(ng<gS[n]){gS[n]=ng;from[n]=c;push(ng+Math.hypot(ni-ti,nj-tj),n)}}}
   if(s!==t&&from[t]<0)return null;const out=[];for(let c=t;c>=0;c=from[c]){out.push([CX+G.x0+((c/G.nz|0)+.5)*G.c,G.z0+(c%G.nz+.5)*G.c]);if(c===s)break}return out.reverse()}
  function tick(){const now=performance.now();if(now-last<70)return;last=now;
-  const coarse=matchMedia('(pointer:coarse)').matches,SZ=big?Math.round(Math.min(innerWidth,innerHeight)*.78):coarse?118:176,dpr=Math.min(2,devicePixelRatio||1);
+  const coarse=matchMedia('(pointer:coarse)').matches,SZ=big?Math.round(Math.min(innerWidth,innerHeight)*.78):coarse?88:176,dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(SZ*dpr)){cv.width=cv.height=Math.round(SZ*dpr);cv.style.width=cv.style.height=SZ+'px'}
   const dr=DRV.on,px=dr?DRV.x:P.x,pz=dr?DRV.z:P.z,zC=px>400;
   const fx=dr?Math.sin(DRV.h):-Math.sin(P.yaw),fz=dr?Math.cos(DRV.h):-Math.cos(P.yaw),rx=-fz,rz=fx;

@@ -87,7 +87,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Calidad
 
 - La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
-- **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal).
+- **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal). Las vidas se ven solo como corazones, abajo en el centro, fuera del panel; la fecha es más pequeña y en el móvil el mapa es más pequeño para que el joystick quede más a la izquierda.
 - **Final del capítulo 1:** ya no hay salto directo al coche; se va andando hasta él y se sube pulsando E.
 - Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
 - Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
