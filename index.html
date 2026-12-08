@@ -244,7 +244,7 @@ const CAPS=[
  {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']},
  {t:'La bodega',d:'10 de diciembre · Bodega La Tinaja, a las afueras',hecho:f=>f.fin8,F:{ch8:1,e8:1,ded8:1,fin8:1},I:['encargo8','cuaderno8','elena8','toni8']}];
 // capítulos que faltan, hasta la Subida del domingo siguiente
-const PROX=[['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
+const PROX=[['El pequeño filósofo','Azorín en el Parque de la Constitución'],['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}

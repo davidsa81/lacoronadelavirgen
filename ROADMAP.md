@@ -93,11 +93,12 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 **Escenario (según las fotos del usuario):**
 - El busto de bronce de Azorín sobre un pedestal de piedra clara. En el frente lleva el escudo de Yecla en relieve (castillo, corona y las dos Y) y la inscripción «A José Martínez Ruiz "Azorín" · Año 1953». A sus pies, un bordillo curvo de ladrillo.
 - Cedros grandes, setos recortados y caminos de albero.
-- Una fuente con surtidores y un murete de piedra seca, rodeada de una barandilla granate con aspas.
-- Una escultura de acero corten (pórticos y planchas) sobre una plataforma de granito con escalones, con textos grabados en una columna. No he podido confirmar a qué está dedicada; las guías de turismo citan una «Escultura homenaje a la Constitución». Hay que comprobarlo antes de usar sus textos.
-- Un palomar encalado, alto y cilíndrico, con mechinales, puerta de palos y cornisa redonda, sobre una base de piedra con pilares.
+- **El parque tiene dos alturas** (confirmado por el usuario):
+  - **Parte de arriba:** el estanque con surtidores y murete de piedra seca, rodeado de una barandilla granate con aspas; el busto de Azorín, junto al estanque; y la escultura de Azorín, también junto al estanque. La escultura es de acero corten (pórticos y planchas), está sobre una plataforma de granito con escalones y lleva textos de Azorín grabados en una columna y en una placa.
+  - **Parte de abajo:** el palomar encalado, alto y cilíndrico, con mechinales, puerta de palos y cornisa redonda, sobre una base de piedra con pilares.
 - Farolas blancas muy luminosas: de noche el parque queda muy iluminado.
-- Las guías de turismo citan una ruta que sale del parque con mosaicos sobre la vida de Azorín en Yecla. Es la base del puzle.
+- Las guías citan unos mosaicos sobre Azorín, pero no sabemos dónde están, así que no se usan.
+- El usuario puede mandar una foto aérea del parque para colocar bien las dos alturas, las escaleras o rampas entre ellas y los caminos.
 
 **Datos verificados para las tarjetas:**
 - José Martínez Ruiz, «Azorín», nació en Monóvar (1873) y murió en Madrid (1967).
@@ -111,7 +112,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 **Por qué es más difícil que el capítulo 8 (puzles encadenados):**
 1. **Testimonios que no cuadran.** Cuatro personajes: Inés; el jardinero del parque; un cronista local; y Ramón, un vecino mayor que estudió en los Escolapios. Cada uno da una parte de la ruta, y uno recuerda mal un dato (confunde 1902 con 1904, o *La voluntad* con *Las confesiones*). Hay que descubrir la contradicción comparando con las tarjetas: si se acepta el dato erróneo, la ruta sale mal.
-2. **Doce fichas para seis mosaicos.** Hay 12 fichas, 6 buenas y 6 de la otra clase. Cada mosaico muestra una escena: el colegio de los Escolapios, las campanas, la Iglesia Vieja, el Castillo, la fuente y el palomar. Hay que emparejar cada mosaico con la ficha cuyo resumen le corresponde y descartar las que no son de Azorín. Los fallos cuestan una vida y las pistas son limitadas.
+2. **Doce fichas para seis puntos de la ruta.** Hay 12 fichas, 6 buenas y 6 de la otra clase. La ruta tiene seis puntos repartidos por las dos alturas del parque: el busto, el estanque, la escultura de Azorín (sus textos grabados), los cedros, la escalera entre las dos alturas y el palomar de abajo. En cada punto hay que elegir la ficha cuyo resumen de Azorín le corresponde y descartar las que no son suyas. Los fallos cuestan una vida y las pistas son limitadas. Desde el parque, unas fichas remiten a lugares del pueblo ya construidos (los Escolapios, la Iglesia Vieja, el Castillo), de modo que hay que ir y volver.
 3. **Clave en el pedestal.** El candado de letras de la caja de Inés se abre con una palabra. La clave sale de la inscripción del busto: las cifras de 1953 (1, 9, 5, 3) indican qué letra tomar de cada una de las cuatro fichas buenas, en el orden de la ruta. Si el orden está mal, la palabra no sale.
 4. **Cronología final.** Para cerrar el capítulo hay que ordenar en una línea del tiempo, sin pistas: 1873 nacimiento, 1881 interno en Yecla, 1902 *La voluntad*, 1904 *Las confesiones*, 1953 el busto y 1967 su muerte. Un fallo reinicia ese puzle y cuesta una vida.
 5. **Contra reloj.** La lectura es a las 18:00. Si llega la hora, la lectura se retrasa y el capítulo termina igual, pero con menos estrellas o tarjetas.
@@ -121,9 +122,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 **Final:** a las 18:00, con el parque iluminado, los alumnos leen ante el busto. Tarjeta nueva: «Azorín y Yecla».
 
 **Por confirmar con el usuario:**
-- Qué es exactamente la escultura de acero corten y qué textos lleva.
-- Si el palomar está dentro del parque o en otra plaza.
-- Dónde están los mosaicos de la ruta de Azorín.
+- Foto aérea del parque (ofrecida por el usuario) para colocar las dos alturas y los caminos.
+- Qué textos de Azorín lleva la escultura (se pueden leer en una foto de cerca); en el juego irían resumidos.
 - Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
 - **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
 
