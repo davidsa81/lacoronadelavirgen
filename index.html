@@ -83,6 +83,20 @@ button{font:inherit;cursor:pointer}
 @media(pointer:coarse){#joy{left:146px}}
 @media(max-width:600px){#tl{max-width:calc(100vw - 150px)}#tr{flex-direction:column;align-items:stretch;max-width:none;width:122px;gap:6px}#tr .btn{min-height:40px;font-size:12px}.nb,.spot{grid-template-columns:minmax(0,1fr)}#clock{font-size:19px}#obj{font-size:14px}#tr .btn{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+/* móvil y pantallas pequeñas: panel del objetivo plegable y botones en un menú */
+#tlt,#bmenu{display:none}
+@media(max-height:560px),(max-width:700px){
+ #tl{max-width:min(48vw,360px)}#tl .pill{pointer-events:auto;cursor:pointer;position:relative;padding:7px 38px 7px 12px}
+ #tlt{display:block;position:absolute;right:4px;top:4px;width:30px;height:30px;border:0;border-radius:8px;background:#ffffff1a;color:var(--oro);font-size:16px;line-height:30px;padding:0;cursor:pointer}
+ #tlt.pulse{animation:tlp 1s ease 3}@keyframes tlp{50%{background:var(--oro);color:#1b1404}}
+ #tl.mini #clock small{display:none}#tl.mini #clock{font-size:16px;line-height:1.2}
+ #tl.mini #obj{margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #tr{flex-direction:column;align-items:flex-end;width:auto;max-width:none;gap:6px}
+ #bmenu{display:inline-block}#tr:not(.open) .btn:not(#bmenu):not(#bded){display:none}
+ #tr .btn{min-height:36px;font-size:13px;padding:6px 12px}#tr.open .btn{min-width:132px}
+}
+@media(max-width:700px) and (min-height:561px){#tl{max-width:calc(100vw - 128px)}}
+@media(max-height:500px){#tr.open{display:grid;grid-template-columns:repeat(2,auto);justify-items:stretch}#tr.open #bmenu{grid-column:1/3;justify-self:end;min-width:0}#toast{font-size:14px!important;padding:8px 14px!important;max-width:60vw!important}#use{bottom:64px}#use button{width:68px;height:68px}#inv{bottom:10px}#bag{min-height:38px;padding:6px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -146,6 +160,10 @@ const ITEMS={
  lola6:['Lo que recuerda Lola','Ayer, en la terraza del quiosco de la Plaza de España, Joaquín, Andrés y Ramiro se quitaron las bandas por el sol y las dejaron en el respaldo de la misma silla. Andrés se fue el primero, con prisa, y cogió una banda del montón sin mirar.'],
  ramiro6:['Lo que cuenta Ramiro','Ramiro se fue el último: su banda lleva el nombre bordado por dentro. Joaquín se llevó la otra que quedaba. La banda de Andrés es nueva, de un celeste muy vivo: la estrena este año, tras haber sido Mayordomo del Bastón el año pasado.'],
  medalla:['La medalla de Joaquín','Medalla de oro de Mayordomo, prendida en una banda celeste vieja y descolorida. Andrés la tenía sin saberlo.'],
+ encargo8:['Encargo de Marisa','Cinco botellas de la colección de añadas, sin etiqueta: Gran Reserva 2012, Reserva 2016, Crianza 2019, Crianza 2021 «Fiestas de la Virgen» y Joven 2024. El Reserva 2016 es el regalo para el Mayordomo de este año. El Crianza 2021 se embotelló para las fiestas, con cápsula dorada.'],
+ cuaderno8:['Cuaderno del abuelo Bautista','«2012: el Gran Reserva, sellado a mano con lacre rojo, como en tiempos de mi padre. 2019: el año del granizo de agosto; a sus botellas les estampamos una piedrecita en la cápsula.»'],
+ elena8:['Lo que explica Elena','Joven: sin crianza. Crianza: dos años, seis meses en barrica. Reserva: tres años, uno en barrica. Gran Reserva: cinco años, dieciocho meses en barrica. El Joven 2024 se embotelló hace nada y llegó a la nave la semana pasada.'],
+ toni8:['Lo que cuenta Toni','Limpió el suelo y las estanterías, pero no tocó las botellas por fuera. En la bodega, el polvo es un reloj: cuanto más tiempo lleva una botella allí, más polvo tiene.'],
  ficha7:['Ficha del montaje','«Vitrina "Yecla a través del tiempo": seis piezas, de la más antigua (a la izquierda, mirando desde la puerta) a la más reciente. La primera es de cuando aún no se trabajaba el metal; la última, del siglo en que los 61 yeclanos de Martín Soriano Zaplana marcharon a Cataluña (1642).»'],
  amparo7:['Lo que explica Amparo','La punta de flecha es de sílex, de cuando aún no se trabajaba el metal. Lo hecho a mano, sin torno, es más antiguo que lo hecho a torno: la vasija lisa y bruñida es de la Edad del Bronce; el torno de alfarero llegó con los íberos.'],
  panel7:['Vitrina de Roma','La villa romana de Los Torrejones, en el término de Yecla, estuvo habitada desde el siglo I hasta el final del Imperio; de allí proceden restos de mosaicos. Los romanos llegaron cuando los íberos ya vivían en estas tierras.'],
@@ -181,6 +199,9 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
  if(!f.ch7)return startCh7();
  if(!f.ded7){Object.assign(f,{e7:1,rafa7:1,ded7:1});dar(['ficha7','amparo7','panel7','nuria7']);if(self.MUS7){MUS7.orden([0,1,2,3,4,5]);MUS7.cartelas()}save();renderHUD();toast('[Desarrollo] Vitrina montada.');return finale7()}
  if(!f.fin7)return finale7b();
+ if(!f.ch8)return startCh8();
+ if(!f.ded8){Object.assign(f,{e8:1,ded8:1});dar(['encargo8','cuaderno8','elena8','toni8']);if(C8)C8.bot.forEach(e=>e.visible=true);save();renderHUD();toast('[Desarrollo] Botellas etiquetadas.');return finale8()}
+ if(!f.fin8)return finale8b();
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 // ---------- CAPÍTULOS: los terminados se pueden volver a jugar; los que faltan, no ----------
 const CAPS=[
@@ -190,18 +211,19 @@ const CAPS=[
  {t:'El manto de la Bajada',d:'7 de diciembre, de madrugada',hecho:f=>f.fin4,F:{ch4:1,e4:1,pilar:1,ded4:1,anselmo:1,manto:1,fin4:1},I:['recado','albaran','rocio']},
  {t:'La Bajada',d:'7 de diciembre · De la Iglesia Vieja a la Basílica',hecho:f=>f.fin5,F:{ch5:1,e5:1,dani:1,ded5:1,remedios:1,vivas:1,fin5:1},I:['pista_dani','pista_ans','estampa']},
  {t:'La medalla del Mayordomo',d:'8 de diciembre · Día de la Purísima',hecho:f=>f.fin6,F:{ch6:1,e6:1,joaquin:1,ded6:1,andres:1,medalla6:1,proc6:1,cast6:1,fin6:1},I:['foto6','firma6','lola6','ramiro6']},
- {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']}];
+ {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']},
+ {t:'La bodega',d:'10 de diciembre · Bodega La Tinaja, a las afueras',hecho:f=>f.fin8,F:{ch8:1,e8:1,ded8:1,fin8:1},I:['encargo8','cuaderno8','elena8','toni8']}];
 // capítulos que faltan, hasta la Subida del domingo siguiente
-const PROX=[['La bodega','El vino de la Denominación de Origen Yecla'],['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
+const PROX=[['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
- const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
+ const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':n===8&&!S.f.ch8?'<button class="btn pri" id="cap8go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
  modal(`<div class="kick">La Corona de la Virgen</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
  ${PROX.map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);opacity:.55"><div style="flex:1"><b>Capítulo ${CAPS.length+i+1} · ${c[0]}</b><br><small>${c[1]}</small><br><small style="font-weight:600">Próximamente</small></div><button class="btn" disabled>🔒</button></div>`).join('')}</div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
- {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}
+ {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}{const g8=$('#cap8go');if(g8)g8.onclick=()=>{closeModal();startCh8()}}
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
@@ -236,6 +258,7 @@ const CARDS={
  basilica:['La Basílica de la Purísima','Al final de la Bajada, la Virgen entra en la Basílica de la Purísima, donde pasa las fiestas antes de volver al Castillo. Su fachada principal da a la Plaza de España y su cúpula, de franjas azules y blancas, se ve desde buena parte del pueblo.'],
  purisima:['El 8 de diciembre','El día de la Purísima es el día grande de las fiestas. A las 18:00 sale de la Basílica la solemne procesión con la imagen de la Purísima Concepción. Al llegar a la Placeta de San Cayetano se dispara un castillo de fuegos artificiales, «Los Castillicos». La procesión sigue por la calle San José hasta la de San Francisco, donde el Alférez, Mayordomo de la Bandera, acompañado del Capitán, Mayordomo del Bastón, juega la bandera ante la Patrona entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.'],
  castillicos:['Los Castillicos','Tras la llegada de la Virgen a la Placeta de San Cayetano, el 8 de diciembre hacia las 20:00, se dispara un monumental castillo de fuegos artificiales, popularmente conocido como «Los Castillicos». La placeta y las calles de alrededor se llenan de gente para verlo.'],
+ vino8:['El vino de Yecla','La Denominación de Origen Yecla, reconocida en 1975, ampara los vinos de un solo término municipal, el de Yecla. Su uva reina es la Monastrell, que soporta bien el clima seco y los suelos calizos del altiplano. Cada septiembre, la Fiesta de la Vendimia celebra la cosecha. Según su crianza, un tinto puede ser joven, crianza (dos años, al menos seis meses en barrica), reserva (tres años, uno en barrica) o gran reserva (cinco años, dieciocho meses en barrica).','Consejo Regulador de la D.O.P. Yecla y normativa española del vino'],
  museo7:['El Museo Arqueológico','El Museo Arqueológico Municipal «Cayetano de Mergelina», en la Casa Municipal de Cultura de la calle España, frente a la Placeta Ortega, guarda lo que la tierra de Yecla ha ido devolviendo: útiles de sílex de la Prehistoria, cerámicas de la Edad del Bronce y de los íberos, restos de la villa romana de Los Torrejones, con el busto del emperador Adriano, su pieza estrella, y objetos de Hisn Yakka, el castillo andalusí del cerro del Castillo, de cuyo nombre viene el de Yecla.','Museo Arqueológico Municipal de Yecla, en la Casa Municipal de Cultura'],
  bajada:['La Bajada','El 7 de diciembre la Compañía sube al Santuario y, tras saludar a la Imagen y disparar las Arcas Cerradas, comienza la Bajada. La Virgen se detiene ante la Iglesia Vieja, que la albergó hasta 1868. En el Ayuntamiento, la primera autoridad le dedica los «3 Vivas», y llega al Atrio de la Basílica entre el estruendo de las Arcas Cerradas.']
 };
@@ -245,7 +268,12 @@ function card(k,after){if(!S.cards.includes(k)){S.cards.push(k);save()}const[c,t
 // ---------- INTERFAZ ----------
 let paused=true;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
-function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+function objective(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce hasta el final de la <b>calle del Concejal Sebastián Pérez</b> (el rombo) para salir del centro por la ronda.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+ if(f.ch8){if(f.fin8)return '<b>Capítulo 8 completado.</b> El Reserva 2016 ya va camino de casa del Mayordomo.';
+  if(f.ded8)return 'Las botellas ya tienen su etiqueta. Avisa a <b>Marisa</b>, en la puerta de la nave.';
+  if(!f.e8)return 'Habla con <b>Marisa</b>, la dueña de la bodega, en la puerta de la nave.';
+  const fal=[!has('cuaderno8')&&'el <b>abuelo Bautista</b> (en el banco, bajo la parra)',!has('elena8')&&'<b>Elena</b>, la enóloga (junto a los depósitos de acero)',!has('toni8')&&'<b>Toni</b>, el mozo (en la sala de barricas)'].filter(Boolean);
+  return fal.length?'Averigua qué botella es cada una. Habla con '+fal.join(', ')+'.':'Ya lo sabes todo: ve a la <b>mesa de cata</b> y pon a cada botella su etiqueta.'}
  if(f.ch7){if(f.fin7)return '<b>Capítulo 7 completado.</b> La vitrina «Yecla a través del tiempo» ya está inaugurada.';
   if(f.ded7)return 'Las piezas ya están en orden. Avisa a <b>Carmen</b>.';
   if(!f.e7)return 'Ve andando a la <b>Casa de Cultura</b>, frente a la <b>Placeta Ortega</b> de la calle España (el mapa te marca el camino), y habla con <b>Carmen</b>, la directora del Museo Arqueológico.';
@@ -317,7 +345,7 @@ function renderHUD(){try{virgen.visible=!(S.f.fin4||S.f.ch5)}catch(e){}try{capHe
  renderBag();posPrompt();
  $('#bded').hidden=S.f.ch7?true:S.f.ch6?(!(has('foto6')&&has('firma6')&&has('lola6')&&has('ramiro6'))||!!S.f.ded6):S.f.ch5?(!(has('pista_dani')&&has('pista_ans'))||!!S.f.ded5||!!S.f.remedios):S.f.ch4?(!(S.f.e4&&has('albaran')&&has('rocio'))||!!S.f.ded4):S.f.ch3?!(S.f.zurdo&&has('cena')&&has('lista')&&['ramon','lucia','julian','maribel'].every(k=>S.f['t_'+k]))||!!S.f.ded3:S.f.ded?!(has('molde')&&has('encargo'))||S.f.ded2:!(has('cera')&&has('llave')&&has('tique')&&has('testimonio')&&S.f.urna);
 }
-const WHO={'Carmen':'carmen7','Rafa':'rafa7','Amparo':'amparo7','Nuria':'nuria7','Joaquín':'joaquin','Matías':'matias','Lola':'lola','Ramiro':'ramiro','Andrés':'andres','Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
+const WHO={'Marisa':'marisa8','Abuelo Bautista':'bautista8','Elena':'elena8','Toni':'toni8','Carmen':'carmen7','Rafa':'rafa7','Amparo':'amparo7','Nuria':'nuria7','Joaquín':'joaquin','Matías':'matias','Lola':'lola','Ramiro':'ramiro','Andrés':'andres','Dani':'dani','Remedios':'remedios','Consuelo':'consuelo','Pura':'pura','Pilar':'pilar','Rocío':'rocio','Anselmo':'anselmo','Encarna':'encarna','Ginés':'gines','Tío Fulgencio':'fulgencio','Rosa':'rosa','Paco':'paco','Pascual':'pascual','Tomás':'tomas','Vecina':'v1','Vecino':'v2','Capitán':'capitan','Alférez':'alferez','Ramón Gil':'ramon','Luis Martínez':'luis','Julián Ortega':'julian','Manuel Soler':'manuel','Vicente':'vicente','Lorenzo':'lorenzo'};let pendingSay=null;
 function dialog(name,role,text,opts,o={}){paused=true;$('#dlg').style.display='block';$('#inv').style.visibility='hidden';$('#dn').textContent=name;$('#dr').textContent=role;$('#dt').innerHTML=text;DLG.t=performance.now()/1000;DLG.len=plain(text).length;
  const lines=[];if(pendingSay){lines.push(['alex',pendingSay]);pendingSay=null}if(WHO[name])lines.push([WHO[name],text,o.clip]);if(lines.length)talk(lines);
  const ol=$('#opts');ol.innerHTML='';opts.forEach((op,i)=>{const b=document.createElement('button');b.innerHTML=(i+1)+'. '+op[0];
@@ -376,7 +404,7 @@ const ACT={
  coche(){if(!S.f.ded)return toast('Es tu coche. Antes de bajar al pueblo, termina lo que has venido a hacer aquí arriba.');
   modal(`<div class="kick">Tu coche</div><h2>Bajar al centro</h2><p>Baja conduciendo por el Camino del Castillo, el Paso de la Bandera, el Paseo Barco de Ávila, Santo Cristo e Isabel la Católica; bordea la Iglesia Vieja y baja por la calle del Concejal Sebastián Pérez hasta la Plaza Mayor.</p><p><b>W</b> o <b>↑</b>: acelerar · <b>S</b> o <b>↓</b>: frenar y marcha atrás · <b>A/D</b> o <b>←/→</b>: girar · <b>H</b>: claxon. En el móvil, usa el joystick.</p><p>Hay <b>peatones</b> por las calles: si atropellas a uno pierdes una vida y vuelves a empezar la bajada. Cada roce con muros y vallas resta vida al coche. Tienes <b>${vidas()} vidas</b>; hay 3 más escondidas por el pueblo.</p><div class="row"><button class="btn pri" id="drv1">Conducir</button><button class="btn" data-x>Ahora no</button></div>`);
   $('#drv1').onclick=startDrive},
- coche2(){if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
+ coche2(){if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
  rosa(){const n='Rosa',r='Oficina de Turismo';adv(3);
   if(!has('plano')){give('plano');S.f.rosa=1;return dialog(n,r,'¡Buenas tardes! ¿Ferreterías? En el centro te quedan dos: la Ferretería Corredera, aquí al lado, en la calle Corredera, y otra más grande en la Avenida de la Feria, a las afueras. Te las marco en el plano. Hoy, con el Beneplácito, cierran pronto, así que no te entretengas.',[
    ['¿Sabes qué bolsas dan?',()=>dialog(n,r,'¿Bolsas? Ay, eso no lo sé. Pregúntale a Pascual, el Tío de la Puncha que anda por la plaza: ese conoce hasta el color de los calcetines de medio pueblo.',[['Gracias, Rosa',null,true]]),'¿Sabes de qué color son las bolsas que dan?'],
@@ -1192,12 +1220,209 @@ function finale7b(){S.f.fin7=1;closeDlg();adv(5);
  modal(`<div class="kick">Capítulo 7 completado · 9 de diciembre, ${hm(S.t)}</div><h2>Yecla a través del tiempo</h2>
  <p>A las doce en punto, una clase entera de niños yeclanos ha inaugurado la vitrina nueva del Museo Arqueológico: de la punta de flecha de sílex a la moneda de Felipe IV, pasando por los íberos, la villa romana de Los Torrejones y Hisn Yakka, el castillo del cerro donde hoy vive la Virgen.</p>
  <p>Al salir, Rafa, el conserje, te ha dado un recado: un amigo suyo de una <b>bodega</b> de Yecla anda de cabeza con unas añadas…</p>
- <div class="note"><b>Fin del capítulo 7.</b> Próximamente, el capítulo 8: <b>la bodega</b>, y después la fábrica de muebles, el Monte Arabí y la Subida de la Virgen al Castillo.</div>
+ <div class="note"><b>Fin del capítulo 7.</b> Te espera el capítulo 8: <b>la bodega</b>, y después la fábrica de muebles, el Monte Arabí y la Subida de la Virgen al Castillo.</div>
+ <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+ <div class="row"><button class="btn pri" id="go8b">Empezar el capítulo 8</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#go8b');if(b)b.onclick=()=>{closeModal();startCh8()}}renderHUD();save()}
+
+// ---------- CAPÍTULO 8 · LA BODEGA (Bodega La Tinaja, inventada, a las afueras de Yecla entre viñas) ----------
+let C8=null;const B8={x1:280,x2:336,z1:288,z2:336,y:-1.3};
+const PZ8=['A','B','C','D','E'];
+const KC8=['2012 · Gran Reserva','2016 · Reserva','2019 · Crianza','2021 · Crianza «Fiestas de la Virgen»','2024 · Joven'];
+// botella k = etiqueta k. Cierre y polvo de cada una (0 = sin polvo … 4 = mucho)
+const BOT8=[{cap:'#a3191a',lacre:1,polvo:4},{cap:'#5e1622',polvo:3},{cap:'#5e1622',piedra:1,polvo:2},{cap:'#d9a521',polvo:1},{cap:'#5e1622',polvo:0}];
+const OB8=[2,4,0,3,1];// orden de las botellas en la mesa, de izquierda a derecha (A–E)
+function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return location.reload()}
+ fadeMsg('10 de diciembre · 11:00 · Bodega La Tinaja, a las afueras de Yecla',()=>{S.day=10;S.t=11*60;S.f.ch8=1;
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
+  spawn8();delete S.f.lleg8;S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();
+  Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>toast('Marisa te espera en su bodega, a las afueras. Sube a tu coche (E) y conduce hasta allí.'),700)},3200)}
+// en coche hasta la bodega: se sale del centro al final de la calle del Concejal y se sigue por la carretera entre viñas
+function conducir8(){startSubida();DRV.b8=1;DRV.up=1;renderHUD();toast('Sal del centro por el final de la calle del Concejal Sebastián Pérez (sigue el rombo) y toma la ronda hacia la bodega.')}
+function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
+  toast('Sigue la carretera hasta la Bodega La Tinaja, entra en el patio, para y pulsa E para aparcar.')},2400)}
+function aparcar8(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
+ if(aparcable(D.x,D.z)!==2){toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Primero sal del centro: conduce hasta el final de la calle del Concejal Sebastián Pérez.');return}
+ DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;ENGS.f=0;ENGS.brk=0;S.f.lleg8=1;
+ S.park={x:D.x,z:D.z,h:D.h};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
+ Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
+ fadeMsg('Aparcas en el patio de la Bodega La Tinaja.',()=>{const C=self.C2COL;Object.assign(P,{x:(C.x1+C.x2)/2,z:C.z1>307.6?C.z1-.75:C.z2+.75,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;adv(15);
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();setTimeout(()=>toast('Marisa te espera en la puerta de la nave.'),800)})}
+function ch8Prompt(){modal(`<div class="kick">Capítulo 8</div><h2>La bodega</h2><p>10 de diciembre. A las afueras de Yecla, entre viñas de Monastrell, la Bodega La Tinaja prepara su regalo para el Mayordomo de este año… pero esta mañana nadie sabe qué botella es cuál.</p><div class="row"><button class="btn pri" id="go8">Empezar el capítulo 8</button><button class="btn" data-x>Ahora no</button></div>`);$('#go8').onclick=()=>{closeModal();startCh8()}}
+// texturas de la bodega (se pintan una vez)
+const T8=(()=>{let t=null;return()=>t||(t={
+ duela:tex(256,128,(g,w,h)=>{g.fillStyle='#8a5530';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){g.fillStyle=`hsl(24,${38+Math.random()*12}%,${30+Math.random()*10}%)`;g.fillRect(x,0,15,h);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+15,0,1,h)}
+  g.fillStyle='rgba(60,20,30,.35)';g.fillRect(0,h*.42,w,h*.16);for(const v of[.1,.24,.76,.9]){g.fillStyle='#2b2724';g.fillRect(0,h*v-4,w,8);g.fillStyle='rgba(255,255,255,.15)';g.fillRect(0,h*v-4,w,1)}}),
+ tapa:tex(128,128,(g,w,h)=>{g.fillStyle='#9a6238';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=18){g.fillStyle=`hsl(26,40%,${34+Math.random()*10}%)`;g.fillRect(0,y,w,17);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,y+17,w,1)}
+  g.strokeStyle='#2b2724';g.lineWidth=7;g.beginPath();g.arc(64,64,60,0,7);g.stroke();g.fillStyle='rgba(240,235,225,.85)';g.font='bold 16px Georgia';g.textAlign='center';g.fillText('MONASTRELL',64,70)}),
+ suelo:tex(128,128,(g,w,h)=>noise(g,w,h,'#9a9690',.12,2500),8,8),
+ grava:tex(128,128,(g,w,h)=>noise(g,w,h,'#b9a585',.18,4000),14,14),
+ muro:tex(128,128,(g,w,h)=>noise(g,w,h,'#e9e2d2',.06,1500),6,2),
+ viña:tex(256,256,(g,w,h)=>{g.fillStyle='#8a6a48';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=`rgba(${120+Math.random()*40|0},${90+Math.random()*30|0},${60+Math.random()*20|0},.6)`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}},20,20),
+ rotulo:tex(512,128,(g,w,h)=>{g.fillStyle='#5e1622';g.fillRect(0,0,w,h);g.strokeStyle='#d9b24a';g.lineWidth=6;g.strokeRect(8,8,w-16,h-16);g.fillStyle='#f4e7c8';g.textAlign='center';g.font='bold 52px Georgia';g.fillText('BODEGA LA TINAJA',w/2,70);g.font='italic 24px Georgia';g.fillText('Vinos de Yecla · desde 1951',w/2,104)})})})();
+function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
+ if(!CRECTS.some(q=>q[0]===B8.x1&&q[2]===B8.z1))CRECTS.push([B8.x1,B8.x2,B8.z1,B8.z2],[166,282.5,303,317]);
+ const G=new THREE.Group();G.position.set(CX,0,0);sc.add(G);DYN.push(G);c.G=G;
+ const add=(geo,mat,x,y,z,o={})=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(o.ry)m.rotation.y=o.ry;if(o.rx)m.rotation.x=o.rx;if(o.rz)m.rotation.z=o.rz;m.castShadow=o.sh!==false;m.receiveShadow=true;G.add(m);if(o.solid)SOLID.push(m);return m};
+ const col=(x1,x2,z1,z2)=>COL.push({x1:CX+x1,x2:CX+x2,z1,z2});
+ const caja=(w,h,d,mat,x,y,z,o={})=>{const m=add(new THREE.BoxGeometry(w,h,d),mat,x,y+h/2,z,o);if(o.col)col(x-w/2,x+w/2,z-d/2,z+d/2);return m};
+ // patio de grava y viñas alrededor
+ add(new THREE.PlaneGeometry(270,200),M({map:T.viña}),285,Y-.03,312,{rx:-Math.PI/2,sh:false});
+ add(new THREE.PlaneGeometry(B8.x2-B8.x1,B8.z2-B8.z1),M({map:T.grava}),(B8.x1+B8.x2)/2,Y+.005,(B8.z1+B8.z2)/2,{rx:-Math.PI/2,sh:false});
+ {const pos=[];for(let z=230;z<=400;z+=3)for(let x=160;x<=420;x+=1.6){if(x>B8.x1-3&&x<B8.x2+3&&z>B8.z1-3&&z<B8.z2+3)continue;if(x<B8.x1+2&&z>300&&z<320)continue;pos.push([x+Math.random()*.3,z])}
+  const g=new THREE.SphereGeometry(.55,7,5),m=M({color:0x6b5a2c}),im=new THREE.InstancedMesh(g,m,pos.length),o=new THREE.Object3D();
+  pos.forEach(([x,z],i)=>{o.position.set(x,Y+.5,z);o.scale.set(1+Math.random()*.4,.8+Math.random()*.3,.7);o.rotation.y=Math.random()*.3;o.updateMatrix();im.setMatrixAt(i,o.matrix)});G.add(im)}
+ // carretera asfaltada desde la ronda hasta la entrada del patio
+ add(new THREE.PlaneGeometry(B8.x1-166+2,11),M({color:0x3a3a3e,roughness:.95}),(166+B8.x1+2)/2,Y+.02,310,{rx:-Math.PI/2,sh:false});
+ for(let x=170;x<B8.x1-2;x+=6)add(new THREE.PlaneGeometry(3,.15),new THREE.MeshBasicMaterial({color:0xe8e4d8}),x,Y+.03,310,{rx:-Math.PI/2,sh:false});
+ for(const z of[304.6,315.4])add(new THREE.PlaneGeometry(B8.x1-168,.15),new THREE.MeshBasicMaterial({color:0xe8e4d8}),(168+B8.x1)/2,Y+.03,z,{rx:-Math.PI/2,sh:false});
+ {const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('Bodega La Tinaja',w/2,54);g.font='bold 26px Arial';g.fillText('→  300 m',w/2,96)});
+  for(const [x,z] of[[184,317.2],[246,317.2]]){caja(.1,2.2,.1,M({color:0x777777}),x,Y,z);add(new THREE.PlaneGeometry(2,1),M({map:sg}),x,Y+2.6,z-.08,{ry:Math.PI,sh:false})}}
+ {const tr=M({color:0x6a4e34}),cp=M({color:0x6f7d3c});for(let x=178;x<B8.x1-4;x+=11)for(const z of[302.2,317.8]){add(new THREE.CylinderGeometry(.14,.2,1.6,7),tr,x+(z>310?5:0),Y+.8,z);const k=add(new THREE.SphereGeometry(1.5,9,7),cp,x+(z>310?5:0),Y+2.4,z);k.scale.y=.7}}
+ // tapia baja del patio, con la entrada por el oeste
+ const mTap=M({color:0xd8cdb4});
+ caja(B8.x2-B8.x1,.9,.3,mTap,(B8.x1+B8.x2)/2,Y,B8.z1);caja(B8.x2-B8.x1,.9,.3,mTap,(B8.x1+B8.x2)/2,Y,B8.z2);caja(.3,.9,B8.z2-B8.z1,mTap,B8.x2,Y,(B8.z1+B8.z2)/2);
+ caja(.3,.9,18,mTap,B8.x1,Y,B8.z1+9);caja(.3,.9,18,mTap,B8.x1,Y,B8.z2-9);
+ {const v=caja(.6,1.6,.6,mTap,B8.x1,Y,B8.z1+18.3);caja(.6,1.6,.6,mTap,B8.x1,Y,B8.z2-18.3)}
+ // tinajas viejas de barro en el patio (las que dan nombre a la bodega)
+ {const pts=[];for(let i=0;i<=14;i++){const t=i/14;pts.push(new THREE.Vector2(.25+Math.sin(Math.PI*Math.min(1,t*1.15))*.72+(t>.92?.06:0),t*2.1))}const g=new THREE.LatheGeometry(pts,22),m=M({color:0xa8673e,roughness:.85});
+  for(const [x,z] of[[289,320],[291.8,321.5],[294.6,320.4],[289.5,301]]){add(g,m,x,Y,z);col(x-.9,x+.9,z-.9,z+.9)}}
+ // banco con parra
+ caja(2.2,.45,.6,M({color:0x7a5a3a}),297.3,Y,303.4,{col:1});
+ {const pm=M({color:0x4f3a26});for(const [x,z] of[[296,301.4],[296,306.6]])caja(.14,2.8,.14,pm,x,Y,z);const parra=caja(2.4,.12,6,M({color:0x5c6b2a,transparent:true,opacity:.92}),297.2,Y+2.8,304);parra.castShadow=true}
+ // ---- la nave: muros encalados, puerta grande al oeste, tejado a dos aguas ----
+ const mM=M({map:T.muro}),H=6.5;
+ caja(30,H,.5,mM,315,Y,300,{solid:1,col:1});caja(30,H,.5,mM,315,Y,322,{solid:1,col:1});caja(.5,H,22,mM,330,Y,311,{solid:1,col:1});
+ caja(.5,H,7.5,mM,300,Y,303.75,{solid:1,col:1});caja(.5,H,7.5,mM,300,Y,318.25,{solid:1,col:1});caja(.5,H-4.6,7,mM,300,Y+4.6,311,{solid:1});
+ {const r=add(new THREE.PlaneGeometry(4.6,1.15),M({map:T.rotulo,emissive:0x221008}),299.7,Y+5.25,311,{ry:-Math.PI/2,sh:false})}
+ {const mr=M({color:0x9a4a32,roughness:.8}),a=Math.atan2(2.4,11),l=Math.hypot(11,2.4)+.4;
+  add(new THREE.BoxGeometry(31,.22,l),mr,315,Y+H+1.2,305.5,{rx:-a,solid:1});add(new THREE.BoxGeometry(31,.22,l),mr,315,Y+H+1.2,316.5,{rx:a,solid:1});
+  const sh=new THREE.Shape();sh.moveTo(-11,0);sh.lineTo(11,0);sh.lineTo(0,2.4);sh.lineTo(-11,0);const sg=new THREE.ShapeGeometry(sh);
+  for(const x of[300,330]){add(sg,mM,x,Y+H,311,{ry:Math.PI/2,sh:false}).material=M({map:T.muro,side:THREE.DoubleSide})}}
+ add(new THREE.PlaneGeometry(29.5,21.5),M({map:T.suelo}),315,Y+.02,311,{rx:-Math.PI/2,sh:false});
+ // luces de la nave
+ {const bm=new THREE.MeshBasicMaterial({color:0xfff3d6});for(const x of[306,315,324])for(const z of[306,316]){add(new THREE.BoxGeometry(2.4,.08,.3),bm,x,Y+6.2,z,{sh:false})}
+  for(const [x,z] of[[309,311],[321,311]]){const l=new THREE.PointLight(0xffe7c4,1.1,22,1.6);l.position.set(x,Y+5.6,z);G.add(l)}}
+ // ---- depósitos de acero inoxidable, en fila junto al muro norte ----
+ {const ms=M({color:0xc9cdd3,metalness:.55,roughness:.28}),mp=M({color:0x8a8f96,metalness:.6,roughness:.4}),dg=new THREE.CylinderGeometry(1.35,1.35,4.6,28),cg=new THREE.ConeGeometry(1.35,.7,28),bg=new THREE.ConeGeometry(1.35,.35,28);
+  for(let i=0;i<6;i++){const x=304.2+i*4.15,z=302.75;add(dg,ms,x,Y+.8+2.3,z);add(cg,ms,x,Y+.8+4.6+.35,z);const b=add(bg,ms,x,Y+.8-.17,z);b.rotation.x=Math.PI;
+   for(const [dx,dz] of[[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]])add(new THREE.CylinderGeometry(.06,.06,.7,8),mp,x+dx,Y+.35,z+dz);
+   add(new THREE.CylinderGeometry(.36,.36,.08,18),mp,x,Y+1.5,z+1.36,{rx:Math.PI/2});add(new THREE.CylinderGeometry(.05,.05,.5,8),mp,x+.5,Y+.65,z+1.4,{rx:Math.PI/2});
+   const pl=tex(256,96,(g,w,h)=>{g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);g.fillStyle='#5e1622';g.font='bold 30px Arial';g.textAlign='center';g.fillText('DEPÓSITO '+(i+1),w/2,40);g.font='22px Arial';g.fillText(i<4?'Monastrell 2025':i===4?'Garnacha tintorera':'Syrah',w/2,76)});
+   add(new THREE.PlaneGeometry(1.1,.42),M({map:pl}),x,Y+2.6,z+1.37,{sh:false});col(x-1.4,x+1.4,z-1.4,z+1.4)}
+  // pasarela por encima de los depósitos y escalera
+  caja(25.5,.1,1,mp,314.6,Y+5.85,305.6);for(let x=302.5;x<=327;x+=2.2)caja(.05,1,.05,mp,x,Y+5.95,306.08);caja(25.5,.05,.05,mp,314.6,Y+6.9,306.08);
+  for(let s=0;s<14;s++)caja(.7,.05,.05,mp,327.6,Y+.4*s+.3,305.9);caja(.05,5.9,.05,mp,327.25,Y,305.9);caja(.05,5.9,.05,mp,327.95,Y,305.9)}
+ // ---- sala de barricas: toneles de roble tumbados en tres alturas ----
+ {const bgeo=new THREE.CylinderGeometry(.44,.44,.95,20,1),mats=[M({map:T.duela,roughness:.8}),M({map:T.tapa,roughness:.8}),M({map:T.tapa,roughness:.8})];
+  const filas=[[313,306.2,326.6],[320.9,302.6,326.6]],pos=[];for(const [z,x0,x1] of filas)for(let x=x0;x<=x1;x+=1)for(let n=0;n<3;n++)pos.push([x,Y+.62+n*.95,z]);
+  const im=new THREE.InstancedMesh(bgeo,mats,pos.length),o=new THREE.Object3D();o.rotation.set(Math.PI/2,0,0);pos.forEach(([x,y,z],i)=>{o.position.set(x,y,z);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=im.receiveShadow=true;G.add(im);
+  const mw=M({color:0x4a3322});for(const [z,x0,x1] of filas){for(let n=0;n<3;n++)for(const dz of[-.32,.32])caja(x1-x0+1,.1,.12,mw,(x0+x1)/2,Y+.13+n*.95,z+dz);col(x0-.6,x1+.6,z-.6,z+.6)}}
+ // ---- mesa de cata con las cinco botellas sin etiqueta ----
+ caja(2.6,.9,1,M({color:0x6b4a2e}),316,Y,308.6,{col:1});
+ {c.bot=[];const vid=M({color:0x1d2a1c,roughness:.25,metalness:.1});OB8.forEach((k,i)=>{const b=BOT8[k],x=315.1+i*.45,z=308.6,g=new THREE.Group();g.position.set(x,Y+.9,z);G.add(g);
+   const cuerpo=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.24,14),vid);cuerpo.position.y=.12;g.add(cuerpo);const cu=new THREE.Mesh(new THREE.CylinderGeometry(.028,.07,.08,14),vid);cu.position.y=.28;g.add(cu);
+   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.1,10),M({color:b.cap,metalness:b.cap==='#d9a521'?.6:.1,roughness:.4}));cap.position.y=.37;g.add(cap);
+   if(b.polvo){const p=new THREE.Mesh(new THREE.CylinderGeometry(.078,.078,.25,14),new THREE.MeshStandardMaterial({color:0xcfc6b4,transparent:true,opacity:.12*b.polvo,roughness:1}));p.position.y=.125;g.add(p)}
+   const et=new THREE.Mesh(new THREE.CylinderGeometry(.077,.077,.1,14,1,true,-.9,1.8),M({color:0xf4ecd8}));et.position.y=.12;et.visible=false;g.add(et);c.bot.push(et)});
+  const ces=caja(.4,.18,.3,M({color:0xb08a50}),317.15,Y+.9,308.85);}
+ // botellero de la colección de añadas, en el muro este
+ {const bt=tex(256,256,(g,w,h)=>{g.fillStyle='#3a2616';g.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const cx=16+x*32,cy=16+y*32;g.fillStyle='#120d08';g.fillRect(cx-15,cy-15,30,30);g.fillStyle=(x+y)%5?'#1d2a1c':'#2a1a12';g.beginPath();g.arc(cx,cy,11,0,7);g.fill();g.fillStyle='rgba(220,210,190,.25)';g.beginPath();g.arc(cx-3,cy-3,4,0,7);g.fill()}});
+  const b=caja(.6,2.6,5,M({color:0x3a2616}),329.4,Y,316,{col:1});add(new THREE.PlaneGeometry(4.8,2.5),M({map:bt}),329.08,Y+1.3,316,{ry:-Math.PI/2,sh:false});c.botellero=b}
+ // ---- personas ----
+ const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
+  if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
+ c.mar=mk('marisa8',{top:0x5e1622,bottom:0x2b2b30,skirt:0x2b2b30,hair:0x3a2618,longHair:true,h:.95},297.6,309.4,-Math.PI/2,'Hablar con Marisa, la dueña de la bodega');
+ c.bau=mk('bautista8',{top:0x5a5f4a,bottom:0x3a3a40,hair:0xe4e0d8,h:.9},297.6,302.6,-Math.PI/2+.4,'Hablar con el abuelo Bautista');
+ {const bas=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.9,6),M({color:0x3a2616}));bas.position.set(.3,.45,.15);c.bau.add(bas)}
+ c.ele=mk('elena8',{top:0xf4f4f4,bottom:0x2b3a5a,hair:0x2b1d14,longHair:true,glasses:true,h:.94},320.5,306,-1.05,'Hablar con Elena, la enóloga');
+ c.ton=mk('toni8',{top:0x2f4f7a,bottom:0x3a3a40,hair:0x2a2018,h:1},310.5,316.8,-Math.PI/2,'Hablar con Toni, el mozo de bodega');
+ // interacciones con el escenario (se etiquetan antes de pasar el grupo al centro)
+ G.updateMatrixWorld(true);
+ {const m=G.children.find(o=>o.geometry&&o.geometry.type==='BoxGeometry'&&Math.abs(o.position.x-316)<.01&&Math.abs(o.position.z-308.6)<.01);tag(m,'mesa8','Mesa de cata · Las cinco botellas sin etiqueta',Y+1.3)}
+ tag(c.botellero,'botellero8','Botellero de la colección de añadas',Y+1.6);
+ {const d=G.children.find(o=>o.geometry&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.x-312.5)<.01&&o.position.y>Y+2);if(d)tag(d,'deposito8','Depósito de acero inoxidable',Y+2.4)}
+ {const t=G.children.find(o=>o.geometry&&o.geometry.type==='LatheGeometry');if(t)tag(t,'tinaja8','Tinaja de barro',Y+1.4)}
+ if(S.f.ded8)c.bot.forEach(e=>e.visible=true);
+ syncDyn()}
+const ACT8={
+ marisa8(){const n='Marisa',r='Dueña de la Bodega La Tinaja';adv(2);
+  if(S.f.fin8)return dialog(n,r,'El Reserva ya va camino de casa del Mayordomo, con su lazo azul celeste. ¡Gracias por salvarnos la mañana!',[['Ha sido un placer',null]]);
+  if(S.f.ded8)return finale8();
+  if(!S.f.e8){S.f.e8=1;give('encargo8');renderHUD();save();
+   return dialog(n,r,'¡Bienvenida a la Bodega La Tinaja! Soy Marisa, la tercera generación de la familia. Cada año, para la Subida, la bodega regala al <b>Mayordomo de este año</b> una botella de la añada que él elige, y este año ha pedido el <b>Reserva de 2016</b>. Pero ayer, preparando la nave para las visitas de fiestas, Toni limpió con la manguera y con la humedad <b>se despegaron las etiquetas</b> de las cinco botellas de nuestra colección de añadas. Las tienes en la <b>mesa de cata</b>, y las etiquetas, en la cesta. A las doce viene a recogerla… Te dejo la lista. Ah, y una pista: el <b>Crianza de 2021</b> lo embotellamos para las fiestas, con <b>cápsula dorada</b>.',
+    [['¿Quién me puede ayudar?',()=>dialog(n,r,'Mi abuelo <b>Bautista</b>, aquí en el banco, se acuerda de todas las añadas. Dentro están <b>Elena</b>, la enóloga, junto a los depósitos, y <b>Toni</b>, el mozo, en la sala de barricas.',[['Voy para allá',null,true]]),true],
+     ['Me pongo ahora mismo',()=>toast('El abuelo Bautista está en el banco, bajo la parra.'),'Me pongo ahora mismo, Marisa.']])}
+  dialog(n,r,'Cinco botellas, cinco etiquetas, y el Mayordomo a las doce. Cuando lo tengas claro, ve a la <b>mesa de cata</b>.',[['Sigo con ello',null]])},
+ bautista8(){const n='Abuelo Bautista',r='Fundador de la bodega';adv(2);
+  if(!S.f.e8)return dialog(n,r,'Buenos días. Siéntate, siéntate, que aquí al sol se está de maravilla.',[['Buenos días',null]]);
+  if(has('cuaderno8'))return dialog(n,r,'El lacre rojo, el Gran Reserva; la piedrecita, el año del granizo. Eso no se me olvida.',[['Gracias, Bautista',null]]);
+  give('cuaderno8');renderHUD();save();
+  dialog(n,r,'Mi padre hacía el vino en esas <b>tinajas de barro</b> del patio; ahora se hace en depósitos de acero, pero el nombre se quedó. Yo lo apunto todo en este <b>cuaderno</b>, mira: el <b>Gran Reserva de 2012</b> lo sellé yo mismo con <b>lacre rojo</b>, como en tiempos de mi padre. Y <b>2019</b> fue el año del <b>granizo</b> de agosto: a esas botellas les estampamos una <b>piedrecita</b> en la cápsula, para acordarnos. La <b>uva Monastrell</b> aguanta lo que le echen: calor, sequía… y hasta granizo.',[['Muy útil, gracias',null,true]])},
+ elena8(){const n='Elena',r='Enóloga';adv(2);
+  if(!S.f.e8)return dialog(n,r,'¡Hola! Estoy controlando la temperatura de los depósitos. El vino nuevo fermenta aquí, en acero inoxidable.',[['Hola',null]]);
+  if(has('elena8'))return dialog(n,r,'Recuerda: el Joven 2024 no ha pasado por barrica y bajó a la nave la semana pasada.',[['Gracias, Elena',null]]);
+  give('elena8');renderHUD();save();
+  dialog(n,r,'Encantada. En estos <b>depósitos de acero</b> fermenta la Monastrell de este año; luego, los vinos que van a criarse pasan a las <b>barricas de roble</b>. Según el tiempo de crianza, el vino es <b>joven</b> (sin crianza), <b>crianza</b> (dos años, al menos seis meses en barrica), <b>reserva</b> (tres años, uno en barrica) o <b>gran reserva</b> (cinco años, dieciocho meses en barrica). Por cierto, el <b>Joven de 2024</b> lo embotellamos hace nada: bajó a la nave <b>la semana pasada</b>.',[['¡Qué interesante!',null,true]])},
+ toni8(){const n='Toni',r='Mozo de bodega';adv(2);
+  if(!S.f.e8)return dialog(n,r,'Buenas. Aquí, entre barricas, se está fresquito todo el año.',[['Buenas',null]]);
+  if(has('toni8'))return dialog(n,r,'El polvo no miente: cuanto más polvo, más años en la bodega.',[['Gracias, Toni',null]]);
+  give('toni8');renderHUD();save();
+  dialog(n,r,'Ay, lo de las etiquetas ha sido culpa mía… Limpié el suelo y las estanterías con la manguera y la humedad hizo el resto. Pero las botellas <b>por fuera no las toqué</b>. Te doy un truco de mozo viejo: aquí el <b>polvo es un reloj</b>. Cuanto más tiempo lleva una botella en la bodega, <b>más polvo</b> tiene encima.',[['¡Buen truco!',null,true]])},
+ deposito8(){adv(1);dialog('Depósito','Acero inoxidable','Depósitos de acero inoxidable con camisa de frío: en ellos fermenta el mosto y se controla la temperatura. Arriba, una pasarela para vigilar los sombreros de hollejos durante la vendimia.',[['Seguir',null]])},
+ tinaja8(){adv(1);toast('Una tinaja de barro de las de antes: en ellas se hacía y se guardaba el vino en Yecla.')},
+ botellero8(){adv(1);dialog('Botellero','Colección de añadas','Botellas de todas las cosechas de la bodega desde los años setenta, con más o menos polvo según los años que llevan aquí. En la mesa de cata faltan las etiquetas de cinco de ellas.',[['Seguir',null]])},
+ mesa8(){if(!S.f.e8)return toast('Cinco botellas sin etiqueta. Habla primero con Marisa.');
+  if(S.f.ded8)return toast('Las cinco botellas, cada una con su etiqueta.');
+  const fal=[!has('cuaderno8')&&'el abuelo Bautista',!has('elena8')&&'Elena',!has('toni8')&&'Toni'].filter(Boolean);
+  if(fal.length)return toast('Aún te falta información para etiquetarlas: '+fal.join(', ')+'.');
+  puzzle8()}};
+Object.assign(ACT,ACT8);
+// dibujos de las cinco botellas
+const PZ8IMG=(()=>{let c=null;return k=>{if(!c)c=BOT8.map(b=>{const cv=document.createElement('canvas');cv.width=120;cv.height=200;const g=cv.getContext('2d');
+ const bg=g.createRadialGradient(60,110,10,60,110,120);bg.addColorStop(0,'#f4ecdc');bg.addColorStop(1,'#d8ccb4');g.fillStyle=bg;g.fillRect(0,0,120,200);g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(60,188,30,5,0,0,7);g.fill();
+ const forma=()=>{g.beginPath();g.moveTo(52,22);g.lineTo(68,22);g.lineTo(68,58);g.quadraticCurveTo(86,70,86,92);g.lineTo(86,182);g.quadraticCurveTo(60,190,34,182);g.lineTo(34,92);g.quadraticCurveTo(34,70,52,58);g.closePath()};
+ forma();const gr=g.createLinearGradient(34,0,86,0);gr.addColorStop(0,'#0f1a10');gr.addColorStop(.35,'#3a5236');gr.addColorStop(1,'#0c140c');g.fillStyle=gr;g.fill();
+ g.fillStyle='rgba(244,236,216,.35)';g.fillRect(36,112,48,40);g.strokeStyle='rgba(244,236,216,.5)';g.setLineDash([3,3]);g.strokeRect(36,112,48,40);g.setLineDash([]);
+ g.fillStyle=b.cap;g.fillRect(51,14,18,40);if(b.cap==='#d9a521'){g.fillStyle='rgba(255,255,255,.45)';g.fillRect(54,14,3,40)}
+ if(b.lacre){g.fillStyle='#a3191a';g.beginPath();g.ellipse(60,16,13,7,0,0,7);g.fill();for(const [x,l] of[[50,22],[58,30],[66,18],[71,26]]){g.beginPath();g.ellipse(x,20+l/2,3,l/2,0,0,7);g.fill()}}
+ if(b.piedra){g.fillStyle='#e8e4da';g.beginPath();g.arc(60,40,5,0,7);g.fill();g.strokeStyle='#6a6458';g.lineWidth=1;g.stroke()}
+ if(b.polvo){g.save();forma();g.clip();g.fillStyle=`rgba(214,204,184,${.13*b.polvo})`;g.fillRect(0,0,120,200);for(let i=0;i<b.polvo*180;i++){g.fillStyle=`rgba(225,215,195,${.25+Math.random()*.4})`;g.fillRect(30+Math.random()*60,14+Math.random()*172,1.5,1.5)}g.restore()}
+ return cv.toDataURL()});return c[k]}})();
+function puzzle8(){const sl=Array(5).fill(null);let sel=null;const oL=[1,3,0,4,2];
+ modal(`<div class="kick">Bodega La Tinaja · Capítulo 8</div><h2>La colección de añadas</h2>
+ <p style="font-size:15px;margin:4px 0 10px">Pon a cada botella su etiqueta. Toca una etiqueta y después una botella (o al revés). Toca una etiqueta ya puesta para quitarla.</p>
+ <div id="pz8b"></div><p id="pz8m" style="color:#a3291f;font-weight:600;min-height:1em"></p><div class="row"><button class="btn pri" id="ok8">Comprobar</button><button class="btn" data-x>Volver a investigar</button></div>`);
+ const B=$('#pz8b'),gold='outline:3px solid #d9a521;outline-offset:1px;',on=(t,i)=>sel&&sel.t===t&&sel.i===i;
+ const put=(slot,lab)=>{const j=sl.indexOf(lab);if(j>=0)sl[j]=null;sl[slot]=lab};
+ const draw=()=>{B.innerHTML=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${OB8.map((k,i)=>`<div style="border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:5px;background:rgba(255,255,255,.55);text-align:center">
+   <b style="font-size:13px">Botella ${PZ8[i]}</b>
+   <button data-b="${i}" style="display:block;width:100%;margin-top:3px;padding:2px;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:#fff;cursor:pointer;${on('b',i)?gold:''}"><img src="${PZ8IMG(k)}" alt="Botella ${PZ8[i]}" style="display:block;width:100%;max-height:150px;object-fit:contain;border-radius:6px"></button>
+   <button data-s="${i}" style="display:block;width:100%;margin-top:4px;padding:5px 3px;min-height:42px;border-radius:8px;border:1px ${sl[i]==null?'dashed':'solid'} rgba(0,0,0,.3);background:${sl[i]==null?'#fff':'#f6f1e6'};cursor:pointer;font:inherit;font-size:12px;font-style:italic;font-weight:600;line-height:1.15;color:#2c2a26">${sl[i]==null?'<span style="color:#8a8070">etiqueta</span>':KC8[sl[i]]}</button></div>`).join('')}</div>
+  ${oL.some(i=>!sl.includes(i))?`<h3 style="font-size:17px;margin:10px 0 4px">Etiquetas</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${oL.filter(i=>!sl.includes(i)).map(i=>`<button data-l="${i}" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:#f6f1e6;cursor:pointer;font:inherit;font-size:14px;font-style:italic;font-weight:600;color:#5e1622;${on('l',i)?gold:''}">${KC8[i]}</button>`).join('')}</div>`:''}`;
+  B.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(sel&&sel.t==='b'){put(sel.i,i);sel=null}else sel=on('l',i)?null:{t:'l',i};draw()});
+  B.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(sel&&sel.t==='l'){put(i,sel.i);sel=null}else sel=on('b',i)?null:{t:'b',i};draw()});
+  B.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(sel&&sel.t==='l'){put(i,sel.i);sel=null}else if(sl[i]!=null){sl[i]=null;sel=null}else sel={t:'b',i};draw()});
+  $('#pz8m').textContent=''};
+ $('#ok8').onclick=()=>{const m=$('#pz8m');if(sl.includes(null)){m.textContent='Todavía hay botellas sin etiqueta.';return}
+  if(sl.every((v,i)=>v===OB8[i])){S.f.ded8=1;adv(10);closeModal();if(C8)C8.bot.forEach(e=>e.visible=true);renderHUD();save();beep(880);
+   talk([['narr','Lacre rojo, polvo de años, una piedrecita de granizo y una cápsula dorada: cada botella ha vuelto a tener su nombre.']]);toast('¡Botellas etiquetadas! Avisa a Marisa.');return}
+  adv(5);const a=sl.filter((v,i)=>v===OB8[i]).length;const v=falloDeduccion();
+  if(v!==null)m.innerHTML=`Algo no encaja: hay ${a} ${a===1?'botella bien etiquetada':'botellas bien etiquetadas'}. Repasa el encargo de Marisa, el cuaderno del abuelo y lo que te han contado Elena y Toni.`+v};
+ draw()}
+function finale8(){closeDlg();adv(3);save();
+ dialog('Marisa','Dueña de la Bodega La Tinaja','¡Perfecto! El lacre rojo es el Gran Reserva de 2012; la de la piedrecita, el Crianza del granizo; la dorada, la de las fiestas; la limpia, el Joven… y la de mucho polvo y cápsula granate, <b>el Reserva de 2016</b>. Le pongo su lazo azul celeste, que el Mayordomo está al llegar.',[['¡Que llegue!',()=>{toast('El Mayordomo de este año recoge el Reserva 2016 con una sonrisa.');setTimeout(()=>card('vino8',finale8b),1800)},'¡Justo a tiempo!']])}
+function finale8b(){S.f.fin8=1;closeDlg();adv(5);
+ modal(`<div class="kick">Capítulo 8 completado · 10 de diciembre, ${hm(S.t)}</div><h2>La colección de añadas</h2>
+ <p>Gracias a un cuaderno, un poco de polvo y una cápsula dorada, la Bodega La Tinaja ha entregado a tiempo su Reserva de 2016 al Mayordomo de este año, para brindar después de la Subida.</p>
+ <p>Antes de irte, Toni te ha contado que su tía trabaja en una <b>fábrica de muebles</b> de Yecla y que allí también andan de cabeza con un encargo para las fiestas…</p>
+ <div class="note"><b>Fin del capítulo 8.</b> Próximamente, el capítulo 9: <b>la fábrica de muebles</b>, y después el Monte Arabí y la Subida de la Virgen al Castillo.</div>
  <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
  <div class="row"><button class="btn pri" data-x>Seguir explorando</button></div>`);renderHUD();save()}
 
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -1212,8 +1437,8 @@ function win(){for(let i=0;i<9;i++)setTimeout(()=>shot(0.5+Math.random()*.4),i*2
  <p>Alguien compró cera de modelar roja el 4 de diciembre, sacó un molde de la llave del camarín y, la noche del 4 al 5, entró con una copia. Se llevó la corona en una bolsa amarilla de ferretería y bajó por el Paseo Barco de Ávila.</p>
  <div class="note"><b>Capítulo 2 · La ferretería.</b> Bajas al centro de Yecla mientras los Tíos de las Punchas recorren las calles. ¿Quién compró esa cera?</div>
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b></p>
- <div class="row"><button class="btn pri" id="go2">Bajar al centro · Capítulo 2</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
- $('#go2').onclick=()=>{closeModal();checkpoint();startDrive();toast('Al centro se baja conduciendo. Cuidado con los peatones: cada atropello cuesta una vida.')};
+ <div class="row"><button class="btn pri" id="go2">Ir al coche · Capítulo 2</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
+ $('#go2').onclick=()=>{closeModal();checkpoint();toast('Ve andando hasta tu coche, aparcado al principio del Camino del Castillo (sigue el rombo dorado), y pulsa E para subirte.')};
  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
 function notebook(){const f=S.f;
  const clues=[f.spot&&'La corona falta, hay una vela roja que ayer no estaba y el cristal de la urna está abierto.',f.urna&&'La urna no está forzada: quien la abrió tenía una llave.',...S.inv.map(i=>'<b>'+ITEMS[i][0]+'</b>: '+ITEMS[i][1])].filter(Boolean);
@@ -1224,7 +1449,7 @@ function notebook(){const f=S.f;
 
 // ---------- VOCES ----------
 // Grabaciones profesionales (ElevenLabs) para las frases clave; el resto, voz del navegador en español de España.
-const SPK={carmen7:{g:'f',pitch:1,rate:1.04,k:1},rafa7:{g:'m',pitch:.88,rate:1,k:1},amparo7:{g:'f',pitch:.84,rate:.94,k:2},nuria7:{g:'f',pitch:1.14,rate:1.08,k:0},joaquin:{g:'m',pitch:.72,rate:.9,k:2},matias:{g:'m',pitch:.84,rate:.94,k:1},lola:{g:'f',pitch:1.06,rate:1.06,k:2},ramiro:{g:'m',pitch:.9,rate:1,k:0},andres:{g:'m',pitch:1,rate:1.08,k:3},dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
+const SPK={marisa8:{g:'f',pitch:.96,rate:1.03,k:2},bautista8:{g:'m',pitch:.7,rate:.88,k:1},elena8:{g:'f',pitch:1.08,rate:1.05,k:0},toni8:{g:'m',pitch:1.02,rate:1.07,k:3},carmen7:{g:'f',pitch:1,rate:1.04,k:1},rafa7:{g:'m',pitch:.88,rate:1,k:1},amparo7:{g:'f',pitch:.84,rate:.94,k:2},nuria7:{g:'f',pitch:1.14,rate:1.08,k:0},joaquin:{g:'m',pitch:.72,rate:.9,k:2},matias:{g:'m',pitch:.84,rate:.94,k:1},lola:{g:'f',pitch:1.06,rate:1.06,k:2},ramiro:{g:'m',pitch:.9,rate:1,k:0},andres:{g:'m',pitch:1,rate:1.08,k:3},dani:{g:'m',pitch:1.6,rate:1.08,k:1},remedios:{g:'f',pitch:.8,rate:.9,k:1},consuelo:{g:'f',pitch:.92,rate:1.05,k:2},pura:{g:'f',pitch:.86,rate:.96,k:0},pilar:{g:'f',pitch:.9,rate:.97,k:1},rocio:{g:'f',pitch:1.12,rate:1.06,k:2},anselmo:{g:'m',pitch:.76,rate:.9,k:2},alex:{n:'Álex',g:'m',pitch:1,rate:1.03,k:0},encarna:{g:'f',pitch:1.02,rate:1,k:0},gines:{g:'m',pitch:.82,rate:.97,k:1},fulgencio:{g:'m',pitch:.72,rate:.92,k:2},narr:{g:'f',pitch:1,rate:1.04,k:1},rosa:{g:'f',pitch:1.06,rate:1.03,k:1},paco:{g:'m',pitch:.9,rate:1.06,k:0},pascual:{g:'m',pitch:.78,rate:.95,k:2},tomas:{g:'m',pitch:.74,rate:.9,k:1},v1:{g:'f',pitch:.94,rate:.98,k:2},v2:{g:'m',pitch:1,rate:1,k:3},capitan:{g:'m',pitch:.8,rate:1.02,k:2},alferez:{g:'m',pitch:.92,rate:1,k:3},ramon:{g:'m',pitch:.96,rate:1.08,k:0},luis:{g:'m',pitch:1.04,rate:1.04,k:1},julian:{g:'m',pitch:1.08,rate:1,k:3},manuel:{g:'m',pitch:.88,rate:.98,k:2},vicente:{g:'m',pitch:.94,rate:1.05,k:1},lorenzo:{g:'m',pitch:.7,rate:.9,k:0}};
 const VO={on:true,tok:0,audio:null,who:null};
 try{VO.on=localStorage.getItem('corona-voz')!=='0'}catch(e){}
 let VOICES=[];const syn=window.speechSynthesis;
@@ -1396,7 +1621,7 @@ const CY=(lx,lz)=>lx<-12?Math.min(2.6,(-12-lx)*.072):0;
 // camino de la Basílica: escaleras de la Plaza Mayor, calle peatonal en cuesta (llana en el cruce con la calle Niño Jesús) y, abajo, la calle España, la Plaza de España y el atrio
 // calles de la procesión del 8 de diciembre: bajan suavemente desde la Basílica hacia la calle San José y hacia San Cayetano
 const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
-const GB=(lx,z)=>{if(lx>15.9){if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(lx>15.9){if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 function groundY(x,z){if(x>400)return GB(x-CX,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
@@ -2664,11 +2889,11 @@ function dano(n,golpe,force){const D=DRV;if(!D.on||(D.x>400&&!force)||D.dead||n<
  if(golpe){const fl=$('#dmg');if(fl){fl.style.transition='none';fl.style.opacity=Math.min(.55,.15+n/40);requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0})}D.shake=.35}
  for(const t of[75,50,25])if(a>t&&D.hp<=t)toast(t===25?'¡El coche está muy dañado! Un golpe más y tendrás que repetir la '+(D.up?'subida.':'bajada.'):'El coche ya acumula desperfectos: '+t+' % de vida. Ve con cuidado.');
  if(D.hp<=0)reiniciaBajada('El coche ha quedado demasiado dañado.',D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.')}
-const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-21,-11,3.7,10.4]];
+const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-21,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320]];
 function drvY(x,z){if(x>400){const lx=x-CX;if(!DRECTS.some(r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
 function drvOK(x,z){const q=drvY(x,z);if(!q)return null;if((x<66||x>400)&&COL.some(c=>c!==CARCOL&&c!==self.C2COL&&x>c.x1-.95&&x<c.x2+.95&&z>c.z1-.95&&z<c.z2+.95))return null;return q}
 // ---- SUBIDA AL SANTUARIO: desde el coche aparcado en el centro, por la misma carretera y con las mismas reglas ----
-function subidaPos(D){const pk=S.park||{x:CX-30,z:1.2,h:Math.PI/2};Object.assign(D,{x:pk.x,z:pk.z,y:groundY(pk.x,pk.z),h:pk.h,best:RT.N+2,sw:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);syncDyn()}
+function subidaPos(D){D.salido=0;D.fade8=0;const pk=S.park||{x:CX-30,z:1.2,h:Math.PI/2};Object.assign(D,{x:pk.x,z:pk.z,y:groundY(pk.x,pk.z),h:pk.h,best:RT.N+2,sw:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);syncDyn()}
 function startSubida(){closeModal();closeDlg();Object.assign(DRV,{on:true,up:1,v:0,hp:100,dead:0,tries:1,shake:0,pk:0,pkT:0,pkT2:0});subidaPos(DRV);P.x=DRV.x;P.z=DRV.z;camInit=false;ALEX.visible=false;if(self.C2)self.C2.visible=false;renderHUD();
  toast('Sube al Santuario: calle del Concejal Sebastián Pérez arriba, rodea la Iglesia Vieja y toma Isabel la Católica y el Camino del Castillo. Ojo con los peatones y los muros.')}
 function aparcarCastillo(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
@@ -2834,8 +3059,8 @@ function vivo(dt,t){
    if(S.vidas<=0){S.vidas=3;sub='Te has quedado sin vidas: la '+(D.up?'subida':'bajada')+' empieza de nuevo con 3 vidas.'}else sub='Pierdes una vida. Te '+(S.vidas===1?'queda 1 vida':'quedan '+S.vidas+' vidas')+'. '+(D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.');
    save();renderHUD();reiniciaBajada('¡Has atropellado a un peatón!',sub)}}}
 // huecos para aparcar: junto al bordillo en la calle del Concejal Sebastián Pérez (los dos lados) y en la Corredera
-function aparcable(x,z){if(x<400)return null;const lx=x-CX;if(lx>-50&&lx<-20.6&&(Math.abs(z-1.2)<1.25||Math.abs(z-9.3)<1.25))return 1;return null}
-function aparcar(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}if(!aparcable(D.x,D.z)){toast('Aquí no se puede dejar el coche: arrímate al bordillo, en un hueco libre a un lado de la calle, y pulsa E.');return}
+function aparcable(x,z){if(x<400)return null;const lx=x-CX;if(DRV.b8)return lx>281.5&&lx<296.5&&z>305.5&&z<316.5?2:null;if(lx>-50&&lx<-20.6&&(Math.abs(z-1.2)<1.25||Math.abs(z-9.3)<1.25))return 1;return null}
+function aparcar(){const D=DRV;if(D.b8)return aparcar8();if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}if(!aparcable(D.x,D.z)){toast('Aquí no se puede dejar el coche: arrímate al bordillo, en un hueco libre a un lado de la calle, y pulsa E.');return}
  const hp=Math.round(D.hp);DRV.on=false;DRV.v=0;DRV.pk=0;ENGS.f=0;ENGS.brk=0;
  // el coche queda recto, pegado al bordillo
  const lx0=D.x-CX,cal=lx0<-20.6;let ph,pz0=D.z,px0=D.x;if(cal){ph=Math.sin(D.h)>=0?Math.PI/2:-Math.PI/2;pz0=D.z<5.2?1.2:9.3}else{ph=Math.cos(D.h)>=0?0:Math.PI;px0=lx0<-16?CX-19.9:CX-12.1}
@@ -2863,6 +3088,7 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  const fx=Math.sin(D.h),fz=Math.cos(D.h),a=drvY(D.x+fx*1.6,D.z+fz*1.6),b=drvY(D.x-fx*1.6,D.z-fz*1.6),pit=a&&b?Math.atan2(a.y-b.y,3.2):0;
  CAR.position.set(D.x,D.y,D.z);CAR.rotation.y=D.h;if(D.shake>0){D.shake-=dt;CAR.rotation.z=Math.sin(performance.now()*.09)*.05*D.shake/.35}else CAR.rotation.z=0;CAR.rotation.x+=(-pit-CAR.rotation.x)*Math.min(1,dt*8);
  cruce(D);P.x=D.x;P.z=D.z;
+ if(D.b8&&!D.salido&&D.x>400&&D.x-CX>-12.8&&D.z>3.7&&D.z<10.4&&!D.fade8){D.fade8=1;salida8(D)}
 
  if(D.up&&D.x<66){D.pk2=Math.abs(D.v)<.8;if(D.pk2&&!D.pkT2){D.pkT2=1;toast('Ya estás en el Santuario: pulsa E para aparcar y bajarte.')}}
  D.pk=D.x>400&&Math.abs(D.v)<.8&&!!aparcable(D.x,D.z);if(D.pk&&!D.pkT){D.pkT=1;toast('Buen sitio para aparcar: pulsa E para bajarte del coche.')}else if(!D.pk&&Math.abs(D.v)>2)D.pkT=0}
@@ -2898,14 +3124,15 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6&&!S.f.ch7)spawn6();if(S.f.ch7)spawn7();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6&&!S.f.ch7)spawn6();if(S.f.ch7&&!S.f.ch8)spawn7();if(S.f.ch8)spawn8();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];let id=DRV.on?null:f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=lx<150?new THREE.Vector3(CX-12.2,groundY(CX-12.2,7)+1.2,7):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+ let id=DRV.on?null:f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
 // ---------- CONTROL: tercera persona al explorar, primera persona al hablar o examinar ----------
 const P={x:0,z:22,face:Math.PI,yaw:0,pitch:-.12,ph:0,spd:0};let K={},joy={x:0,y:0};
-if(S.pos){Object.assign(P,S.pos);if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
+if(S.pos){Object.assign(P,S.pos);if(S.f&&S.f.ch8&&!S.f.lleg8&&P.x-CX>150)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
 if(S.f.museo)openMuseo();
 const fp={on:false,target:null,k:0};
 addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyS'&&e.altKey&&e.shiftKey){e.preventDefault();K.KeyS=0;saltarMision();return}if(isOpen()){if(/^Digit[1-9]$/.test(e.code)&&$('#dlg').style.display==='block'){const b=$('#opts').children[+e.code.slice(5)-1];b&&b.click()}if(e.code==='Escape'){closeModal();closeDlg()}return}
@@ -2984,8 +3211,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  markTarget();try{MAPA.tick()}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
- if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7()}
- if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500)};
+ if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8()}
+ if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
 if(S.replay){$('#intro .sub').textContent='Capítulo '+S.replay+' · '+CAPS[S.replay-1].t;$('#start').textContent='Empezar el capítulo '+S.replay}
@@ -3024,7 +3251,7 @@ const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.class
   // rastro
   if(!dr){if(trR!==zC){trail.length=0;trR=zC}const l=trail[trail.length-1];if(!l||Math.hypot(l[0]-px,l[1]-pz)>1.6){trail.push([px,pz]);if(trail.length>90)trail.shift()}}
   // objetivo y ruta
-  let tg=MTGT;if(dr)tg=DRV.up?{x:36,z:-4.85}:{x:CX-30,z:5};if(tg&&!mismo(tg.x))tg=null;
+  let tg=MTGT;if(dr)tg=DRV.b8?MTGT:DRV.up?{x:36,z:-4.85}:{x:CX-30,z:5};if(tg&&!mismo(tg.x))tg=null;
   if(tg&&zC&&!dr){const key=Math.round(tg.x*2)+','+Math.round(tg.z*2)+'|'+Math.round(px/1.5)+','+Math.round(pz/1.5);if(key!==pKey&&now-tP>350){pKey=key;tP=now;grid();const s=cel(px,pz),t=cel(tg.x,tg.z);path=s>=0&&t>=0?ruta(s,t):null}}else{path=null;pKey=''}
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,SZ,SZ);g.save();
   g.beginPath();if(big)g.rect(0,0,SZ,SZ);else g.arc(R2,R2,R2,0,7);g.clip();g.fillStyle='#22304c';g.fillRect(0,0,SZ,SZ);
@@ -3112,13 +3339,22 @@ const HALLA=(()=>{const st=document.createElement('style');st.textContent=`
  return{ver(id){if(on)cola.push(id);else mostrar(id)},dib}})();
 // ---- vídeo de introducción: se ve solo la primera vez (o desde su botón) y siempre se puede saltar ----
 const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.display='flex';
- const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro3','1')}catch(e){}cb&&cb()};
+ const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro4','1')}catch(e){}cb&&cb()};
  const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
  $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
-{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro3')}catch(x){}
+{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro4')}catch(x){}
   if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
  $('#vintro').onclick=()=>INTRO.play(null)}
+// panel plegable y menú en pantallas pequeñas
+{const tl=$('#tl'),pill=tl.querySelector('.pill'),t=document.createElement('button');t.id='tlt';t.setAttribute('aria-label','Mostrar u ocultar el objetivo');pill.appendChild(t);
+ const cmp=matchMedia('(max-height:560px),(max-width:700px)'),set=m=>{tl.classList.toggle('mini',m);t.textContent=m?'▾':'▴';t.setAttribute('aria-expanded',m?'false':'true')};set(cmp.matches);
+ (cmp.addEventListener?cmp.addEventListener('change',e=>set(e.matches)):cmp.addListener(e=>set(e.matches)));
+ pill.addEventListener('click',e=>{if(cmp.matches){e.stopPropagation();set(!tl.classList.contains('mini'))}});
+ let last='';new MutationObserver(()=>{const x=$('#obj').textContent;if(x===last)return;last=x;if(tl.classList.contains('mini')){t.classList.remove('pulse');void t.offsetWidth;t.classList.add('pulse')}}).observe($('#obj'),{childList:true,characterData:true,subtree:true});
+ const tr=$('#tr'),mb=document.createElement('button');mb.className='btn';mb.id='bmenu';mb.textContent='☰ Menú';mb.setAttribute('aria-label','Menú');tr.prepend(mb);
+ mb.onclick=()=>{tr.classList.toggle('open');mb.textContent=tr.classList.contains('open')?'✕ Cerrar':'☰ Menú'};
+ tr.addEventListener('click',e=>{const b=e.target.closest('.btn');if(b&&b!==mb&&b.id!=='bgq'&&b.id!=='bvo'&&b.id!=='bmus'){tr.classList.remove('open');mb.textContent='☰ Menú'}})}
 TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 }
 </script>

@@ -15,6 +15,7 @@ Estado del juego y lo que queda por hacer.
 | 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y calle España. La Virgen entra en el atrio, el Mayordomo de la Bandera rueda la bandera ante ella con los pajes y la Virgen entra por la puerta del crucero. Por el camino ayudas a Dani a reencontrarse con su yaya. |
 | 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. La Virgen se para en la esquina de San José con la calle de la Rambla y los Castillicos se disparan desde la prolongación de San José, vallada y sin público. Poco público por el recorrido y mucho en los Castillicos y en la subida de San Francisco, donde se hacen las Arcas Cerradas mientras el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica por el atrio, con las puertas abiertas. |
 | 7 · El Museo Arqueológico | 9 de diciembre, por la mañana | Se empieza en la Plaza Mayor y se va andando, siguiendo el mapa, hasta la Casa de Cultura de la calle España, frente a la Placeta Ortega. Allí, las cartelas de la vitrina nueva «Yecla a través del tiempo» se han caído. Con Carmen (directora), Amparo (guía), Nuria (becaria), Rafa (conserje) y las vitrinas de la sala hay que ordenar seis piezas, del sílex a la moneda de Felipe IV, y poner a cada una su cartela: Prehistoria, Edad del Bronce, íberos, Roma (villa de Los Torrejones), Hisn Yakka y siglo XVII. En la sala, la pieza estrella: el busto del emperador Adriano, y una gradería con las vasijas de Hisn Yakka. El puzle de la mesa muestra un dibujo de cada pieza con su nombre, y las cartelas son de texto. |
+| 8 · La bodega | 10 de diciembre, a las 11:00 | Empieza junto al coche, aparcado en la calle del Concejal Sebastián Pérez. Se conduce hasta el final de la calle, se sale por la ronda y se sigue una carretera entre viñas hasta la Bodega La Tinaja (inventada), a las afueras. Allí se aparca en el patio. La nave tiene depósitos grandes de acero inoxidable con pasarela y una sala de barricas de roble tumbadas en tres alturas; en el patio hay tinajas viejas de barro. Con la humedad se han despegado las etiquetas de cinco botellas de la colección de añadas, y hay que identificar el Reserva 2016, el regalo para el Mayordomo de este año. Pistas: Marisa (dueña: cápsula dorada del Crianza 2021 de las fiestas), el abuelo Bautista (cuaderno: lacre rojo del Gran Reserva 2012, piedrecita de granizo de 2019), Elena (enóloga: tipos de crianza; el Joven 2024 acaba de llegar) y Toni (mozo: cuanto más polvo, más años). Puzle: poner a cada botella dibujada su etiqueta. Tarjeta nueva: el vino de Yecla (D.O. desde 1975, Monastrell, Fiesta de la Vendimia). |
 
 Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
@@ -54,7 +55,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - **Animación de hallazgo:** cada prueba nueva (el tique roto, la llave, el molde, la medalla…) aparece con un dibujo del objeto que entra girando sobre rayos dorados, con su nombre y descripción. Se cierra sola o al tocarla.
 - **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Junto al rombo se ven los metros que faltan y, con el mapa grande, el nombre del destino. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
 
-- **Vídeo de introducción** (`intro.mp4`, 71 s), con clima nocturno de misterio:
+- **Vídeo de introducción** (`intro.mp4`, 71 s, 1920×1080), con clima nocturno de misterio:
   - **Imagen:** fotos reales del autor convertidas a noche (cielo negro, luz de luna azulada, farolas y ventanas que titilan), con niebla en movimiento más densa a ras de suelo, fogonazos de arcabuz y luz de vela en los tramos negros. Salen la Plaza Mayor desde arriba, el cerro del Castillo, la fachada del Santuario, la bandera entre el humo, la corona de la Virgen, el camarín, la Plaza Mayor y la Virgen en la puerta de la Basílica.
   - **Sonido:**
     - Música elegida por el autor («Mysterious», de sub_clair).
@@ -77,7 +78,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Ideas para siguientes capítulos (por confirmar)
 
 - **Capítulos que faltan, hasta la Subida del domingo siguiente:**
-  - 8 · Una bodega: el vino de la Denominación de Origen Yecla. Puzle: un acertijo con las añadas.
   - 9 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
   - 10 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
   - 11 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
@@ -87,6 +87,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Calidad
 
 - La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
+- **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal).
+- **Final del capítulo 1:** ya no hay salto directo al coche; se va andando hasta él y se sube pulsando E.
 - Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
 - Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
 
