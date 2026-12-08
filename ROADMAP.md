@@ -88,7 +88,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 **Día y hora:** 11 de diciembre, de 16:00 a 18:00 (anochece durante el capítulo). A las 18:00 hay una lectura homenaje ante el busto de Azorín.
 
-**Lugar:** el Parque de la Constitución, al final de la calle San Francisco. Se llega en línea recta desde las escaleras de la Plaza Mayor: calle peatonal, se cruza la calle España junto a la Basílica de la Purísima (a medio camino) y se sigue por San Francisco hasta el parque. En el juego, la calle San Francisco sigue hacia el este desde la calle España (z ≈ 13), así que el parque va al fondo, pasado lx ≈ 165.
+**Lugar:** el Parque de la Constitución, al final de la calle San Francisco. Se llega en línea recta desde las escaleras de la Plaza Mayor: calle peatonal, se cruza la calle España junto a la Basílica de la Purísima (a medio camino) y se sigue por San Francisco hasta el parque.
+**En el juego:** ahora la calle San Francisco va hacia el este desde la calle España (z ≈ 13) y gira hacia San Antonio y San José, por donde pasa la procesión del día 8. Habrá que prolongarla recta, con algunas casas y los cruces de Colón y Pascual Amat, hasta el parque. El parque se construye girado como en el plano, con la entrada por el lado que da a San Francisco.
 
 **Escenario (según las fotos del usuario):**
 - El busto de bronce de Azorín sobre un pedestal de piedra clara. En el frente lleva el escudo de Yecla en relieve (castillo, corona y las dos Y) y la inscripción «A José Martínez Ruiz "Azorín" · Año 1953». A sus pies, un bordillo curvo de ladrillo.
@@ -96,6 +97,12 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - **El parque tiene dos alturas** (confirmado por el usuario):
   - **Parte de arriba:** el estanque con surtidores y murete de piedra seca, rodeado de una barandilla granate con aspas; el busto de Azorín, junto al estanque; y la escultura de Azorín, también junto al estanque. La escultura es de acero corten (pórticos y planchas), está sobre una plataforma de granito con escalones y lleva textos de Azorín grabados en una columna y en una placa.
   - **Parte de abajo:** el palomar encalado, alto y cilíndrico, con mechinales, puerta de palos y cornisa redonda, sobre una base de piedra con pilares.
+- **Plano (vista aérea marcada por el usuario, en `ref/plano-parque-constitucion.webp`):**
+  - El parque es una manzana rectangular, algo más larga que ancha (unos 110 × 75 m), con calle por los cuatro lados: el Camino Real por el lado de arriba, la Plaza Parque de la Constitución por los costados y la calle de abajo por donde se entra.
+  - **Cómo se llega:** la calle San Francisco sale de la Basílica de la Purísima y sube recta, cruzando la calle San José, la calle de Colón y la calle de Pascual Amat, hasta el lado de abajo del parque.
+  - **Mitad izquierda (vista desde arriba): parte de arriba, de tierra y arbolada.** En el centro de esa mitad está el estanque (recuadro azul) y, justo debajo, el busto de Azorín (círculo amarillo).
+  - **Mitad derecha: parte de abajo, empedrada.** El palomar (círculo naranja) está en el centro de esta mitad.
+  - **Entre las dos mitades,** las esculturas cuadradas de acero corten de Azorín. Están sobre la plataforma de granito y sus escalones salvan la diferencia de altura: se sube desde la parte empedrada.
 - Farolas blancas muy luminosas: de noche el parque queda muy iluminado.
 - Las guías citan unos mosaicos sobre Azorín, pero no sabemos dónde están, así que no se usan.
 - El usuario puede mandar una foto aérea del parque para colocar bien las dos alturas, las escaleras o rampas entre ellas y los caminos.
@@ -122,7 +129,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 **Final:** a las 18:00, con el parque iluminado, los alumnos leen ante el busto. Tarjeta nueva: «Azorín y Yecla».
 
 **Por confirmar con el usuario:**
-- Foto aérea del parque (ofrecida por el usuario) para colocar las dos alturas y los caminos.
 - Qué textos de Azorín lleva la escultura (se pueden leer en una foto de cerca); en el juego irían resumidos.
 - Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
 - **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
