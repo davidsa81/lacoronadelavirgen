@@ -54,11 +54,12 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - **Animación de hallazgo:** cada prueba nueva (el tique roto, la llave, el molde, la medalla…) aparece con un dibujo del objeto que entra girando sobre rayos dorados, con su nombre y descripción. Se cierra sola o al tocarla.
 - **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Junto al rombo se ven los metros que faltan y, con el mapa grande, el nombre del destino. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
 
-- **Vídeo de introducción** (`intro.mp4`, 71 s):
-  - Narración con voz grave de narrador de misterio en castellano de España (ElevenLabs, voz «Juanjo Relatos»).
-  - Música de suspense original, compuesta con ElevenLabs Music, que crece hasta el título.
-  - Fotos reales que ha aportado el autor: la Plaza Mayor, el cerro del Castillo desde el aire, la fachada del Santuario, la Virgen entre el humo de los arcabuces, el camarín, la Plaza Mayor a ras de suelo y la Virgen ante la Basílica.
-  - Movimiento de cámara, humo, fogonazos de arcabuz y rótulos de suspense.
+- **Vídeo de introducción** (`intro.mp4`, 71 s), con clima nocturno de misterio:
+  - **Imagen:** fotos reales del autor convertidas a noche (cielo negro, luz de luna azulada, farolas y ventanas que titilan), con niebla en movimiento más densa a ras de suelo, fogonazos de arcabuz y luz de vela en los tramos negros. Salen la Plaza Mayor desde arriba, el cerro del Castillo, la fachada del Santuario, la bandera entre el humo, la corona de la Virgen, el camarín, la Plaza Mayor y la Virgen en la puerta de la Basílica.
+  - **Sonido:**
+    - Música elegida por el autor («Mysterious», de sub_clair).
+    - Voz grave en castellano de España (ElevenLabs, «Juanjo Relatos»).
+    - Efectos: campanas de bronce, salvas de arcabuz con eco, ráfagas de niebla, latidos, una puerta que cruje, un reloj, el tintineo de una llave y el golpe final del título.
   - Se ve la primera vez que se pulsa «Empezar la investigación». Se salta con el botón «Saltar la introducción» o con Esc. Se puede volver a ver desde «Ver la introducción».
 - **Capítulo 7 con vida en la calle:**
   - Coches por la calle España, en sentido único: desde el Museo hacia la Basílica, como en la realidad.

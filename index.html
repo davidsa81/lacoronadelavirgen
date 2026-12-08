@@ -3112,11 +3112,11 @@ const HALLA=(()=>{const st=document.createElement('style');st.textContent=`
  return{ver(id){if(on)cola.push(id);else mostrar(id)},dib}})();
 // ---- vídeo de introducción: se ve solo la primera vez (o desde su botón) y siempre se puede saltar ----
 const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.display='flex';
- const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro2','1')}catch(e){}cb&&cb()};
+ const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro3','1')}catch(e){}cb&&cb()};
  const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
  $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
-{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro2')}catch(x){}
+{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro3')}catch(x){}
   if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
  $('#vintro').onclick=()=>INTRO.play(null)}
 TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
