@@ -3874,7 +3874,7 @@ var ARCOS=(()=>{const G=new THREE.Group();G.visible=false;CG.add(G);
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(CAB.flat()),3));G.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x2a2a2a})));
   return n}
  const cd=new THREE.Color(0x5a554c),cn=new THREE.Color(0xffffff);
- function tick(on){const v=S.day===7||S.day===8;G.visible=v;if(!v)return;const ad=on>.5;for(const m of MM){m.color.copy(cd).lerp(cn,on);m.opacity=.82+on*.18;if(m.ad!==ad){m.ad=ad;m.blending=ad?THREE.AdditiveBlending:THREE.NormalBlending;m.needsUpdate=true}}}
+ function tick(on){G.visible=true;const ad=on>.5;for(const m of MM){m.color.copy(cd).lerp(cn,on);m.opacity=.82+on*.18;if(m.ad!==ad){m.ad=ad;m.blending=ad?THREE.AdditiveBlending:THREE.NormalBlending;m.needsUpdate=true}}}
  return {init,tick,G,get n(){return n}}})();
 try{ARCOS.init()}catch(e){console.warn(e)}
 renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);

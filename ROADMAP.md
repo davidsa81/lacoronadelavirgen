@@ -37,7 +37,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - El atrio con bolardos y cadenas.
   - La Plaza de España, con árboles, bancos, parque infantil, quiosco y el edificio de ladrillo con arcos.
   - La Basílica de la Purísima: fachada, torre, crucero con óculo y cúpula de franjas azules y blancas en espiral.
-- **Iluminación de fiesta (7 y 8 de diciembre):** arcos de bombillas de lado a lado de las calles del centro (la Bajada del día 7, la procesión del día 8 por San Antonio, la placeta de San Cayetano y San José, y las calles de alrededor), con marco dorado en abanico, bolas rojas de borde celeste y, en los extremos, la Virgen coronada o la pareja de la fiesta. Se colocan solos entre las fachadas (93 arcos) y se encienden al anochecer.
+- **Iluminación de fiesta (toda la partida, del 5 al 11 de diciembre):** apagada de día y encendida de noche. arcos de bombillas de lado a lado de las calles del centro (la Bajada del día 7, la procesión del día 8 por San Antonio, la placeta de San Cayetano y San José, y las calles de alrededor), con marco dorado en abanico, bolas rojas de borde celeste y, en los extremos, la Virgen coronada o la pareja de la fiesta. Se colocan solos entre las fachadas (93 arcos) y se encienden al anochecer.
 
 ### Sistemas
 
