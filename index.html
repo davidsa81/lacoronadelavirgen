@@ -315,7 +315,7 @@ addEventListener('pointerdown',()=>{PDOWN=performance.now()},true);
 addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target.closest('#dlg button,#mbox button,#mbox [data-x],#mbox [data-r]');if(t&&PDOWN<UIOPEN+450){e.stopImmediatePropagation();e.preventDefault()}},true);
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
-function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce por la <b>calle del Concejal Sebastián Pérez</b>, gira a la derecha por la <b>Corredera</b> y sigue hacia el sur hasta salir del pueblo; allí toma la <b>ronda</b> hacia la bodega (sigue el rombo).';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la <b>ronda</b> y la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce por la <b>calle del Concejal Sebastián Pérez</b>, gira a la izquierda por la <b>Corredera</b> (sentido único, hacia el norte) hasta salir del pueblo y toma la <b>ronda</b> hacia la bodega.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
  if(f.ch9){if(f.fin9)return '<b>Capítulo 9 completado.</b> La lectura ante el busto de Azorín ha sido todo un éxito.';
   if(f.ded9)return 'La caja está abierta y llegan los alumnos. Avisa a <b>Inés</b>, junto al busto de Azorín.';
   if(!f.e9)return 'Ve andando al <b>Parque de la Constitución</b>: baja por la calle peatonal, cruza la calle España junto a la Basílica y sigue recto por la <b>calle San Francisco</b>. Inés te espera junto al <b>busto de Azorín</b>.';
@@ -1293,11 +1293,11 @@ function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return location.r
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Marisa te espera en su bodega, a las afueras. Sube a tu coche (E) y conduce hasta allí.'),700)},3200)}
 // en coche hasta la bodega: se sale del centro al final de la calle del Concejal y se sigue por la carretera entre viñas
-function conducir8(){for(const c of TRAF.cars)if(c.on&&c.pk==='recta'){c.on=false;c.m.visible=false}DRV.b8=1;startSubida();DRV.b8=1;DRV.up=1;renderHUD()}
+function conducir8(){DRV.b8=1;D8W.i=0;startSubida();DRV.b8=1;DRV.up=1;renderHUD()}
 function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1,p8:null});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
   toast('Sigue la carretera hasta la Bodega La Tinaja, entra en el patio, para y pulsa E para aparcar.')},2400)}
 function aparcar8(){const D=DRV;if(POL8.on&&!POL8.fin)return toast('La Policía Local te sigue: para el coche y espera al agente.');if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
- if(aparcable(D.x,D.z)!==2){if(!D.salido&&D.z<255&&D.x>400)return bajarLibre();toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Sigue el rombo: Corredera hacia el sur y la ronda hasta la bodega.');return}
+ if(aparcable(D.x,D.z)!==2){if(!D.salido&&D.z>-202&&D.x>400)return bajarLibre();toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Sigue el rombo: Corredera hacia el norte y la ronda hasta la bodega.');return}
  DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;ENGS.f=0;ENGS.brk=0;S.f.lleg8=1;
  S.park={x:D.x,z:D.z,h:D.h};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
  Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
@@ -1421,7 +1421,7 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
 // ---- carretera de la bodega: semáforos del cruce, policía local y multas ----
 // ciclo de 26 s: la carretera (ew) en verde 0–11, ámbar hasta 13.5; la calle lateral (ns) en verde 14–23.5, ámbar hasta 25.5
 let LUZ8F=null;function luz8(k){if(LUZ8F)return LUZ8F(k);const t=(performance.now()/1000)%26;if(k==='ew')return t<11?'v':t<13.5?'a':'r';return t>=14&&t<23.5?'v':t>=23.5&&t<25.5?'a':'r'}
-const road8=(x,z)=>(x>140&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
+const road8=(x,z)=>(x>386&&x<408&&z<252)||(x>230&&z>228&&z<252)||(x>140&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
 const POL8={on:0,m:null,t:0,cd:0};
 const MULTA8=[
  ['castillicos','¿Cómo se llama el castillo de fuegos artificiales que se dispara el 8 de diciembre en la Placeta de San Cayetano?',['Los Castillicos','La Mascletá','La Cremà'],'Castillicos'],
@@ -1904,7 +1904,7 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(z>=296&&z<=324&&lx>=-16&&lx<150)return -1.3*Math.max(0,Math.min(1,(lx-40)/100));if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(z<-201.5&&z>-230&&lx>-16&&lx<408){if(lx<-3&&z>-215)return -1.3*Math.min(1,(-201.5-z)/12);return -1.3}if(lx>=386&&lx<408&&z>-230&&z<252)return -1.3;if(lx>=230&&lx<408&&z>=228&&z<252)return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 let MIRA=null,MALAP=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
@@ -3280,18 +3280,23 @@ const CG=new THREE.Group();CG.position.copy(JT.TV);CG.userData.st=1;sc.add(CG);C
 {const T=JT.TV,x1=CX+15.5+T.x,x2=CX+140+T.x,z1=-66+T.z,z2=100+T.z,sh=new THREE.Shape();sh.moveTo(-1300,-1300);sh.lineTo(1300,-1300);sh.lineTo(1300,1300);sh.lineTo(-1300,1300);sh.lineTo(-1300,-1300);
  const hp=new THREE.Path();const X=lx=>CX+lx+T.x,Z=z=>-(z+T.z);hp.moveTo(X(15.5),Z(-66));hp.lineTo(X(15.5),Z(100));hp.lineTo(X(56),Z(100));hp.lineTo(X(56),Z(215));hp.lineTo(X(100),Z(215));hp.lineTo(X(100),Z(280));hp.lineTo(X(196),Z(280));hp.lineTo(X(196),Z(-66));hp.lineTo(X(15.5),Z(-66));sh.holes.push(hp);
  const g=new THREE.ShapeGeometry(sh),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2600+.5,uv.getY(i)/2600+.5);llano.geometry.dispose();llano.geometry=g}
-// ---- RONDA SUR: la Corredera sigue hacia el sur hasta salir del pueblo y una ronda entre campos lleva a la carretera de la bodega ----
-const DR8=[[-23,-6.6,3.7,10.4],[-13.5,-4.5,3.7,264],[-14,-4,256,317],[-14,170,303,317]];
+// ---- RONDAS NORTE Y ESTE: la Corredera (sentido único hacia el norte) sale del pueblo; una ronda entre campos rodea el pueblo por el norte y el este hasta la carretera de la bodega ----
+const DR8=[[-23,-6.6,3.7,10.4],[-21,-4.5,-1,10.4],[-13.5,-4.5,-226,10.4],[-14,404,-224,-213],[390,404,-224,250],[234,404,232,250]];
 {const asf=M({color:0x3a3a3e,roughness:.95}),lin=new THREE.MeshBasicMaterial({color:0xe8e4d8}),cun=M({color:0x9a9488,roughness:1});
  const tira=(x1,x2,z1,z2,mat,dy)=>{const nx=Math.max(1,Math.ceil((x2-x1)/4)),nz=Math.max(1,Math.ceil((z2-z1)/4)),g=new THREE.PlaneGeometry(x2-x1,z2-z1,nx,nz);g.rotateX(-Math.PI/2);const a=g.attributes.position;
   for(let i=0;i<a.count;i++){const lx=a.getX(i)+(x1+x2)/2,z=a.getZ(i)+(z1+z2)/2;a.setXYZ(i,CX+lx,GB(lx,z)+dy,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;CG.add(m);return m};
- tira(-12.6,-5.4,255,303,asf,.03);tira(-14,168,303,317,asf,.03);
- for(let x=-4;x<166;x+=6)tira(x,x+3,309.92,310.08,lin,.05);
- tira(-4,166,304.5,304.65,lin,.05);tira(-14,166,315.35,315.5,lin,.05);tira(-12.6,-12.45,255,315.5,lin,.05);
- tira(-14,168,317,318.2,cun,.06);tira(-5.4,168,301.8,303,cun,.06);
- const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('Bodega La Tinaja',w/2,54);g.font='bold 26px Arial';g.fillText('→  300 m',w/2,96)});
- const po=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),M({color:0x777777}));po.position.set(CX-3.2,1.1,300.6);CG.add(po);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2,1),M({map:sg}));pl.position.set(CX-3.2,2.6,300.6);pl.rotation.y=Math.PI;CG.add(pl);
- {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});for(let x=8;x<150;x+=13)for(const z of[300.4,320]){const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const k=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);k.position.set(CX+x,y+3.4,z);CG.add(k)}}}
+ // calzada: rampa al final de la Corredera, ronda norte (z -219), ronda este (x 397) y enlace con la carretera de la bodega (z 239)
+ tira(-12.6,-5.4,-213,-201.5,asf,.03);tira(-12.6,401,-223,-213,asf,.03);tira(393,401,-223,247,asf,.03);tira(236,401,235,243,asf,.03);
+ // líneas: discontinua en el centro, continuas en los bordes
+ for(let x=-2;x<392;x+=6)tira(x,x+3,-218.08,-217.92,lin,.05);for(let z=-212;z<233;z+=6)tira(396.92,397.08,z,z+3,lin,.05);for(let x=250;x<392;x+=6)tira(x,x+3,238.92,239.08,lin,.05);
+ tira(-12.6,400.4,-222.5,-222.35,lin,.05);tira(-5.4,393.6,-213.65,-213.5,lin,.05);tira(400.25,400.4,-222.5,242.5,lin,.05);tira(393.6,393.75,-213.5,235.5,lin,.05);tira(236,393.6,235.5,235.65,lin,.05);tira(248,400.4,242.35,242.5,lin,.05);
+ tira(-12.6,402,-224.2,-223,cun,.06);tira(-5.4,392.4,-213,-211.8,cun,.06);tira(401,402.2,-224.2,244.2,cun,.06);tira(392.4,393.6,-211.8,234,cun,.06);tira(248,402.2,243,244.2,cun,.06);tira(236,392.4,234,235,cun,.06);
+ // cartel al salir del pueblo
+ const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 28px Arial';g.fillText('Ronda · Bodega La Tinaja',w/2,54);g.font='bold 30px Arial';g.fillText('→',w/2,98)});
+ const po=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),M({color:0x777777}));po.position.set(CX-14,GB(-14,-211)+1.1,-211);CG.add(po);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2,1),M({map:sg}));pl.position.set(CX-14,GB(-14,-211)+2.6,-211);pl.rotation.y=Math.PI;CG.add(pl);
+ // cipreses a los lados de la ronda
+ {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});const arbol=(x,z)=>{const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const k=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);k.position.set(CX+x,y+3.4,z);CG.add(k)};
+  for(let x=10;x<386;x+=15){arbol(x,-210.6);arbol(x+7,-226.6)}for(let z=-200;z<225;z+=15){arbol(390.6,z);arbol(404.6,z+7)}}}
 // objetos que se mueven entre el cerro y el centro: se cuelgan del grupo del centro cuando están en coordenadas locales (x > 400)
 const DYN=[];function syncDyn(){for(const o of DYN){const w=o.position.x>400?CG:sc;if(o.parent!==w)w.add(o)}}
 // ---- EL COCHE DE ÁLEX: aparcado al principio del Camino del Castillo, se conduce cuesta abajo ----
@@ -3355,7 +3360,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   // vuelta corta del centro: sale de la calle de la Iglesia, baja la calle del Concejal y gira a la derecha por la Corredera
   corr:Object.assign(mkPath(cen([[-54.25,44],[-54.25,30],[-54.25,14],[-53,9.4],[-49.5,6.9],...BAJA.slice(BAJA.findIndex(p=>p[0]===-30))]),6.5),{every:[8,13],max:4}),
   // de punta a punta de la Corredera, sin girar
-  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190]]),7),{every:[9,15],max:3}),
+  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190],[-9,-204],[-6,-213.5],[6,-216],[90,-216],[200,-216]]),7),{every:[9,15],max:3}),
   // capítulo 7: por la calle España hacia el norte y, a la derecha, por la calle que cruza San Antonio y San José
   esp1:Object.assign(mkPath(cen([[112,190.9],[90,190.9],[84,189.8],[80.5,185],[80.5,150],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[11,18],max:2,c7:1}),
   esp2:Object.assign(mkPath(cen([[112,134.1],[92,134.1],[84,133.4],[80.5,128],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[13,21],max:2,c7:1})};
@@ -3379,7 +3384,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
  function at(c,s){const pa=c.pa,P=pa.P;s=Math.max(0,Math.min(pa.L-.001,s));let lo=c.k||0;while(lo<P.length-2&&pa.s[lo+1]<=s)lo++;while(lo>0&&pa.s[lo]>s)lo--;c.k=lo;const t=(s-pa.s[lo])/Math.max(.001,pa.s[lo+1]-pa.s[lo]);return {p:P[lo].clone().lerp(P[lo+1],t),i:lo}}
  // posición del jugador (a pie o en coche) en coordenadas de mundo
  function yo(){const x=DRV.on?DRV.x:P.x,z=DRV.on?DRV.z:P.z;return x>400?{x:x+TV.x,z:z+TV.z}:{x,z}}
- function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;if(k==='recta'&&S.f.ch8&&!S.f.lleg8)return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(pa.b8&&!(S.f.ch8&&C8))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
+ function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(pa.b8&&!(S.f.ch8&&C8))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
   const s=s0||0;c.pa=pa;c.pk=k;c.k=0;const q=at(c,s).p;
   // no aparece delante del jugador ni encima de otro coche
   if(!s0&&visto(q))return false;if(cars.some(o=>o.on&&o.pa===pa&&Math.abs(o.s-s)<14))return false;
@@ -3618,7 +3623,7 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  const fx=Math.sin(D.h),fz=Math.cos(D.h),a=drvY(D.x+fx*1.6,D.z+fz*1.6),b=drvY(D.x-fx*1.6,D.z-fz*1.6),pit=a&&b?Math.atan2(a.y-b.y,3.2):0;
  CAR.position.set(D.x,D.y,D.z);CAR.rotation.y=D.h;if(D.shake>0){D.shake-=dt;CAR.rotation.z=Math.sin(performance.now()*.09)*.05*D.shake/.35}else CAR.rotation.z=0;CAR.rotation.x+=(-pit-CAR.rotation.x)*Math.min(1,dt*8);
  cruce(D);P.x=D.x;P.z=D.z;
- if(D.b8&&!D.salido&&D.x>400&&D.x-CX>140&&D.z>296)D.salido=1;
+ if(D.b8&&!D.salido&&D.x>400&&D.z<-204){D.salido=1;renderHUD()}
  if(D.salido&&D.x-CX>150)semaforo8(D);
 
  D.pk2=0;if(D.up&&D.x<75&&D.z>-12&&D.z<2){D.pk2=Math.abs(D.v)<.8;if(D.pk2&&!D.pkT2){D.pkT2=1;toast('Ya estás en el Santuario: pulsa E para aparcar y bajarte.')}}
@@ -3658,7 +3663,8 @@ function spawn3(){if(C3ON)return;C3ON=true;
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
 if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!RP)spawn9();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=P.z<250&&lx<0?new THREE.Vector3(CX-9,1.2,262):lx<140?new THREE.Vector3(CX+150,GB(150,310)+1.2,310):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+const D8W={i:0,p:[[-9,-60],[-9,-212],[397,-219],[397,239],[240,247],[289,311]]};
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;while(D8W.i<D8W.p.length-1&&Math.hypot(D8W.p[D8W.i][0]-lx,D8W.p[D8W.i][1]-P.z)<14)D8W.i++;if(D8W.i===0&&P.z<-60)D8W.i=1;const q=D8W.p[D8W.i],v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
  let id=DRV.on?null:f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
