@@ -54,16 +54,22 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - **Animación de hallazgo:** cada prueba nueva (el tique roto, la llave, el molde, la medalla…) aparece con un dibujo del objeto que entra girando sobre rayos dorados, con su nombre y descripción. Se cierra sola o al tocarla.
 - **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Junto al rombo se ven los metros que faltan y, con el mapa grande, el nombre del destino. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
 
+- **Vídeo de introducción** (`intro.mp4`, 73 s):
+  - Narración con voz masculina de misterio (ElevenLabs, voz «Crespo»).
+  - Imágenes realistas del pueblo, del Santuario del Castillo y de la Basílica, con movimiento de cámara, humo, chispas y fogonazos de arcabuz.
+  - Rótulos de suspense y un sonido de campanas, latidos y tambor de fondo.
+  - Se ve la primera vez que se pulsa «Empezar la investigación». Se salta con el botón «Saltar la introducción» o con Esc. Se puede volver a ver desde «Ver la introducción».
+- **Capítulo 7 con vida en la calle:**
+  - Coches que suben y bajan por la calle España.
+  - Gente paseando por las aceras, la Placeta Ortega y la calle Hospital.
+  - Murmullo de la calle, motores, pájaros, campanas y salvas lejanas.
+  - Todo esto solo aparece en el capítulo 7: nunca en las procesiones.
+
 ## Pendiente
 
 ### Mejoras ya pedidas
 
-- **Vídeo de introducción del juego:**
-  - Gráficos lo más realistas posible, no imágenes del juego.
-  - Debe poner al espectador en contexto: el pueblo, el Santuario del Castillo, la Basílica, las fiestas de la Virgen.
-  - Usar las fotos del pueblo, del Santuario y de la Basílica que ha enviado el autor.
-  - Voz masculina narrativa, de misterio, y un clima de suspense en todo el vídeo.
-  - Se puede saltar con un botón: no hay que verlo siempre.
+- **Vídeo de introducción, segunda versión:** la primera ya está en el juego (ver «Hecho»). Faltan seis planos realistas más, a razón de tres imágenes al día en el plan gratuito de ElevenLabs: la procesión, el camarín, la llave y el molde, el tique roto, la calle con la linterna y la corona. El plan gratuito tampoco permite generar vídeo con IA.
 - **Mejores modelos de coche** (aplazado): carrocerías con más detalle, ruedas y luces.
 - **Mejores gráficos en general:** texturas de fachadas y suelos, y personajes con más detalle.
 

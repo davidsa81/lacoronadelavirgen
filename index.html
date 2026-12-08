@@ -91,11 +91,13 @@ button{font:inherit;cursor:pointer}
 <h1>La Corona del Castillo</h1>
 <div class="sub">Capítulo 1 · El día del Beneplácito</div>
 <p>Yecla, 5 de diciembre. Hoy comienzan las Fiestas de la Virgen. Esta mañana, en el Santuario del Castillo, una camarera de la Corte de Honor ha descubierto que la corona de la Purísima ha desaparecido. Tienes hasta la Bajada del día 7 para devolverla a su sitio.</p>
-<div class="row" style="justify-content:center"><button class="btn pri" id="start">Empezar la investigación</button><button class="btn" id="reset" hidden>Borrar partida guardada</button></div>
+<div class="row" style="justify-content:center"><button class="btn pri" id="start">Empezar la investigación</button><button class="btn" id="vintro">▶ Ver la introducción</button><button class="btn" id="reset" hidden>Borrar partida guardada</button></div>
 <div class="keys">Ordenador: W A S D para andar (Mayús para correr) · arrastra el ratón para girar la cámara · E para hablar o examinar · N cuaderno · M mapa grande<br>Móvil: joystick para andar · desliza para girar · botón Usar · toca el mapa para agrandarlo · Con sonido: los personajes hablan</div>
 <p class="src" style="color:#8b97b8">Prototipo con escenario provisional. Los personajes son ficticios. Datos de las fiestas: fiestasdelavirgenyecla.es</p>
 </div></div>
 
+<div id="vid"><video id="vidv" playsinline preload="metadata" src="intro.mp4"></video><button class="btn" id="vskip">Saltar la introducción ⏭</button></div>
+<style>#vid{position:fixed;inset:0;z-index:60;background:#000;display:none;align-items:center;justify-content:center}#vid video{width:100%;height:100%;object-fit:contain}#vskip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:rgba(20,24,40,.75);color:#f6f1e6;border:1px solid rgba(226,184,74,.7);font-size:15px;padding:10px 16px;z-index:61}</style>
 <canvas id="c"></canvas>
 <div class="hud" id="tl"><div class="pill"><div id="clock"></div><div id="obj"></div></div></div>
 <div class="hud" id="tr"><button class="btn" id="bgq">Gráficos: alto</button><button class="btn" id="bvo">Voces: sí</button><button class="btn" id="bmus">Ambiente: sí</button><button class="btn" id="bcap">Capítulos</button><button class="btn" id="bnb">Cuaderno (N)</button><button class="btn" id="bded" hidden>Deducir</button></div>
@@ -1169,10 +1171,10 @@ function puzzle7(){const sp=Array(6).fill(null),sk=Array(6).fill(null);let sel=n
  const place=(t,k,i)=>{const a=t==='p'?sp:sk;const j=a.indexOf(i);if(j>=0)a[j]=null;a[k]=i};
  const draw=()=>{B.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px">${sp.map((_,k)=>`<div style="border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:5px;background:rgba(255,255,255,.55);text-align:center">
    <b style="font-size:13px">${k+1}</b>
-   <button data-sp="${k}" style="display:block;width:100%;margin-top:3px;padding:3px;border-radius:8px;border:1px ${sp[k]==null?'dashed':'solid'} rgba(0,0,0,.3);background:#fff;cursor:pointer;font:inherit;font-size:12px;line-height:1.15;${on('sp',k)?gold:''}">${sp[k]==null?'<div style="height:66px;display:flex;align-items:center;justify-content:center;color:#8a8070">pieza</div>':img(sp[k],66)+`<div style="margin-top:3px">${PZ7[sp[k]]}</div>`}</button>
-   <button data-sk="${k}" style="display:block;width:100%;margin-top:4px;padding:5px 3px;min-height:40px;border-radius:8px;border:1px ${sk[k]==null?'dashed':'solid'} rgba(0,0,0,.3);background:${sk[k]==null?'#fff':'#f6f1e6'};cursor:pointer;font:inherit;font-size:12px;font-style:italic;line-height:1.15;${on('sk',k)?gold:''}">${sk[k]==null?'<span style="color:#8a8070">cartela</span>':KC7[sk[k]]}</button></div>`).join('')}</div>
-  ${oP.some(i=>!sp.includes(i))?`<h3 style="font-size:17px;margin:10px 0 4px">Piezas</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px">${oP.filter(i=>!sp.includes(i)).map(i=>`<button data-pp="${i}" style="padding:4px;border-radius:10px;border:1px solid rgba(0,0,0,.2);background:#fff;cursor:pointer;font:inherit;font-size:12px;line-height:1.15;${on('p',i)?gold:''}">${img(i,70)}<div style="margin-top:4px">${PZ7[i]}</div></button>`).join('')}</div>`:''}
-  ${oK.some(i=>!sk.includes(i))?`<h3 style="font-size:17px;margin:10px 0 4px">Cartelas</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${oK.filter(i=>!sk.includes(i)).map(i=>`<button data-kk="${i}" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:#f6f1e6;cursor:pointer;font:inherit;font-size:13px;font-style:italic;${on('k',i)?gold:''}">${KC7[i]}</button>`).join('')}</div>`:''}`;
+   <button data-sp="${k}" style="display:block;width:100%;margin-top:3px;padding:3px;border-radius:8px;border:1px ${sp[k]==null?'dashed':'solid'} rgba(0,0,0,.3);background:#fff;cursor:pointer;font:inherit;font-size:12px;line-height:1.15;color:#2c2a26;${on('sp',k)?gold:''}">${sp[k]==null?'<div style="height:66px;display:flex;align-items:center;justify-content:center;color:#8a8070">pieza</div>':img(sp[k],66)+`<div style="margin-top:3px">${PZ7[sp[k]]}</div>`}</button>
+   <button data-sk="${k}" style="display:block;width:100%;margin-top:4px;padding:5px 3px;min-height:40px;border-radius:8px;border:1px ${sk[k]==null?'dashed':'solid'} rgba(0,0,0,.3);background:${sk[k]==null?'#fff':'#f6f1e6'};cursor:pointer;font:inherit;font-size:12px;font-style:italic;line-height:1.15;color:#2c2a26;font-weight:600;${on('sk',k)?gold:''}">${sk[k]==null?'<span style="color:#8a8070">cartela</span>':KC7[sk[k]]}</button></div>`).join('')}</div>
+  ${oP.some(i=>!sp.includes(i))?`<h3 style="font-size:17px;margin:10px 0 4px">Piezas</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px">${oP.filter(i=>!sp.includes(i)).map(i=>`<button data-pp="${i}" style="padding:4px;border-radius:10px;border:1px solid rgba(0,0,0,.2);background:#fff;cursor:pointer;font:inherit;font-size:12px;line-height:1.15;color:#2c2a26;font-weight:600;${on('p',i)?gold:''}">${img(i,70)}<div style="margin-top:4px">${PZ7[i]}</div></button>`).join('')}</div>`:''}
+  ${oK.some(i=>!sk.includes(i))?`<h3 style="font-size:17px;margin:10px 0 4px">Cartelas</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${oK.filter(i=>!sk.includes(i)).map(i=>`<button data-kk="${i}" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.25);background:#f6f1e6;cursor:pointer;font:inherit;font-size:14px;font-style:italic;color:#2c2a26;font-weight:600;${on('k',i)?gold:''}">${KC7[i]}</button>`).join('')}</div>`:''}`;
   B.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pp;if(sel&&sel.t==='sp'){place('p',sel.i,i);sel=null}else sel=on('p',i)?null:{t:'p',i};draw()});
   B.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.kk;if(sel&&sel.t==='sk'){place('k',sel.i,i);sel=null}else sel=on('k',i)?null:{t:'k',i};draw()});
   B.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sp;if(sel&&sel.t==='p'){place('p',k,sel.i);sel=null}else if(sp[k]!=null){sp[k]=null;sel=null}else sel=on('sp',k)?null:{t:'sp',i:k};draw()});
@@ -1277,7 +1279,8 @@ const AMB=(()=>{let on=localStorage.getItem('corona1-amb')!=='0',A=null,master=n
   const inC=(DRV.on?DRV.x:P.x)>400,lx=(DRV.on?DRV.x:P.x)-CX,pz=DRV.on?DRV.z:P.z,h=((S.t%1440)+1440)%1440,dia=h>480&&h<1080,noche=h<450||h>1110,plaza=inC&&lx>-8&&lx<30&&pz>-12&&pz<22;
   const tc=.4;
   // murmullo: en el centro, más en la plaza y por la tarde; casi nada de noche
-  const mv=inC?(plaza?.045:.022)*(noche?.25:1)*(S.day===6&&h>960&&h<1260?1.8:1):.0;mur.g.gain.setTargetAtTime(mv,T,tc);
+  const mus7=inC&&lx>85&&lx<99.5&&pz>138.8&&pz<163.2,esp7=S.f.ch7&&inC&&lx>56&&lx<125&&pz>-46&&pz<215;
+  const mv=mus7?.007:inC?(plaza?.045:esp7?.034:.022)*(noche?.25:1)*(S.day===6&&h>960&&h<1260?1.8:1):.0;mur.g.gain.setTargetAtTime(mv,T,tc);
   for(const v of mur.v){v.t-=dt;if(v.t<=0){v.t=rnd(.08,.3);v.g.gain.setTargetAtTime(Math.random()<.55?rnd(.2,1):0,T,.04);if(Math.random()<.2)v.f.frequency.setTargetAtTime(rnd(350,1100),T,.1)}}
   // tráfico: motor del coche de tráfico más cercano, solo cuando pasa cerca
   const w=TRAF.yo?TRAF.yo():{x:0,z:0};let best=1e9,bc=null;for(const c of TRAF.cars){if(!c.on)continue;const d=Math.hypot(c.x-w.x,c.z-w.z);if(d<best){best=d;bc=c}}
@@ -1286,7 +1289,7 @@ const AMB=(()=>{let on=localStorage.getItem('corona1-amb')!=='0',A=null,master=n
   tB-=dt;if(tB<=0){tB=inC?rnd(4,11):rnd(1.5,5);if(!noche&&!(inC&&!dia&&Math.random()<.6))pajaro(!inC&&Math.random()<.5)}
   tP-=dt;if(tP<=0){tP=rnd(14,30);if(plaza&&dia)paloma()}
   // arcabuces: durante el Paseo (día 6 por la tarde) se oyen salvas por el centro
-  tS-=dt;if(tS<=0){tS=rnd(18,45);if((S.day===6&&h>=960&&h<1290)||(S.day===7&&h>=480&&h<660)||(S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6)){const d=inC?rnd(40,160):rnd(260,500),n=Math.random()<.4?Math.floor(rnd(3,6)):1;for(let i=0;i<n;i++)tiro(d,i*rnd(.25,.7))}}
+  tS-=dt;if(tS<=0){tS=rnd(18,45);if((S.day===6&&h>=960&&h<1290)||(S.day===7&&h>=480&&h<660)||(S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6)||(S.f.ch7&&!S.f.fin7&&Math.random()<.5)){const d=S.f.ch7&&!C5?rnd(220,420):inC?rnd(40,160):rnd(260,500),n=Math.random()<.4?Math.floor(rnd(3,6)):1;for(let i=0;i<n;i++)tiro(d,i*rnd(.25,.7))}}
   // campanadas de la Torre del Reloj a cada hora en punto
   const hh=Math.floor(h/60);if(lastH!==null&&hh!==lastH&&h%60<10){campana(Math.max(1,hh%12||12),inC?1:.35)}lastH=hh}
  function start(){if(!A&&!build())return;ok=true;dk=null;master.gain.cancelScheduledValues(A.currentTime);master.gain.setTargetAtTime(1,A.currentTime,.8)}
@@ -2069,14 +2072,14 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
    const mPie=M({color:0xd6c6a4,roughness:.8});for(const z of[DZ1-.15,DZ2+.15])caja(76,76.25,z-.15,z+.15,yS,yS+DH+.2,mPie,false);caja(76,76.25,DZ1-.3,DZ2+.3,yS+DH,yS+DH+.3,mPie,false);
    const rot=(txt,sub,w,h,bg,fg)=>tex(1024,Math.round(1024*h/w),(g,W2,H2)=>{g.fillStyle=bg;g.fillRect(0,0,W2,H2);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
     g.font=`bold ${Math.round(H2*(sub?.42:.6))}px Georgia`;g.fillText(txt,W2/2,H2*(sub?.36:.52),W2*.94);if(sub){g.font=`${Math.round(H2*.26)}px Georgia`;g.fillText(sub,W2/2,H2*.76,W2*.94)}});
-   {const p=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.6),M({map:rot('CASA MUNICIPAL','DE CULTURA',1.3,.6,'#e8dcc4','#4a3a26'),roughness:.9}));p.rotation.y=Math.PI/2;p.position.set(W(76.04),yS+2.2,DZ1-1.2);sc.add(p)}
+   {const p=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.8),M({map:rot('CASA MUNICIPAL','DE CULTURA',1.7,.8,'#efe6d2','#3a2a16'),roughness:.9}));p.rotation.y=Math.PI/2;p.position.set(W(76.04),yS+2.1,DZ1-2.5);sc.add(p)}
    // portada barroca de piedra: pilastras, entablamento y el escudo de Yecla en relieve; faroles de hierro y tres banderas en el balcón principal
    {const mP=M({color:0xdcc9a3,roughness:.8});for(const z of[DZ1-.55,DZ2+.55])caja(76,76.35,z-.25,z+.25,yS,yS+4.3,mP,false);caja(76,76.45,DZ1-.9,DZ2+.9,yS+3.9,yS+4.5,mP,false);caja(76,76.3,DZ1-.3,DZ2+.3,yS+4.5,yS+5.3,mP,false);
     const esc=new THREE.Mesh(new THREE.PlaneGeometry(1,1.1),M({map:tex(128,140,(g,w,h)=>{g.fillStyle='#dcc9a3';g.fillRect(0,0,w,h);g.fillStyle='#b8a27a';g.beginPath();g.moveTo(14,10);g.lineTo(114,10);g.lineTo(114,80);g.quadraticCurveTo(64,140,14,80);g.closePath();g.fill();g.fillStyle='#8c7550';g.fillRect(40,36,48,40);g.fillRect(36,30,10,12);g.fillRect(59,26,10,16);g.fillRect(82,30,10,12);g.fillStyle='#dcc9a3';g.fillRect(58,56,12,20)}),transparent:true,roughness:.8}));esc.rotation.y=Math.PI/2;esc.position.set(W(76.32),yS+4.95,36);sc.add(esc);
-    for(const z of[DZ1-1.7,DZ2+1.7]){const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.05,.05),mHierroC);b.position.set(W(76.25),yS+3.4,z);sc.add(b);const f=new THREE.Mesh(new THREE.CylinderGeometry(.13,.09,.4,6),M({color:0xffe2a8,emissive:0xffc870,emissiveIntensity:.6}));f.position.set(W(76.45),yS+3.15,z);sc.add(f);const t=new THREE.Mesh(new THREE.ConeGeometry(.17,.18,6),mHierroC);t.position.set(W(76.45),yS+3.44,z);sc.add(t)}
+    for(const z of[DZ1-1.2,DZ2+1.2]){const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.05,.05),mHierroC);b.position.set(W(76.25),yS+3.4,z);sc.add(b);const f=new THREE.Mesh(new THREE.CylinderGeometry(.13,.09,.4,6),M({color:0xffe2a8,emissive:0xffc870,emissiveIntensity:.6}));f.position.set(W(76.45),yS+3.15,z);sc.add(f);const t=new THREE.Mesh(new THREE.ConeGeometry(.17,.18,6),mHierroC);t.position.set(W(76.45),yS+3.44,z);sc.add(t)}
     const FL=[(g,w,h)=>{g.fillStyle='#c60b1e';g.fillRect(0,0,w,h);g.fillStyle='#ffc400';g.fillRect(0,h/4,w,h/2)},(g,w,h)=>{g.fillStyle='#9b1b30';g.fillRect(0,0,w,h);g.fillStyle='#e8b923';for(let i=0;i<4;i++)g.fillRect(8+(i%2)*22,6+Math.floor(i/2)*18,14,12);g.fillStyle='#e8b923';g.fillRect(w-28,h-28,18,18)},(g,w,h)=>{g.fillStyle='#003399';g.fillRect(0,0,w,h);g.fillStyle='#ffcc00';for(let i=0;i<12;i++){const a=i/12*6.283;g.fillRect(w/2+Math.cos(a)*h*.3-2,h/2+Math.sin(a)*h*.3-2,5,5)}}];
     [DZ1-.6,36,DZ2+.6].forEach((z,i)=>{const g=new THREE.Group();const pa=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.4,6),M({color:0xd8c48a,metalness:.6,roughness:.4}));pa.position.y=1.2;g.add(pa);const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.75),M({map:tex(96,64,FL[i]),side:THREE.DoubleSide,roughness:.9}));fl.rotation.y=Math.PI/2;fl.position.set(0,1.95,.58);g.add(fl);g.rotation.z=-.62;g.position.set(W(76.3),yS+5.6,z);sc.add(g)})}
-   {const p=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1),M({map:rot('MUSEO ARQUEOLÓGICO','«Cayetano de Mergelina»',1.5,1,'#7a2e22','#f6ecd8'),roughness:.7}));p.rotation.y=Math.PI/2;p.position.set(W(76.04),yS+2.2,DZ2+1.3);sc.add(p)}
+   {const p=new THREE.Mesh(new THREE.PlaneGeometry(2,1.2),M({map:rot('MUSEO ARQUEOLÓGICO','«Cayetano de Mergelina»',2,1.2,'#7a2e22','#fff6e2'),roughness:.7}));p.rotation.y=Math.PI/2;p.position.set(W(76.04),yS+2.1,DZ2+2.6);sc.add(p)}
    // puertas acristaladas: cerradas salvo cuando el museo abre (capítulo 7)
    const mMarco=M({color:0x2a2c30,metalness:.5,roughness:.4}),mVid=M({map:tex(64,160,(g,w,h)=>{g.fillStyle='#5a3820';g.fillRect(0,0,w,h);g.strokeStyle='#3a2414';g.lineWidth=4;g.strokeRect(8,10,w-16,h*.42);g.strokeRect(8,h*.52,w-16,h*.42)}),roughness:.6});
    const hojas=[];for(const s of[-1,1]){const piv=new THREE.Group();piv.position.set(W(75.8),yS,36+s*1.4);sc.add(piv);
@@ -2681,7 +2684,9 @@ const PEAT=[];{const ropa=[[0x7a2e2e,0x2b2f3a],[0x2f5aa8,0x3a3a40],[0x3c6b3f,0x2
  for(const [i,off] of[[45,2.7],[95,-2.7],[150,2.6],[215,-2.6],[270,2.7],[330,-2.7],[390,2.6],[445,-2.7],[505,2.7],[560,-2.6],[615,2.7],[655,-2.6]])mk({k:'rt',s:i,a:i-22,b:i+22,off,dir:i%2?1:-1,sp:1+Math.random()*.35});
  for(const i of[120,240,360,480,590,640])mk({k:'cr',s:i,off:-3.6,dir:1,sp:.95,wait:Math.random()*4});
  // en el centro (coordenadas locales): aceras y cruces
- for(const [x1,z1,x2,z2] of[[-118,-20.5,-62,-20.5],[-110,-14.6,-70,-14.6],[-58.6,-4,-50.6,-4],[-45.5,.6,-45.5,7.7],[-34,7.7,-34,.6],[-26,.6,-26,7.7],[-56.5,-16,-50.8,-16]])mk({k:'ln',x1:CX+x1,z1,x2:CX+x2,z2,t:Math.random(),dir:1,sp:.9+Math.random()*.3,wait:0})}
+ for(const [x1,z1,x2,z2] of[[-118,-20.5,-62,-20.5],[-110,-14.6,-70,-14.6],[-58.6,-4,-50.6,-4],[-45.5,.6,-45.5,7.7],[-34,7.7,-34,.6],[-26,.6,-26,7.7],[-56.5,-16,-50.8,-16]])mk({k:'ln',x1:CX+x1,z1,x2:CX+x2,z2,t:Math.random(),dir:1,sp:.9+Math.random()*.3,wait:0});
+ // capítulo 7: gente que pasea por la calle España, la Placeta Ortega y la calle Hospital (solo ese día)
+ for(const [x1,z1,x2,z2] of[[77.3,22,77.3,70],[77.4,80,77.4,128],[77.3,96,77.3,138],[83.7,84,83.7,130],[83.8,100,83.8,128],[77.3,160,77.3,203],[83.7,166,83.7,185],[83.6,194,83.6,204],[66.5,143,74.5,151],[73,141.5,73,154.5],[58,158.4,75,158.4],[60,160.6,74,160.6],[104,133.6,90,133.6],[100,189,88,189]])mk({k:'ln',x1:CX+x1,z1,x2:CX+x2,z2,t:Math.random(),dir:Math.random()<.5?1:-1,sp:.85+Math.random()*.35,wait:0,c7:1})}
 function peatReset(){for(const p of PEAT){Object.assign(p,p.o0);p.m.rotation.x=0}}
 function peatPos(p){if(p.k==='ln'){return {x:p.x1+(p.x2-p.x1)*p.t,z:p.z1+(p.z2-p.z1)*p.t,h:Math.atan2((p.x2-p.x1)*p.dir,(p.z2-p.z1)*p.dir)}}
  const j=Math.max(0,Math.min(RT.N-1,Math.floor(p.s))),t=p.s-j,h=RT.h[j],x=RT.x[j]+(RT.x[j+1]-RT.x[j])*t+Math.cos(h)*p.off,z=RT.z[j]+(RT.z[j+1]-RT.z[j])*t-Math.sin(h)*p.off,y=RT.y[j]+(RT.y[j+1]-RT.y[j])*t;
@@ -2709,15 +2714,18 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   // vuelta corta del centro: sale de la calle de la Iglesia, baja la calle del Concejal y gira a la derecha por la Corredera
   corr:Object.assign(mkPath(cen([[-54.25,44],[-54.25,30],[-54.25,14],[-53,9.4],[-49.5,6.9],...BAJA.slice(BAJA.findIndex(p=>p[0]===-30))]),6.5),{every:[8,13],max:4}),
   // de punta a punta de la Corredera, sin girar
-  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190]]),7),{every:[9,15],max:3})};
+  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190]]),7),{every:[9,15],max:3}),
+  // capítulo 7: por la calle España hacia el norte y, a la derecha, por la calle que cruza San Antonio y San José
+  esp1:Object.assign(mkPath(cen([[79.6,-44],[79.6,20],[79.6,90],[79.6,150],[79.6,184],[81.5,189.6],[90,190.9],[120,190.9],[150,190.9],[190,190.9]]),6.5),{every:[10,17],max:2,c7:1}),
+  esp2:Object.assign(mkPath(cen([[190,134.1],[150,134.1],[120,134.1],[92,134.1],[84,133.4],[81.4,128],[81.4,90],[81.4,20],[81.4,-44]]),6.5),{every:[12,20],max:2,c7:1})};
  const cars=[];let id=0;for(let i=0;i<10;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
- for(const k in paths)paths[k].t=k==='corr'?1:k==='baja'?8:20;
+ for(const k in paths)paths[k].t=k==='corr'?1:k==='baja'?8:k==='esp1'?2:k==='esp2'?5:20;
  const fr=new THREE.Frustum(),pm=new THREE.Matrix4();
  const visto=(p)=>{const w=yo();return Math.hypot(p.x-w.x,p.z-w.z)<55&&fr.containsPoint(p)};
  function at(c,s){const pa=c.pa,P=pa.P;s=Math.max(0,Math.min(pa.L-.001,s));let lo=c.k||0;while(lo<P.length-2&&pa.s[lo+1]<=s)lo++;while(lo>0&&pa.s[lo]>s)lo--;c.k=lo;const t=(s-pa.s[lo])/Math.max(.001,pa.s[lo+1]-pa.s[lo]);return {p:P[lo].clone().lerp(P[lo+1],t),i:lo}}
  // posición del jugador (a pie o en coche) en coordenadas de mundo
  function yo(){const x=DRV.on?DRV.x:P.x,z=DRV.on?DRV.z:P.z;return x>400?{x:x+TV.x,z:z+TV.z}:{x,z}}
- function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
+ function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
   const s=s0||0;c.pa=pa;c.pk=k;c.k=0;const q=at(c,s).p;
   // no aparece delante del jugador ni encima de otro coche
   if(!s0&&visto(q))return false;if(cars.some(o=>o.on&&o.pa===pa&&Math.abs(o.s-s)<14))return false;
@@ -2734,7 +2742,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   for(const k in paths){const pa=paths[k];pa.t-=dt;if(pa.t<=0){pa.t=pa.every[0]+Math.random()*(pa.every[1]-pa.every[0]);if(!spawn(k))pa.t=1.5}}
   const w=yo(),D=DRV,pie=!D.on&&!paused;
   // obstáculos: peatones, personajes y el coche del jugador (todos en mundo)
-  const obs=[];for(const p of PEAT){if(p.down)continue;const q=peatPos(p);obs.push(p.k==='ln'?{x:q.x+TV.x,z:q.z+TV.z,a:1.3}:{x:q.x,z:q.z,a:1.2})}
+  const obs=[];for(const p of PEAT){if(p.down||(p.c7&&!p.m.visible))continue;const q=peatPos(p);obs.push(p.k==='ln'?{x:q.x+TV.x,z:q.z+TV.z,a:1.3}:{x:q.x,z:q.z,a:1.2})}
   for(const k in NPC){const m=NPC[k];if(!m.visible)continue;const x=m.position.x,z=m.position.z;obs.push(x>400?{x:x+TV.x,z:z+TV.z,a:1.4}:{x,z,a:1.4})}
   for(const c of cars){if(!c.on)continue;const pa=c.pa;
    if(c.s>=pa.L-.6){if(!visto(c.m.position)||Math.hypot(c.x-w.x,c.z-w.z)>20){c.on=false;c.m.visible=false}continue}
@@ -2811,7 +2819,7 @@ function vivo(dt,t){
  for(const v of VEXTRA){if(!v.m.visible)continue;v.m.rotation.y=t*1.8;v.m.position.y=v.y+1.2+Math.sin(t*2.2)*.15;
   const d=Math.hypot(P.x-v.x,P.z-v.z);if(d<(DRV.on?2.6:1.4)){v.m.visible=v.l.visible=false;S.f[v.id]=1;S.vidas=vidas()+1;save();beep(880);const k=['vx1','vx2','vx3'].filter(i=>S.f[i]).length;toast('¡Vida extra encontrada '+v.donde+'! Ahora tienes '+S.vidas+' vidas ('+k+'/3 vidas escondidas).');renderHUD()}}
  const D=DRV,isOpen_=isOpen();
- for(const p of PEAT){const q=peatPos(p);const far=Math.hypot(q.x-P.x,q.z-P.z)>140;if(far&&!D.on){p.m.visible=false;continue}p.m.visible=true;
+ for(const p of PEAT){if(p.c7&&!(S.f.ch7&&!C5)){p.m.visible=false;continue}const q=peatPos(p);const far=Math.hypot(q.x-P.x,q.z-P.z)>140;if(far&&!D.on){p.m.visible=false;continue}p.m.visible=true;
   if(!p.down&&!isOpen_){
    // el peatón espera si el coche le corta el paso
    const fx=q.x+Math.sin(q.h)*1.2,fz=q.z+Math.cos(q.h)*1.2,stop=D.on&&enCoche(fx,fz,.4);
@@ -3102,6 +3110,15 @@ const HALLA=(()=>{const st=document.createElement('style');st.textContent=`
   for(let i=0;i<16;i++){const s=document.createElement('div');s.className='sp';const a=i/16*6.283;s.style.left='50%';s.style.top='50%';s.style.setProperty('--dx',Math.cos(a)*(140+Math.random()*80)+'px');s.style.setProperty('--dy',Math.sin(a)*(140+Math.random()*80)+'px');s.style.animationDelay=(.35+Math.random()*.2)+'s';el.appendChild(s)}
   el.style.display='flex';try{beep(660);setTimeout(()=>beep(990),140)}catch(e){}tmo=setTimeout(cerrar,4200)}
  return{ver(id){if(on)cola.push(id);else mostrar(id)},dib}})();
+// ---- vídeo de introducción: se ve solo la primera vez (o desde su botón) y siempre se puede saltar ----
+const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.display='flex';
+ const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro','1')}catch(e){}cb&&cb()};
+ const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
+ $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
+{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro')}catch(x){}
+  if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
+ $('#vintro').onclick=()=>INTRO.play(null)}
 TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 }
 </script>
