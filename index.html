@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Corona del Castillo</title>
+<title>La Corona de la Virgen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -88,7 +88,7 @@ button{font:inherit;cursor:pointer}
 <body>
 <div id="intro"><div class="in">
 <svg class="crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70 L18 22 L40 46 L60 10 L80 46 L102 22 L110 70 Z" fill="none" stroke="#e2b84a" stroke-width="4" stroke-dasharray="6 6"/><circle cx="60" cy="10" r="5" fill="#e2b84a"/><circle cx="18" cy="22" r="4" fill="#e2b84a"/><circle cx="102" cy="22" r="4" fill="#e2b84a"/></svg>
-<h1>La Corona del Castillo</h1>
+<h1>La Corona de la Virgen</h1>
 <div class="sub">Capítulo 1 · El día del Beneplácito</div>
 <p>Yecla, 5 de diciembre. Hoy comienzan las Fiestas de la Virgen. Esta mañana, en el Santuario del Castillo, una camarera de la Corte de Honor ha descubierto que la corona de la Purísima ha desaparecido. Tienes hasta la Bajada del día 7 para devolverla a su sitio.</p>
 <div class="row" style="justify-content:center"><button class="btn pri" id="start">Empezar la investigación</button><button class="btn" id="vintro">▶ Ver la introducción</button><button class="btn" id="reset" hidden>Borrar partida guardada</button></div>
@@ -198,7 +198,7 @@ const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.le
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
  const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
- modal(`<div class="kick">La Corona del Castillo</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
+ modal(`<div class="kick">La Corona de la Virgen</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
  ${PROX.map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);opacity:.55"><div style="flex:1"><b>Capítulo ${CAPS.length+i+1} · ${c[0]}</b><br><small>${c[1]}</small><br><small style="font-weight:600">Próximamente</small></div><button class="btn" disabled>🔒</button></div>`).join('')}</div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
  {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}
@@ -2716,8 +2716,8 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   // de punta a punta de la Corredera, sin girar
   recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190]]),7),{every:[9,15],max:3}),
   // capítulo 7: por la calle España hacia el norte y, a la derecha, por la calle que cruza San Antonio y San José
-  esp1:Object.assign(mkPath(cen([[79.6,-44],[79.6,20],[79.6,90],[79.6,150],[79.6,184],[81.5,189.6],[90,190.9],[120,190.9],[150,190.9],[190,190.9]]),6.5),{every:[10,17],max:2,c7:1}),
-  esp2:Object.assign(mkPath(cen([[190,134.1],[150,134.1],[120,134.1],[92,134.1],[84,133.4],[81.4,128],[81.4,90],[81.4,20],[81.4,-44]]),6.5),{every:[12,20],max:2,c7:1})};
+  esp1:Object.assign(mkPath(cen([[112,190.9],[90,190.9],[84,189.8],[80.5,185],[80.5,150],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[11,18],max:2,c7:1}),
+  esp2:Object.assign(mkPath(cen([[112,134.1],[92,134.1],[84,133.4],[80.5,128],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[13,21],max:2,c7:1})};
  const cars=[];let id=0;for(let i=0;i<10;i++){const m=coche(cols[i%cols.length]);m.rotation.order='YXZ';m.visible=false;sc.add(m);cars.push({m,on:false,id:id++})}
  for(const k in paths)paths[k].t=k==='corr'?1:k==='baja'?8:k==='esp1'?2:k==='esp2'?5:20;
  const fr=new THREE.Frustum(),pm=new THREE.Matrix4();
@@ -3112,11 +3112,11 @@ const HALLA=(()=>{const st=document.createElement('style');st.textContent=`
  return{ver(id){if(on)cola.push(id);else mostrar(id)},dib}})();
 // ---- vídeo de introducción: se ve solo la primera vez (o desde su botón) y siempre se puede saltar ----
 const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.display='flex';
- const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro','1')}catch(e){}cb&&cb()};
+ const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro2','1')}catch(e){}cb&&cb()};
  const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
  $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
-{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro')}catch(x){}
+{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro2')}catch(x){}
   if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
  $('#vintro').onclick=()=>INTRO.play(null)}
 TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);

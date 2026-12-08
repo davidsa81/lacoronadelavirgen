@@ -1,4 +1,4 @@
-# La Corona del Castillo
+# La Corona de la Virgen
 
 Escape room en 3D (Three.js) ambientado en las Fiestas de la Virgen de Yecla.
 
