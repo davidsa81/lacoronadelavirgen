@@ -88,6 +88,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 - La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
 - **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal). Las vidas se ven solo como corazones, abajo en el centro, fuera del panel; la fecha es más pequeña y en el móvil el mapa es más pequeño para que el joystick quede más a la izquierda.
+- **Interactuar en el móvil:** en pantallas táctiles no hay tecla E: el aviso dorado que aparece abajo («👆 Hablar con…», «👆 Examinar…») se toca para interactuar. Al conducir, cuando el coche está parado en un sitio donde se puede aparcar, el aviso dice «Toca aquí para aparcar y bajarte». Los textos que decían «pulsa E» dicen «toca el aviso» en el móvil.
+- **Pantalla completa:** botón «⛶ Pantalla completa» en el menú (en el móvil intenta además girar a horizontal). Si el navegador no lo permite, avisa de que se abra el juego en una pestaña propia.
 - **Final del capítulo 1:** ya no hay salto directo al coche; se va andando hasta él y se sube pulsando E.
 - Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
 - Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
