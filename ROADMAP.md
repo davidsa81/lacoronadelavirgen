@@ -79,9 +79,51 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ### Ideas para siguientes capítulos (por confirmar)
 
 - **Capítulos que faltan, hasta la Subida del domingo siguiente:**
-  - 9 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
-  - 10 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
-  - 11 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
+  - 9 · El pequeño filósofo: Azorín en el Parque de la Constitución (diseño detallado abajo).
+  - 10 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
+  - 11 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
+  - 12 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
+
+#### Capítulo 9 · El pequeño filósofo (diseño, sin hacer)
+
+**Día y hora:** 11 de diciembre, de 16:00 a 18:00 (anochece durante el capítulo). A las 18:00 hay una lectura homenaje ante el busto de Azorín.
+
+**Lugar:** el Parque de la Constitución, al final de la calle San Francisco. Se llega en línea recta desde las escaleras de la Plaza Mayor: calle peatonal, se cruza la calle España junto a la Basílica de la Purísima (a medio camino) y se sigue por San Francisco hasta el parque. En el juego, la calle San Francisco sigue hacia el este desde la calle España (z ≈ 13), así que el parque va al fondo, pasado lx ≈ 165.
+
+**Escenario (según las fotos del usuario):**
+- El busto de bronce de Azorín sobre un pedestal de piedra clara. En el frente lleva el escudo de Yecla en relieve (castillo, corona y las dos Y) y la inscripción «A José Martínez Ruiz "Azorín" · Año 1953». A sus pies, un bordillo curvo de ladrillo.
+- Cedros grandes, setos recortados y caminos de albero.
+- Una fuente con surtidores y un murete de piedra seca, rodeada de una barandilla granate con aspas.
+- Una escultura de acero corten (pórticos y planchas) sobre una plataforma de granito con escalones, con textos grabados en una columna. No he podido confirmar a qué está dedicada; las guías de turismo citan una «Escultura homenaje a la Constitución». Hay que comprobarlo antes de usar sus textos.
+- Un palomar encalado, alto y cilíndrico, con mechinales, puerta de palos y cornisa redonda, sobre una base de piedra con pilares.
+- Farolas blancas muy luminosas: de noche el parque queda muy iluminado.
+- Las guías de turismo citan una ruta que sale del parque con mosaicos sobre la vida de Azorín en Yecla. Es la base del puzle.
+
+**Datos verificados para las tarjetas:**
+- José Martínez Ruiz, «Azorín», nació en Monóvar (1873) y murió en Madrid (1967).
+- Estudió interno en el colegio de los Escolapios de Yecla desde 1881, unos siete u ocho años.
+- *La voluntad* (1902) pasa en buena parte en Yecla: hay estudios que dicen que podría haberse titulado «Yecla». Le siguen *Antonio Azorín* (1903) y *Las confesiones de un pequeño filósofo* (1904), con sus recuerdos del colegio.
+- El seudónimo «Azorín» viene de Antonio Azorín, el protagonista de esas novelas.
+- El busto del parque es de 1953 (según la inscripción).
+- Azorín murió en 1967, así que su obra aún tiene derechos de autor en España: en el juego se resumen sus textos y solo se citan frases muy cortas.
+
+**Trama (sin robos ni violencia):** Inés, profesora de Lengua, ha preparado para sus alumnos una «ruta azoriniana» que termina con la lectura de las 18:00 ante el busto. En la copistería se mezclaron sus seis fichas (cada una resume un fragmento de Azorín) con las de otra clase, y la hoja de soluciones se quedó dentro de un libro devuelto a la biblioteca. Alex tiene que rehacer la ruta antes de la lectura.
+
+**Por qué es más difícil que el capítulo 8 (puzles encadenados):**
+1. **Testimonios que no cuadran.** Cuatro personajes: Inés; el jardinero del parque; un cronista local; y Ramón, un vecino mayor que estudió en los Escolapios. Cada uno da una parte de la ruta, y uno recuerda mal un dato (confunde 1902 con 1904, o *La voluntad* con *Las confesiones*). Hay que descubrir la contradicción comparando con las tarjetas: si se acepta el dato erróneo, la ruta sale mal.
+2. **Doce fichas para seis mosaicos.** Hay 12 fichas, 6 buenas y 6 de la otra clase. Cada mosaico muestra una escena: el colegio de los Escolapios, las campanas, la Iglesia Vieja, el Castillo, la fuente y el palomar. Hay que emparejar cada mosaico con la ficha cuyo resumen le corresponde y descartar las que no son de Azorín. Los fallos cuestan una vida y las pistas son limitadas.
+3. **Clave en el pedestal.** El candado de letras de la caja de Inés se abre con una palabra. La clave sale de la inscripción del busto: las cifras de 1953 (1, 9, 5, 3) indican qué letra tomar de cada una de las cuatro fichas buenas, en el orden de la ruta. Si el orden está mal, la palabra no sale.
+4. **Cronología final.** Para cerrar el capítulo hay que ordenar en una línea del tiempo, sin pistas: 1873 nacimiento, 1881 interno en Yecla, 1902 *La voluntad*, 1904 *Las confesiones*, 1953 el busto y 1967 su muerte. Un fallo reinicia ese puzle y cuesta una vida.
+5. **Contra reloj.** La lectura es a las 18:00. Si llega la hora, la lectura se retrasa y el capítulo termina igual, pero con menos estrellas o tarjetas.
+
+**Foto del álbum:** el busto de Azorín, de frente y con el escudo del pedestal. Señal azul de foto en el camino de albero.
+
+**Final:** a las 18:00, con el parque iluminado, los alumnos leen ante el busto. Tarjeta nueva: «Azorín y Yecla».
+
+**Por confirmar con el usuario:**
+- Qué es exactamente la escultura de acero corten y qué textos lleva.
+- Si el palomar está dentro del parque o en otra plaza.
+- Dónde están los mosaicos de la ruta de Azorín.
 - Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
 - **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
 
@@ -117,4 +159,5 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Sin obras.
 - Solo los hombres disparan los arcabuces.
 - Sonido ambiente sin música y sin viento.
+- Cada capítulo debe ser más difícil de resolver que el anterior.
 - El Mayordomo del Bastón (Capitán) y el de la Bandera (Alférez) cambian cada año.
