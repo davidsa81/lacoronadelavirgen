@@ -13,8 +13,8 @@ Estado del juego y lo que queda por hacer.
 | 3 · El Beso de la Bandera | 6 de diciembre | La Compañía desfila. Entre los tiradores está quien se llevó la corona; la corona vuelve a su sitio. |
 | 4 · El manto de la Bajada | 7 de diciembre, de madrugada | El manto de la Bajada no aparece. Hay que encontrarlo antes de que la Virgen baje del Castillo. |
 | 5 · La Bajada | 7 de diciembre | Acompañas a la procesión desde la Iglesia Vieja: tres vivas ante el Ayuntamiento, escaleras de la Plaza Mayor, calle Martínez Corbalán y calle España. La Virgen entra en el atrio, el Mayordomo de la Bandera rueda la bandera ante ella con los pajes y la Virgen entra por la puerta del crucero. Por el camino ayudas a Dani a reencontrarse con su yaya. |
-| 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. En la calle San Francisco, cuesta arriba, el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica. |
-| 7 · El Museo Arqueológico | 9 de diciembre, por la mañana | En la Casa de Cultura de la calle España, las cartelas de la vitrina nueva «Yecla a través del tiempo» se han caído. Con Carmen (directora), Amparo (guía), Nuria (becaria), Rafa (conserje) y las vitrinas de la sala hay que ordenar seis piezas, del sílex a la moneda de Felipe IV, y poner a cada una su cartela: Prehistoria, Edad del Bronce, íberos, Roma (villa de Los Torrejones), Hisn Yakka y siglo XVII. |
+| 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. La Virgen se para en la esquina de San José con la calle de la Rambla y los Castillicos se disparan desde la prolongación de San José, vallada y sin público. Poco público por el recorrido y mucho en los Castillicos y en la subida de San Francisco, donde se hacen las Arcas Cerradas mientras el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica por el atrio, con las puertas abiertas. |
+| 7 · El Museo Arqueológico | 9 de diciembre, por la mañana | Se empieza en la Plaza Mayor y se va andando, siguiendo el mapa, hasta la Casa de Cultura de la calle España, frente a la Placeta Ortega. Allí, las cartelas de la vitrina nueva «Yecla a través del tiempo» se han caído. Con Carmen (directora), Amparo (guía), Nuria (becaria), Rafa (conserje) y las vitrinas de la sala hay que ordenar seis piezas, del sílex a la moneda de Felipe IV, y poner a cada una su cartela: Prehistoria, Edad del Bronce, íberos, Roma (villa de Los Torrejones), Hisn Yakka y siglo XVII. En la sala, la pieza estrella: el busto del emperador Adriano, y una gradería con las vasijas de Hisn Yakka. El puzle de la mesa muestra un dibujo de cada pieza con su nombre, y las cartelas son de texto. |
 
 Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
@@ -27,7 +27,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - Plaza Mayor, con el Ayuntamiento, la Torre del Reloj, el Auditorio y los soportales.
   - Calle Corredera, con sus comercios y la ferretería.
   - Iglesia Vieja.
-- **Nuevo en el capítulo 6:** la calle San Francisco hasta la calle San José, la calle San Antonio, la calle San José y la Placeta de San Cayetano, en cuesta suave hacia San Cayetano.
+- **Nuevo en el capítulo 6:** la calle San Francisco hasta la calle San José, la calle San Antonio, la calle San José y la Placeta de San Cayetano, en cuesta suave hacia San Cayetano. Calles transversales a los dos lados del recorrido, la calle de la Rambla y la prolongación de San Antonio y San José, para que no parezca un circuito cerrado.
+- **Nuevo en el capítulo 7:** la calle España sigue hacia el norte, con la Placeta Ortega (escultura de bronce en la esquina de la calle Hospital, ciprés, setos, bancos y bolardos) y, enfrente, la Casa Municipal de Cultura: fachada rosada con planta baja de sillería, portada de piedra con escudo, puertas de madera, faroles y tres banderas.
 - **Nuevo en el capítulo 5, el camino a la Basílica:**
   - Las escaleras de la Plaza Mayor ya se pueden bajar.
   - La calle peatonal Martínez Corbalán, que cruza la calle Niño Jesús.
@@ -50,12 +51,19 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Los personajes te miran de frente al hablar y gesticulan; al escuchar asienten.
 - Tras la Bajada el camarín del Santuario queda vacío: la Virgen está en la Basílica.
 - Partida guardada en el navegador y botón para saltar una misión.
-- **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
+- **Animación de hallazgo:** cada prueba nueva (el tique roto, la llave, el molde, la medalla…) aparece con un dibujo del objeto que entra girando sobre rayos dorados, con su nombre y descripción. Se cierra sola o al tocarla.
+- **Mapa guía** abajo a la izquierda: calles y edificios del juego con sus nombres, rombo dorado del objetivo, ruta punteada por las calles hasta él, rastro del personaje y la Virgen durante las procesiones. Junto al rombo se ven los metros que faltan y, con el mapa grande, el nombre del destino. Gira con la cámara; se agranda tocándolo o con la tecla M. Se dibuja con la geometría del propio juego (OpenStreetMap no es accesible desde el entorno de desarrollo y sus coordenadas no casan al metro con las del juego).
 
 ## Pendiente
 
 ### Mejoras ya pedidas
 
+- **Vídeo de introducción del juego:**
+  - Gráficos lo más realistas posible, no imágenes del juego.
+  - Debe poner al espectador en contexto: el pueblo, el Santuario del Castillo, la Basílica, las fiestas de la Virgen.
+  - Usar las fotos del pueblo, del Santuario y de la Basílica que ha enviado el autor.
+  - Voz masculina narrativa, de misterio, y un clima de suspense en todo el vídeo.
+  - Se puede saltar con un botón: no hay que verlo siempre.
 - **Mejores modelos de coche** (aplazado): carrocerías con más detalle, ruedas y luces.
 - **Mejores gráficos en general:** texturas de fachadas y suelos, y personajes con más detalle.
 
