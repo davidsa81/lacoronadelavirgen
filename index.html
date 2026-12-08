@@ -266,11 +266,11 @@ function capitulos(){const h=capHechos(),cur=capActual();
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
-function rejugar(n,ex){capHechos();const s=structuredClone(base);s.cards=[...S.cards];s.vidas=3;if(ex){Object.assign(s,ex);s.vidas=vidas()}
+function rejugar(n){capHechos();const s=structuredClone(base);s.cards=[...S.cards];s.vidas=3;
  for(let k=0;k<n-1;k++){Object.assign(s.f,CAPS[k].F);for(const i of CAPS[k].I)if(!s.inv.includes(i))s.inv.push(i)}
  if(n===2){s.t=13*60}if(n>=3){s.park={x:CX-30,z:1.2,h:Math.PI/2};s.pos={x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.1};s.t=20*60}if(n>=4){s.day=6}if(n>=6){s.day=7;s.t=13*60}
  if(n>=2)s.replay=n;
- try{localStorage.setItem('corona1',JSON.stringify(s));if(!s.visita){const c=structuredClone(s);delete c.vidas;delete c.replay;localStorage.setItem('corona1-ck',JSON.stringify(c))}}catch(e){}location.reload()}
+ try{localStorage.setItem('corona1',JSON.stringify(s));const c=structuredClone(s);delete c.vidas;delete c.replay;localStorage.setItem('corona1-ck',JSON.stringify(c));}catch(e){}location.reload()}
 function falloDeduccion(){S.vidas=vidas()-1;save();renderHUD();beep(220);
  if(S.vidas>0)return ' Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.');
  return sinVidas('Has fallado demasiadas deducciones y te has quedado sin vidas.')}
@@ -314,8 +314,8 @@ let UIOPEN=-1e9,PDOWN=-1e9;function armUI(){UIOPEN=performance.now();if(!TOUCH)r
 addEventListener('pointerdown',()=>{PDOWN=performance.now()},true);
 addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target.closest('#dlg button,#mbox button,#mbox [data-x],#mbox [data-r]');if(t&&PDOWN<UIOPEN+450){e.stopImmediatePropagation();e.preventDefault()}},true);
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
-function objective(){if(S.visita){const f=FOTO[S.visita];const q=SFOTO.find(o=>o.f.k===S.visita);if(S.visita!=='mirador'&&(DRV&&DRV.on||q&&q.x>400&&P.x<400))return '📷 Ve a la foto «'+f.t+'»: baja en coche al centro, aparca y busca el <b>círculo azul</b> del suelo (sigue el rombo del mapa). Después volverás a tu partida.';return S.visita==='mirador'?'📷 Baja en coche y para en el <b>mirador del Paso de la Bandera</b> para hacerte la foto. Después volverás a tu partida.':'📷 Ve a la foto «'+f.t+'»: sigue el rombo del mapa hasta el <b>círculo azul</b> del suelo, ponte encima y pulsa <b>F</b> (en el móvil, «Hacer foto»). Después volverás a tu partida.'}const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
-function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce hasta el final de la <b>calle del Concejal Sebastián Pérez</b> (el rombo) para salir del centro por la ronda.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
+function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'Conduce por la <b>calle del Concejal Sebastián Pérez</b>, gira a la derecha por la <b>Corredera</b> y sigue hacia el sur hasta salir del pueblo; allí toma la <b>ronda</b> hacia la bodega (sigue el rombo).';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
  if(f.ch9){if(f.fin9)return '<b>Capítulo 9 completado.</b> La lectura ante el busto de Azorín ha sido todo un éxito.';
   if(f.ded9)return 'La caja está abierta y llegan los alumnos. Avisa a <b>Inés</b>, junto al busto de Azorín.';
   if(!f.e9)return 'Ve andando al <b>Parque de la Constitución</b>: baja por la calle peatonal, cruza la calle España junto a la Basílica y sigue recto por la <b>calle San Francisco</b>. Inés te espera junto al <b>busto de Azorín</b>.';
@@ -457,6 +457,7 @@ const ACT={
  coche(){if(!S.f.ded)return toast('Es tu coche. Antes de bajar al pueblo, termina lo que has venido a hacer aquí arriba.');
   modal(`<div class="kick">Tu coche</div><h2>Bajar al centro</h2><p>Baja conduciendo por el Camino del Castillo, el Paso de la Bandera, el Paseo Barco de Ávila, Santo Cristo e Isabel la Católica; bordea la Iglesia Vieja y baja por la calle del Concejal Sebastián Pérez hasta la Plaza Mayor.</p><p><b>W</b> o <b>↑</b>: acelerar · <b>S</b> o <b>↓</b>: frenar y marcha atrás · <b>A/D</b> o <b>←/→</b>: girar · <b>H</b>: claxon. En el móvil: <b>▲ Gas</b> y <b>▼ Freno</b> a la derecha, <b>◀ ▶</b> a la izquierda para girar. Al soltar el volante, el coche se endereza solo con la calle.</p><p>Hay <b>peatones</b> por las calles: si atropellas a uno pierdes una vida y vuelves a empezar la bajada. Cada roce con muros y vallas resta vida al coche. Tienes <b>${vidas()} vidas</b>; hay 3 más escondidas por el pueblo.</p><div class="row"><button class="btn pri" id="drv1">Conducir</button><button class="btn" data-x>Ahora no</button></div>`);
   $('#drv1').onclick=startDrive},
+ cocheM(){subirMirador()},
  coche2(){if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
  rosa(){const n='Rosa',r='Oficina de Turismo';adv(3);
   if(!has('plano')){give('plano');S.f.rosa=1;return dialog(n,r,'¡Buenas tardes! ¿Ferreterías? En el centro te quedan dos: la Ferretería Corredera, aquí al lado, en la calle Corredera, y otra más grande en la Avenida de la Feria, a las afueras. Te las marco en el plano. Hoy, con el Beneplácito, cierran pronto, así que no te entretengas.',[
@@ -1292,11 +1293,11 @@ function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return location.r
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Marisa te espera en su bodega, a las afueras. Sube a tu coche (E) y conduce hasta allí.'),700)},3200)}
 // en coche hasta la bodega: se sale del centro al final de la calle del Concejal y se sigue por la carretera entre viñas
-function conducir8(){startSubida();DRV.b8=1;DRV.up=1;renderHUD();toast('Sal del centro por el final de la calle del Concejal Sebastián Pérez (sigue el rombo) y toma la ronda hacia la bodega.')}
+function conducir8(){for(const c of TRAF.cars)if(c.on&&c.pk==='recta'){c.on=false;c.m.visible=false}DRV.b8=1;startSubida();DRV.b8=1;DRV.up=1;renderHUD()}
 function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1,p8:null});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
   toast('Sigue la carretera hasta la Bodega La Tinaja, entra en el patio, para y pulsa E para aparcar.')},2400)}
 function aparcar8(){const D=DRV;if(POL8.on&&!POL8.fin)return toast('La Policía Local te sigue: para el coche y espera al agente.');if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
- if(aparcable(D.x,D.z)!==2){toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Primero sal del centro: conduce hasta el final de la calle del Concejal Sebastián Pérez.');return}
+ if(aparcable(D.x,D.z)!==2){if(!D.salido&&D.z<255&&D.x>400)return bajarLibre();toast(D.salido?'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.':'Sigue el rombo: Corredera hacia el sur y la ronda hasta la bodega.');return}
  DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;ENGS.f=0;ENGS.brk=0;S.f.lleg8=1;
  S.park={x:D.x,z:D.z,h:D.h};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
  Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
@@ -1420,7 +1421,7 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
 // ---- carretera de la bodega: semáforos del cruce, policía local y multas ----
 // ciclo de 26 s: la carretera (ew) en verde 0–11, ámbar hasta 13.5; la calle lateral (ns) en verde 14–23.5, ámbar hasta 25.5
 let LUZ8F=null;function luz8(k){if(LUZ8F)return LUZ8F(k);const t=(performance.now()/1000)%26;if(k==='ew')return t<11?'v':t<13.5?'a':'r';return t>=14&&t<23.5?'v':t>=23.5&&t<25.5?'a':'r'}
-const road8=(x,z)=>(x>160&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
+const road8=(x,z)=>(x>140&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
 const POL8={on:0,m:null,t:0,cd:0};
 const MULTA8=[
  ['castillicos','¿Cómo se llama el castillo de fuegos artificiales que se dispara el 8 de diciembre en la Placeta de San Cayetano?',['Los Castillicos','La Mascletá','La Cremà'],'Castillicos'],
@@ -1432,46 +1433,77 @@ const MULTA8=[
  ['alborada','¿Dónde se celebra la Alborada del 7 de diciembre?',['En el Atrio de la Basílica','En la Plaza Mayor','En la explanada del Santuario'],'Atrio de la Basílica'],
  ['vino8','¿Cuál es la uva reina de la Denominación de Origen Yecla?',['Monastrell','Tempranillo','Albariño'],'Monastrell'],
  ['vino8','¿En qué año se reconoció la Denominación de Origen Yecla?',['1975','1642','2001'],'1975'],
- ['museo7','¿Cómo se llama el Museo Arqueológico Municipal de Yecla?',['«Cayetano de Mergelina»','«Martín Soriano Zaplana»','«Hisn Yakka»'],'Cayetano de Mergelina']].filter(q=>CARDS[q[0]]&&CARDS[q[0]][1].toLowerCase().includes(q[3].toLowerCase()));
+ ['museo7','¿Cómo se llama el Museo Arqueológico Municipal de Yecla?',['«Cayetano de Mergelina»','«Martín Soriano Zaplana»','«Hisn Yakka»'],'Cayetano de Mergelina'],
+ ['beneplacito','¿De qué año son las Ordenanzas que siguen mandando pedir el Beneplácito, en tiempos de Carlos III?',['1786','1642','1868'],'1786'],
+ ['beneplacito','¿Cuántos cohetes se disparan tras izar las banderas el día del Beneplácito?',['15','21','7'],'15 cohetes'],
+ ['beneplacito','¿Desde dónde se contestan los cohetes del Beneplácito?',['Desde el Santuario del Castillo','Desde la Basílica','Desde la Iglesia Vieja'],'desde el Santuario del Castillo'],
+ ['santuario','¿Entre qué años se levantó la Casa del ermitaño, origen del Santuario?',['Entre 1740 y 1742','Entre 1642 y 1644','Entre 1868 y 1870'],'entre 1740 y 1742'],
+ ['santuario','¿Cómo se llama el museo que hay junto al Santuario del Castillo?',['Museo Mariano «Virgen del Castillo»','Museo «Cayetano de Mergelina»','Museo de la Soldadesca'],'Museo Mariano «Virgen del Castillo»'],
+ ['santuario','¿Cuánto tiempo pasa la Purísima en la Basílica durante las fiestas?',['Unas dos semanas','Un solo día','Tres meses'],'unas dos semanas'],
+ ['origen','¿En qué ermita hicieron guarnición los yeclanos de 1642?',['San Sebastián, en Vinaroz','San Roque, en Valencia','Santa Bárbara, en Lérida'],'ermita de San Sebastián'],
+ ['origen','¿Cuántas bajas tuvieron los sesenta y un yeclanos que fueron a la Guerra de Cataluña?',['Ninguna','Seis','La mitad'],'sin ninguna baja'],
+ ['origen','¿En qué año se fundó la Cofradía de la Purísima?',['1691','1642','1786'],'1691'],
+ ['arcabuz','¿Qué arma tradicional siguen usando los tiradores del Alarde de Armas?',['El arcabuz de mecha','El fusil de chispa','La escopeta de caza'],'arcabuces de mecha'],
+ ['bandera','¿Qué Mayordomo es el Alférez de la Compañía?',['El Mayordomo de la Bandera','El Mayordomo del Bastón','El Presidente de la Asociación'],'Mayordomo de la Bandera, el Alférez'],
+ ['bandera','¿Cómo se llama la Compañía de la soldadesca?',['«Martín Soriano Zaplana»','«Carlos III»','«Hisn Yakka»'],'Martín Soriano Zaplana'],
+ ['bandera','¿Cuántos trajes viste la niña que hace de paje del Alférez?',['Tres: azul, blanco y rosa','Uno, rojo','Dos: negro y dorado'],'tres trajes'],
+ ['pino','¿Cuántas veces rodea la Virgen el pino solitario antes de entrar en el Santuario?',['Tres','Una','Siete'],'tres veces'],
+ ['pino','¿Por qué paseo sube la Compañía a la Virgen el día de la Subida?',['El Paseo Barco de Ávila','El Paseo de la Corredera','El Paseo de San Francisco'],'Paseo Barco de Ávila'],
+ ['ayuntamiento','¿Qué dedica la primera autoridad a la Virgen desde el Ayuntamiento durante la Bajada?',['Los «3 Vivas»','Un castillo de fuegos','Una salva de arcabuces'],'3 Vivas'],
+ ['beso','¿Qué momento emotivo llega la tarde del 6 de diciembre, durante el Paseo?',['El Beso de la Bandera','La Alborada','Los Castillicos'],'Beso de la Bandera'],
+ ['basilica','¿A qué plaza da la fachada principal de la Basílica de la Purísima?',['A la Plaza de España','A la Plaza Mayor','A la Placeta Ortega'],'Plaza de España'],
+ ['purisima','¿A qué hora sale de la Basílica la procesión del 8 de diciembre?',['A las 18:00','A las 9:00','A medianoche'],'18:00'],
+ ['purisima','¿Por qué calle sigue la procesión del 8 de diciembre después de la Placeta de San Cayetano?',['Por la calle San José','Por la calle España','Por la Corredera'],'calle San José'],
+ ['azorin9','¿En qué colegio de Yecla estudió interno Azorín?',['En los Escolapios','En los Salesianos','En los Franciscanos'],'Escolapios'],
+ ['azorin9','¿En qué parque de Yecla está el busto de Azorín?',['En el Parque de la Constitución','En el Parque de la Glorieta','En el Parque de San Juan'],'Parque de la Constitución'],
+ ['azorin9','¿Qué nombre dio Pío Baroja a Yecla en «Camino de perfección»?',['Yécora','Yeclana','Vetusta'],'Yécora'],
+ ['vino8','¿Cuánto tiempo pasa en barrica, como mínimo, un vino de crianza?',['Seis meses','Cinco años','Nada'],'al menos seis meses en barrica'],
+ ['vino8','¿En qué mes se celebra la Fiesta de la Vendimia de Yecla?',['En septiembre','En diciembre','En abril'],'septiembre'],
+ ['museo7','¿Cuál es la pieza estrella del Museo Arqueológico de Yecla?',['El busto del emperador Adriano','Una espada íbera','Un mosaico de Neptuno'],'busto del emperador Adriano'],
+ ['museo7','¿De qué castillo andalusí viene el nombre de Yecla?',['Hisn Yakka','Qal‘at Yakla','Al-Yaqqa'],'Hisn Yakka'],
+ ['bajada','¿Qué se dispara al llegar la Virgen al Atrio de la Basílica en la Bajada?',['Las Arcas Cerradas','Los Castillicos','Quince cohetes'],'Arcas Cerradas']].filter(q=>CARDS[q[0]]&&CARDS[q[0]][1].toLowerCase().includes(q[3].toLowerCase()));
 // el coche del jugador cruza una línea de detención con el semáforo en rojo
 function semaforo8(D){const lx=D.x-CX,z=D.z,p=D.p8;D.p8={lx,z};if(!p||POL8.on||performance.now()<POL8.cd)return;
  let k=null;if(z>303&&z<317){if(p.lx<194&&lx>=194)k='ew';else if(p.lx>206&&lx<=206)k='ew'}if(lx>195&&lx<205&&p.z>317.5&&z<=317.5)k='ns';
  if(k&&luz8(k)==='r')policia8()}
-function policia8(){const D=DRV;if(!POL8.m){const m=coche(0xf2f4f6);const bl=M({color:0x1f4e9c});for(const x of[-.88,.88]){const s=new THREE.Mesh(new THREE.BoxGeometry(.02,.16,3.9),bl);s.position.set(x,.66,0);m.add(s)}
+function policia8(mot,x0,z0,h0){const D=DRV;POL8.mot=mot||'rojo';if(!POL8.m){const m=coche(0xf2f4f6);const bl=M({color:0x1f4e9c});for(const x of[-.88,.88]){const s=new THREE.Mesh(new THREE.BoxGeometry(.02,.16,3.9),bl);s.position.set(x,.66,0);m.add(s)}
   const bar=new THREE.Mesh(new THREE.BoxGeometry(1.1,.1,.3),M({color:0x222222}));bar.position.set(0,1.56,-.1);m.add(bar);
   const az=new THREE.Mesh(new THREE.BoxGeometry(.48,.14,.28),new THREE.MeshBasicMaterial({color:0x2f6bff})),ro=new THREE.Mesh(new THREE.BoxGeometry(.48,.14,.28),new THREE.MeshBasicMaterial({color:0xff2b2b}));az.position.set(-.27,1.66,-.1);ro.position.set(.27,1.66,-.1);m.add(az,ro);
   m.userData.az=az;m.userData.ro=ro;m.rotation.order='YXZ';sc.add(m);DYN.push(m);POL8.m=m}
- const m=POL8.m;Object.assign(POL8,{on:1,stop:0,fin:0,x:CX+200,z:332,h:Math.PI,v:0,aviso:0});m.position.set(POL8.x,groundY(POL8.x,POL8.z),POL8.z);m.rotation.y=POL8.h;m.visible=true;syncDyn();sirena8(true);
- beep(300);toast('¡Te has saltado un semáforo en rojo! Un coche de la Policía Local sale del cruce detrás de ti.')}
+ const m=POL8.m;Object.assign(POL8,{on:1,stop:0,fin:0,x:x0!=null?x0:CX+200,z:z0!=null?z0:332,h:h0!=null?h0:Math.PI,v:0,aviso:0});m.position.set(POL8.x,groundY(POL8.x,POL8.z),POL8.z);m.rotation.y=POL8.h;m.visible=true;syncDyn();sirena8(true);
+ beep(300);if(POL8.mot==='rojo')toast('¡Te has saltado un semáforo en rojo! Un coche de la Policía Local sale del cruce detrás de ti.')}
 function sirena8(on){const a=ac();if(!a)return;if(!on){if(POL8.au){try{POL8.au.o.stop()}catch(e){}POL8.au=null}return}if(POL8.au)return;
  const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1800;g.gain.value=.025;o.connect(f).connect(g).connect(a.destination);
  const T=a.currentTime;for(let i=0;i<240;i++)o.frequency.setValueAtTime(i%2?960:720,T+i*.55);o.start(T);o.stop(T+132);POL8.au={o,g}}
-function tick8(dt){if(!C8)return;const c=C8;
+function tick8(dt){tickPol(dt);if(!C8)return;const c=C8;
  // semáforos
  if(c.luces){const e=luz8('ew'),n=luz8('ns');if(e!==c.le||n!==c.ln){c.le=e;c.ln=n;for(const L of c.luces){const s=luz8(L.k);L.r.color.setHex(s==='r'?0xff2b20:0x3a0d0b);L.a.color.setHex(s==='a'?0xffb21c:0x3a2a08);L.v.color.setHex(s==='v'?0x2bff6a:0x0b3a18)}}}
  // aviso del monumento de la rotonda
  if(DRV.on&&!c.monu&&Math.hypot(DRV.x-CX-242,DRV.z-310)<22){c.monu=1;toast('Rotonda del Vendimiador: «A los hombres y mujeres que vendimian las viñas de Yecla».')}
- // coche de policía
+ }
+// coche de la Policía Local (semáforo en rojo o coche mal aparcado)
+function tickPol(dt){
+ if(MALAP&&!DRV.on&&!POL8.on&&!isOpen()&&!paused){MALAP.t-=dt;if(MALAP.t<=0){const k=S.park,h=k?k.h:0;MALAP=null;if(k)policia8('aparcar',k.x-Math.sin(h)*30,k.z-Math.cos(h)*30,h)}}
  if(!POL8.on)return;const m=POL8.m,t=performance.now()/1000;m.userData.az.visible=Math.floor(t*6)%2===0;m.userData.ro.visible=!m.userData.az.visible;
  if(POL8.fin){POL8.v=Math.min(12,POL8.v+6*dt);POL8.x+=Math.sin(POL8.h)*POL8.v*dt;POL8.z+=Math.cos(POL8.h)*POL8.v*dt;POL8.t-=dt;if(POL8.t<=0){POL8.on=0;m.visible=false;sirena8(false)}}
  else if(!POL8.stop){const D=DRV,tx=DRV.on?D.x-Math.sin(D.h)*7:P.x,tz=DRV.on?D.z-Math.cos(D.h)*7:P.z,dx=tx-POL8.x,dz=tz-POL8.z,d=Math.hypot(dx,dz);
   const hw=Math.atan2(dx,dz);let dh=Math.atan2(Math.sin(hw-POL8.h),Math.cos(hw-POL8.h));POL8.h+=dh*Math.min(1,dt*3);
   const vt=Math.min(17,d*1.6);POL8.v+=Math.max(-10*dt,Math.min(7*dt,vt-POL8.v));if(d>.5){POL8.x+=Math.sin(POL8.h)*POL8.v*dt;POL8.z+=Math.cos(POL8.h)*POL8.v*dt}
   const dj=Math.hypot((DRV.on?D.x:P.x)-POL8.x,(DRV.on?D.z:P.z)-POL8.z);
-  if(dj<16&&!POL8.aviso){POL8.aviso=1;toast('¡Policía Local! Detén el coche: frena (S) y espera al agente.')}
+  if(dj<16&&!POL8.aviso){POL8.aviso=1;if(DRV.on)toast('¡Policía Local! Detén el coche: frena (S) y espera al agente.')}
   if(dj<11&&(!DRV.on||Math.abs(D.v)<1.2)&&!isOpen()){POL8.stop=1;POL8.v=0;multa8()}}
  m.position.set(POL8.x,groundY(POL8.x,POL8.z),POL8.z);m.rotation.y=POL8.h}
 function multa8(){const D=DRV;if(D.on)D.v=0;adv(5);S.f.multas8=(S.f.multas8||0)+1;save();
- dialog('Agente Navarro','Policía Local de Yecla','Buenos días. Se ha saltado usted el <b>semáforo en rojo</b> del cruce de la carretera de la bodega. Eso son <b>200 euros</b> de multa y cuatro puntos del carné. Aunque… estamos en fiestas, y a la Policía Local le gusta que los conductores conozcan su pueblo. Le propongo un trato: si acierta una <b>pregunta sobre Yecla</b>, lo dejamos en una advertencia. Si falla, la multa la paga con <b>una vida</b>. Puede consultar las <b>tarjetas de la fiesta</b> que ha ido recogiendo.',
+ dialog('Agente Navarro','Policía Local de Yecla','Buenos días. '+(POL8.mot==='aparcar'?'Ese coche es suyo, ¿verdad? Lo ha dejado <b>en mitad de la calzada</b>, cortando el tráfico.':'Se ha saltado usted el <b>semáforo en rojo</b> del cruce de la carretera de la bodega.')+' Eso son <b>200 euros</b> de multa'+(POL8.mot==='aparcar'?'':' y cuatro puntos del carné')+'. Aunque… estamos en fiestas, y a la Policía Local le gusta que los conductores conozcan su pueblo. Le propongo un trato: si acierta una <b>pregunta sobre Yecla</b>, lo dejamos en una advertencia. Si falla, la multa la paga con <b>una vida</b>. Puede consultar las <b>tarjetas de la fiesta</b> que ha ido recogiendo.',
   [['Acepto la pregunta',pregunta8,'Acepto la pregunta, agente.']])}
-function pregunta8(){const tengo=MULTA8.filter(q=>S.cards.includes(q[0])),pool=tengo.length?tengo:MULTA8,q=pool[Math.floor(Math.random()*pool.length)];
+function pregunta8(){const tengo=MULTA8.filter(q=>S.cards.includes(q[0])),base=tengo.length>=4?tengo:MULTA8,hechas=S.preg||(S.preg=[]);let pool=base.filter(q=>!hechas.includes(q[1]));if(!pool.length){S.preg=hechas.filter(t=>!base.some(q=>q[1]===t));pool=base}const q=pool[Math.floor(Math.random()*pool.length)];S.preg.push(q[1]);if(S.preg.length>60)S.preg.shift();save();
  const op=q[2].map((t,i)=>[t,i===0]).sort(()=>Math.random()-.5);let hecho=false;
  const mias=S.cards.filter(k=>CARDS[k]);const pistas=(mias.length?mias:[q[0]]).map(k=>`<p style="margin:6px 0;font-size:14px"><b>${CARDS[k][0]}.</b> ${CARDS[k][1]}</p>`).join('');
  modal(`<div class="kick">Policía Local de Yecla · Boletín de denuncia</div><h2>La pregunta del agente</h2><p>${q[1]}</p>
   <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0">${op.map((o,i)=>`<button class="btn" data-r="${i}" style="text-align:left">${o[0]}</button>`).join('')}</div>
   <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">📓 Consultar tus tarjetas de la fiesta (pistas)</summary><div style="max-height:34vh;overflow:auto;padding-right:6px">${pistas}</div></details>`,()=>{if(!hecho){POL8.stop=0;POL8.aviso=0;toast('El agente sigue detrás de ti: para el coche y contesta a su pregunta.')}});
  $('#mbox').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{hecho=true;const ok=op[+b.dataset.r][1];closeModal();
-  if(ok){beep(880);toast('«Correcto. Por esta vez, solo una advertencia. ¡Y respete los semáforos, que estamos en fiestas!»')}
+  if(ok){beep(880);toast(POL8.mot==='aparcar'?'«Correcto. Por esta vez, solo una advertencia. ¡Y aparque junto al bordillo, que estamos en fiestas!»':'«Correcto. Por esta vez, solo una advertencia. ¡Y respete los semáforos, que estamos en fiestas!»')}
   else{const v=falloDeduccion();if(v!==null)toast('Respuesta incorrecta: era «'+q[2][0]+'». Pagas la multa con una vida.'+v)}
   POL8.fin=1;POL8.t=5;POL8.h+=Math.PI;POL8.v=0;POL8.cd=performance.now()+20000})}
 const ACT8={
@@ -1872,10 +1904,11 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(z>=296&&z<=324&&lx>=-16&&lx<150)return -1.3*Math.max(0,Math.min(1,(lx-40)/100));if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
-function groundY(x,z){if(x>400)return GB(x-CX,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
+let MIRA=null,MALAP=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
+function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
 
 // cerro, explanada y llanura
 const cerro=new THREE.Mesh(new THREE.CylinderGeometry(37,95,70,48,4),M({color:0x8c7a5c}));cerro.position.y=-35.05;cerro.receiveShadow=true;sc.add(cerro);
@@ -3075,7 +3108,7 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
   for(let x=-124.8;x<-66;x+=.45){const b=new THREE.Mesh(new THREE.BoxGeometry(.04,.9,.04),mHierroC);b.position.set(W(x),3.65,-13.65);sc.add(b)}const hr=new THREE.Mesh(new THREE.BoxGeometry(59,.06,.06),mHierroC);hr.position.set(W(-95.5),4.1,-13.65);sc.add(hr);
   const mCip=M({color:0x2c4a2a,roughness:.95});for(const [x,z,r] of[[-122,-11,.9],[-116.5,-11,.9],[-111,-11,.9],[-105.5,-11,.9],[-100,-11,.9],[-94.5,-11,.9],[-120,-3,.9],[-110,-2,.9],[-100,-4,.9],[-87,-12.4,.6],[-81,-12.4,.6],[-75,-12.4,.6],[-69,-12.4,.6]]){const h=7+Math.random()*3;const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,8),mCip);c.position.set(W(x),2.6+h/2,z);c.castShadow=true;sc.add(c)}}
  // coches aparcados en el atrio de la Iglesia Vieja y el coche de Álex
- {const x=-30.5,k=coche(0x2f4f7a);k.position.set(W(x),CY(x,1.2),1.2);k.rotation.y=Math.PI/2;sc.add(k);self.C2=k;self.C2COL={x1:W(x)-2.1,x2:W(x)+2.1,z1:.05,z2:2.35};COL.push(self.C2COL);tag(k,'coche2','Tu coche · Subir al Santuario',CY(x,1.2)+1.4)}
+ {const x=-30.5,k=coche(0x2f4f7a);k.position.set(W(x),CY(x,1.2),1.2);k.rotation.y=Math.PI/2;sc.add(k);self.C2=k;self.C2COL={x1:W(x)-2.1,x2:W(x)+2.1,z1:.05,z2:2.35};COL.push(self.C2COL);tag(k,'coche2','Tu coche · Subir',CY(x,1.2)+1.4)}
  function placeC2(x,z,h){const k=self.C2,y=groundY(x,z);k.position.set(x,y,z);k.rotation.set(0,h,0);const sn=Math.abs(Math.sin(h)),cs=Math.abs(Math.cos(h)),hx=2.1*sn+1.15*cs,hz=2.1*cs+1.15*sn;Object.assign(self.C2COL,{x1:x-hx,x2:x+hx,z1:z-hz,z2:z+hz});const it=INT.find(o=>o.id==='coche2');if(it)it.c.set(x,y+1.4,z)}
  self.C2.visible=!!S.f.ch2;if(S.park)placeC2(S.park.x,S.park.z,S.park.h);
  // aparcamiento en línea frente al Mercado, línea discontinua central (doble sentido) y plaza libre marcada para aparcar
@@ -3247,6 +3280,18 @@ const CG=new THREE.Group();CG.position.copy(JT.TV);CG.userData.st=1;sc.add(CG);C
 {const T=JT.TV,x1=CX+15.5+T.x,x2=CX+140+T.x,z1=-66+T.z,z2=100+T.z,sh=new THREE.Shape();sh.moveTo(-1300,-1300);sh.lineTo(1300,-1300);sh.lineTo(1300,1300);sh.lineTo(-1300,1300);sh.lineTo(-1300,-1300);
  const hp=new THREE.Path();const X=lx=>CX+lx+T.x,Z=z=>-(z+T.z);hp.moveTo(X(15.5),Z(-66));hp.lineTo(X(15.5),Z(100));hp.lineTo(X(56),Z(100));hp.lineTo(X(56),Z(215));hp.lineTo(X(100),Z(215));hp.lineTo(X(100),Z(280));hp.lineTo(X(196),Z(280));hp.lineTo(X(196),Z(-66));hp.lineTo(X(15.5),Z(-66));sh.holes.push(hp);
  const g=new THREE.ShapeGeometry(sh),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2600+.5,uv.getY(i)/2600+.5);llano.geometry.dispose();llano.geometry=g}
+// ---- RONDA SUR: la Corredera sigue hacia el sur hasta salir del pueblo y una ronda entre campos lleva a la carretera de la bodega ----
+const DR8=[[-23,-6.6,3.7,10.4],[-13.5,-4.5,3.7,264],[-14,-4,256,317],[-14,170,303,317]];
+{const asf=M({color:0x3a3a3e,roughness:.95}),lin=new THREE.MeshBasicMaterial({color:0xe8e4d8}),cun=M({color:0x9a9488,roughness:1});
+ const tira=(x1,x2,z1,z2,mat,dy)=>{const nx=Math.max(1,Math.ceil((x2-x1)/4)),nz=Math.max(1,Math.ceil((z2-z1)/4)),g=new THREE.PlaneGeometry(x2-x1,z2-z1,nx,nz);g.rotateX(-Math.PI/2);const a=g.attributes.position;
+  for(let i=0;i<a.count;i++){const lx=a.getX(i)+(x1+x2)/2,z=a.getZ(i)+(z1+z2)/2;a.setXYZ(i,CX+lx,GB(lx,z)+dy,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;CG.add(m);return m};
+ tira(-12.6,-5.4,255,303,asf,.03);tira(-14,168,303,317,asf,.03);
+ for(let x=-4;x<166;x+=6)tira(x,x+3,309.92,310.08,lin,.05);
+ tira(-4,166,304.5,304.65,lin,.05);tira(-14,166,315.35,315.5,lin,.05);tira(-12.6,-12.45,255,315.5,lin,.05);
+ tira(-14,168,317,318.2,cun,.06);tira(-5.4,168,301.8,303,cun,.06);
+ const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('Bodega La Tinaja',w/2,54);g.font='bold 26px Arial';g.fillText('→  300 m',w/2,96)});
+ const po=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),M({color:0x777777}));po.position.set(CX-3.2,1.1,300.6);CG.add(po);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2,1),M({map:sg}));pl.position.set(CX-3.2,2.6,300.6);pl.rotation.y=Math.PI;CG.add(pl);
+ {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});for(let x=8;x<150;x+=13)for(const z of[300.4,320]){const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const k=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);k.position.set(CX+x,y+3.4,z);CG.add(k)}}}
 // objetos que se mueven entre el cerro y el centro: se cuelgan del grupo del centro cuando están en coordenadas locales (x > 400)
 const DYN=[];function syncDyn(){for(const o of DYN){const w=o.position.x>400?CG:sc;if(o.parent!==w)w.add(o)}}
 // ---- EL COCHE DE ÁLEX: aparcado al principio del Camino del Castillo, se conduce cuesta abajo ----
@@ -3260,13 +3305,13 @@ function dano(n,golpe,force){const D=DRV;if(!D.on||(D.x>400&&!force)||D.dead||n<
  if(golpe){const fl=$('#dmg');if(fl){fl.style.transition='none';fl.style.opacity=Math.min(.55,.15+n/40);requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0})}D.shake=.35}
  for(const t of[75,50,25])if(a>t&&D.hp<=t)toast(t===25?'¡El coche está muy dañado! Un golpe más y tendrás que repetir la '+(D.up?'subida.':'bajada.'):'El coche ya acumula desperfectos: '+t+' % de vida. Ve con cuidado.');
  if(D.hp<=0)reiniciaBajada('El coche ha quedado demasiado dañado.',D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.')}
-const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-21,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320],[194,206,303,378],[229,255,297,323],[236,248,246,299],[236,248,321,378]];
-function drvY(x,z){if(x>400){const lx=x-CX;if(!DRECTS.some(r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
+const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-23,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320],[194,206,303,378],[229,255,297,323],[236,248,246,299],[236,248,321,378]];
+function drvY(x,z){if(x>400){const lx=x-CX;const den=r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9;if(!DRECTS.some(den)&&!(DRV.b8&&DR8.some(den)))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
 function drvOK(x,z){const q=drvY(x,z);if(!q)return null;if((x<66||x>400)&&COL.some(c=>c!==CARCOL&&c!==self.C2COL&&x>c.x1-.95&&x<c.x2+.95&&z>c.z1-.95&&z<c.z2+.95))return null;return q}
 // ---- SUBIDA AL SANTUARIO: desde el coche aparcado en el centro, por la misma carretera y con las mismas reglas ----
-function subidaPos(D){D.salido=0;D.fade8=0;const pk=S.park||{x:CX-30,z:1.2,h:Math.PI/2};Object.assign(D,{x:pk.x,z:pk.z,y:groundY(pk.x,pk.z),h:pk.h,best:RT.N+2,sw:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);syncDyn()}
-function startSubida(){closeModal();closeDlg();Object.assign(DRV,{on:true,up:1,v:0,hp:100,dead:0,tries:1,shake:0,pk:0,pkT:0,pkT2:0});subidaPos(DRV);P.x=DRV.x;P.z=DRV.z;camInit=false;ALEX.visible=false;if(self.C2)self.C2.visible=false;renderHUD();
- toast('Sube al Santuario: calle del Concejal Sebastián Pérez arriba, rodea la Iglesia Vieja y toma Isabel la Católica y el Camino del Castillo. Ojo con los peatones y los muros.')}
+function subidaPos(D){D.salido=0;D.fade8=0;if(D.b8)for(const p of PEAT)if(p.k==='ln'&&Math.abs(p.x1-CX+26)<1){p.t=0;p.dir=1;p.wait=6}const pk=S.park&&S.park.libre?S.park:D.b8?{x:CX-30,z:5.1,h:Math.PI/2}:S.park||{x:CX-30,z:1.2,h:Math.PI/2};Object.assign(D,{x:pk.x,z:pk.z,y:groundY(pk.x,pk.z),h:pk.h,best:RT.N+2,sw:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);syncDyn()}
+function startSubida(){MALAP=null;closeModal();closeDlg();Object.assign(DRV,{on:true,up:1,v:0,hp:100,dead:0,tries:1,shake:0,pk:0,pkT:0,pkT2:0});subidaPos(DRV);P.x=DRV.x;P.z=DRV.z;camInit=false;ALEX.visible=false;if(self.C2)self.C2.visible=false;renderHUD();
+ if(!DRV.b8&&!S.park)toast('Sube al Santuario: calle del Concejal Sebastián Pérez arriba, rodea la Iglesia Vieja y toma Isabel la Católica y el Camino del Castillo. Ojo con los peatones y los muros.')}
 function aparcarCastillo(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
  const hp=Math.round(D.hp);D.on=false;D.up=0;D.v=0;D.pk2=0;ENGS.f=0;ENGS.brk=0;Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);syncDyn();delete S.park;if(self.C2)self.C2.visible=false;
  fadeMsg('Aparcas en la explanada del Santuario.',()=>{Object.assign(P,{x:38.5,z:-4,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.1});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;adv(15);S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD();
@@ -3334,7 +3379,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
  function at(c,s){const pa=c.pa,P=pa.P;s=Math.max(0,Math.min(pa.L-.001,s));let lo=c.k||0;while(lo<P.length-2&&pa.s[lo+1]<=s)lo++;while(lo>0&&pa.s[lo]>s)lo--;c.k=lo;const t=(s-pa.s[lo])/Math.max(.001,pa.s[lo+1]-pa.s[lo]);return {p:P[lo].clone().lerp(P[lo+1],t),i:lo}}
  // posición del jugador (a pie o en coche) en coordenadas de mundo
  function yo(){const x=DRV.on?DRV.x:P.x,z=DRV.on?DRV.z:P.z;return x>400?{x:x+TV.x,z:z+TV.z}:{x,z}}
- function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(pa.b8&&!(S.f.ch8&&C8))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
+ function spawn(k,s0){if((S.f.ch5&&!S.f.fin5)||(S.f.proc6&&!S.f.fin6))return false;if(k==='recta'&&S.f.ch8&&!S.f.lleg8)return false;const pa=paths[k];if(pa.c7&&!(S.f.ch7&&!C5))return false;if(pa.b8&&!(S.f.ch8&&C8))return false;if(cars.filter(c=>c.on&&c.pk===k).length>=pa.max)return false;const c=cars.find(c=>!c.on);if(!c)return false;
   const s=s0||0;c.pa=pa;c.pk=k;c.k=0;const q=at(c,s).p;
   // no aparece delante del jugador ni encima de otro coche
   if(!s0&&visto(q))return false;if(cars.some(o=>o.on&&o.pa===pa&&Math.abs(o.s-s)<14))return false;
@@ -3435,7 +3480,7 @@ const VEXTRA=[];{const sh=new THREE.Shape();sh.moveTo(0,-.5);sh.bezierCurveTo(-.
 // ---- ÁLBUM DE FOTOS: una foto de recuerdo por capítulo, en lugares marcados con una señal de fotografía ----
 // s: donde se pone el jugador (y la cámara); v: a qué mira la foto; need: cuándo existe el lugar
 const FOTOS=[
- {k:'mirador',cap:1,t:'Yecla desde el mirador',d:'La panorámica de Yecla desde el mirador del Paso de la Bandera, en el camino del Castillo.',pista:'Aparca el coche en el mirador del Paso de la Bandera, en la curva del camino del Castillo.',coche:1},
+ {k:'mirador',cap:1,t:'Yecla desde el mirador',d:'La panorámica de Yecla desde el mirador del Paso de la Bandera, en el camino del Castillo.',pista:''},
  {k:'arcabucero',cap:2,t:'El Arcabucero',d:'El tirador de bronce junto a la Torre del Reloj.',pista:'En la placita del Arcabucero, junto a la Torre del Reloj.',s:[586.6,9.6],v:[581.4,2.6,15.4]},
  {k:'plaza',cap:3,t:'La Plaza Mayor',d:'El Ayuntamiento y la Plaza Mayor, donde forma la Compañía el día 6.',pista:'En la Plaza Mayor, frente al Ayuntamiento.',s:[608.6,9.4],v:[604.9,5.5,-8.5]},
  {k:'santuario',cap:4,t:'El Santuario del Castillo',d:'El Santuario de la Virgen, en lo alto del cerro del Castillo.',pista:'Delante del Santuario del Castillo.',s:[0.2,12],v:[0.2,4.5,-12]},
@@ -3452,7 +3497,7 @@ const albumCompleto=()=>FOTOS.every(f=>f.prox||ALB[f.k]);
 const albGuardar=()=>{try{localStorage.setItem('corona1-album',JSON.stringify(ALB))}catch(e){}};
 const fotoImg=k=>{try{return localStorage.getItem('corona1-foto-'+k)}catch(e){return null}};
 // cada foto solo se puede hacer durante su capítulo (la del mirador, también al llegar al centro)
-const fotoLista=f=>S.visita?f.k===S.visita:!f.prox&&(f.k==='mirador'?capActual()<=2:capActual()===f.cap)&&(!f.need||f.need());
+const fotoLista=f=>!f.prox&&(f.k==='mirador'?capActual()<=2:capActual()===f.cap)&&(!f.need||f.need());
 // textura de la señal: cámara blanca sobre azul
 const TFOTO=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#1f5fb8';g.beginPath();g.roundRect?g.roundRect(4,4,120,120,18):g.rect(4,4,120,120);g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();
  g.fillStyle='#fff';g.fillRect(22,44,84,54);g.fillRect(44,34,26,14);g.fillStyle='#1f5fb8';g.beginPath();g.arc(64,71,19,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(64,71,11,0,7);g.fill();g.fillStyle='#ffd86a';g.fillRect(88,50,10,7);
@@ -3469,8 +3514,12 @@ function senalFoto(f,x,z,y,mira){const g=new THREE.Group();
  g.position.set(x,y,z);g.rotation.y=mira+Math.PI;sc.add(g);g.updateMatrixWorld(true);const s={f,g,aro,x,z,y};SFOTO.push(s);
  if(x>400){CG.add(g);DYN.push(g)}return s}
 // coloca las señales (las de interiores, cuando existen)
+const MIRF=[12.2,13.6];
+// quita los árboles de la ladera que taparían la vista desde el mirador (solo los del primer tramo del cono de visión)
+function despeja(e0,v0){const e=new THREE.Vector3(...e0),d=new THREE.Vector3(...v0).sub(e).normalize(),m4=new THREE.Matrix4(),z=new THREE.Matrix4().makeScale(0,0,0),p=new THREE.Vector3();
+ sc.traverse(m=>{if(!m.isInstancedMesh||!/Sphere|Cylinder|Cone|Dodeca|Icosa/.test(m.geometry.type))return;let ch=0;for(let i=0;i<m.count;i++){m.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);m.parent&&p.applyMatrix4(m.parent.matrixWorld);const w=p.clone().sub(e),t=w.dot(d);if(t<0||t>90)continue;const perp=w.sub(d.clone().multiplyScalar(t)).length();if(perp<5+t*.35){m.setMatrixAt(i,z);ch=1}}if(ch)m.instanceMatrix.needsUpdate=true})}// junto a la barandilla que mira al pueblo, al lado del peñasco
 function fotoPuntos(){for(const f of FOTOS){if(f.prox||f.s0)continue;let x,z,v;
-  if(f.k==='mirador'){const E=RT.E;const y=E.h(E.x,E.z),d=new THREE.Vector3(466-E.x,0,285-E.z).normalize();f.s=[E.x+d.x*4,E.z+d.z*4];f.e=[E.x+d.x*19,y+8,E.z+d.z*19];f.v=[466,-82,285];f.sy=y;f.abs=1;f.fov=30;f.cg=1}
+  if(f.k==='mirador'){const E=RT.E;f.s=[E.x+MIRF[0],E.z+MIRF[1]];const y=E.h(f.s[0],f.s[1]);f.e=[f.s[0]+1.1,y+2,f.s[1]+1.3];f.v=[466,-58,285];f.sy=y;f.abs=1;f.fov=40;despeja(f.e,f.v);f.cg=1}
   else if(f.k==='adriano'){const it=INT.find(i=>i.id==='adriano7');if(!it)continue;const a=Math.PI/4;f.s=[it.c.x+Math.sin(a)*2.6,it.c.z+Math.cos(a)*2.6];f.e=[f.s[0],groundY(f.s[0],f.s[1])+1.55,f.s[1]];f.v=[it.c.x,it.c.y-.1,it.c.z];f.abs=1;f.fov=50}
   else if(f.k==='barricas'){if(!C8)continue;f.s=[CX+318,309];f.v=[CX+304,1.3,320];f.fov=72}
   f.s0=1;const [sx,sz]=f.s,dx=f.v[0]-sx,dz=f.v[2]-sz,l=Math.hypot(dx,dz)||1,px=-dz/l*1.3,pz=dx/l*1.3;
@@ -3489,18 +3538,12 @@ const fechaFoto=r=>r?r.day+' de diciembre · '+String(Math.floor(r.t/60)).padSta
 function hacerFoto(k){const f=FOTO[k];if(isOpen())return;if(!LIBRO){toast('Necesitas el libro de fotos. Recógelo en el Ayuntamiento, en la Plaza Mayor.');return}if(ALB[k]){toast('Ya tienes esta foto en el álbum: «'+f.t+'».');return}
  if(DRV.on&&Math.abs(DRV.v)>.8){toast('Para del todo el coche antes de hacer la foto.');return}
  const url=fotoCapturar(f);ALB[k]={day:S.day,t:S.t};albGuardar();if(url)try{localStorage.setItem('corona1-foto-'+k,url)}catch(x){}
- fotoVis();renderAlb();paused=true;const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;
- const o=document.createElement('div');o.id='shot';o.innerHTML=`<div class="vf" style="background-image:url(${url})"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="foco"></b></div><div class="fl"></div>
+ fotoVis();renderAlb();const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;
+ const o=document.createElement('div');o.id='shot';o.style.pointerEvents='none';o.innerHTML=`<div class="vf" style="background-image:url(${url})"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="foco"></b></div><div class="fl"></div>
   <div class="pol"><div class="ph" style="background-image:url(${url})"></div><div class="pc">${f.t}<small>${fechaFoto(ALB[k])}</small></div></div>`;document.body.appendChild(o);
  setTimeout(()=>{obturador();o.classList.add('clic')},650);setTimeout(()=>o.classList.add('pol-on'),1000);
- const fin=()=>{if(!o.parentNode)return;o.classList.add('vuela');setTimeout(()=>{o.remove();paused=false;const b=$('#balb');b.classList.remove('new');void b.offsetWidth;b.classList.add('new');
-   toast(n>=FOTN?'¡Álbum completo! Tienes las '+FOTN+' fotos de recuerdo.':'Foto guardada en el álbum ('+n+' de '+FOTN+').');if(S.visita)setTimeout(volverVisita,1400)},650)};
- setTimeout(fin,3600);o.addEventListener('click',()=>{if(o.classList.contains('pol-on'))fin()})}
-// visita para una foto de un capítulo ya terminado: se carga el escenario de ese capítulo junto a la señal y, tras la foto, se vuelve a la partida guardada
-function visitaFoto(k){const f=FOTO[k];if(!f)return;
- save();try{localStorage.setItem('corona1-visita',localStorage.getItem('corona1'))}catch(e){return}
- rejugar(k==='mirador'?2:f.cap,{visita:k})}
-function volverVisita(){let b=null;try{b=localStorage.getItem('corona1-visita')}catch(e){}if(!b)return;try{localStorage.setItem('corona1',b);localStorage.removeItem('corona1-visita')}catch(e){}fadeMsg('Vuelves a tu partida',()=>location.reload())}
+ const fin=()=>{if(!o.parentNode)return;o.classList.add('vuela');setTimeout(()=>{o.remove();const b=$('#balb');b.classList.remove('new');void b.offsetWidth;b.classList.add('new')},650)};
+ setTimeout(fin,2600)}
 function renderAlb(){$('#balb').style.display=LIBRO?'':'none';const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;$('#balb').innerHTML='📷 <span class="bl">Álbum · </span>'+n+'/'+FOTN}
 function album(ver){if(!LIBRO){toast('Aún no tienes el libro de fotos. Recógelo en el Ayuntamiento, en la Plaza Mayor.');return}const h=capHechos(),cur=capActual();
  const ficha=f=>{const r=ALB[f.k],img=r&&fotoImg(f.k);
@@ -3508,11 +3551,11 @@ function album(ver){if(!LIBRO){toast('Aún no tienes el libro de fotos. Recógel
   if(f.prox)return `<div class="af prox"><span class="ai">🔒</span><b>${f.t}</b><small>Capítulo ${f.cap} · Próximamente</small></div>`;
   const ahora=fotoLista(f),hecho=h>=f.cap&&!ahora,abierto=!ahora&&!hecho&&f.cap<=h+1,vis=ahora||hecho||abierto||cur>=f.cap;
   const est=ahora?' · <b style="color:#2e7d32">Estás en este capítulo.</b> ':hecho?' · <b style="color:#a03a1a">Te falta esta foto.</b> ':vis?' · ':'';
-  const bt=S.visita?'':ahora?`data-ic="0"`:hecho?`data-vf="${f.k}"`:abierto?`data-rj="${f.cap}"`:'';
-  return `<div class="af falta"><span class="ai">📷</span><b>${vis?f.t:'Por descubrir'}</b><small>Capítulo ${f.cap}${est}${vis?f.pista:''}</small>${bt?`<button class="btn" ${bt} style="margin-top:6px;font-size:13px;padding:6px 10px">Ir al capítulo ${f.cap}</button>`:''}</div>`};
+  const bt=ahora?`data-ic="0"`:hecho?`data-rj="${f.cap}"`:abierto?`data-rj="${f.cap}"`:'';
+  return `<div class="af falta"><span class="ai">📷</span><b>${vis?f.t:'Por descubrir'}</b><small>Capítulo ${f.cap}${est}</small>${bt?`<button class="btn" ${bt} style="margin-top:6px;font-size:13px;padding:6px 10px">Ir al capítulo ${f.cap}</button>`:''}</div>`};
  const n=Object.keys(ALB).filter(i=>FOTO[i]&&!FOTO[i].prox).length;
- modal(`<div class="kick">Recuerdos de las Fiestas de la Virgen</div><h2 class="albh">📷 Álbum de fotos · ${n} de ${FOTN}</h2><p class="albi" style="margin:4px 0 10px">En cada capítulo hay una <b>señal azul de fotografía</b> 📷 con un círculo dorado en el suelo: acércate y hazte allí la foto. Ponte encima del círculo y pulsa <b>F</b> (en el móvil, el botón «📷 Hacer foto»). Si te falta la foto de un capítulo ya terminado, «Ir al capítulo» te lleva a su principio sin cambiar tu partida, y al hacer la foto vuelves a donde estabas. <b>Para terminar el juego necesitas todas las fotos.</b></p><div class="alb">${FOTOS.map(ficha).join('')}</div><div class="row">${S.visita?'<button class="btn pri" id="albvv">Volver a mi partida sin la foto</button>':''}<button class="btn" data-x>Cerrar</button></div>`);
- $('#mbox').querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>visitaFoto(b.dataset.vf));$('#mbox').querySelectorAll('[data-ic]').forEach(b=>b.onclick=closeModal);$('#mbox').querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>rejugar(+b.dataset.rj));if(S.visita&&$('#albvv'))$('#albvv').onclick=volverVisita;
+ modal(`<div class="kick">Recuerdos de las Fiestas de la Virgen</div><h2 class="albh">📷 Álbum de fotos · ${n} de ${FOTN}</h2><p class="albi" style="margin:4px 0 10px">En cada capítulo hay una <b>señal azul de fotografía</b> 📷 con un círculo dorado en el suelo: acércate y hazte allí la foto. Ponte encima del círculo y pulsa <b>F</b> (en el móvil, el botón «📷 Hacer foto»). Si te falta la foto de otro capítulo, «Ir al capítulo» te lleva a su principio. <b>Para terminar el juego necesitas todas las fotos.</b></p><div class="alb">${FOTOS.map(ficha).join('')}</div><div class="row"><button class="btn" data-x>Cerrar</button></div>`);
+ $('#mbox').querySelectorAll('[data-ic]').forEach(b=>b.onclick=closeModal);$('#mbox').querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>rejugar(+b.dataset.rj));
  $('#mbox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=FOTO[b.dataset.f],img=fotoImg(f.k);modal(`<div class="kick">Capítulo ${f.cap} · ${fechaFoto(ALB[f.k])}</div><h2>${f.t}</h2>${img?`<img src="${img}" alt="${f.t}" style="width:100%;border-radius:10px;border:6px solid #fff;box-shadow:0 6px 20px #0004">`:''}<p>${f.d}</p><div class="row"><button class="btn" id="albv">Volver al álbum</button><button class="btn" data-x>Cerrar</button></div>`);$('#albv').onclick=()=>album()})}
 function vivo(dt,t){
  if(C5)tick5(dt,t);
@@ -3536,7 +3579,16 @@ function vivo(dt,t){
    save();renderHUD();reiniciaBajada('¡Has atropellado a un peatón!',sub)}}}
 // huecos para aparcar: junto al bordillo en la calle del Concejal Sebastián Pérez (los dos lados) y en la Corredera
 function aparcable(x,z){if(x<400)return null;const lx=x-CX;if(DRV.b8)return lx>281.5&&lx<296.5&&z>305.5&&z<316.5?2:null;if(lx>-50&&lx<-20.6&&(Math.abs(z-1.2)<1.25||Math.abs(z-9.3)<1.25))return 1;return null}
-function aparcar(){const D=DRV;if(D.b8)return aparcar8();if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}if(!aparcable(D.x,D.z)){toast('Aquí no se puede dejar el coche: arrímate al bordillo, en un hueco libre a un lado de la calle, y pulsa E.');return}
+// el coche se puede dejar en cualquier punto de las calles del pueblo; Álex se baja por el lado que quede libre
+function bajarLibre(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
+ const px=Math.cos(D.h),pz=-Math.sin(D.h),ox=P.x,oz=P.z;let q=null;P.x=D.x;P.z=D.z;
+ for(const r of[2,2.6,3.3,4.2])for(const sg of[1,-1]){if(q)break;const x=D.x+px*r*sg,z=D.z+pz*r*sg;if(!collide(x,z))q={x,z}}
+ P.x=ox;P.z=oz;if(!q){toast('Aquí no hay sitio para bajarte: busca una calle con acera.');return}
+ DRV.on=false;DRV.v=0;DRV.pk=0;ENGS.f=0;ENGS.brk=0;S.park={x:D.x,z:D.z,h:D.h,libre:1};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
+ Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);syncDyn();const first=!S.f.ch2;
+ Object.assign(P,{x:q.x,z:q.z,face:D.h,yaw:D.h+Math.PI,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+ if(first){S.f.ch2=1;adv(15)}if(!POL8.on)MALAP={t:25+Math.random()*20};S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()}
+function aparcar(){const D=DRV;if(D.b8)return aparcar8();if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}if(!aparcable(D.x,D.z))return bajarLibre();
  const hp=Math.round(D.hp);DRV.on=false;DRV.v=0;DRV.pk=0;ENGS.f=0;ENGS.brk=0;
  // el coche queda recto, pegado al bordillo
  const lx0=D.x-CX,cal=lx0<-20.6;let ph,pz0=D.z,px0=D.x;if(cal){ph=Math.sin(D.h)>=0?Math.PI/2:-Math.PI/2;pz0=D.z<5.2?1.2:9.3}else{ph=Math.cos(D.h)>=0?0:Math.PI;px0=lx0<-16?CX-19.9:CX-12.1}
@@ -3566,11 +3618,11 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  const fx=Math.sin(D.h),fz=Math.cos(D.h),a=drvY(D.x+fx*1.6,D.z+fz*1.6),b=drvY(D.x-fx*1.6,D.z-fz*1.6),pit=a&&b?Math.atan2(a.y-b.y,3.2):0;
  CAR.position.set(D.x,D.y,D.z);CAR.rotation.y=D.h;if(D.shake>0){D.shake-=dt;CAR.rotation.z=Math.sin(performance.now()*.09)*.05*D.shake/.35}else CAR.rotation.z=0;CAR.rotation.x+=(-pit-CAR.rotation.x)*Math.min(1,dt*8);
  cruce(D);P.x=D.x;P.z=D.z;
- if(D.b8&&!D.salido&&D.x>400&&D.x-CX>-12.8&&D.z>3.7&&D.z<10.4&&!D.fade8){D.fade8=1;salida8(D)}
+ if(D.b8&&!D.salido&&D.x>400&&D.x-CX>140&&D.z>296)D.salido=1;
  if(D.salido&&D.x-CX>150)semaforo8(D);
 
  D.pk2=0;if(D.up&&D.x<75&&D.z>-12&&D.z<2){D.pk2=Math.abs(D.v)<.8;if(D.pk2&&!D.pkT2){D.pkT2=1;toast('Ya estás en el Santuario: pulsa E para aparcar y bajarte.')}}
- D.foto=!ALB.mirador&&fotoLista(FOTO.mirador)&&D.x<400&&Math.abs(D.v)<.8&&Math.hypot(D.x-RT.E.x,D.z-RT.E.z)<11;
+ D.foto=0;
  D.pk=D.x>400&&Math.abs(D.v)<.8&&!!aparcable(D.x,D.z);if(D.pk&&!D.pkT){D.pkT=1;toast('Buen sitio para aparcar: pulsa E para bajarte del coche.')}else if(!D.pk&&Math.abs(D.v)>2)D.pkT=0}
 
 const NPC={
@@ -3604,9 +3656,9 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();if(S.f.ch5&&!S.f.ch6&&S.replay!==6)spawn5();if(S.f.ch6&&!S.f.ch7)spawn6();if(S.f.ch7&&!S.f.ch8)spawn7();if(S.f.ch8&&!S.f.ch9)spawn8();if(S.f.ch9)spawn9();if(S.f.proc6&&!S.f.fin6){ruta6();spawn5()}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!RP)spawn9();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-function markTarget(){if(S.visita){const q=SFOTO.find(o=>o.f.k===S.visita);MTGT=q?new THREE.Vector3(q.x,q.y+.4,q.z):null;MTGTL='Hazte una foto aquí';mark.visible=false;return}const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=lx<150?new THREE.Vector3(CX-12.2,groundY(CX-12.2,7)+1.2,7):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX,v=P.z<250&&lx<0?new THREE.Vector3(CX-9,1.2,262):lx<140?new THREE.Vector3(CX+150,GB(150,310)+1.2,310):new THREE.Vector3(CX+289,B8.y+1.4,311);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
  let id=DRV.on?null:f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
@@ -3631,14 +3683,22 @@ const PAD={g:0,b:0,l:0,r:0};$('#pad').querySelectorAll('button').forEach(bt=>{co
 $('#ubtn').onclick=use;$('#bfoto').onclick=e=>{e.preventDefault();const k=fotoCerca();if(k&&!isOpen())hacerFoto(k)};$('#balb').onclick=()=>{if(!isOpen())album()};$('#bnb').onclick=notebook;$('#bcap').onclick=e=>{e.target.blur();if(!isOpen())capitulos()};$('#bag').onclick=()=>toggleBag();$('#bded').onclick=deduce;$('#bvo').onclick=()=>setVoice(!VO.on);setVoice(VO.on);$('#bmus').onclick=()=>AMB.set(!AMB.on);$('#bmus').textContent='Ambiente: '+(AMB.on?'sí':'no');
 
 let hover=null;
-function fotoCerca(){if(DRV.on)return DRV.foto?'mirador':null;let k=null,b=1.15;for(const q of SFOTO){if(!q.g.visible||ALB[q.f.k])continue;const d=Math.hypot(P.x-q.x,P.z-q.z);if(d<b){b=d;k=q.f.k}}return k}
+function fotoCerca(){if(DRV.on)return null;let k=null,b=1.15;for(const q of SFOTO){if(!q.g.visible||ALB[q.f.k])continue;const d=Math.hypot(P.x-q.x,P.z-q.z);if(d<b){b=d;k=q.f.k}}return k}
 function fotoBtn(){const k=paused||isOpen()?null:fotoCerca(),e=$('#foto');e.style.display=k?'block':'none';if(k&&e.dataset.t!==String(TOUCH)){e.dataset.t=String(TOUCH);$('#bfoto').innerHTML=TOUCH?'📷 Hacer foto':'<kbd>F</kbd>📷 Hacer foto'}}
 function pick(){try{fotoBtn()}catch(x){}document.body.classList.toggle('drv',!!DRV.on);if(!DRV.on)for(const k in PAD)PAD[k]=0;hover=null;if(DRV.on){const p=$('#prompt');p.style.display=paused?'none':'block';p.classList.add('drv');p.classList.toggle('pk',TOUCH&&!!(DRV.pk||DRV.pk2));const hp=Math.round(DRV.hp),hc=hp>60?'#5cc46a':hp>30?'#e8b92a':'#e2453c';p.innerHTML=Math.round(Math.abs(DRV.v)*3.6)+' km/h · '+(TOUCH?'🚗':'Coche')+' <span style="display:inline-block;width:'+(TOUCH?50:90)+'px;height:9px;border-radius:5px;background:rgba(255,255,255,.2);vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:'+hp+'%;background:'+hc+'"></span></span> '+hp+' %'+(TOUCH?'':' · <span style="color:#ff6b6b">❤</span> '+vidas())+(DRV.pk2?'<br>'+(TOUCH?'<span class="tap">👆</span>Toca aquí':'<kbd>E</kbd>')+' para aparcar en la explanada del Santuario':TOUCH&&DRV.pk?'<br><span class="tap">👆</span>Toca aquí para aparcar y bajarte':'');return}$('#prompt').classList.remove('drv','pk');if(paused){$('#prompt').style.display='none';return}
  const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),py=groundY(P.x,P.z)+1.2;let best=1e9;
  for(const it of INT){if(it.on&&!it.on())continue;const dx=it.c.x-P.x,dz=it.c.z-P.z,dy=it.c.y-py,d=Math.hypot(dx,dz,dy*.5);if(d>3.2)continue;const dot=(dx*fx+dz*fz)/Math.max(.01,Math.hypot(dx,dz));if(dot<.35&&d>1.2)continue;const sc2=d-dot;if(sc2<best){best=sc2;hover=it}}
  const p=$('#prompt');if(hover){p.style.display='block';p.innerHTML=(TOUCH?'<kbd>Usar</kbd>':'<kbd>E</kbd>')+esc(hover.label)}else p.style.display='none'}
-function use(){if(DRV.on){if(paused||isOpen())return;if(DRV.x<400){if(DRV.pk2)return aparcarCastillo();toast(DRV.up?'Sigue subiendo hasta el Santuario y aparca en la explanada, donde estaba el coche.':'Primero baja con el coche hasta el centro: no hay atajos.');return}aparcar();return}if(paused||!hover)return;ac();fp.target=hover;fp.on=true;const it=hover;P.face=Math.atan2(it.c.x-P.x,it.c.z-P.z);ACT[it.id]&&ACT[it.id]()}
-function collide(x,z){const r=.32;if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;if(Math.hypot(x,z)>35&&!(x>30&&x<63&&z<.25&&z>(x<48.6?-6.3:-9.9)))return true;const gy=groundY(x,z);for(const c of COL)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;
+function enMirador(){const D=DRV,E=RT.E;return D.on&&D.x<400&&E&&Math.hypot(D.x-E.x,D.z-E.z)<E.r-2}
+function bajarMirador(){const D=DRV,E=RT.E;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
+ D.on=false;D.v=0;D.pk=0;ENGS.f=0;ENGS.brk=0;MIRA={x:D.x,z:D.z,h:D.h};
+ // Álex se baja por el lado que queda más hacia dentro de la explanada
+ const px=Math.cos(D.h),pz=-Math.sin(D.h);let best=null;for(const sg of[1,-1]){const x=D.x+px*2.1*sg,z=D.z+pz*2.1*sg,d=Math.hypot(x-E.x,z-E.z);if(!best||d<best.d)best={x,z,d}}
+ Object.assign(P,{x:best.x,z:best.z,face:D.h,yaw:D.h+Math.PI,pitch:-.05});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+ INT.push({obj:CAR,id:'cocheM',label:'Tu coche · Subir',c:new THREE.Vector3(D.x,D.y+1.4,D.z)});renderHUD()}
+function subirMirador(){const i=INT.findIndex(o=>o.id==='cocheM');if(i>=0)INT.splice(i,1);MIRA=null;Object.assign(DRV,{on:true,v:0});P.x=DRV.x;P.z=DRV.z;ALEX.visible=false;camInit=false;fp.on=false;fp.target=null;renderHUD()}
+function use(){if(DRV.on){if(paused||isOpen())return;if(DRV.x<400){if(DRV.pk2)return aparcarCastillo();if(enMirador())return bajarMirador();toast(DRV.up?'Sigue subiendo hasta el Santuario y aparca en la explanada, donde estaba el coche.':'Primero baja con el coche hasta el centro: no hay atajos.');return}aparcar();return}if(paused||!hover)return;ac();fp.target=hover;fp.on=true;const it=hover;P.face=Math.atan2(it.c.x-P.x,it.c.z-P.z);ACT[it.id]&&ACT[it.id]()}
+function collide(x,z){const r=.32;if(MIRA){const E=RT.E;if(Math.hypot(x-E.x,z-E.z)>E.r-1.1)return true;const c=Math.cos(MIRA.h),s=Math.sin(MIRA.h),dx=x-MIRA.x,dz=z-MIRA.z,a=dx*s+dz*c,b=dx*c-dz*s;return Math.abs(a)<2.5&&Math.abs(b)<1.4}if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;if(Math.hypot(x,z)>35&&!(x>30&&x<63&&z<.25&&z>(x<48.6?-6.3:-9.9)))return true;const gy=groundY(x,z);for(const c of COL)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;
  if(Math.abs(groundY(P.x,P.z)-gy)>.35)return true;return false}
 
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -3664,7 +3724,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
   const sp=(run?5.2:2.6)*dt;const dx=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*s),dz=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*s);
   if(Math.hypot(dx,dz)>.05){moving=Math.min(1,Math.hypot(dx,dz))*(run?1.6:1);const tf=Math.atan2(dx,dz);let d=tf-P.face;d=Math.atan2(Math.sin(d),Math.cos(d));P.face+=d*Math.min(1,dt*10);
    if(!collide(P.x+dx*sp,P.z))P.x+=dx*sp;if(!collide(P.x,P.z+dz*sp))P.z+=dz*sp}
-  saveT+=dt;if(saveT>3){saveT=0;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save()}
+  saveT+=dt;if(saveT>3&&!MIRA){saveT=0;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save()}
   ambT-=dt;if(ambT<0){ambT=14+Math.random()*25;shot(.08+Math.random()*.08)}}
  P.spd+=(moving-P.spd)*Math.min(1,dt*8);P.ph+=dt*P.spd*7.5;
  const gy=groundY(P.x,P.z);ALEX.position.set(P.x,ALEX.position.y+(gy-ALEX.position.y)*Math.min(1,dt*12),P.z);
@@ -3698,7 +3758,6 @@ $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSy
  if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 if(S.f.ded){$('#intro .sub').textContent='Capítulo 2 · La ferretería';$('#start').textContent='Continuar la investigación'}
-if(S.visita){$('#intro .sub').textContent='Foto de recuerdo · '+FOTO[S.visita].t;$('#start').textContent='Ir a hacer la foto'}
 if(S.replay){$('#intro .sub').textContent='Capítulo '+S.replay+' · '+CAPS[S.replay-1].t;$('#start').textContent='Empezar el capítulo '+S.replay}
 // ---------- MAPA GUÍA (abajo a la izquierda): calles y edificios del juego, el objetivo, la ruta a pie por las calles y el rastro del personaje ----------
 // El mapa gira con la cámara: arriba es siempre hacia donde miras. Se agranda tocándolo o con la tecla M.
@@ -3746,7 +3805,7 @@ const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.class
   if(!zC){g.lineCap=g.lineJoin='round';g.strokeStyle='#8c939c';g.lineWidth=Math.max(3,7*k);g.beginPath();for(let i=0;i<=RT.N;i+=2){const q=T(RT.x[i],RT.z[i]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
   // calles y plazas
   const piso='#d9d1c0';
-  if(zC){for(const q of CRECTS)rect(CX+q[0],CX+q[1],q[2],q[3],piso)}
+  if(zC){for(const q of CRECTS)rect(CX+q[0],CX+q[1],q[2],q[3],piso);for(const q of DR8.slice(1))rect(CX+q[0],CX+q[1],q[2],q[3],q[0]<-10&&q[3]<300?piso:'#8f939a')}
   else{g.beginPath();const o=T(0,0);g.arc(o[0],o[1],35*k,0,7);g.fillStyle=piso;g.fill();rect(30,63,-9.9,.25,piso);rect(-28.3,-23.6,-44.4,-6.2,piso)}
   // edificios y obstáculos
   g.fillStyle='#8a7a66';for(const c of COL){if(!mismo(c.x1)||(c.x2-c.x1)*(c.z2-c.z1)<.8)continue;const cx=(c.x1+c.x2)/2,cz=(c.z1+c.z2)/2;if(lejos(cx,cz,Math.max(c.x2-c.x1,c.z2-c.z1)))continue;rect(c.x1,c.x2,c.z1,c.z2,'#8a7a66')}
@@ -3759,7 +3818,7 @@ const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.class
   const ocup=[[R2-10,R2-10,R2+10,R2+10]];for(const [x,z,t] of LAB){if(!mismo(x))continue;const q=T(x,z);if(q[0]<14||q[0]>SZ-14||q[1]<10||q[1]>SZ-10)continue;if(!big&&Math.hypot(q[0]-R2,q[1]-R2)>R2-12)continue;
    const w=g.measureText(t).width/2+3,bx=[q[0]-w,q[1]-8,q[0]+w,q[1]+8];if(ocup.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;ocup.push(bx);g.strokeText(t,q[0],q[1]);g.fillText(t,q[0],q[1])}
   // señales de fotografía pendientes: cuadrado azul con cámara
-  for(const q of SFOTO){if(!q.g.visible||ALB[q.f.k]||!mismo(q.x))continue;let p=T(q.x,q.z);const d=Math.hypot(p[0]-R2,p[1]-R2),lim=R2-9;if(!big&&d>lim)continue;
+  if(0)for(const q of SFOTO){if(!q.g.visible||ALB[q.f.k]||!mismo(q.x))continue;let p=T(q.x,q.z);const d=Math.hypot(p[0]-R2,p[1]-R2),lim=R2-9;if(!big&&d>lim)continue;
    g.fillStyle='#1f5fb8';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.rect(p[0]-6,p[1]-6,12,12);g.fill();g.stroke();g.fillStyle='#fff';g.fillRect(p[0]-3.5,p[1]-2,7,5);g.fillStyle='#1f5fb8';g.beginPath();g.arc(p[0],p[1]+.5,1.6,0,7);g.fill()}
   // la Virgen, durante las procesiones
   {const c=C5;if(c&&c.andas&&mismo(c.andas.position.x)){let q=T(c.andas.position.x,c.andas.position.z);const d=Math.hypot(q[0]-R2,q[1]-R2),lim=R2-9;if(d>lim)q=[R2+(q[0]-R2)*lim/d,R2+(q[1]-R2)*lim/d];
