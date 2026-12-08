@@ -37,7 +37,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - El atrio con bolardos y cadenas.
   - La Plaza de España, con árboles, bancos, parque infantil, quiosco y el edificio de ladrillo con arcos.
   - La Basílica de la Purísima: fachada, torre, crucero con óculo y cúpula de franjas azules y blancas en espiral.
-- **Iluminación de fiesta (7 de diciembre):** arcos de bombillas de lado a lado de las calles del centro (la Bajada y las calles de alrededor), con marco dorado en abanico, bolas rojas de borde celeste y, en los extremos, la Virgen coronada o la pareja de la fiesta. Se colocan solos entre las fachadas (93 arcos) y se encienden al anochecer.
+- **Iluminación de fiesta (7 y 8 de diciembre):** arcos de bombillas de lado a lado de las calles del centro (la Bajada del día 7, la procesión del día 8 por San Antonio, la placeta de San Cayetano y San José, y las calles de alrededor), con marco dorado en abanico, bolas rojas de borde celeste y, en los extremos, la Virgen coronada o la pareja de la fiesta. Se colocan solos entre las fachadas (93 arcos) y se encienden al anochecer.
 
 ### Sistemas
 
@@ -84,7 +84,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - 11 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
   - 12 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
 
-#### Capítulo 9 · El pequeño filósofo (diseño, sin hacer)
+#### Capítulo 9 · El pequeño filósofo (hecho)
 
 **Día y hora:** 11 de diciembre, de 16:00 a 18:00 (anochece durante el capítulo). A las 18:00 hay una lectura homenaje ante el busto de Azorín.
 
@@ -149,7 +149,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   6. La Basílica de la Purísima.
   7. El busto de Adriano, en el Museo Arqueológico (solo durante el capítulo 7).
   8. La sala de barricas de la Bodega La Tinaja (desde el capítulo 8).
-  9–11. Huecos «Próximamente» para la fábrica de muebles, el Monte Arabí y la Subida: al hacer esos capítulos hay que añadir su señal y su encuadre en `FOTOS`.
+  9. El busto de Azorín, en el Parque de la Constitución.
+  10–12. Huecos «Próximamente» para la fábrica de muebles, el Monte Arabí y la Subida: al hacer esos capítulos hay que añadir su señal y su encuadre en `FOTOS`.
+  - Las señales del centro del pueblo van dentro del grupo desplazado del centro (antes quedaban fuera de sitio y no se veían). Las señales pendientes salen en el minimapa como un cuadrado azul con una cámara.
 - **Sin respuestas pulsadas sin querer:** en el móvil, durante el primer medio segundo después de abrirse un diálogo o una ventana, sus botones aparecen atenuados y no responden a un toque que empezó antes o justo al abrirse (por ejemplo, el mismo toque de «Usar»). En el ordenador no cambia nada.
 - **Diálogos en pantallas bajas:** con el móvil en horizontal, las respuestas se muestran en dos columnas con letra más compacta, y el cuadro se puede desplazar si aun así no cabe.
 - **Conducir en el móvil:** al subir al coche, el joystick se cambia por mandos propios: ◀ ▶ encima del minimapa, pegados al borde izquierdo, para girar, y ▼ Freno y ▲ Gas a la derecha. El volante gira de forma progresiva y menos a alta velocidad. Al soltarlo, el coche se endereza solo con la calle (en el casco urbano y la carretera de la bodega, con las calles rectas; en el camino del Castillo, siguiendo la curva). Los golpes hacen menos daño (60 %). La barra de velocidad va arriba a la derecha, y en vertical se ocultan el maletín y se suben los corazones para no tapar los mandos.
