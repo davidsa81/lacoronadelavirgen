@@ -458,7 +458,7 @@ const ACT={
   modal(`<div class="kick">Tu coche</div><h2>Bajar al centro</h2><p>Baja conduciendo por el Camino del Castillo, el Paso de la Bandera, el Paseo Barco de Ávila, Santo Cristo e Isabel la Católica; bordea la Iglesia Vieja y baja por la calle del Concejal Sebastián Pérez hasta la Plaza Mayor.</p><p><b>W</b> o <b>↑</b>: acelerar · <b>S</b> o <b>↓</b>: frenar y marcha atrás · <b>A/D</b> o <b>←/→</b>: girar · <b>H</b>: claxon. En el móvil: <b>▲ Gas</b> y <b>▼ Freno</b> a la derecha, <b>◀ ▶</b> a la izquierda para girar. Al soltar el volante, el coche se endereza solo con la calle.</p><p>Hay <b>peatones</b> por las calles: si atropellas a uno pierdes una vida y vuelves a empezar la bajada. Cada roce con muros y vallas resta vida al coche. Tienes <b>${vidas()} vidas</b>; hay 3 más escondidas por el pueblo.</p><div class="row"><button class="btn pri" id="drv1">Conducir</button><button class="btn" data-x>Ahora no</button></div>`);
   $('#drv1').onclick=startDrive},
  cocheM(){subirMirador()},
- coche2(){if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
+ coche2(){if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();DRV.b8=0;if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
  rosa(){const n='Rosa',r='Oficina de Turismo';adv(3);
   if(!has('plano')){give('plano');S.f.rosa=1;return dialog(n,r,'¡Buenas tardes! ¿Ferreterías? En el centro te quedan dos: la Ferretería Corredera, aquí al lado, en la calle Corredera, y otra más grande en la Avenida de la Feria, a las afueras. Te las marco en el plano. Hoy, con el Beneplácito, cierran pronto, así que no te entretengas.',[
    ['¿Sabes qué bolsas dan?',()=>dialog(n,r,'¿Bolsas? Ay, eso no lo sé. Pregúntale a Pascual, el Tío de la Puncha que anda por la plaza: ese conoce hasta el color de los calcetines de medio pueblo.',[['Gracias, Rosa',null,true]]),'¿Sabes de qué color son las bolsas que dan?'],
@@ -1421,7 +1421,7 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
 // ---- carretera de la bodega: semáforos del cruce, policía local y multas ----
 // ciclo de 26 s: la carretera (ew) en verde 0–11, ámbar hasta 13.5; la calle lateral (ns) en verde 14–23.5, ámbar hasta 25.5
 let LUZ8F=null;function luz8(k){if(LUZ8F)return LUZ8F(k);const t=(performance.now()/1000)%26;if(k==='ew')return t<11?'v':t<13.5?'a':'r';return t>=14&&t<23.5?'v':t>=23.5&&t<25.5?'a':'r'}
-const road8=(x,z)=>(x>386&&x<408&&z<252)||(x>230&&z>228&&z<252)||(x>140&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
+const road8=(x,z)=>(()=>{try{return RONDA.cerca(x,z,3)}catch(e){return false}})()||(x>140&&x<B8.x1+2&&z>300&&z<320)||(x>191&&x<209&&z>300&&z<378)||(x>225&&x<259&&z>244&&z<378);
 const POL8={on:0,m:null,t:0,cd:0};
 const MULTA8=[
  ['castillicos','¿Cómo se llama el castillo de fuegos artificiales que se dispara el 8 de diciembre en la Placeta de San Cayetano?',['Los Castillicos','La Mascletá','La Cremà'],'Castillicos'],
@@ -1904,10 +1904,10 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(z<-201.5&&z>-230&&lx>-16&&lx<408){if(lx<-3&&z>-215)return -1.3*Math.min(1,(-201.5-z)/12);return -1.3}if(lx>=386&&lx<408&&z>-230&&z<252)return -1.3;if(lx>=230&&lx<408&&z>=228&&z<252)return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
-let MIRA=null,MALAP=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
+let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
 function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
 
 // cerro, explanada y llanura
@@ -3280,23 +3280,80 @@ const CG=new THREE.Group();CG.position.copy(JT.TV);CG.userData.st=1;sc.add(CG);C
 {const T=JT.TV,x1=CX+15.5+T.x,x2=CX+140+T.x,z1=-66+T.z,z2=100+T.z,sh=new THREE.Shape();sh.moveTo(-1300,-1300);sh.lineTo(1300,-1300);sh.lineTo(1300,1300);sh.lineTo(-1300,1300);sh.lineTo(-1300,-1300);
  const hp=new THREE.Path();const X=lx=>CX+lx+T.x,Z=z=>-(z+T.z);hp.moveTo(X(15.5),Z(-66));hp.lineTo(X(15.5),Z(100));hp.lineTo(X(56),Z(100));hp.lineTo(X(56),Z(215));hp.lineTo(X(100),Z(215));hp.lineTo(X(100),Z(280));hp.lineTo(X(196),Z(280));hp.lineTo(X(196),Z(-66));hp.lineTo(X(15.5),Z(-66));sh.holes.push(hp);
  const g=new THREE.ShapeGeometry(sh),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2600+.5,uv.getY(i)/2600+.5);llano.geometry.dispose();llano.geometry=g}
-// ---- RONDAS NORTE Y ESTE: la Corredera (sentido único hacia el norte) sale del pueblo; una ronda entre campos rodea el pueblo por el norte y el este hasta la carretera de la bodega ----
-const DR8=[[-23,-6.6,3.7,10.4],[-21,-4.5,-1,10.4],[-13.5,-4.5,-226,10.4],[-14,404,-224,-213],[390,404,-224,250],[234,404,232,250]];
-{const asf=M({color:0x3a3a3e,roughness:.95}),lin=new THREE.MeshBasicMaterial({color:0xe8e4d8}),cun=M({color:0x9a9488,roughness:1});
- const tira=(x1,x2,z1,z2,mat,dy)=>{const nx=Math.max(1,Math.ceil((x2-x1)/4)),nz=Math.max(1,Math.ceil((z2-z1)/4)),g=new THREE.PlaneGeometry(x2-x1,z2-z1,nx,nz);g.rotateX(-Math.PI/2);const a=g.attributes.position;
-  for(let i=0;i<a.count;i++){const lx=a.getX(i)+(x1+x2)/2,z=a.getZ(i)+(z1+z2)/2;a.setXYZ(i,CX+lx,GB(lx,z)+dy,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;CG.add(m);return m};
- // calzada: rampa al final de la Corredera, ronda norte (z -219), ronda este (x 397) y enlace con la carretera de la bodega (z 239)
- tira(-12.6,-5.4,-213,-201.5,asf,.03);tira(-12.6,401,-223,-213,asf,.03);tira(393,401,-223,247,asf,.03);tira(236,401,235,243,asf,.03);
- // líneas: discontinua en el centro, continuas en los bordes
- for(let x=-2;x<392;x+=6)tira(x,x+3,-218.08,-217.92,lin,.05);for(let z=-212;z<233;z+=6)tira(396.92,397.08,z,z+3,lin,.05);for(let x=250;x<392;x+=6)tira(x,x+3,238.92,239.08,lin,.05);
- tira(-12.6,400.4,-222.5,-222.35,lin,.05);tira(-5.4,393.6,-213.65,-213.5,lin,.05);tira(400.25,400.4,-222.5,242.5,lin,.05);tira(393.6,393.75,-213.5,235.5,lin,.05);tira(236,393.6,235.5,235.65,lin,.05);tira(248,400.4,242.35,242.5,lin,.05);
- tira(-12.6,402,-224.2,-223,cun,.06);tira(-5.4,392.4,-213,-211.8,cun,.06);tira(401,402.2,-224.2,244.2,cun,.06);tira(392.4,393.6,-211.8,234,cun,.06);tira(248,402.2,243,244.2,cun,.06);tira(236,392.4,234,235,cun,.06);
+// ---- LA RONDA: la Corredera (sentido único hacia el norte) sale del pueblo; una ronda con curvas y dos rotondas rodea el pueblo por el norte y el este hasta la carretera de la bodega ----
+const DR8=[[-23,-6.6,3.7,10.4],[-21,-4.5,-1,10.4],[-13.5,-4.5,-221,10.4],[-18,4,-223,-210.5]];
+const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60}],RI=6,RO=14,RR=10;
+ const spl=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal',.5);const n=Math.max(2,Math.round(c.getLength()/1.5));return c.getSpacedPoints(n).map(v=>[v.x,v.z])};
+ const [A,B]=C;
+ const V={
+  w:spl([[-95,-223],[-60,-221],[-30,-219.5],[-9,-219]]),
+  a:spl([[-9,-219],[25,-220],[60,-228],[92,-237],[A.x-RO,A.z]]),
+  n:spl([[A.x,A.z-RO],[A.x+1,-266],[114,-300],[100,-350]]),
+  b:spl([[A.x+RO,A.z],[160,-237],[200,-231],[245,-216],[292,-193],[336,-163],[370,-126],[389,-82],[396,-30],[B.x,B.z-RO]]),
+  e:spl([[B.x+RO,B.z],[432,61],[475,66],[540,76]]),
+  c:spl([[B.x,B.z+RO],[396,108],[389,158],[370,198],[334,225],[292,236],[260,238.5],[247,242],[242,250]])};
+ // carril de la derecha (a 2 m del eje) en el sentido de la marcha
+ const lane=(pts,off=2)=>pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return [p[0]-dz/l*off,p[1]+dx/l*off]});
+ const rev=p=>p.slice().reverse();
+ // vuelta a la rotonda en sentido antihorario (visto desde arriba): ángulo 0 este, π/2 norte, π oeste, 3π/2 sur
+ const arc=(k,a0,a1)=>{const c=C[k],o=[];for(let a=a0;a<=a1+1e-6;a+=.12)o.push([c.x+Math.cos(a)*RR,c.z-Math.sin(a)*RR]);return o};
+ const PI=Math.PI;
+ const T={
+  // Corredera → ronda hacia el este → rotonda 1 → rotonda 2 → salida este
+  t1:[[-9,-196],[-9,-206],[-7.5,-213],...lane(V.a).slice(4),...arc(0,PI,2*PI),...lane(V.b),...arc(1,PI/2,2*PI),...lane(V.e)],
+  // desde el este hacia el pueblo: rotonda 2 → rotonda 1 → ronda hacia el oeste
+  t2:[...lane(rev(V.e)),...arc(1,0,PI/2),...lane(rev(V.b)),...arc(0,0,PI),...lane(rev(V.a)),...lane(rev(V.w))],
+  // desde el norte: rotonda 1 → ronda → rotonda 2 → salida este
+  t3:[...lane(rev(V.n)),...arc(0,PI/2,2*PI),...lane(V.b),...arc(1,PI/2,2*PI),...lane(V.e)],
+  // desde el este hacia el norte
+  t4:[...lane(rev(V.e)),...arc(1,0,PI/2),...lane(rev(V.b)),...arc(0,0,PI/2),...lane(V.n)],
+  // de la rotonda 2 a la carretera de la bodega, y al revés
+  aB:[...lane(rev(V.e)),...arc(1,0,3*PI/2),...lane(V.c)],
+  dB:[...lane(rev(V.c)),...arc(1,3*PI/2,2*PI),...lane(V.e)]};
+ // camino del jugador para el rombo: ronda → rotonda 1 → ronda → rotonda 2 → carretera de la bodega
+ const M=[...V.a,...arc(0,PI,2*PI),...V.b,...arc(1,PI/2,3*PI/2),...V.c];
+ // rejilla para saber deprisa si un punto está sobre la calzada
+ const G=new Map(),key=(x,z)=>Math.floor(x/6)+','+Math.floor(z/6);
+ for(const k in V)for(const p of V[k]){const q=key(p[0],p[1]);if(!G.has(q))G.set(q,[]);G.get(q).push(p)}
+ const dRoad=(x,z)=>{let d=1e9;const cx=Math.floor(x/6),cz=Math.floor(z/6);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=G.get((cx+i)+','+(cz+j));if(L)for(const p of L){const e=Math.hypot(p[0]-x,p[1]-z);if(e<d)d=e}}return d};
+ const dRing=(x,z)=>Math.min(...C.map(c=>Math.hypot(x-c.x,z-c.z)));
+ const on=(x,z)=>{const r=dRing(x,z);if(r<RI+.9)return false;return r<RO-.7||dRoad(x,z)<3.2};
+ const cerca=(x,z,m)=>dRing(x,z)<RO+m||dRoad(x,z)<4+m;
+ // alturas: la ronda va a ras del llano
+ RONDAG=new Set();for(const k in V)for(const p of V[k])for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++)RONDAG.add(Math.floor(p[0]/2+i)+','+Math.floor(p[1]/2+j));
+ for(const c of C)for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++)RONDAG.add(Math.floor(c.x/2+i)+','+Math.floor(c.z/2+j));
+ return {V,T,M,C,RI,RO,RR,on,cerca,dRoad,dRing,lane,rev,arc}})();
+{const asf=M({color:0x3a3a3e,roughness:.95}),lin=new THREE.MeshBasicMaterial({color:0xe8e4d8}),cun=M({color:0x9a9488,roughness:1}),Y=-1.3;
+ // cinta a lo largo de una curva, entre dos distancias al eje
+ const cinta=(pts,o1,o2,mat,dy,salta)=>{const pos=[],idx=[];let n=0;pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
+   pos.push(CX+p[0]+nx*o1,Y+dy,p[1]+nz*o1,CX+p[0]+nx*o2,Y+dy,p[1]+nz*o2);if(i&&!(salta&&salta(i,p)))idx.push(n-2,n-1,n,n-1,n+1,n);n+=2});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;CG.add(m);return m};
+ const V=RONDA.V,lejos=(p)=>RONDA.dRing(p[0],p[1])>RONDA.RO+1;
+ for(const k in V){const P=V[k];cinta(P,-4,4,asf,.03);
+  cinta(P,-.08,.08,lin,.05,(i,p)=>i%4>1||!lejos(p)||(k==='w'||k==='a')&&p[0]>-16&&p[0]<-2);
+  cinta(P,3.55,3.7,lin,.05,(i,p)=>!lejos(p)||(k==='a'||k==='w')&&p[0]>-15&&p[0]<-3);cinta(P,-3.7,-3.55,lin,.05,(i,p)=>!lejos(p));
+  cinta(P,4,4.9,cun,.07,(i,p)=>RONDA.dRing(p[0],p[1])<RONDA.RO+1.5||(k==='a'||k==='w')&&p[0]>-15&&p[0]<-3);cinta(P,-4.9,-4,cun,.07,(i,p)=>RONDA.dRing(p[0],p[1])<RONDA.RO+1.5)}
+ // rampa al final de la Corredera
+ {const g=new THREE.PlaneGeometry(7.2,14,2,7);g.rotateX(-Math.PI/2);const a=g.attributes.position;for(let i=0;i<a.count;i++){const lx=a.getX(i)-9,z=a.getZ(i)-208.5;a.setXYZ(i,CX+lx,GB(lx,z)+.03,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,asf);m.receiveShadow=true;CG.add(m)}
+ // rotondas: anillo de asfalto, bordillo, isleta con césped y un motivo en el centro
+ RONDA.C.forEach((c,k)=>{const ring=new THREE.Mesh(new THREE.RingGeometry(RONDA.RI,RONDA.RO,64),asf);ring.rotation.x=-Math.PI/2;ring.position.set(CX+c.x,Y+.04,c.z);ring.receiveShadow=true;CG.add(ring);
+  const ln=new THREE.Mesh(new THREE.RingGeometry(RONDA.RO-.55,RONDA.RO-.4,64),lin);ln.rotation.x=-Math.PI/2;ln.position.set(CX+c.x,Y+.055,c.z);CG.add(ln);
+  const bd=new THREE.Mesh(new THREE.CylinderGeometry(RONDA.RI,RONDA.RI,.22,48),M({color:0xd8d2c4}));bd.position.set(CX+c.x,Y+.11,c.z);CG.add(bd);
+  const cs=new THREE.Mesh(new THREE.CircleGeometry(RONDA.RI-.35,48),M({color:0x5f7d3a,roughness:1}));cs.rotation.x=-Math.PI/2;cs.position.set(CX+c.x,Y+.23,c.z);CG.add(cs);
+  COL.push({x1:CX+c.x-RONDA.RI*.8,x2:CX+c.x+RONDA.RI*.8,z1:c.z-RONDA.RI*.8,z2:c.z+RONDA.RI*.8});
+  if(k===0){// un olivo centenario
+   const t=new THREE.Mesh(new THREE.CylinderGeometry(.35,.6,2.4,9),M({color:0x5a4632}));t.position.set(CX+c.x,Y+1.4,c.z);CG.add(t);
+   for(const [dx,dy,dz,r] of[[0,3.4,0,2.1],[1.2,3,.6,1.4],[-1.1,3.1,-.5,1.5],[.3,3.9,-1,1.3]]){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M({color:0x7d8f5a,roughness:1}));b.position.set(CX+c.x+dx,Y+dy,c.z+dz);CG.add(b)}}
+  else{// una gran tinaja de barro, como la de la bodega
+   const ti=new THREE.Mesh(new THREE.SphereGeometry(1.6,20,14),M({color:0xa85a32,roughness:.9}));ti.scale.set(1,1.35,1);ti.position.set(CX+c.x,Y+2.35,c.z);CG.add(ti);
+   const bo=new THREE.Mesh(new THREE.CylinderGeometry(.75,.95,.5,20),M({color:0x9a5030}));bo.position.set(CX+c.x,Y+4.5,c.z);CG.add(bo);
+   const pe=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.5,.5,20),M({color:0xcfc6b4}));pe.position.set(CX+c.x,Y+.45,c.z);CG.add(pe)}});
  // cartel al salir del pueblo
  const sg=tex(256,128,(g,w,h)=>{g.fillStyle='#1f5aa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#fff';g.textAlign='center';g.font='bold 28px Arial';g.fillText('Ronda · Bodega La Tinaja',w/2,54);g.font='bold 30px Arial';g.fillText('→',w/2,98)});
  const po=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,6),M({color:0x777777}));po.position.set(CX-14,GB(-14,-211)+1.1,-211);CG.add(po);const pl=new THREE.Mesh(new THREE.PlaneGeometry(2,1),M({map:sg}));pl.position.set(CX-14,GB(-14,-211)+2.6,-211);pl.rotation.y=Math.PI;CG.add(pl);
- // cipreses a los lados de la ronda
- {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});const arbol=(x,z)=>{const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const k=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);k.position.set(CX+x,y+3.4,z);CG.add(k)};
-  for(let x=10;x<386;x+=15){arbol(x,-210.6);arbol(x+7,-226.6)}for(let z=-200;z<225;z+=15){arbol(390.6,z);arbol(404.6,z+7)}}}
+ // cipreses a los lados de la ronda (lejos de las rotondas y de los cruces)
+ {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});for(const k in V){const P=V[k];if(k==='c')continue;for(let i=4;i<P.length;i+=10)for(const sg2 of[1,-1]){const a=P[i-1],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;const x=P[i][0]-dz/l*7*sg2,z=P[i][1]+dx/l*7*sg2;
+   if(RONDA.dRing(x,z)<RONDA.RO+8||RONDA.dRoad(x,z)<6||z>-204&&x<20)continue;const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const kk=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);kk.position.set(CX+x,y+3.4,z);CG.add(kk)}}}}
 // objetos que se mueven entre el cerro y el centro: se cuelgan del grupo del centro cuando están en coordenadas locales (x > 400)
 const DYN=[];function syncDyn(){for(const o of DYN){const w=o.position.x>400?CG:sc;if(o.parent!==w)w.add(o)}}
 // ---- EL COCHE DE ÁLEX: aparcado al principio del Camino del Castillo, se conduce cuesta abajo ----
@@ -3311,7 +3368,7 @@ function dano(n,golpe,force){const D=DRV;if(!D.on||(D.x>400&&!force)||D.dead||n<
  for(const t of[75,50,25])if(a>t&&D.hp<=t)toast(t===25?'¡El coche está muy dañado! Un golpe más y tendrás que repetir la '+(D.up?'subida.':'bajada.'):'El coche ya acumula desperfectos: '+t+' % de vida. Ve con cuidado.');
  if(D.hp<=0)reiniciaBajada('El coche ha quedado demasiado dañado.',D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.')}
 const DRECTS=[[-133,-57,-21.2,-13.9],[-60,-50,-22,10.6],[-57,-20.4,-.1,10.4],[-23,-11,3.7,10.4],[166,282.5,303,317],[280,298.5,300,320],[194,206,303,378],[229,255,297,323],[236,248,246,299],[236,248,321,378]];
-function drvY(x,z){if(x>400){const lx=x-CX;const den=r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9;if(!DRECTS.some(den)&&!(DRV.b8&&DR8.some(den)))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
+function drvY(x,z){if(x>400){const lx=x-CX;const den=r=>lx>r[0]+.9&&lx<r[1]-.9&&z>r[2]+.9&&z<r[3]-.9;if(!DRECTS.some(den)&&!(DRV.b8&&(DR8.some(den)||RONDA.on(lx,z))))return null;return {y:groundY(x,z),i:RT.N+2}}if(x>33.5&&x<66&&z<.25&&z>(x<48.6?-6.25:-9.85))return {y:RY(x),i:0};const q=RT.q(x,z);if(q&&q.d<2.6)return q;const b=RT.band;if(RT.isle&&Math.hypot(x-RT.isle.x,z-RT.isle.z)<RT.isle.r)return null;if(b&&Math.hypot(x-b.x,z-b.z)<b.r-1)return {y:b.h(x,z),i:b.near(x,z).i};return null}
 function drvOK(x,z){const q=drvY(x,z);if(!q)return null;if((x<66||x>400)&&COL.some(c=>c!==CARCOL&&c!==self.C2COL&&x>c.x1-.95&&x<c.x2+.95&&z>c.z1-.95&&z<c.z2+.95))return null;return q}
 // ---- SUBIDA AL SANTUARIO: desde el coche aparcado en el centro, por la misma carretera y con las mismas reglas ----
 function subidaPos(D){D.salido=0;D.fade8=0;if(D.b8)for(const p of PEAT)if(p.k==='ln'&&Math.abs(p.x1-CX+26)<1){p.t=0;p.dir=1;p.wait=6}const pk=S.park&&S.park.libre?S.park:D.b8?{x:CX-30,z:5.1,h:Math.PI/2}:S.park||{x:CX-30,z:1.2,h:Math.PI/2};Object.assign(D,{x:pk.x,z:pk.z,y:groundY(pk.x,pk.z),h:pk.h,best:RT.N+2,sw:1});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);syncDyn()}
@@ -3360,7 +3417,8 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   // vuelta corta del centro: sale de la calle de la Iglesia, baja la calle del Concejal y gira a la derecha por la Corredera
   corr:Object.assign(mkPath(cen([[-54.25,44],[-54.25,30],[-54.25,14],[-53,9.4],[-49.5,6.9],...BAJA.slice(BAJA.findIndex(p=>p[0]===-30))]),6.5),{every:[8,13],max:4}),
   // de punta a punta de la Corredera, sin girar
-  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190],[-9,-204],[-6,-213.5],[6,-216],[90,-216],[200,-216]]),7),{every:[9,15],max:3}),
+  r2:Object.assign(mkPath(cen(RONDA.T.t2),11),{every:[10,18],max:3}),r3:Object.assign(mkPath(cen(RONDA.T.t3),11),{every:[14,24],max:2}),r4:Object.assign(mkPath(cen(RONDA.T.t4),11),{every:[16,26],max:2}),
+  recta:Object.assign(mkPath(cen([[-9,250],[-9,120],[-9,40],[-9,0],[-9,-60],[-9,-190],...RONDA.T.t1]),9),{every:[9,15],max:3}),
   // capítulo 7: por la calle España hacia el norte y, a la derecha, por la calle que cruza San Antonio y San José
   esp1:Object.assign(mkPath(cen([[112,190.9],[90,190.9],[84,189.8],[80.5,185],[80.5,150],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[11,18],max:2,c7:1}),
   esp2:Object.assign(mkPath(cen([[112,134.1],[92,134.1],[84,133.4],[80.5,128],[80.5,90],[80.5,20],[80.5,-44]]),6.5),{every:[13,21],max:2,c7:1})};
@@ -3371,8 +3429,8 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
  const eE=[['ew',(x,z)=>x>=194]],eO=[['ew',(x,z)=>x<=206&&z<310]],eN=[['ns',(x,z)=>z<=317.6]];
  Object.assign(paths,{
   b8e1:r8([...EST,...rg(Math.PI-.45,H+.4),[239.2,322],[239.5,340],[239.5,377]],eE),
-  b8e2:r8([...EST,...rg(Math.PI-.45,-H+.4),[244.6,298],[244.5,280],[244.5,247]],eE),
-  b8n1:r8([[239.5,247],[239.5,280],[239.5,298],...rg(-H-.3,-Math.PI+.45),...OES],eO),
+  b8e2:r8([...EST,...rg(Math.PI-.45,-H+.4),[244.6,298],[244.5,280],...RONDA.T.dB],eE),
+  b8n1:r8([...RONDA.T.aB,[239.5,256],[239.5,280],[239.5,298],...rg(-H-.3,-Math.PI+.45),...OES],eO),
   b8s1:r8([[244.5,377],[244.5,340],[244.7,322],...rg(H-.35,-H+.4),[244.6,298],[244.5,247]],[]),
   b8s2:r8([[244.5,377],[244.5,340],[244.7,322],...rg(H-.35,-Math.PI+.45),...OES],eO),
   b8c1:r8([[202.5,377],[202.5,340],[202.5,319],[202.3,313],[199.5,309],[195,307.6],[185,307.5],[168,307.5]],eN),
@@ -3404,7 +3462,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   const obs=[];for(const p of PEAT){if(p.down||(p.c7&&!p.m.visible))continue;const q=peatPos(p);obs.push(p.k==='ln'?{x:q.x+TV.x,z:q.z+TV.z,a:1.3}:{x:q.x,z:q.z,a:1.2})}
   for(const k in NPC){const m=NPC[k];if(!m.visible)continue;const x=m.position.x,z=m.position.z;obs.push(x>400?{x:x+TV.x,z:z+TV.z,a:1.4}:{x,z,a:1.4})}
   for(const c of cars){if(!c.on)continue;const pa=c.pa;
-   if(c.s>=pa.L-.6){if(!visto(c.m.position)||Math.hypot(c.x-w.x,c.z-w.z)>20){c.on=false;c.m.visible=false}continue}
+   if(c.s>=pa.L-.6){c.fin=(c.fin||0)+dt;if(!visto(c.m.position)||Math.hypot(c.x-w.x,c.z-w.z)>20||c.fin>1.2){c.on=false;c.m.visible=false;c.fin=0}continue}
    if(Math.hypot(c.x-w.x,c.z-w.z)>260){c.s+=pa.lim[c.li||0]*dt;place(c);c.m.visible=false;continue}c.m.visible=true;
    let vt=pa.lim[Math.min(pa.lim.length-1,(c.li||0)+4)],blk=null;const look=4+c.v*1.3;
    for(const o of cars)if(o!==c&&o.on&&delante(c,o.x,o.z,look+2.5,1.9)){if(o.blk===c&&c.id<o.id)continue;blk=o;vt=0}
@@ -3429,7 +3487,7 @@ const TRAF=(()=>{const TV=JT.TV,cols=[0xb3261e,0xe8e4da,0x2b2f36,0x8a8f96,0x1f4e
   if(S.vidas>0)toast('¡Te ha atropellado un coche! Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.')+' Cruza por donde te vean y no te quedes en la calzada.');
   else sinVidas('Te ha atropellado un coche y te has quedado sin vidas.')}
  // reparte unos coches por el recorrido al empezar
- function init(){for(const k of[...['corr','corr','recta','recta','baja','sube'],...(S.f.ch8?['b8e1','b8n1','b8s2','b8c1','b8e2']:[])]){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
+ function init(){for(const k of[...['corr','corr','recta','recta','baja','sube','r2','r2','r3','r4'],...(S.f.ch8?['b8e1','b8n1','b8s2','b8c1','b8e2']:[])]){const pa=paths[k];for(let n=0;n<4;n++)if(spawn(k,10+Math.random()*(pa.L-30)))break}}
  function reset(){const w=yo();for(const c of cars)if(c.on&&Math.hypot(c.x-w.x,c.z-w.z)<25){c.on=false;c.m.visible=false}}
  return {tick,init,reset,cars,paths,yo}})();
 // ---- LUZ SEGÚN LA HORA: sol, cielo, niebla, farolas y ventanas siguen el reloj del juego (diciembre en Yecla: sale ~8:15, se pone ~17:50) ----
@@ -3663,8 +3721,8 @@ function spawn3(){if(C3ON)return;C3ON=true;
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
 if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!RP)spawn9();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
-const D8W={i:0,p:[[-9,-60],[-9,-212],[397,-219],[397,239],[240,247],[289,311]]};
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;while(D8W.i<D8W.p.length-1&&Math.hypot(D8W.p[D8W.i][0]-lx,D8W.p[D8W.i][1]-P.z)<14)D8W.i++;if(D8W.i===0&&P.z<-60)D8W.i=1;const q=D8W.p[D8W.i],v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+const D8W={i:0};
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;let q;if(!DRV.salido)q=P.z<-60?[-9,-214]:[-9,-60];else{const Mp=RONDA.M;let bi=D8W.i,bd=1e9;for(let i=Math.max(0,D8W.i-20);i<Math.min(Mp.length,D8W.i+60);i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}D8W.i=bi;q=bi>Mp.length-25?(P.z<268?[240,272]:[289,311]):Mp[Math.min(Mp.length-1,bi+22)]}const v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
  let id=DRV.on?null:f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
@@ -3811,7 +3869,7 @@ const MAPA=(()=>{const cv=document.createElement('canvas');cv.id='mapa';cv.class
   if(!zC){g.lineCap=g.lineJoin='round';g.strokeStyle='#8c939c';g.lineWidth=Math.max(3,7*k);g.beginPath();for(let i=0;i<=RT.N;i+=2){const q=T(RT.x[i],RT.z[i]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
   // calles y plazas
   const piso='#d9d1c0';
-  if(zC){for(const q of CRECTS)rect(CX+q[0],CX+q[1],q[2],q[3],piso);for(const q of DR8.slice(1))rect(CX+q[0],CX+q[1],q[2],q[3],q[0]<-10&&q[3]<300?piso:'#8f939a')}
+  if(zC){for(const q of CRECTS)rect(CX+q[0],CX+q[1],q[2],q[3],piso);for(const q of DR8.slice(1))rect(CX+q[0],CX+q[1],q[2],q[3],piso);g.lineCap=g.lineJoin='round';g.strokeStyle='#8f939a';g.lineWidth=Math.max(3,8*k);for(const kk in RONDA.V){g.beginPath();RONDA.V[kk].forEach((p,i)=>{const q=T(CX+p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}for(const c of RONDA.C){const q=T(CX+c.x,c.z);g.beginPath();g.arc(q[0],q[1],RONDA.RR*k,0,7);g.stroke()}}
   else{g.beginPath();const o=T(0,0);g.arc(o[0],o[1],35*k,0,7);g.fillStyle=piso;g.fill();rect(30,63,-9.9,.25,piso);rect(-28.3,-23.6,-44.4,-6.2,piso)}
   // edificios y obstáculos
   g.fillStyle='#8a7a66';for(const c of COL){if(!mismo(c.x1)||(c.x2-c.x1)*(c.z2-c.z1)<.8)continue;const cx=(c.x1+c.x2)/2,cz=(c.z1+c.z2)/2;if(lejos(cx,cz,Math.max(c.x2-c.x1,c.z2-c.z1)))continue;rect(c.x1,c.x2,c.z1,c.z2,'#8a7a66')}
