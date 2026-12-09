@@ -207,3 +207,5 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Al terminar, se vuelve al pueblo en tu propio coche.
 - Arreglo: las cajas, el muestrario, el libro, el tablón, el cartel de la Feria y el atril del muelle no se podían usar porque estaban registrados en un sitio equivocado.
 - Arreglo: hueco no conducible en la unión de las carreteras con las rotondas.
+- Arreglo: las sierras decorativas del horizonte se colocaban al azar y una tapaba la carretera del polígono. Ahora tienen posiciones fijas y nunca caen sobre el pueblo ni sobre las carreteras de las afueras.
+- Naves industriales a los lados de la ronda del polígono.
