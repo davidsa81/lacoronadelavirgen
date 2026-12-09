@@ -225,6 +225,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 // ---------- ESTADO ----------
 const ITEMS={
+ visita11:['La visita de las doce','Elvira, guía del Monte Arabí, sube a las 12:00 con los niños que este año hacen de pajes en las fiestas, para ver las pinturas de los Abrigos del Mediodía. La reja que las protege tiene un candado de cuatro cifras. Dani, su sobrino, escondió el código en una gincana: una tablilla en cada parada del sendero.'],
+ nota11:['El mensaje de Dani','«Tía: el código está en la gincana, una cifra en cada parada. Ojo: las cifras van en el orden de la ruta del cartel de la entrada, no en el orden en que las encuentres. ¡Suerte!»'],
+ mapa11:['La ruta del cartel','Sendero de los Abrigos, según el cartel de bienvenida: 1. Cueva Horadada · 2. Piedra del Corazón · 3. El Dinosaurio · 4. Abrigos del Mediodía.'],
+ pinturas11:['Cómo reconocer las pinturas','Lo que explica Elvira: el ciervo, esbelto, con la cornamenta ramificada; la cabra montés, con los cuernos largos curvados hacia atrás; el toro, macizo, con los cuernos cortos hacia delante; y la figura humana, a veces un arquero con su arco.'],
+ tab11_1:['Tablilla de la Piedra del Corazón','«Tu cifra: las piedras pequeñas que hacen guardia alrededor del corazón.» — Dani'],
+ tab11_2:['Tablilla del Dinosaurio','«No le cuentes las patas, que eso es muy fácil: tu cifra son las crestas de su lomo.» — Dani'],
+ tab11_3:['Tablilla de la Cueva Horadada','«Mira arriba y alrededor: tu cifra es el número de huecos por los que entra la luz. La entrada también cuenta.» — Dani'],
+ tab11_4:['Tablilla de los Abrigos','«Tu cifra: los ciervos del panel. Solo los que llevan cornamenta: las cabras no cuentan.» — Dani'],
+ paco11:['Lo que dice Paco, el senderista','«El dinosaurio tiene cuatro patas, eso lo ve cualquiera. Y el código empezará por la Piedra del Corazón, que es lo primero que te encuentras en el sendero.»'],
  encargo10:['El encargo de las fiestas','Cinco piezas: un reclinatorio para el Mayordomo de este año, un atril, una vitrina, un banco corrido y un arcón. Van en cinco cajas iguales, numeradas del 1 al 5, y las etiquetas se despegaron con la humedad del barniz. El camión de Vicente sale a la una.'],
  muestrario10:['Lo que enseña Julio, el ebanista','Nogal: oscuro, color chocolate, con la veta ondulada. Cerezo: rojizo; con la luz brilla como el cobre. Roble: claro y dorado, veta muy marcada y reflejos plateados, como llamas, si lo miras de lado. Pino: amarillento, color miel, con nudos y olor a resina. Haya: clara, de tono rosado, poro finísimo y motitas rojizas. Fresno: casi blanco, color crema, con la veta marcada y sin motas.'],
  libro10:['El libro de encargos','Fiestas de la Virgen. Reclinatorio: nogal. Atril: cerezo. Vitrina: haya. Banco corrido: (una mancha de barniz tapa la madera). Arcón: roble.'],
@@ -310,6 +319,10 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
  if(!f.lleg10){f.lleg10=1;S.park={x:CX+494.5,z:91.5,h:0};placeC2(S.park.x,S.park.z,S.park.h);syncDyn();Object.assign(P,{x:CX+472,z:96,face:0,yaw:Math.PI});camInit=false;save();renderHUD();return toast('[Desarrollo] Llegas a Muebles Lorente.')}
  if(!f.ded10){Object.assign(f,{e10:1,et10:1,ded10:1,c10_1:1,c10_2:1,c10_3:1,c10_4:1,c10_5:1});dar(['encargo10','muestrario10','libro10','pedidos10','ruta10','ruben10','cajas10']);cargado10();save();renderHUD();toast('[Desarrollo] Camión cargado.');return finale10()}
  if(!f.fin10)return finale10b();
+ if(!f.ch11)return startCh11();
+ if(!f.lleg11){f.lleg11=1;S.park={x:CX+100,z:-905,h:Math.PI};placeC2(S.park.x,S.park.z,S.park.h);syncDyn();Object.assign(P,{x:CX+101,z:-912,face:Math.PI,yaw:0});camInit=false;save();renderHUD();return toast('[Desarrollo] Llegas al Monte Arabí.')}
+ if(!f.ded11){Object.assign(f,{e11:1,r11:1,ded11:1});dar(['visita11','nota11','mapa11','pinturas11','tab11_1','tab11_2','tab11_3','tab11_4','paco11']);save();renderHUD();toast('[Desarrollo] Reja abierta y lámina hecha.');return finale11()}
+ if(!f.fin11)return finale11b();
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 // ---------- CAPÍTULOS: los terminados se pueden volver a jugar; los que faltan, no ----------
 const CAPS=[
@@ -322,18 +335,19 @@ const CAPS=[
  {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']},
  {t:'La bodega',d:'10 de diciembre · Bodega La Tinaja, a las afueras',hecho:f=>f.fin8,F:{ch8:1,e8:1,ded8:1,fin8:1},I:['encargo8','cuaderno8','elena8','toni8']},
  {t:'El pequeño filósofo',d:'11 de diciembre · Parque de la Constitución',hecho:f=>f.fin9,F:{ch9:1,e9:1,ded9:1,fin9:1},I:['ruta9','pedestal9','blas9','placa9','eusebio9']},
- {t:'La fábrica de muebles',d:'12 de diciembre · Polígono industrial, a las afueras',hecho:f=>f.fin10,F:{ch10:1,lleg10:1,e10:1,ded10:1,fin10:1},I:['encargo10','muestrario10','libro10','pedidos10','ruta10','ruben10','cajas10']}];
+ {t:'La fábrica de muebles',d:'12 de diciembre · Polígono industrial, a las afueras',hecho:f=>f.fin10,F:{ch10:1,lleg10:1,e10:1,ded10:1,fin10:1},I:['encargo10','muestrario10','libro10','pedidos10','ruta10','ruben10','cajas10']},
+ {t:'El Monte Arabí',d:'13 de diciembre · Carretera de Montealegre, a 15 km de Yecla',hecho:f=>f.fin11,F:{ch11:1,lleg11:1,e11:1,r11:1,ded11:1,fin11:1},I:['visita11','nota11','mapa11','pinturas11','tab11_1','tab11_2','tab11_3','tab11_4','paco11']}];
 // capítulos que faltan, hasta la Subida del domingo siguiente
-const PROX=[['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
+const PROX=[['La Subida','De la Basílica al Santuario del Castillo']];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
- const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':n===8&&!S.f.ch8?'<button class="btn pri" id="cap8go">Empezar</button>':n===9&&!S.f.ch9?'<button class="btn pri" id="cap9go">Empezar</button>':n===10&&!S.f.ch10?'<button class="btn pri" id="cap10go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
+ const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':n===8&&!S.f.ch8?'<button class="btn pri" id="cap8go">Empezar</button>':n===9&&!S.f.ch9?'<button class="btn pri" id="cap9go">Empezar</button>':n===11&&!S.f.ch11?'<button class="btn pri" id="cap11go">Empezar</button>':n===10&&!S.f.ch10?'<button class="btn pri" id="cap10go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
  modal(`<div class="kick">La Corona de la Virgen</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
  ${PROX.map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);opacity:.55"><div style="flex:1"><b>Capítulo ${CAPS.length+i+1} · ${c[0]}</b><br><small>${c[1]}</small><br><small style="font-weight:600">Próximamente</small></div><button class="btn" disabled>🔒</button></div>`).join('')}</div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
- {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}{const g8=$('#cap8go');if(g8)g8.onclick=()=>{closeModal();startCh8()}}{const g9=$('#cap9go');if(g9)g9.onclick=()=>{closeModal();startCh9()}}{const g10=$('#cap10go');if(g10)g10.onclick=()=>{closeModal();startCh10()}}
+ {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}{const g8=$('#cap8go');if(g8)g8.onclick=()=>{closeModal();startCh8()}}{const g9=$('#cap9go');if(g9)g9.onclick=()=>{closeModal();startCh9()}}{const g11=$('#cap11go');if(g11)g11.onclick=()=>{closeModal();startCh11()}}{const g10=$('#cap10go');if(g10)g10.onclick=()=>{closeModal();startCh10()}}
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
@@ -368,6 +382,7 @@ const CARDS={
  basilica:['La Basílica de la Purísima','Al final de la Bajada, la Virgen entra en la Basílica de la Purísima, donde pasa las fiestas antes de volver al Castillo. Su fachada principal da a la Plaza de España y su cúpula, de franjas azules y blancas, se ve desde buena parte del pueblo.'],
  purisima:['El 8 de diciembre','El día de la Purísima es el día grande de las fiestas. A las 18:00 sale de la Basílica la solemne procesión con la imagen de la Purísima Concepción. Al llegar a la Placeta de San Cayetano se dispara un castillo de fuegos artificiales, «Los Castillicos». La procesión sigue por la calle San José hasta la de San Francisco, donde el Alférez, Mayordomo de la Bandera, acompañado del Capitán, Mayordomo del Bastón, juega la bandera ante la Patrona entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.'],
  castillicos:['Los Castillicos','Tras la llegada de la Virgen a la Placeta de San Cayetano, el 8 de diciembre hacia las 20:00, se dispara un monumental castillo de fuegos artificiales, popularmente conocido como «Los Castillicos». La placeta y las calles de alrededor se llenan de gente para verlo.'],
+ arabi11:['El Monte Arabí','A unos 15 km de Yecla, junto a la carretera de Montealegre del Castillo, se alza el Monte Arabí, declarado Monumento Natural en 2016. El viento y el agua han modelado su arenisca en formas caprichosas, como la Cueva Horadada, la Piedra del Corazón o el «Dinosaurio». En sus abrigos, como los Cantos de la Visera y los Abrigos del Mediodía, se conservan pinturas rupestres de estilo levantino y esquemático, con ciervos, cabras, toros y figuras humanas. Forman parte del Arte Rupestre del Arco Mediterráneo de la Península Ibérica, Patrimonio de la Humanidad desde 1998.','Ayuntamiento de Yecla; Región de Murcia'],
  mueble10:['El mueble de Yecla','Yecla es uno de los grandes centros del mueble de España. De los talleres de carpinteros y ebanistas nació, a mediados del siglo XX, una industria con cientos de empresas de fabricación, tapicería, barnizado y transporte. En 1961 se celebró la primera Feria del Mueble de Yecla, una de las más antiguas de España, que cada año reúne a fabricantes y compradores en el recinto ferial.','Feria del Mueble Yecla; Ayuntamiento de Yecla'],
  azorin9:['Azorín y Yecla','José Martínez Ruiz, «Azorín» (Monóvar, 1873 – Madrid, 1967), estudió interno en el colegio de los Escolapios de Yecla desde 1881. Yecla aparece en La voluntad (1902), y sus recuerdos del colegio, en Las confesiones de un pequeño filósofo (1904). Tomó su seudónimo de Antonio Azorín, el protagonista de esas novelas. En 1953 Yecla le dedicó un busto en el Parque de la Constitución, junto al estanque. También Pío Baroja pasó por Yecla: en Camino de perfección la llamó Yécora.','Real Academia Española; Universidad de Murcia'],
  vino8:['El vino de Yecla','La Denominación de Origen Yecla, reconocida en 1975, ampara los vinos de un solo término municipal, el de Yecla. Su uva reina es la Monastrell, que soporta bien el clima seco y los suelos calizos del altiplano. Cada septiembre, la Fiesta de la Vendimia celebra la cosecha. Según su crianza, un tinto puede ser joven, crianza (dos años, al menos seis meses en barrica), reserva (tres años, uno en barrica) o gran reserva (cinco años, dieciocho meses en barrica).','Consejo Regulador de la D.O.P. Yecla y normativa española del vino'],
@@ -387,8 +402,13 @@ addEventListener('pointerdown',()=>{PDOWN=performance.now()},true);
 addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target.closest('#dlg button,#mbox button,#mbox [data-x],#mbox [data-r]');if(t&&PDOWN<UIOPEN+450){e.stopImmediatePropagation();e.preventDefault()}},true);
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
-function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8&&DRV.dst===10)return DRV.salido?'Sigue las señales del <b>Polígono industrial</b>. En <b>Muebles Lorente</b>, entra al patio por la verja, para y pulsa <b>E</b> para aparcar.':'La fábrica de <b>Muebles Lorente</b> está en el <b>polígono industrial</b>, a las afueras. Sal del pueblo hacia la <b>ronda</b> y busca tú el camino: no es el mismo que el de la bodega.';if(f.ch10&&!f.lleg10&&!f.fin10&&!(DRV&&DRV.on))return 'Rosario Lorente te espera en <b>Muebles Lorente</b>, en el polígono industrial, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la <b>ronda</b> y la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'La bodega está a las <b>afueras</b>, pasada la <b>ronda</b> que rodea el pueblo por el norte. Busca tú la salida: fíjate en el <b>sentido de las calles</b> y en las señales cuando salgas.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
- if(f.ch10){if(f.fin10)return '<b>Capítulo 10 completado.</b> El camión de Muebles Lorente ya reparte las piezas de las fiestas. Si quieres volver al centro, habla con <b>Vicente</b>.';
+function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8&&DRV.dst===11)return DRV.salido?'Sigue las señales del <b>Monte Arabí</b> por la <b>carretera de Montealegre</b>. Al llegar, entra en el aparcamiento del monte, para y pulsa <b>E</b>.':'El <b>Monte Arabí</b> está a unos 15 km, por la <b>carretera de Montealegre</b>. Sal del pueblo hacia la <b>ronda</b>: pasarás junto a la <b>plaza de toros</b> y por dos rotondas.';if(f.ch11&&!f.lleg11&&!f.fin11&&!(DRV&&DRV.on))return 'Elvira, la guía, te espera en el <b>Monte Arabí</b>, a unos 15 km por la carretera de Montealegre. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.b8&&DRV.dst===10)return DRV.salido?'Sigue las señales del <b>Polígono industrial</b>. En <b>Muebles Lorente</b>, entra al patio por la verja, para y pulsa <b>E</b> para aparcar.':'La fábrica de <b>Muebles Lorente</b> está en el <b>polígono industrial</b>, a las afueras. Sal del pueblo hacia la <b>ronda</b> y busca tú el camino: no es el mismo que el de la bodega.';if(f.ch10&&!f.lleg10&&!f.fin10&&!(DRV&&DRV.on))return 'Rosario Lorente te espera en <b>Muebles Lorente</b>, en el polígono industrial, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la <b>ronda</b> y la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'La bodega está a las <b>afueras</b>, pasada la <b>ronda</b> que rodea el pueblo por el norte. Busca tú la salida: fíjate en el <b>sentido de las calles</b> y en las señales cuando salgas.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+ if(f.ch11){if(f.fin11)return '<b>Capítulo 11 completado.</b> Los pajes ya han visto las pinturas. Si quieres volver a Yecla, sube a <b>tu coche</b>, en el aparcamiento del monte.';
+  if(f.ded11)return 'Habla con <b>Elvira</b>, junto a la reja de los abrigos.';
+  if(f.r11)return 'La reja está abierta. Ayuda a <b>Elvira</b> y a los niños con la lámina de las figuras.';
+  if(!f.e11)return 'Elvira, la guía, te espera junto al <b>cartel de bienvenida</b> del Monte Arabí.';
+  return 'Recorre el sendero del Monte Arabí y encuentra las <b>tablillas de Dani</b>. Cuando tengas las cuatro cifras, prueba el <b>candado</b> de la reja de los <b>Abrigos del Mediodía</b>.'}
+ if(f.ch10){if(f.fin10)return '<b>Capítulo 10 completado.</b> El camión de Muebles Lorente ya reparte las piezas de las fiestas. Si quieres volver al pueblo, sube a <b>tu coche</b>.';
   if(f.ded10)return 'El camión está cargado. Avisa a <b>Rosario</b>, en la entrada de la nave.';
   if(!f.e10)return 'Rosario Lorente te espera en la entrada de la nave de <b>Muebles Lorente</b>, en el polígono.';
   return 'Averigua qué pieza hay en cada una de las <b>cinco cajas</b> y adónde va, y prepara el <b>orden de carga</b> del camión. El camión sale a la <b>una</b>.'+(listo10()?' Ya puedes preparar la carga en la <b>hoja de carga</b>, junto al muelle.':'')}
@@ -534,7 +554,7 @@ const ACT={
   modal(`<div class="kick">Tu coche</div><h2>Bajar al centro</h2><p>Baja conduciendo por el Camino del Castillo, el Paso de la Bandera, el Paseo Barco de Ávila, Santo Cristo e Isabel la Católica; bordea la Iglesia Vieja y baja por la calle del Concejal Sebastián Pérez hasta la Plaza Mayor.</p><p><b>W</b> o <b>↑</b>: acelerar · <b>S</b> o <b>↓</b>: frenar y marcha atrás · <b>A/D</b> o <b>←/→</b>: girar · <b>H</b>: claxon. En el móvil: <b>▲ Gas</b> y <b>▼ Freno</b> a la derecha, <b>◀ ▶</b> a la izquierda para girar. Al soltar el volante, el coche se endereza solo con la calle.</p><p>Hay <b>peatones</b> por las calles: si atropellas a uno pierdes una vida y vuelves a empezar la bajada. Cada roce con muros y vallas resta vida al coche. Tienes <b>${vidas()} vidas</b>; hay 3 más escondidas por el pueblo.</p><div class="row"><button class="btn pri" id="drv1">Conducir</button><button class="btn" data-x>Ahora no</button></div>`);
   $('#drv1').onclick=startDrive},
  cocheM(){subirMirador()},
- coche2(){if(S.f.ch10&&!S.f.lleg10&&!S.f.fin10)return conducir10();if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();DRV.b8=0;DRV.dst=0;if(S.f.ch10&&P.x-CX>430&&P.z>60)return S.f.fin10?volver10():toast('Tu coche, aparcado en el patio de Muebles Lorente.');if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
+ coche2(){if(S.f.ch11&&!S.f.lleg11&&!S.f.fin11)return conducir11();if(S.f.ch11&&P.z<-850&&P.x>CX){DRV.b8=0;DRV.dst=0;return S.f.fin11?volver11():toast('Tu coche, en el aparcamiento del Monte Arabí. Antes, ayuda a Elvira.')}if(S.f.ch10&&!S.f.lleg10&&!S.f.fin10)return conducir10();if(S.f.ch8&&!S.f.lleg8&&!S.f.fin8)return conducir8();DRV.b8=0;DRV.dst=0;if(S.f.ch10&&P.x-CX>430&&P.z>60)return S.f.fin10?volver10():toast('Tu coche, aparcado en el patio de Muebles Lorente.');if(S.f.ch8&&P.x-CX>150)return toast('Tu coche, aparcado en el patio de la bodega.');if(S.f.ded2&&!S.f.ch3)return ch3Prompt();startSubida()},
  rosa(){const n='Rosa',r='Oficina de Turismo';adv(3);
   if(!has('plano')){give('plano');S.f.rosa=1;return dialog(n,r,'¡Buenas tardes! ¿Ferreterías? En el centro te quedan dos: la Ferretería Corredera, aquí al lado, en la calle Corredera, y otra más grande en la Avenida de la Feria, a las afueras. Te las marco en el plano. Hoy, con el Beneplácito, cierran pronto, así que no te entretengas.',[
    ['¿Sabes qué bolsas dan?',()=>dialog(n,r,'¿Bolsas? Ay, eso no lo sé. Pregúntale a Pascual, el Tío de la Puncha que anda por la plaza: ese conoce hasta el color de los calcetines de medio pueblo.',[['Gracias, Rosa',null,true]]),'¿Sabes de qué color son las bolsas que dan?'],
@@ -1374,13 +1394,13 @@ function conducir8(){DRV.dst=8;DRV.b8=1;D8W.i=0;startSubida();DRV.b8=1;DRV.dst=8
 function conducir10(){DRV.dst=10;DRV.b8=1;D8W.i=0;startSubida();DRV.b8=1;DRV.dst=10;DRV.up=1;renderHUD()}
 function salida8(D){fadeMsg('Sales de Yecla por la ronda…<br><small>Carretera de la Bodega La Tinaja, entre viñas</small>',()=>{Object.assign(D,{x:CX+172,z:310,y:B8.y,h:Math.PI/2,v:3,salido:1,p8:null});CAR.position.set(D.x,D.y,D.z);CAR.rotation.set(0,D.h,0);P.x=D.x;P.z=D.z;syncDyn();camInit=false;
   toast('Sigue la carretera hasta la Bodega La Tinaja, entra en el patio, para y pulsa E para aparcar.')},2400)}
-function aparcar8(){const D=DRV,d10=D.dst===10;if(POL8.on&&!POL8.fin)return toast('La Policía Local te sigue: para el coche y espera al agente.');if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
- if(aparcable(D.x,D.z)!==2){if(!D.salido&&D.z>-202&&D.x>400)return bajarLibre();toast(D.salido?(d10?'Aparca dentro del patio de Muebles Lorente: entra por la verja, para y pulsa E.':'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.'):'Busca la salida del pueblo hacia la ronda: fíjate en el sentido de las calles.');return}
- DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;DRV.dst=0;ENGS.f=0;ENGS.brk=0;if(d10)S.f.lleg10=1;else S.f.lleg8=1;
+function aparcar8(){const D=DRV,d10=D.dst===10,d11=D.dst===11;if(POL8.on&&!POL8.fin)return toast('La Policía Local te sigue: para el coche y espera al agente.');if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
+ if(aparcable(D.x,D.z)!==2){if(!D.salido&&D.z>-202&&D.x>400)return bajarLibre();toast(D.salido?(d11?'Aparca en el aparcamiento del Monte Arabí, junto al cartel de bienvenida: para y pulsa E.':d10?'Aparca dentro del patio de Muebles Lorente: entra por la verja, para y pulsa E.':'Aparca dentro del patio de la bodega: entra por la puerta de la tapia, para y pulsa E.'):'Busca la salida del pueblo hacia la ronda: fíjate en el sentido de las calles.');return}
+ DRV.on=false;DRV.v=0;DRV.pk=0;DRV.b8=0;DRV.dst=0;ENGS.f=0;ENGS.brk=0;if(d11)S.f.lleg11=1;else if(d10)S.f.lleg10=1;else S.f.lleg8=1;
  S.park={x:D.x,z:D.z,h:D.h};placeC2(D.x,D.z,D.h);self.C2.visible=true;if(self.PARK)self.PARK.visible=false;
  Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
- fadeMsg(d10?'Aparcas en el patio de Muebles Lorente.':'Aparcas en el patio de la Bodega La Tinaja.',()=>{const C=self.C2COL;if(d10){const x=(C.x1+C.x2)/2;Object.assign(P,{x,z:C.z2+.8,face:0,yaw:Math.PI,pitch:-.08});if(collide(P.x,P.z))P.z=C.z1-.8}else Object.assign(P,{x:(C.x1+C.x2)/2,z:C.z1>307.6?C.z1-.75:C.z2+.75,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;adv(15);
-  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();setTimeout(()=>toast(d10?'Rosario Lorente te espera en la entrada de la nave.':'Marisa te espera en la puerta de la nave.'),800)})}
+ fadeMsg(d11?'Aparcas al pie del Monte Arabí.':d10?'Aparcas en el patio de Muebles Lorente.':'Aparcas en el patio de la Bodega La Tinaja.',()=>{const C=self.C2COL;if(d11){const px=Math.cos(D.h),pz=-Math.sin(D.h);let q=null;for(const r of[2,2.6,3.3,4.2])for(const sg of[1,-1]){if(q)break;const x=D.x+px*r*sg,z=D.z+pz*r*sg;if(!collide(x,z))q={x,z}}q=q||{x:D.x+px*2.2,z:D.z+pz*2.2};Object.assign(P,{x:q.x,z:q.z,face:Math.PI,yaw:0,pitch:-.08})}else if(d10){const x=(C.x1+C.x2)/2;Object.assign(P,{x,z:C.z2+.8,face:0,yaw:Math.PI,pitch:-.08});if(collide(P.x,P.z))P.z=C.z1-.8}else Object.assign(P,{x:(C.x1+C.x2)/2,z:C.z1>307.6?C.z1-.75:C.z2+.75,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;adv(15);
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();setTimeout(()=>toast(d11?'Elvira, la guía, te espera junto al cartel de bienvenida.':d10?'Rosario Lorente te espera en la entrada de la nave.':'Marisa te espera en la puerta de la nave.'),800)})}
 function ch8Prompt(){modal(`<div class="kick">Capítulo 8</div><h2>La bodega</h2><p>10 de diciembre. A las afueras de Yecla, entre viñas de Monastrell, la Bodega La Tinaja prepara su regalo para el Mayordomo de este año… pero esta mañana nadie sabe qué botella es cuál.</p><div class="row"><button class="btn pri" id="go8">Empezar el capítulo 8</button><button class="btn" data-x>Ahora no</button></div>`);$('#go8').onclick=()=>{closeModal();startCh8()}}
 // texturas de la bodega (se pintan una vez)
 const T8=(()=>{let t=null;return()=>t||(t={
@@ -1542,6 +1562,8 @@ const MULTA8=[
  ['vino8','¿En qué mes se celebra la Fiesta de la Vendimia de Yecla?',['En septiembre','En diciembre','En abril'],'septiembre'],
  ['museo7','¿Cuál es la pieza estrella del Museo Arqueológico de Yecla?',['El busto del emperador Adriano','Una espada íbera','Un mosaico de Neptuno'],'busto del emperador Adriano'],
  ['museo7','¿De qué castillo andalusí viene el nombre de Yecla?',['Hisn Yakka','Qal‘at Yakla','Al-Yaqqa'],'Hisn Yakka'],
+ ['arabi11','¿Desde qué año es Patrimonio de la Humanidad el arte rupestre del Arco Mediterráneo, como el del Monte Arabí?',['1998','1642','1975'],'1998'],
+ ['arabi11','¿Qué Monumento Natural, con pinturas rupestres, está junto a la carretera de Montealegre?',['El Monte Arabí','El Cerro del Castillo','La Sierra de Salinas'],'Monte Arabí'],
  ['bajada','¿Qué se dispara al llegar la Virgen al Atrio de la Basílica en la Bajada?',['Las Arcas Cerradas','Los Castillicos','Quince cohetes'],'Arcas Cerradas']].filter(q=>CARDS[q[0]]&&CARDS[q[0]][1].toLowerCase().includes(q[3].toLowerCase()));
 // el coche del jugador cruza una línea de detención con el semáforo en rojo
 function semaforo8(D){const lx=D.x-CX,z=D.z,p=D.p8;D.p8={lx,z};if(!p||POL8.on||performance.now()<POL8.cd)return;
@@ -1556,7 +1578,7 @@ function policia8(mot,x0,z0,h0){const D=DRV;POL8.mot=mot||'rojo';if(!POL8.m){con
 function sirena8(on){const a=ac();if(!a)return;if(!on){if(POL8.au){try{POL8.au.o.stop()}catch(e){}POL8.au=null}return}if(POL8.au)return;
  const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1800;g.gain.value=.025;o.connect(f).connect(g).connect(a.destination);
  const T=a.currentTime;for(let i=0;i<240;i++)o.frequency.setValueAtTime(i%2?960:720,T+i*.55);o.start(T);o.stop(T+132);POL8.au={o,g}}
-function tick8(dt){tickPol(dt);if(!C8)return;const c=C8;
+function tick8(dt){tickPol(dt);try{tick11(dt)}catch(e){}if(!C8)return;const c=C8;
  // semáforos
  if(c.luces){const e=luz8('ew'),n=luz8('ns');if(e!==c.le||n!==c.ln){c.le=e;c.ln=n;for(const L of c.luces){const s=luz8(L.k);L.r.color.setHex(s==='r'?0xff2b20:0x3a0d0b);L.a.color.setHex(s==='a'?0xffb21c:0x3a2a08);L.v.color.setHex(s==='v'?0x2bff6a:0x0b3a18)}}}
  // aviso del monumento de la rotonda
@@ -1976,13 +1998,231 @@ function finale10b(){S.f.fin10=1;closeDlg();adv(5);
  modal(`<div class="kick">Capítulo 10 completado · 12 de diciembre, ${hm(S.t)}</div><h2>La fábrica de muebles</h2>
  <p>Cinco cajas iguales, seis maderas y un aprendiz con mala memoria: el camión de Muebles Lorente ha salido a su hora, cada pieza en su sitio y en el orden del reparto.</p>
  <p>Mientras cargabais, Vicente te ha contado que su hermana es <b>guía en el Monte Arabí</b> y que mañana sube un grupo a ver las <b>pinturas rupestres</b>… si consiguen encontrar el camino.</p>
- <div class="note"><b>Fin del capítulo 10.</b> Próximamente, el capítulo 11: <b>el Monte Arabí</b>, y después la Subida de la Virgen al Castillo.</div>
+ <div class="note"><b>Fin del capítulo 10.</b> Te espera el capítulo 11: <b>el Monte Arabí</b>, y después la Subida de la Virgen al Castillo.</div>
  <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
- <div class="row"><button class="btn pri" id="vol10">Volver al pueblo en tu coche</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#vol10');if(b)b.onclick=()=>{closeModal();volver10()}}renderHUD();save()}
+ <div class="row"><button class="btn pri" id="go11b">Empezar el capítulo 11</button><button class="btn" id="vol10">Volver al pueblo en tu coche</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#vol10');if(b)b.onclick=()=>{closeModal();volver10()}}{const b=$('#go11b');if(b)b.onclick=()=>{closeModal();startCh11()}}renderHUD();save()}
 function volver10(){closeDlg();fadeMsg('Vuelves en tu coche al pueblo por la ronda…<br><small>Aparcas en la calle del Concejal Sebastián Pérez</small>',()=>{S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2600)}
 
+
+// ---------- CAPÍTULO 11 · EL MONTE ARABÍ (13 DE DICIEMBRE, CARRETERA DE MONTEALEGRE) ----------
+// Elvira, guía del Monte Arabí, sube a las doce con los niños pajes a ver las pinturas de los Abrigos del Mediodía. La reja que las protege
+// tiene un candado de cuatro cifras, y Dani, su sobrino, escondió el código en una gincana: una tablilla en cada parada del sendero.
+// Las cifras se cuentan mirando (piedras, crestas, huecos, ciervos) y van en el orden de la ruta del cartel de la entrada.
+let C11=null;
+const SOL11=[4,3,5,2];
+// sendero: del aparcamiento a los abrigos
+const TRAIL11=[[104,-922],[100,-938],[94,-954],[95,-972],[104,-986],[114,-996],[116,-1010],[108,-1022],[98,-1030],[91,-1036],[99,-1050],[112,-1062],[122,-1072],[128,-1078]];
+function H11(lx,z){const dx=Math.abs(lx-118),fx=dx<50?1:Math.max(0,1-(dx-50)/50),zz=-928-z;if(zz<=0)return -1.3;const r=Math.min(zz,30)/30;return -1.3+fx*(zz*.055+.45*r*Math.sin(lx*.11)*Math.sin(z*.07))}
+// figuras de las pinturas (ciervo, cabra, toro, arquero), en ocre rojizo
+function FIG11(g,k,x,y,s,flip,col){g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.fillStyle=g.strokeStyle=col||'rgba(138,40,24,.88)';g.lineCap=g.lineJoin='round';
+ const L=(w,pts)=>{g.lineWidth=w;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()},E=(a,b,c,d,r)=>{g.beginPath();g.ellipse(a,b,c,d,r||0,0,7);g.fill()};
+ if(k==='ciervo'){E(0,0,38,12,-.05);L(9,[[28,-6],[44,-30]]);E(52,-33,11,6,.35);L(3,[[47,-38],[42,-46]]);
+  for(const [a,b] of[[-28,-6],[-20,4],[22,-4],[31,8]])L(4,[[a,6],[a+b,40]]);L(3,[[-37,-4],[-44,-11]]);
+  L(3,[[47,-38],[34,-72]]);L(3,[[40,-55],[49,-63]]);L(3,[[37,-64],[45,-77]]);L(3,[[50,-38],[58,-70]]);L(3,[[54,-52],[65,-58]]);L(3,[[56,-62],[67,-70]])}
+ else if(k==='cabra'){E(0,0,32,13);L(9,[[22,-6],[35,-22]]);E(42,-25,10,6,.5);L(3,[[46,-20],[46,-12]]);
+  L(5,[[38,-31]]);g.lineWidth=5;g.beginPath();g.moveTo(38,-30);g.quadraticCurveTo(30,-64,2,-52);g.stroke();g.beginPath();g.moveTo(42,-30);g.quadraticCurveTo(38,-60,12,-56);g.stroke();
+  for(const [a,b] of[[-24,-4],[-16,3],[18,-3],[25,5]])L(5,[[a,6],[a+b,32]]);L(4,[[-31,-5],[-36,-14]])}
+ else if(k==='toro'){E(0,0,46,19);E(18,-14,16,10);E(52,-2,12,10,.2);g.lineWidth=4;g.beginPath();g.moveTo(54,-10);g.quadraticCurveTo(64,-22,72,-15);g.stroke();g.beginPath();g.moveTo(49,-10);g.quadraticCurveTo(55,-25,62,-27);g.stroke();
+  for(const [a,b] of[[-34,-4],[-24,4],[26,-3],[36,4]])L(7,[[a,10],[a+b,40]]);g.lineWidth=3;g.beginPath();g.moveTo(-45,-4);g.quadraticCurveTo(-58,4,-54,22);g.stroke()}
+ else if(k==='arquero'){g.beginPath();g.arc(0,-47,7,0,7);g.fill();L(5,[[0,-38],[2,-8]]);L(4,[[2,-8],[-14,18],[-22,36]]);L(4,[[2,-8],[16,15],[27,30]]);L(3,[[0,-31],[22,-34]]);L(3,[[0,-31],[-14,-20]]);
+  g.lineWidth=3;g.beginPath();g.arc(20,-34,18,-1.15,1.15);g.stroke();L(2,[[-4,-34],[44,-34]])}
+ g.restore()}
+// el panel de los abrigos: dos ciervos, dos cabras, un toro y un arquero
+const PANEL11=[['ciervo',200,232,1.25,0],['cabra',470,205,1.2,0],['ciervo',770,250,1.12,1],['arquero',330,378,1.05,0],['cabra',610,372,1.05,1],['toro',870,385,1,1]];
+function rocaTex(g,W,H){g.fillStyle='#b98055';g.fillRect(0,0,W,H);for(let i=0;i<260;i++){g.fillStyle=`rgba(${120+Math.random()*90|0},${70+Math.random()*60|0},${40+Math.random()*40|0},${.08+Math.random()*.18})`;g.beginPath();g.ellipse(Math.random()*W,Math.random()*H,8+Math.random()*60,4+Math.random()*24,Math.random()*3,0,7);g.fill()}
+ g.strokeStyle='rgba(70,40,25,.35)';for(let i=0;i<14;i++){g.lineWidth=1+Math.random()*2;g.beginPath();let x=Math.random()*W,y=Math.random()*H;g.moveTo(x,y);for(let k=0;k<5;k++){x+=(Math.random()-.5)*90;y+=(Math.random()-.3)*50;g.lineTo(x,y)}g.stroke()}}
+const FIG11P=[['toro',112,82,1],['ciervo',96,112,1],['arquero',108,84,1.2],['cabra',100,96,1.1]];
+const FIG11N=['Ciervo','Cabra montés','Toro','Caballo','Arquero','Jabalí'],FIG11S=[2,0,4,1];
+function figImg11(i){const c=document.createElement('canvas');c.width=220;c.height=150;const g=c.getContext('2d');rocaTex(g,220,150);const f=FIG11P[i];FIG11(g,f[0],f[1],f[2],f[3],0);return c.toDataURL('image/jpeg',.85)}
+function startCh11(){if(C5||C6||C7||C8||C9||C10){S.f.ch11=1;S.replay=11;save();return location.reload()}
+ fadeMsg('13 de diciembre · 9:30 · Calle del Concejal Sebastián Pérez',()=>{S.day=13;S.t=9*60+30;S.f.ch11=1;delete S.f.lleg11;
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
+  spawn11();S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();
+  Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>toast('Elvira, la guía, te espera en el Monte Arabí, a unos 15 km por la carretera de Montealegre. Sube a tu coche (E).'),700)},3200)}
+function ch11Prompt(){modal(`<div class="kick">Capítulo 11</div><h2>El Monte Arabí</h2><p>13 de diciembre. A unos quince kilómetros de Yecla, por la carretera de Montealegre, el Monte Arabí guarda en sus abrigos pinturas de hace miles de años. Elvira, la hermana de Vicente, es guía allí… y esta mañana tiene un problema con una reja.</p><div class="row"><button class="btn pri" id="go11">Empezar el capítulo 11</button><button class="btn" data-x>Más tarde</button></div>`);{const b=$('#go11');if(b)b.onclick=()=>{closeModal();startCh11()}}}
+function conducir11(){DRV.dst=11;DRV.b8=1;D8W.i=0;T11.toros=0;startSubida();DRV.b8=1;DRV.dst=11;DRV.up=1;renderHUD()}
+const T11={toros:0};
+function tick11(dt){
+ if(DRV.on&&DRV.b8&&!T11.toros&&Math.hypot(DRV.x-CX-50,DRV.z+262)<34){T11.toros=1;toast('A tu izquierda, la Plaza de Toros de Yecla.')}
+ const c=C11;if(!c)return;
+ const r=!!S.f.r11;if(c.r!==r){c.r=r;c.ela.visible=!r;c.elb.visible=r;for(const h of c.ninosA)h.visible=!r;for(const h of c.ninosB)h.visible=r;c.puerta.rotation.y=r?-1.9:0}}
+function spawn11(){if(C11)return;hideEnc();const c={};C11=c;const Y=-1.3,PI=Math.PI;
+ CRECTS.push([86,122,-924,-893],[70,165,-1080,-920]);
+ const G=new THREE.Group();G.position.set(CX,0,0);sc.add(G);DYN.push(G);c.G=G;G.updateMatrixWorld(true);
+ const add=(geo,mat,x,y,z,o={})=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(o.ry)m.rotation.y=o.ry;if(o.rx)m.rotation.x=o.rx;if(o.rz)m.rotation.z=o.rz;m.castShadow=o.sh!==false;m.receiveShadow=true;G.add(m);if(o.solid)SOLID.push(m);return m};
+ const col=(x1,x2,z1,z2)=>COL.push({x1:CX+x1,x2:CX+x2,z1,z2});
+ const caja=(w,h,d,mat,x,y,z,o={})=>{const m=add(new THREE.BoxGeometry(w,h,d),mat,x,y+h/2,z,o);if(o.col)col(x-w/2,x+w/2,z-d/2,z+d/2);return m};
+ const H=(x,z)=>H11(x,z);
+ const mAre=M({color:0xc98f5a,roughness:.95,flatShading:true}),mAre2=M({color:0xb27a4a,roughness:.95,flatShading:true}),mMad=M({color:0x7a5534,roughness:.9}),mMet=M({color:0x4a4d52,metalness:.5,roughness:.5});
+ // ---- terreno del pie del monte ----
+ {const g=new THREE.PlaneGeometry(200,215,100,107);g.rotateX(-PI/2);const p=g.attributes.position,cl=[];for(let i=0;i<p.count;i++){const x=118+p.getX(i),z=-1025.5+p.getZ(i);p.setXYZ(i,x,H(x,z)+.03,z);const t=Math.random()*.08;cl.push(.62+t,.5+t*.8,.34+t*.5)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();const m=add(g,M({vertexColors:true,roughness:1}),0,0,0,{sh:false});m.receiveShadow=true}
+ // sendero de tierra clara
+ {const cv=new THREE.CatmullRomCurve3(TRAIL11.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal',.5),pts=cv.getSpacedPoints(Math.round(cv.getLength())),pos=[],idx=[];
+  pts.forEach((v,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;for(const s of[-1.1,1.1]){const x=v.x+nx*s,z=v.z+nz*s;pos.push(x,H(x,z)+.07,z)}if(i)idx.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i)});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();add(g,M({color:0xd9c39a,roughness:1}),0,0,0,{sh:false});
+  c.sendero=pts.map(v=>[v.x,v.z]);for(let i=10;i<pts.length-6;i+=24){const v=pts[i],x=v.x+1.6,z=v.z;caja(.14,.9,.14,mMad,x,H(x,z),z);caja(.15,.12,.15,M({color:0xf2f2f2}),x,H(x,z)+.7,z);caja(.15,.08,.15,M({color:0x3f8a3a}),x,H(x,z)+.62,z)}}
+ const dTr=(x,z)=>{let d=1e9;for(const p of c.sendero){const e=Math.hypot(p[0]-x,p[1]-z);if(e<d)d=e}return d};
+ // ---- el monte: una mole de arenisca con estratos y la cumbre plana; de lejos, su silueta ----
+ {const g=new THREE.CylinderGeometry(78,150,64,64,12,false),p=g.attributes.position,cl=[],bands=[[.79,.56,.38],[.72,.5,.33],[.62,.42,.28],[.82,.62,.43],[.67,.46,.3]];
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const a=Math.atan2(z,x),h=(y+32)/64;const n=1+.06*Math.sin(3*a+h*4)+.05*Math.sin(7*a+1.3)-.06*Math.abs(Math.sin(5*a+h*9))+.04*Math.sin(h*18+a*2);
+   const tp=y>28?0:1;x*=n;z*=n;y+=Math.sin(a*6)*2*(1-h)+(h>.9?0:Math.sin(h*40+a)*.8*tp);p.setXYZ(i,x,y,z);const b=bands[Math.floor(h*14+Math.sin(a*3)*.6+20)%5],v=h<.3?.25*(1-h/.3):0;cl.push(b[0]*(1-v)+.38*v,b[1]*(1-v)+.45*v,b[2]*(1-v)+.24*v)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();
+  c.monte=add(g,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,fog:false}),120,29,-1252,{sh:false});
+  // cresta rocosa sobre los abrigos
+  for(const [x,z,sx,sy,sz] of[[129,-1094,15,9,9],[108,-1098,12,7,10],[150,-1097,13,8,9],[88,-1104,10,6,9]]){const r=new THREE.IcosahedronGeometry(1,2),q=r.attributes.position;for(let i=0;i<q.count;i++){const k=1+(Math.random()-.5)*.18;q.setXYZ(i,q.getX(i)*k,q.getY(i)*k,q.getZ(i)*k)}r.computeVertexNormals();const m=add(r,mAre2,x,H(x,z)+sy*.35,z);m.scale.set(sx,sy,sz)}}
+ // ---- aparcamiento, cartel y autobús del grupo ----
+ add(new THREE.PlaneGeometry(31,30),M({color:0xb8ab92,roughness:1}),104.5,Y+.04,-908,{rx:-PI/2,sh:false});
+ for(let x=91;x<=109;x+=3.6)add(new THREE.PlaneGeometry(.12,4.6),new THREE.MeshBasicMaterial({color:0xe8e4d8}),x,Y+.05,-903.5,{rx:-PI/2,sh:false});
+ for(const [x,z] of[[88,-893],[121,-893],[88,-923],[121,-923]])caja(.18,.8,.18,mMad,x,Y,z);
+ {const b=caja(2.5,2.9,8.6,M({color:0xf0eee8,roughness:.5}),117.2,Y+.35,-912,{col:true});caja(2.52,.9,7.4,M({color:0x26303a,metalness:.3}),117.2,Y+1.9,-912.3);caja(2.55,.25,8.62,M({color:0xd2a12a}),117.2,Y+1.2,-912)}
+ {const t=tex(512,768,(g,W,H2)=>{g.fillStyle='#e9c13c';g.fillRect(0,0,W,H2);g.fillStyle='#7a3b1c';g.fillRect(0,0,W,96);g.fillStyle='#fff';g.font='bold 30px Georgia';g.textAlign='center';g.fillText('Monumento Natural',W/2,40);g.font='bold 40px Georgia';g.fillText('Monte Arabí',W/2,82);
+   g.fillStyle='#3a2410';g.font='bold 36px Georgia';g.fillText('Bienvenido al',W/2,150);g.fillText('Monumento Natural',W/2,192);g.fillText('Monte Arabí',W/2,234);g.font='22px Georgia';g.fillText('Espacio Natural Protegido · Región de Murcia',W/2,272);
+   g.fillStyle='#f6e7b0';g.fillRect(28,300,W-56,440);g.strokeStyle='#7a3b1c';g.lineWidth=4;g.strokeRect(28,300,W-56,440);g.fillStyle='#7a3b1c';g.font='bold 28px Georgia';g.fillText('Sendero de los Abrigos',W/2,338);
+   g.setLineDash([10,8]);g.lineWidth=5;g.beginPath();g.moveTo(256,690);g.bezierCurveTo(120,640,110,520,170,470);g.bezierCurveTo(240,420,330,440,360,500);g.bezierCurveTo(400,560,340,520,300,450);g.stroke();g.setLineDash([]);
+   const pt=(x,y,n)=>{g.fillStyle='#7a3b1c';g.beginPath();g.arc(x,y,17,0,7);g.fill();g.fillStyle='#fff';g.font='bold 22px Arial';g.fillText(n,x,y+8)};pt(170,470,'1');pt(205,640,'2');pt(360,505,'3');pt(300,450,'4');
+   g.fillStyle='#c0392b';g.beginPath();g.arc(256,690,11,0,7);g.fill();g.fillStyle='#3a2410';g.font='italic 18px Georgia';g.fillText('Usted está aquí',256,724);
+   g.textAlign='left';
+   g.font='bold 19px Georgia';g.fillText('1. Cueva Horadada',40,372+0);g.fillText('2. Piedra del Corazón',40,398);g.textAlign='right';g.fillText('3. El Dinosaurio',W-40,372);g.fillText('4. Abrigos del Mediodía',W-40,398)});
+  for(const dx of[-.75,.75])caja(.16,2.6,.16,mMad,96+dx,Y,-925.2);const m=add(new THREE.PlaneGeometry(1.4,2.1),M({map:t}),96,Y+1.75,-925.1,{sh:false});caja(1.6,.12,.3,mMad,96,Y+2.85,-925.2);tag(m,'cartel11','Cartel de bienvenida al Monte Arabí',Y+1.7)}
+ // ---- tablillas de Dani ----
+ const tabla=(n,x,z,lab)=>{const y=H(x,z);caja(.08,.75,.08,mMad,x,y,z);const t=tex(128,80,(g,W,H2)=>{g.fillStyle='#c9a06a';g.fillRect(0,0,W,H2);g.strokeStyle='#7a5534';g.lineWidth=4;g.strokeRect(2,2,W-4,H2-4);g.fillStyle='#3a2410';g.font='bold 22px Georgia';g.textAlign='center';g.fillText('Dani',W/2,32);g.font='bold 30px Georgia';g.fillText('?',W/2,66)});
+  const m=add(new THREE.BoxGeometry(.46,.3,.04),[mMad,mMad,mMad,mMad,M({map:t}),mMad],x,y+.85,z);caja(.04,.2,.02,M({color:0x2f6bd0}),x+.2,y+.62,z+.03);tag(m,'tab11_'+n,lab,y+.85);return m};
+ // ---- Piedra del Corazón ----
+ {const x0=84,z0=-967,y0=H(x0,z0)+1.95,g=new THREE.SphereGeometry(1,26,18),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i)*3.1,y=p.getY(i)*2.4,z=p.getZ(i)*2.65;if(x>2.75)x=2.75;const k=1+(Math.random()-.5)*.06;p.setXYZ(i,x*k,y*k,z*k)}g.computeVertexNormals();
+  const m=add(g,mAre,x0,y0,z0);col(x0-3,x0+2.8,z0-2.5,z0+2.5);
+  const hs=new THREE.Shape();hs.moveTo(0,-.8);hs.bezierCurveTo(-.2,-.5,-1,-.2,-.9,.3);hs.bezierCurveTo(-.8,.8,-.1,.8,0,.35);hs.bezierCurveTo(.1,.8,.8,.8,.9,.3);hs.bezierCurveTo(1,-.2,.2,-.5,0,-.8);
+  const hm=add(new THREE.ShapeGeometry(hs),new THREE.MeshBasicMaterial({color:0x2a1a10,side:THREE.DoubleSide}),x0+2.68,y0+.2,z0,{ry:PI/2,sh:false});hm.scale.set(.8,.8,.8);
+  for(const [x,z,r] of[[80.2,-962.6,.42],[79.6,-971.2,.36],[88.6,-971.8,.4]]){const s=add(new THREE.DodecahedronGeometry(r,0),mAre2,x,H(x,z)+r*.6,z);s.rotation.set(x,z,0)}
+  tag(m,'corazon11','Piedra del Corazón',y0);tabla(1,89.6,-962.4,'Tablilla de Dani')}
+ // ---- El Dinosaurio ----
+ {const x0=124,z0=-1005,y0=H(x0,z0),sp=(sx,sy,sz,x,y,z)=>{const m=add(new THREE.SphereGeometry(1,18,12),mAre,x,y,z);m.scale.set(sx,sy,sz);return m};
+  const cu=sp(3.6,1.5,1.5,x0,y0+2.1,z0);{const n=add(new THREE.CylinderGeometry(.55,.8,2.9,10),mAre,x0-4.1,y0+3.5,z0);n.rotation.z=.95}sp(1.3,.75,.85,x0-5.8,y0+4.55,z0);
+  {const t=add(new THREE.ConeGeometry(.75,3.6,10),mAre,x0+5.2,y0+1.9,z0);t.rotation.z=-PI/2-.15}
+  for(const dx of[-2.2,2.2])for(const dz of[-.8,.8])add(new THREE.CylinderGeometry(.45,.55,1.4,9),mAre2,x0+dx,y0+.7,z0+dz);
+  for(let i=0;i<5;i++){const x=x0-2.4+i*1.2,yy=y0+2.1+1.5*Math.sqrt(Math.max(0,1-((x-x0)/3.6)**2));add(new THREE.ConeGeometry(.32,.95,6),mAre2,x,yy+.32,z0)}
+  col(x0-6.5,x0+6.8,z0-1.6,z0+1.6);tag(cu,'dino11','El Dinosaurio',y0+2.4);tabla(2,117,-1000.4,'Tablilla de Dani')}
+ // ---- Cueva Horadada: una bóveda de arenisca con la entrada, un ojo en el techo y dos ventanas ----
+ {const x0=90,z0=-1046,r=6.5,V=(a,b,d)=>new THREE.Vector3(a,b,d).normalize(),holes=[[V(0,.15,1),.6],[V(.15,1,.1),.33],[V(-1,.55,-.2),.2],[V(.9,.6,-.5),.19]];
+  const dome=rr=>{const g=new THREE.SphereGeometry(rr,60,30,0,PI*2,0,PI/2).toNonIndexed(),p=g.attributes.position,o=[],v=new THREE.Vector3();for(let i=0;i<p.count;i+=3){v.set(0,0,0);for(let k=0;k<3;k++){v.x+=p.getX(i+k);v.y+=p.getY(i+k);v.z+=p.getZ(i+k)}v.normalize();if(holes.some(h=>v.angleTo(h[0])<h[1]))continue;for(let k=0;k<3;k++)o.push(p.getX(i+k),p.getY(i+k),p.getZ(i+k))}
+   const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(o,3));ng.computeVertexNormals();return ng};
+  const y0=H(x0,z0)-.4,d1=add(dome(r),M({color:0xd29a62,roughness:.95,flatShading:true,side:THREE.DoubleSide}),x0,y0,z0,{solid:true});d1.scale.y=.78;const d2=add(dome(r+.45),mAre2,x0,y0,z0,{solid:true});d2.scale.y=.8;
+  for(let a=0;a<PI*2-.01;a+=PI/14){if(Math.abs(Math.atan2(Math.sin(a-PI/2),Math.cos(a-PI/2)))<.62)continue;const x=x0+Math.cos(a)*6.95,z=z0+Math.sin(a)*6.95;col(x-.7,x+.7,z-.7,z+.7)}
+  const t=add(new THREE.BoxGeometry(.4,.4,.4),mAre,x0,H(x0,z0+5)+1.2,z0+5.4,{sh:false});t.visible=false;tag(t,'cueva11','Cueva Horadada',H(x0,z0+5)+1.4);tabla(3,90,-1050.5,'Tablilla de Dani')}
+ // ---- Abrigos del Mediodía: la pared, la visera, el panel pintado y la reja ----
+ {const x0=129,zf=-1084,y0=H(x0,zf);c.ya=y0;
+  const pw=new THREE.BoxGeometry(26,9,6,13,6,3),q=pw.attributes.position;for(let i=0;i<q.count;i++){const z=q.getZ(i);const k=z>2.9?.12:.5;q.setXYZ(i,q.getX(i)+(Math.random()-.5)*k,q.getY(i)+(Math.random()-.5)*k,z+(Math.random()-.5)*k)}pw.computeVertexNormals();add(pw,mAre,x0,y0+3.6,zf-3);
+  caja(22,1.4,4.8,mAre2,x0,y0+7.2,zf-.6);
+  const pt=tex(1024,440,(g,W,H2)=>{rocaTex(g,W,H2);for(const f of PANEL11)FIG11(g,f[0],f[1],f[2],f[3],f[4])});
+  const pm=add(new THREE.PlaneGeometry(6,2.58),M({map:pt,roughness:1}),x0,y0+1.95,zf+.06,{sh:false});c.panel=pm;
+  for(const [x,w] of[[117.5,4],[140.5,4]]){caja(w,6,5.5,mAre2,x,y0-.3,zf+1.2,{col:true})}
+  // reja de protección, con su puerta y el candado
+  const zr=-1080.6,mR=mMet;caja(.08,2.4,.08,mR,124.4,y0,zr);caja(.08,2.4,.08,mR,133.6,y0,zr);
+  for(const yy of[.15,2.3])caja(9.2,.07,.07,mR,129,y0+yy,zr);for(let x=124.6;x<133.5;x+=.26){if(x>128.1&&x<130.1)continue;caja(.035,2.25,.035,mR,x,y0+.1,zr)}
+  const pu=new THREE.Group();pu.position.set(CX+128.1,y0,zr);for(let x=.1;x<2;x+=.26){const b=new THREE.Mesh(new THREE.BoxGeometry(.035,2.25,.035),mR);b.position.set(x,1.2,0);pu.add(b)}for(const yy of[.25,2.2]){const b=new THREE.Mesh(new THREE.BoxGeometry(2,.07,.07),mR);b.position.set(1,yy,0);pu.add(b)}
+  sc.add(pu);DYN.push(pu);c.puerta=pu;
+  const cd=caja(.12,.16,.08,M({color:0xb08d2a,metalness:.7,roughness:.3}),130,y0+1.05,zr+.07);tag(cd,'reja11','Candado de la reja · cuatro cifras',y0+1.15);
+  const vp=add(new THREE.BoxGeometry(.4,.4,.4),mR,126.6,y0+1.6,zr+.3,{sh:false});vp.visible=false;tag(vp,'panel11','Mirar las pinturas del abrigo',y0+1.6);
+  // panel informativo
+  {const t=tex(512,320,(g,W,H2)=>{g.fillStyle='#6b3a1c';g.fillRect(0,0,W,H2);g.fillStyle='#f3e6c8';g.font='bold 36px Georgia';g.textAlign='center';g.fillText('Abrigos del Mediodía',W/2,60);g.font='24px Georgia';g.fillText('Arte rupestre levantino y esquemático',W/2,110);g.fillText('Patrimonio Mundial (UNESCO, 1998)',W/2,150);g.font='italic 22px Georgia';g.fillText('Arte Rupestre del Arco Mediterráneo',W/2,190);g.fillText('de la Península Ibérica',W/2,220);g.font='20px Georgia';g.fillText('No toques las pinturas · No mojes la roca',W/2,280)});
+   const x=137.6,z=-1077.4,y=H(x,z);for(const dx of[-.55,.55])caja(.1,1.4,.1,mMad,x+dx,y,z);const m=add(new THREE.PlaneGeometry(1.3,.82),M({map:t}),x,y+1.35,z+.06,{sh:false});caja(1.38,.88,.05,mMad,x,y+.91,z);tag(m,'info11','Panel de los Abrigos del Mediodía',y+1.3)}
+  tabla(4,121.8,-1077.6,'Tablilla de Dani')}
+ // ---- pinos carrascos, matorral y piedras ----
+ {let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const feat=[[84,-967,9],[124,-1005,10],[90,-1046,11],[129,-1080,12],[104,-908,20],[117,-912,8],[96,-925,4]];
+  const libre=(x,z,m)=>!feat.some(f=>Math.hypot(x-f[0],z-f[1])<f[2]+m)&&dTr(x,z)>3.5+m&&RONDA.dRoad(x,z)>7;
+  const tr=[],cp=[];for(let i=0;i<900&&tr.length<170;i++){const x=24+rnd()*192,z=-1118+rnd()*196;if(!libre(x,z,1))continue;const h=3+rnd()*3.5;tr.push([x,z,h]);if(x>70&&x<165&&z>-1080&&z<-920)col(x-.4,x+.4,z-.4,z+.4)}
+  const mT=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.26,1,7),M({color:0x5a4632}),tr.length),mC=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),M({color:0x3f5f2e,roughness:1,flatShading:true}),tr.length),o=new THREE.Object3D();
+  tr.forEach(([x,z,h],i)=>{const y=H(x,z);o.position.set(x,y+h*.3,z);o.scale.set(1,h*.6,1);o.rotation.set(0,0,0);o.updateMatrix();mT.setMatrixAt(i,o.matrix);o.position.set(x,y+h*.72,z);o.scale.set(h*.42,h*.26,h*.42);o.rotation.y=rnd()*3;o.updateMatrix();mC.setMatrixAt(i,o.matrix)});
+  mT.castShadow=mC.castShadow=true;G.add(mT,mC);
+  const bu=[];for(let i=0;i<1500&&bu.length<320;i++){const x=24+rnd()*192,z=-1118+rnd()*196;if(dTr(x,z)<1.8||RONDA.dRoad(x,z)<6||Math.hypot(x-104,z+908)<17||Math.hypot(x-90,z+1046)<8.5||Math.abs(x-129)<6&&z<-1076)continue;bu.push([x,z,.3+rnd()*.45])}
+  const mB=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),M({color:0x6d7a45,roughness:1,flatShading:true}),bu.length);bu.forEach(([x,z,s],i)=>{o.position.set(x,H(x,z)+s*.4,z);o.scale.set(s*1.3,s*.8,s*1.3);o.rotation.y=rnd()*3;o.updateMatrix();mB.setMatrixAt(i,o.matrix)});G.add(mB);
+  const ro=[];for(let i=0;i<600&&ro.length<46;i++){const x=24+rnd()*192,z=-1118+rnd()*196;if(!libre(x,z,.5))continue;ro.push([x,z,.5+rnd()*1.4])}
+  const mP=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),mAre2,ro.length);ro.forEach(([x,z,s],i)=>{o.position.set(x,H(x,z)+s*.35,z);o.scale.set(s*1.4,s*.8,s);o.rotation.set(rnd(),rnd()*3,0);o.updateMatrix();mP.setMatrixAt(i,o.matrix);if(s>.9&&x>70&&x<165&&z>-1080&&z<-920)col(x-s,x+s,z-s*.8,z+s*.8)});mP.castShadow=true;G.add(mP)}
+ // ---- personas ----
+ const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
+  if(k){if(lab)tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
+ const oE={top:0x4a6a3a,bottom:0x3a3a2e,shirt:0xe8e2d4,hair:0x6a3a1c,longHair:true,h:.95};
+ c.ela=mk('elvira11',oE,99.5,-915.5,0,'Hablar con Elvira, la guía');INT[INT.length-1].on=()=>!S.f.r11;
+ c.elb=mk('elvira11b',oE,126.2,-1077.2,PI*.85,'Hablar con Elvira, la guía');INT[INT.length-1].on=()=>!!S.f.r11;c.elb.visible=false;
+ c.paco=mk('paco11',{top:0xa8432a,bottom:0x3b4a5a,hair:0x9a9a96,cap:0x3b4a5a,glasses:true,h:1},119.2,-996.8,-PI/2,'Hablar con Paco, un senderista');COL.push({x1:CX+118.85,x2:CX+119.55,z1:-997.15,z2:-996.45});
+ c.mae=mk('maestra11',{top:0x8a3a5a,bottom:0x2b2b30,skirt:0x2b2b30,hair:0x2a1c14,longHair:true,h:.95},112.6,-917.4,PI*.15,'Hablar con la maestra');
+ const ninos=[[{top:0x2f6bd0,bottom:0x2b2b30,hair:0x3a2618,h:.66}],[{top:0xd04a2f,bottom:0x3a3a40,hair:0x2a1c14,longHair:true,h:.64}],[{top:0xe0b52a,bottom:0x2b3a5a,hair:0x6a4a2a,h:.62}],[{top:0x3f8a5a,bottom:0x2b2b30,hair:0x1a1410,longHair:true,h:.65}]];
+ c.ninosA=ninos.map(([o],i)=>mk(null,o,109.6+i*1.1,-919.6+(i%2)*.8,PI*(.1+i*.2)));
+ c.ninosB=ninos.map(([o],i)=>{const h=mk(null,o,127+i*1.1,-1077.6+(i%2)*.6,PI);h.visible=false;return h});
+ syncDyn();c.r=null;tick11(0)}
+const ACT11={
+ elvira11(){const n='Elvira',r='Guía del Monte Arabí';adv(2);
+  if(S.f.fin11)return dialog(n,r,'Los niños no paran de hablar de los ciervos. Gracias por todo. Cuando quieras volver a Yecla, tu coche está en el aparcamiento.',[['Hasta pronto, Elvira',null]]);
+  if(S.f.ded11)return finale11();
+  if(S.f.r11)return dialog(n,r,'¡La reja abierta y los niños delante de las pinturas! Ahora les toca la lámina: cuatro figuras del panel, con las letras A, B, C y D, y tienen que decir qué es cada una. ¿Les echas una mano?',[['Vamos a ver la lámina',()=>{closeDlg();figuras11()}],['Ahora mismo',null]]);
+  const preg=[['¿Qué paradas tiene el sendero?',()=>dialog(n,r,'Lo tienes en el <b>cartel de bienvenida</b>, aquí al lado. Te aviso de que el sendero no siempre se recorre en el orden del cartel: cada uno va por donde le apetece. Y fíjate bien en cada parada, que Dani es muy suyo con sus pistas.',[['Gracias',null]])],
+   ['¿Qué se ve en las pinturas?',()=>{if(!has('pinturas11')){give('pinturas11');renderHUD();save()}dialog(n,r,'Son pinturas de hace miles de años, en ocre rojizo. El <b>ciervo</b> es esbelto y lleva la <b>cornamenta ramificada</b>, como las ramas de un árbol. La <b>cabra montés</b> tiene los <b>cuernos largos, curvados hacia atrás</b>. El <b>toro</b> es macizo, con los <b>cuernos cortos hacia delante</b>. Y la figura humana suele ser un <b>arquero</b>, con su arco.',[['Me lo apunto',null]])}],
+   ['Hasta luego',null]];
+  if(!S.f.e11){S.f.e11=1;give('visita11');give('nota11');renderHUD();save();
+   return dialog(n,r,'¡Hola! Soy Elvira, la hermana de Vicente: me dijo que vendrías. Soy guía del Monte Arabí. A las <b>doce</b> suben los niños que este año hacen de <b>pajes</b> en las fiestas, para ver las pinturas de los <b>Abrigos del Mediodía</b>. Están protegidas por una <b>reja</b> con un candado de <b>cuatro cifras</b>. El código lo da cada mes la guardería forestal, y este mes lo recogió Dani, mi sobrino… que lo ha escondido en una <b>gincana</b>: una <b>tablilla</b> en cada parada del sendero. Y hoy tiene examen y no coge el teléfono. Solo me ha dejado este mensaje.',preg)}
+  dialog(n,r,['Las cuatro tablillas de Dani están en las paradas del sendero. Cuando tengas las cifras, prueba el candado de la reja.','Cuenta con calma en cada parada: Dani pregunta cosas muy concretas.','Quedan '+Math.max(0,Math.floor((12*60-S.t)/60))+' h y '+Math.max(0,(12*60-S.t)%60)+' min para que lleguen los niños.'][Math.floor(Math.random()*3)],preg)},
+ maestra11(){adv(1);dialog('Maestra','Grupo de los pajes',S.f.r11?'¡Qué caras de asombro! Ninguno había visto unas pinturas de verdad.':'Esperamos aquí hasta las doce. Los niños quieren ver el dinosaurio… el de piedra, claro.',[['Claro',null]])},
+ paco11(){const n='Paco',r='Senderista';adv(1);
+  if(!S.f.e11)return dialog(n,r,'Buenos días. Qué mañana más buena para andar, ¿eh?',[['Muy buena',null]]);
+  if(has('paco11'))return dialog(n,r,'Lo que te digo: cuatro patas, y el código empieza por el Corazón. Lo primero que te encuentras.',[['Vale, Paco',null]]);
+  give('paco11');renderHUD();save();
+  dialog(n,r,'¿El código de la reja? Ah, lo de la gincana del chaval… Lo vi pasar esta mañana con las tablillas. Mira, el <b>dinosaurio</b> tiene <b>cuatro patas</b>, eso lo ve cualquiera. Y el código empezará por la <b>Piedra del Corazón</b>, que es lo primero que te encuentras en el sendero, ¿no?',[['Gracias, Paco',null,true]])},
+ cartel11(){adv(1);if(S.f.ch11&&S.f.e11&&!has('mapa11')){give('mapa11');renderHUD();save()}
+  dialog('Cartel de bienvenida','Monumento Natural Monte Arabí','«Bienvenido al Monumento Natural Monte Arabí». Debajo, el plano del <b>Sendero de los Abrigos</b>, con sus paradas numeradas: <b>1. Cueva Horadada</b> · <b>2. Piedra del Corazón</b> · <b>3. El Dinosaurio</b> · <b>4. Abrigos del Mediodía</b>. El punto rojo dice «Usted está aquí».',[['Seguir',null]])},
+ corazon11(){adv(1);dialog('Piedra del Corazón','Monte Arabí','Una gran piedra de arenisca, redondeada por el viento, con un hueco en forma de <b>corazón</b> en uno de sus lados. A su alrededor, unas piedras pequeñas parecen montar guardia.',[['Seguir',null]])},
+ dino11(){adv(1);dialog('El Dinosaurio','Monte Arabí','La arenisca ha tomado la forma de un dinosaurio: el cuello largo, la cabeza pequeña, la cola, las patas cortas y, a lo largo del lomo, una fila de <b>crestas</b> de piedra.',[['Seguir',null]])},
+ cueva11(){adv(1);dialog('Cueva Horadada','Monte Arabí','Una bóveda de arenisca que el agua y el viento han ido vaciando durante miles de años. Dentro, la luz entra por varios huecos y dibuja manchas doradas en el suelo.',[['Seguir',null]])},
+ panel11(){adv(1);dialog('Abrigos del Mediodía','Pinturas rupestres','Bajo la visera de roca, tras la reja, un friso de figuras pintadas en <b>ocre rojizo</b>: varios animales y una figura humana. Algunas se ven bien; otras, apenas. Mira con calma: no todos los animales son iguales.',[['Seguir',null]])},
+ info11(){adv(1);dialog('Panel informativo','Abrigos del Mediodía','«Arte rupestre levantino y esquemático. El arte rupestre del arco mediterráneo de la Península Ibérica es Patrimonio Mundial de la UNESCO desde 1998. No toques las pinturas ni mojes la roca: el agua y la grasa de las manos las borran.»',[['Seguir',null]])},
+ tab11_1(){tab11(1)},tab11_2(){tab11(2)},tab11_3(){tab11(3)},tab11_4(){tab11(4)},
+ reja11(){if(!S.f.ch11)return;if(!S.f.e11)return toast('Un candado de cuatro cifras. Habla primero con Elvira, en el aparcamiento.');
+  if(S.f.r11)return toast('La reja ya está abierta.');
+  const fal=[!has('mapa11')&&'el plano del cartel de la entrada',[1,2,3,4].some(n=>!has('tab11_'+n))&&'las cuatro tablillas de Dani',!has('pinturas11')&&'cómo reconocer las pinturas',!has('paco11')&&'lo que ha visto el senderista'].filter(Boolean);
+  if(fal.length)return toast('Aún te falta información para el candado: '+fal.join(', ')+'.');
+  candado11()}};
+ACT11.elvira11b=ACT11.elvira11;
+Object.assign(ACT,ACT11);
+const TAB11=['«Parada de la Piedra del Corazón. Tu cifra: las <b>piedras pequeñas</b> que hacen guardia alrededor del corazón.» — Dani',
+ '«Parada del Dinosaurio. No le cuentes las patas, que eso es muy fácil: tu cifra son las <b>crestas</b> de su lomo.» — Dani',
+ '«Parada de la Cueva Horadada. Mira arriba y alrededor: tu cifra es el número de <b>huecos por los que entra la luz</b>. La entrada también cuenta.» — Dani',
+ '«Parada de los Abrigos. Tu cifra: los <b>ciervos</b> del panel. Solo los que llevan cornamenta: las cabras no cuentan.» — Dani'];
+function tab11(n){adv(1);if(S.f.ch11&&S.f.e11&&!has('tab11_'+n)){give('tab11_'+n);renderHUD();save()}
+ dialog('Tablilla de Dani','Gincana del Monte Arabí','Una tablilla de madera atada a una estaca con una cinta azul: '+TAB11[n-1],[['Seguir',null]])}
+function candado11(){modal(`<div class="kick">Abrigos del Mediodía · Capítulo 11</div><h2>El candado de la reja</h2>
+ <p style="font-size:15px;margin:4px 0 10px">Cuatro ruedas con números del 0 al 9. Recuerda el mensaje de Dani y lo que has contado en cada parada.</p>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[1,2,3,4].map(k=>`<div><b>${k}.ª cifra</b>${sel10('c11_'+k,[0,1,2,3,4,5,6,7,8,9].map(String))}</div>`).join('')}</div>
+ <p id="c11m" style="color:#a3291f;font-weight:600;min-height:1em"></p><div class="row"><button class="btn pri" id="ok11c">Probar el código</button><button class="btn" data-x>Seguir investigando</button></div>`);
+ $('#ok11c').onclick=()=>{const m=$('#c11m'),v=[1,2,3,4].map(k=>{const x=$('#c11_'+k).value;return x===''?null:+x});
+  if(v.includes(null)){m.textContent='Faltan cifras por poner.';return}
+  adv(2);if(v.every((x,i)=>x===SOL11[i])){S.f.r11=1;if(S.t<11*60+50)S.t=11*60+50;closeModal();renderHUD();save();beep(880);tick11(0);
+   talk([['narr','Clic. El candado se abre y la puerta de la reja gira sobre sus goznes. Al poco, por el sendero, llegan Elvira, la maestra y los niños pajes, que se quedan callados delante de los ciervos pintados.']]);toast('¡Reja abierta! Habla con Elvira, junto a los abrigos.');return}
+  const ok=v.filter((x,i)=>x===SOL11[i]).length,f=falloDeduccion();save();
+  if(f!==null)m.innerHTML=`El candado no se abre${ok?' (aunque alguna rueda parece estar en su sitio)':''}. Repasa en qué orden van las cifras según Dani y vuelve a contar con calma: no todo lo que te cuentan es fiable.`+f}}
+function figuras11(){const V=S.f11v||{};
+ modal(`<div class="kick">Abrigos del Mediodía · Capítulo 11</div><h2>La lámina de los pajes</h2>
+ <p style="font-size:15px;margin:4px 0 10px">Elvira ha dibujado cuatro figuras del panel. Ayuda a los niños a escribir qué es cada una.</p>
+ <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${[0,1,2,3].map(i=>`<div><img src="${figImg11(i)}" style="width:100%;border-radius:8px;display:block"><b>${'ABCD'[i]}</b>${sel10('f11_'+i,FIG11N,V[i])}</div>`).join('')}</div>
+ <p id="f11m" style="color:#a3291f;font-weight:600;min-height:1em"></p><div class="row"><button class="btn pri" id="ok11f">Entregar la lámina</button><button class="btn" data-x>Más tarde</button></div>`);
+ $('#ok11f').onclick=()=>{const m=$('#f11m'),v=[0,1,2,3].map(i=>{const x=$('#f11_'+i).value;return x===''?null:+x});S.f11v=v;
+  if(v.includes(null)){m.textContent='Faltan figuras por nombrar.';return}
+  adv(3);if(v.every((x,i)=>x===FIG11S[i])){S.f.ded11=1;delete S.f11v;closeModal();renderHUD();save();beep(880);return finale11()}
+  const ok=v.filter((x,i)=>x===FIG11S[i]).length,f=falloDeduccion();save();
+  if(f!==null)m.innerHTML=`Elvira repasa la lámina: ${ok===0?'ninguna figura está':ok===1?'solo una figura está':'solo '+ok+' figuras están'} bien. Fíjate en los cuernos y en la forma del cuerpo de cada una.`+f}}
+function finale11(){closeDlg();adv(3);save();
+ dialog('Elvira','Guía del Monte Arabí','¡Perfecto! El toro, macizo y con los cuernos cortos; el ciervo, con su cornamenta; el arquero, con el arco; y la cabra, con los cuernos hacia atrás. Mira qué contentos están… Y Dani, cuando salga del examen, me va a oír. ¡Gracias!',[['¡Ha sido un placer!',()=>{talk([['narr','Los niños se despiden de los abrigos en voz baja, como si los ciervos pudieran oírlos. Elvira cierra la reja y apunta el código en su libreta, esta vez sin gincana.']]);setTimeout(()=>card('arabi11',finale11b),2200)},'¡Ha sido un placer!']])}
+function finale11b(){S.f.fin11=1;closeDlg();adv(5);
+ modal(`<div class="kick">Capítulo 11 completado · 13 de diciembre, ${hm(S.t)}</div><h2>El Monte Arabí</h2>
+ <p>Cuatro tablillas, un senderista despistado y una reja: los niños pajes han visto los ciervos de los Abrigos del Mediodía, pintados hace miles de años.</p>
+ <p>Mañana es la víspera de la <b>Subida</b>: la Virgen volverá al Santuario del Castillo, y en Yecla ya se nota.</p>
+ <div class="note"><b>Fin del capítulo 11.</b> Próximamente, el capítulo 12: <b>la Subida de la Virgen al Castillo</b>.</div>
+ <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+ <div class="row"><button class="btn pri" id="vol11">Volver a Yecla en tu coche</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#vol11');if(b)b.onclick=()=>{closeModal();volver11()}}renderHUD();save()}
+function volver11(){closeDlg();fadeMsg('Vuelves a Yecla por la carretera de Montealegre…<br><small>Aparcas en la calle del Concejal Sebastián Pérez</small>',()=>{S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2600)}
+
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch10?ACT.muelle10():S.f.ch9?ACT.caja9():S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch11?ACT.reja11():S.f.ch10?ACT.muelle10():S.f.ch9?ACT.caja9():S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -2211,7 +2451,7 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(lx>=20&&lx<=220&&z<=-880&&z>=-1135)return H11(lx,z);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
@@ -3590,7 +3830,7 @@ const CG=new THREE.Group();CG.position.copy(JT.TV);CG.userData.st=1;sc.add(CG);C
  const hp=new THREE.Path();const X=lx=>CX+lx+T.x,Z=z=>-(z+T.z);hp.moveTo(X(15.5),Z(-66));hp.lineTo(X(15.5),Z(100));hp.lineTo(X(56),Z(100));hp.lineTo(X(56),Z(215));hp.lineTo(X(100),Z(215));hp.lineTo(X(100),Z(280));hp.lineTo(X(196),Z(280));hp.lineTo(X(196),Z(-66));hp.lineTo(X(15.5),Z(-66));sh.holes.push(hp);
  const g=new THREE.ShapeGeometry(sh),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2600+.5,uv.getY(i)/2600+.5);llano.geometry.dispose();llano.geometry=g}
 // ---- LA RONDA: la Corredera (sentido único hacia el norte) sale del pueblo; una ronda con curvas y dos rotondas rodea el pueblo por el norte y el este hasta la carretera de la bodega ----
-const DR8=[[-23,-6.6,3.7,10.4],[-21,-4.5,-1,10.4],[-13.5,-4.5,-221,10.4],[-18,4,-223,-210.5],[440,505,86.5,108.4],[465,477,70,90.5]];
+const DR8=[[-23,-6.6,3.7,10.4],[-21,-4.5,-1,10.4],[-13.5,-4.5,-221,10.4],[-18,4,-223,-210.5],[440,505,86.5,108.4],[465,477,70,90.5],[88,121,-923,-889]];
 const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-330}],RI=6,RO=14,RR=10;
  const spl=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal',.5);const n=Math.max(2,Math.round(c.getLength()/1.5));return c.getSpacedPoints(n).map(v=>[v.x,v.z])};
  const [A,B,R3,R4]=C;
@@ -3598,7 +3838,7 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
   w:spl([[-95,-223],[-60,-221],[-30,-219.5],[-9,-219]]),
   a:spl([[-9,-219],[25,-220],[60,-228],[92,-237],[A.x-RO,A.z]]),
   n:spl([[A.x,A.z-RO],[A.x+1,-270],[R4.x,R4.z+RO]]),
-  n2:spl([[R4.x,R4.z-RO],[110,-370],[100,-410]]),
+  n2:spl([[R4.x,R4.z-RO],[110,-380],[96,-450],[92,-530],[104,-610],[126,-690],[134,-770],[122,-845],[110,-893]]),
   p:spl([[R4.x+RO,R4.z],[175,-334],[240,-326],[320,-300],[395,-255],[450,-190],[478,-115],[485,-40],[477,10],[R3.x,R3.z-RO]]),
   b:spl([[A.x+RO,A.z],[160,-237],[200,-231],[245,-216],[292,-193],[336,-163],[370,-126],[389,-82],[396,-30],[B.x,B.z-RO]]),
   e1:spl([[B.x+RO,B.z],[432,61],[R3.x-RO,R3.z]]),
@@ -3630,6 +3870,8 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
  // camino del jugador para el rombo: ronda → rotonda 1 → ronda → rotonda 2 → carretera de la bodega
  const M=[...V.a,...arc(0,PI,2*PI),...V.b,...arc(1,PI/2,3*PI/2),...V.c];
  // camino al polígono: ronda → rotonda 1 → norte → rotonda 4 → ronda del polígono → rotonda 3 → entrada de Muebles Lorente
+ // camino al Monte Arabí: ronda → rotonda 1 → norte → rotonda 4 → carretera de Montealegre → aparcamiento del monte
+ const M11=[...V.a,...arc(0,PI,2.5*PI),...V.n,...arc(3,1.5*PI,2.5*PI),...V.n2,[106,-900],[100,-906]];
  const M10=[...V.a,...arc(0,PI,2.5*PI),...V.n,...arc(3,1.5*PI,2*PI),...V.p,...arc(2,PI/2,1.5*PI),[470,80],[470,86],[471,92]];
  // rejilla para saber deprisa si un punto está sobre la calzada
  const G=new Map(),key=(x,z)=>Math.floor(x/6)+','+Math.floor(z/6);
@@ -3641,7 +3883,7 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
  // alturas: la ronda va a ras del llano
  RONDAG=new Set();for(const k in V)for(const p of V[k])for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++)RONDAG.add(Math.floor(p[0]/2+i)+','+Math.floor(p[1]/2+j));
  for(const c of C)for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++)RONDAG.add(Math.floor(c.x/2+i)+','+Math.floor(c.z/2+j));
- return {V,T,M,M10,C,RI,RO,RR,on,cerca,dRoad,dRing,lane,rev,arc}})();
+ return {V,T,M,M10,M11,C,RI,RO,RR,on,cerca,dRoad,dRing,lane,rev,arc}})();
 {const asf=M({color:0x3a3a3e,roughness:.95}),lin=new THREE.MeshBasicMaterial({color:0xe8e4d8}),cun=M({color:0x9a9488,roughness:1}),Y=-1.3;
  // cinta a lo largo de una curva, entre dos distancias al eje
  const cinta=(pts,o1,o2,mat,dy,salta)=>{const pos=[],idx=[];let n=0;pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
@@ -3676,13 +3918,14 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
  const SENP=[];
  // señales hacia la bodega: en el pueblo, al salir por la Corredera, antes de cada rotonda y por la ronda
  {const S8=(x,z,hx,hz,o)=>(SENP.push([x,z]),ponSenal)(CG,CX+x,GB(x,z),z,hx,hz,o),PI=Math.PI,C=RONDA.C;
-  S8(-3.2,-207.5,0,-1,{filas:[{t:'Ronda Oeste',a:-90},{t:'Bodega La Tinaja',a:90,tur:1},{t:'Polígono industrial',a:90}],w:2.8,h:2.1});
+  S8(-3.2,-207.5,0,-1,{filas:[{t:'Ronda Oeste',a:-90},{t:'Bodega La Tinaja',a:90,tur:1},{t:'Polígono industrial',a:90},{t:'Monte Arabí',a:90,tur:1}],w:2.8,h:2.7});
   // antes de cada rotonda, a la derecha del carril, con el esquema de sus salidas
   const pre=(P,k,arms,dist)=>{let j=P.length-1-Math.round(dist/1.5);if(j%10===4)j--;const p=P[j],c=C[k],e=P[P.length-1];const hx=c.x-e[0],hz=c.z-e[1],l=Math.hypot(hx,hz);const q=P[j+1],dx=q[0]-p[0],dz=q[1]-p[1],m=Math.hypot(dx,dz);
    S8(p[0]-dz/m*6,p[1]+dx/m*6,dx,dz,{rot:arms.map(([ang,t,dest])=>({a:relBrazo(hx/l,hz/l,ang),t,dest}))})};
-  pre(V.a,0,[[0,'Bodega La Tinaja',1],[PI/2,'Polígono industrial']],34);
+  pre(V.a,0,[[0,'Bodega La Tinaja',1],[PI/2,'Polígono · M. Arabí']],34);
   pre(V.b,1,[[3*PI/2,'Bodega La Tinaja',1],[0,'Polígono industrial']],34);
-  pre(V.n,3,[[0,'Polígono industrial'],[PI/2,'Ronda Norte']],26);
+  pre(V.n,3,[[0,'Polígono industrial'],[PI/2,'Monte Arabí',1]],26);
+  {const P=V.n2,j=22,p=P[j],q=P[j+1],dx=q[0]-p[0],dz=q[1]-p[1],m=Math.hypot(dx,dz);S8(p[0]-dz/m*6,p[1]+dx/m*6,dx,dz,{filas:[{t:'Monte Arabí  15 km',a:0,tur:1},{t:'Montealegre del Castillo',a:0}],w:3,h:1.5})}
   pre(V.p,2,[[3*PI/2,'Polígono industrial',1],[0,'Villena'],[PI,'Bodega La Tinaja']],34);
   // confirmación por la ronda, pasada la primera rotonda
   {const P=V.b,j=29,p=P[j],q=P[j+1],dx=q[0]-p[0],dz=q[1]-p[1],m=Math.hypot(dx,dz);S8(p[0]-dz/m*6,p[1]+dx/m*6,dx,dz,{filas:[{t:'Bodega La Tinaja',a:0,tur:1}],w:2.6,h:.9})}
@@ -3696,9 +3939,25 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
    for(const k of[-1,1]){const pu=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(8,w*.3),4.5),M({color:0x8a9096,metalness:.3}));pu.position.set(CX+x+k*w*.22,Y+2.25,z+(k>0?d/2+.02:-d/2-.02));if(k<0)pu.rotation.y=Math.PI;CG.add(pu)}
    const tx=tex(1024,128,(g,W,H)=>{g.fillStyle='#24456a';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='bold 60px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H/2+4)});
    for(const k of[-1,1]){const sg=new THREE.Mesh(new THREE.PlaneGeometry(w*.75,w*.75/8),M({map:tx}));sg.position.set(CX+x,Y+h-1.2,z+k*(d/2+.03));if(k<0)sg.rotation.y=Math.PI;CG.add(sg)}}}
+ // la Plaza de Toros: blanca, con pilastras y arcos ocres, a la izquierda de la ronda antes de la primera rotonda
+ {const x0=50,z0=-262,R0=19;let by=1e9;for(let a=0;a<6.3;a+=.3)by=Math.min(by,GB(x0+Math.cos(a)*R0,z0+Math.sin(a)*R0));by-=.4;const hh=10.5;
+  const t=tex(512,256,(g,W,H)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);g.fillStyle='#d9692a';g.fillRect(0,0,W,20);g.fillRect(0,118,W,12);g.fillStyle='#9a9690';g.fillRect(0,236,W,20);
+   for(const x of[0,W/2,W])g.fillRect(x-14,0,28,236);g.fillStyle='#d9692a';for(const x of[0,W/2,W])g.fillRect(x-12,20,24,216);
+   for(const cx of[W/4,3*W/4]){g.fillStyle='#d9692a';g.beginPath();g.moveTo(cx-60,236);g.lineTo(cx-60,175);g.arc(cx,175,60,Math.PI,0);g.lineTo(cx+60,236);g.fill();g.fillStyle='#2b2622';g.beginPath();g.moveTo(cx-48,236);g.lineTo(cx-48,178);g.arc(cx,178,48,Math.PI,0);g.lineTo(cx+48,236);g.fill();
+    g.fillStyle='#d9692a';g.beginPath();g.moveTo(cx-44,112);g.lineTo(cx-44,70);g.arc(cx,70,44,Math.PI,0);g.lineTo(cx+44,112);g.fill();g.fillStyle='#3a3530';g.beginPath();g.moveTo(cx-34,112);g.lineTo(cx-34,72);g.arc(cx,72,34,Math.PI,0);g.lineTo(cx+34,112);g.fill();
+    g.fillStyle='#f4f1ea';g.fillRect(cx-34,92,68,6);for(let x=cx-30;x<cx+30;x+=8)g.fillRect(x,98,3,14)}},16,1);
+  const pl=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0,hh,64,1,true),M({map:t,roughness:.85}));pl.position.set(CX+x0,by+hh/2,z0);pl.castShadow=pl.receiveShadow=true;CG.add(pl);
+  const inn=new THREE.Mesh(new THREE.CylinderGeometry(R0-.4,R0-.4,hh,64,1,true),M({color:0xe8e2d6,side:THREE.BackSide}));inn.position.copy(pl.position);CG.add(inn);
+  const gr=new THREE.Mesh(new THREE.RingGeometry(13,R0,64),M({color:0x8a5a3a,roughness:1,side:THREE.DoubleSide}));gr.rotation.x=-Math.PI/2;gr.position.set(CX+x0,by+hh-.05,z0);CG.add(gr);
+  const ar=new THREE.Mesh(new THREE.CircleGeometry(13,48),M({color:0xd9b77a,roughness:1}));ar.rotation.x=-Math.PI/2;ar.position.set(CX+x0,by+1.2,z0);CG.add(ar);
+  const ct=new THREE.Mesh(new THREE.CylinderGeometry(13,13,hh-1.2,48,1,true),M({color:0xc7c0b2,side:THREE.DoubleSide}));ct.position.set(CX+x0,by+1.2+(hh-1.2)/2,z0);CG.add(ct);
+  const lt=tex(512,96,(g,W,H)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);g.fillStyle='#b5481c';g.font='bold 56px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText('PLAZA DE TOROS',W/2,H/2+4)});
+  const lb=new THREE.Mesh(new THREE.PlaneGeometry(7,1.3),M({map:lt}));lb.position.set(CX+x0,by+hh+.75,z0+R0-.3);CG.add(lb);
+  const ba=new THREE.Mesh(new THREE.BoxGeometry(7.4,1.6,.3),M({color:0xd9692a}));ba.position.set(CX+x0,by+hh+.75,z0+R0-.5);CG.add(ba);
+  NAV.push([x0-R0-4,x0+R0+4,z0-R0-4,z0+R0+4])}
  // cipreses a los lados de la ronda (lejos de las rotondas y de los cruces)
  {const tr=M({color:0x6a4e34}),cp=M({color:0x2f5a2a});for(const k in V){const P=V[k];if(k==='c'||k==='e2')continue;for(let i=4;i<P.length;i+=10)for(const sg2 of[1,-1]){const a=P[i-1],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;const x=P[i][0]-dz/l*7*sg2,z=P[i][1]+dx/l*7*sg2;
-   if(RONDA.dRing(x,z)<RONDA.RO+8||RONDA.dRoad(x,z)<6||z>-204&&x<20||SENP.some(q=>Math.hypot(q[0]-x,q[1]-z)<5)||NAV.some(q=>x>q[0]&&x<q[1]&&z>q[2]&&z<q[3]))continue;const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const kk=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);kk.position.set(CX+x,y+3.4,z);CG.add(kk)}}}}
+   if(RONDA.dRing(x,z)<RONDA.RO+8||RONDA.dRoad(x,z)<6||z>-204&&x<20||SENP.some(q=>Math.hypot(q[0]-x,q[1]-z)<5)||NAV.some(q=>x>q[0]&&x<q[1]&&z>q[2]&&z<q[3])||z<-870)continue;const y=GB(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,1.6,7),tr);t.position.set(CX+x,y+.8,z);CG.add(t);const kk=new THREE.Mesh(new THREE.ConeGeometry(.9,4.2,8),cp);kk.position.set(CX+x,y+3.4,z);CG.add(kk)}}}}
 // objetos que se mueven entre el cerro y el centro: se cuelgan del grupo del centro cuando están en coordenadas locales (x > 400)
 const DYN=[];function syncDyn(){for(const o of DYN){const w=o.position.x>400?CG:sc;if(o.parent!==w)w.add(o)}}
 // ---- EL COCHE DE ÁLEX: aparcado al principio del Camino del Castillo, se conduce cuesta abajo ----
@@ -3898,7 +4157,7 @@ const FOTOS=[
  {k:'adriano',cap:7,t:'El busto de Adriano',d:'El emperador Adriano, la pieza estrella del Museo Arqueológico.',pista:'En el Museo Arqueológico, delante del busto de Adriano.',need:()=>!!C7},
  {k:'barricas',cap:8,t:'La sala de barricas',d:'Las barricas de roble de la Bodega La Tinaja, en tres alturas.',pista:'Dentro de la Bodega La Tinaja, en la sala de barricas.',need:()=>!!C8},
  {k:'azorin',cap:9,t:'El busto de Azorín',d:'El busto de Azorín, de 1953, junto al estanque del Parque de la Constitución.',pista:'En el Parque de la Constitución, delante del busto de Azorín.',s:[CX+284.5,-10],v:[CX+292,2.6,-10],fov:46},
- {k:'muebles',cap:10,t:'El taller de ebanistería',d:'Los bancos de trabajo y las maderas del taller de Muebles Lorente, en el polígono.',pista:'En la nave de Muebles Lorente, junto a los bancos del ebanista.',need:()=>!!C10},{k:'arabi',cap:11,t:'Las pinturas del Monte Arabí',prox:1},{k:'subida',cap:12,t:'La Subida',prox:1}];
+ {k:'muebles',cap:10,t:'El taller de ebanistería',d:'Los bancos de trabajo y las maderas del taller de Muebles Lorente, en el polígono.',pista:'En la nave de Muebles Lorente, junto a los bancos del ebanista.',need:()=>!!C10},{k:'arabi',cap:11,t:'Las pinturas del Monte Arabí',d:'Los ciervos, las cabras y el arquero de los Abrigos del Mediodía, tras la reja que los protege.',pista:'En el Monte Arabí, delante de la reja de los Abrigos del Mediodía.',need:()=>!!C11},{k:'subida',cap:12,t:'La Subida',prox:1}];
 const FOTO={};FOTOS.forEach(f=>FOTO[f.k]=f);const FOTN=FOTOS.filter(f=>!f.prox).length;
 let ALB={};try{ALB=JSON.parse(localStorage.getItem('corona1-album'))||{}}catch(e){}
 let LIBRO=false;try{LIBRO=localStorage.getItem('corona1-libro')==='1'}catch(e){}
@@ -3930,6 +4189,7 @@ function despeja(e0,v0){const e=new THREE.Vector3(...e0),d=new THREE.Vector3(...
 function fotoPuntos(){for(const f of FOTOS){if(f.prox||f.s0)continue;let x,z,v;
   if(f.k==='mirador'){const E=RT.E;f.s=[E.x+MIRF[0],E.z+MIRF[1]];const y=E.h(f.s[0],f.s[1]);f.e=[f.s[0]+1.1,y+2,f.s[1]+1.3];f.v=[466,-58,285];f.sy=y;f.abs=1;f.fov=40;despeja(f.e,f.v);f.cg=1}
   else if(f.k==='adriano'){const it=INT.find(i=>i.id==='adriano7');if(!it)continue;const a=Math.PI/4;f.s=[it.c.x+Math.sin(a)*2.6,it.c.z+Math.cos(a)*2.6];f.e=[f.s[0],groundY(f.s[0],f.s[1])+1.55,f.s[1]];f.v=[it.c.x,it.c.y-.1,it.c.z];f.abs=1;f.fov=50}
+  else if(f.k==='arabi'){if(!C11)continue;f.s=[CX+128.8,-1078.6];f.v=[CX+128.8,1.95,-1083.9];f.fov=58}
   else if(f.k==='muebles'){if(!C10)continue;f.s=[CX+481,121.5];f.v=[CX+489,-.2,116.5];f.fov=62}
   else if(f.k==='barricas'){if(!C8)continue;f.s=[CX+318,309];f.v=[CX+304,1.3,320];f.fov=72}
   f.s0=1;const [sx,sz]=f.s,dx=f.v[0]-sx,dz=f.v[2]-sz,l=Math.hypot(dx,dz)||1,px=-dz/l*1.3,pz=dx/l*1.3;
@@ -3988,7 +4248,7 @@ function vivo(dt,t){
    if(S.vidas<=0){S.vidas=3;sub='Te has quedado sin vidas: la '+(D.up?'subida':'bajada')+' empieza de nuevo con 3 vidas.'}else sub='Pierdes una vida. Te '+(S.vidas===1?'queda 1 vida':'quedan '+S.vidas+' vidas')+'. '+(D.up?'Vuelves a empezar la subida desde la calle del Concejal Sebastián Pérez.':'Vuelves a empezar la bajada desde el Santuario.');
    save();renderHUD();reiniciaBajada('¡Has atropellado a un peatón!',sub)}}}
 // huecos para aparcar: junto al bordillo en la calle del Concejal Sebastián Pérez (los dos lados) y en la Corredera
-function aparcable(x,z){if(x<400)return null;const lx=x-CX;if(DRV.b8)return DRV.dst===10?(lx>462&&lx<504&&z>89&&z<107.5?2:null):lx>281.5&&lx<296.5&&z>305.5&&z<316.5?2:null;if(lx>-50&&lx<-20.6&&(Math.abs(z-1.2)<1.25||Math.abs(z-9.3)<1.25))return 1;return null}
+function aparcable(x,z){if(x<400)return null;const lx=x-CX;if(DRV.b8&&DRV.dst===11)return lx>89.5&&lx<113&&z>-922&&z<-897?2:null;if(DRV.b8)return DRV.dst===10?(lx>462&&lx<504&&z>89&&z<107.5?2:null):lx>281.5&&lx<296.5&&z>305.5&&z<316.5?2:null;if(lx>-50&&lx<-20.6&&(Math.abs(z-1.2)<1.25||Math.abs(z-9.3)<1.25))return 1;return null}
 // el coche se puede dejar en cualquier punto de las calles del pueblo; Álex se baja por el lado que quede libre
 function bajarLibre(){const D=DRV;if(Math.abs(D.v)>.8){toast('Frena del todo antes de bajarte del coche.');return}
  const px=Math.cos(D.h),pz=-Math.sin(D.h),ox=P.x,oz=P.z;let q=null;P.x=D.x;P.z=D.z;
@@ -4029,7 +4289,7 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  CAR.position.set(D.x,D.y,D.z);CAR.rotation.y=D.h;if(D.shake>0){D.shake-=dt;CAR.rotation.z=Math.sin(performance.now()*.09)*.05*D.shake/.35}else CAR.rotation.z=0;CAR.rotation.x+=(-pit-CAR.rotation.x)*Math.min(1,dt*8);
  cruce(D);P.x=D.x;P.z=D.z;
  if(D.b8&&!D.salido&&D.x>400&&D.z<-204){D.salido=1;renderHUD()}
- if(D.salido&&D.dst!==10&&D.x-CX>150)semaforo8(D);
+ if(D.salido&&!(D.dst>=10)&&D.x-CX>150)semaforo8(D);
 
  D.pk2=0;if(D.up&&D.x<75&&D.z>-12&&D.z<2){D.pk2=Math.abs(D.v)<.8;if(D.pk2&&!D.pkT2){D.pkT2=1;toast('Ya estás en el Santuario: pulsa E para aparcar y bajarte.')}}
  D.foto=0;
@@ -4066,16 +4326,16 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!S.f.ch10&&!RP)spawn9();if(S.f.ch10&&!RP)spawn10();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!S.f.ch10&&!RP)spawn9();if(S.f.ch10&&!S.f.ch11&&!RP)spawn10();if(S.f.ch11&&!RP)spawn11();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
 const D8W={i:0};
-function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;let q;if(!DRV.salido){mark.visible=false;MTGT=null;MTGTL='';return}if(DRV.dst===10){const Mp=RONDA.M10;let bi=0,bd=1e9;for(let i=0;i<Mp.length;i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}q=bd>40||bi>Mp.length-18?(P.z<84?[470,84]:[493,93]):Mp[Math.min(Mp.length-1,bi+22)]}else{const Mp=RONDA.M;let bi=D8W.i,bd=1e9;for(let i=Math.max(0,D8W.i-20);i<Math.min(Mp.length,D8W.i+60);i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}D8W.i=bi;q=bi>Mp.length-25?(P.z<268?[240,272]:[289,311]):Mp[Math.min(Mp.length-1,bi+22)]}const v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL=DRV.dst===10?'Muebles Lorente':'Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
- let id=DRV.on?null:f.ch10?(f.fin10?null:!f.lleg10?'coche2':f.ded10||!f.e10?'rosario10':listo10()?'muelle10':null):f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
+function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;let q;if(!DRV.salido){mark.visible=false;MTGT=null;MTGTL='';return}if(DRV.dst===11){const Mp=RONDA.M11;let bi=0,bd=1e9;for(let i=0;i<Mp.length;i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}q=bd>40||bi>Mp.length-14?(P.z>-896?[108,-898]:[100,-906]):Mp[Math.min(Mp.length-1,bi+22)]}else if(DRV.dst===10){const Mp=RONDA.M10;let bi=0,bd=1e9;for(let i=0;i<Mp.length;i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}q=bd>40||bi>Mp.length-18?(P.z<84?[470,84]:[493,93]):Mp[Math.min(Mp.length-1,bi+22)]}else{const Mp=RONDA.M;let bi=D8W.i,bd=1e9;for(let i=Math.max(0,D8W.i-20);i<Math.min(Mp.length,D8W.i+60);i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}D8W.i=bi;q=bi>Mp.length-25?(P.z<268?[240,272]:[289,311]):Mp[Math.min(Mp.length-1,bi+22)]}const v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL=DRV.dst===11?'Monte Arabí':DRV.dst===10?'Muebles Lorente':'Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
+ let id=DRV.on?null:f.ch11?(f.fin11?null:!f.lleg11?'coche2':!f.e11?'elvira11':f.r11?'elvira11b':null):f.ch10?(f.fin10?null:!f.lleg10?'coche2':f.ded10||!f.e10?'rosario10':listo10()?'muelle10':null):f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
 // ---------- CONTROL: tercera persona al explorar, primera persona al hablar o examinar ----------
 const P={x:0,z:22,face:Math.PI,yaw:0,pitch:-.12,ph:0,spd:0};let K={},joy={x:0,y:0};
-if(S.pos){Object.assign(P,S.pos);if(S.f&&(S.f.ch8&&!S.f.lleg8&&!S.f.fin8||S.f.ch10&&!S.f.lleg10&&!S.f.fin10)&&P.x-CX>150)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
+if(S.pos){Object.assign(P,S.pos);if(S.f&&(S.f.ch8&&!S.f.lleg8&&!S.f.fin8||S.f.ch10&&!S.f.lleg10&&!S.f.fin10)&&P.x-CX>150||S.f&&S.f.ch11&&!S.f.lleg11&&!S.f.fin11&&P.x>CX&&P.z<-300)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
 if(S.f.museo)openMuseo();
 const fp={on:false,target:null,k:0};
 addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyS'&&e.altKey&&e.shiftKey){e.preventDefault();K.KeyS=0;saltarMision();return}if(isOpen()){if(/^Digit[1-9]$/.test(e.code)&&$('#dlg').style.display==='block'){const b=$('#opts').children[+e.code.slice(5)-1];b&&b.click()}if(e.code==='Escape'){closeModal();closeDlg()}return}
@@ -4165,8 +4425,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
- if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10()}
- if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500);else if(S.f.fin9&&!S.f.ch10)setTimeout(ch10Prompt,500)};
+ if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10();if(n===11)return startCh11()}
+ if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500);else if(S.f.fin9&&!S.f.ch10)setTimeout(ch10Prompt,500);else if(S.f.fin10&&!S.f.ch11)setTimeout(ch11Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 // ---- portada: progreso real de la partida, fondos del vídeo y chispas de luz ----
 const PORTADA=(()=>{const I=$('#intro'),TOT=CAPS.length+PROX.length;

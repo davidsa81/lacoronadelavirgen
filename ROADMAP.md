@@ -209,3 +209,11 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Arreglo: hueco no conducible en la unión de las carreteras con las rotondas.
 - Arreglo: las sierras decorativas del horizonte se colocaban al azar y una tapaba la carretera del polígono. Ahora tienen posiciones fijas y nunca caen sobre el pueblo ni sobre las carreteras de las afueras.
 - Naves industriales a los lados de la ronda del polígono.
+
+## Capítulo 11 · El Monte Arabí (13 de diciembre)
+- Conducción desde el pueblo por la ronda: Plaza de Toros (aviso al pasar), rotonda R1, rotonda R4 y carretera de Montealegre hasta el aparcamiento del Monte Arabí (unos 90–100 s).
+- Señalización nueva: «Monte Arabí» en el cruce, prerrotondas y cartel «Monte Arabí 15 km · Montealegre del Castillo».
+- En el monte: cartel de bienvenida con el orden de la ruta, Piedra del Corazón, el Dinosaurio, la Cueva Horadada (cuatro huecos al cielo) y los Abrigos del Mediodía tras una reja.
+- Enigma: cuatro tablillas repartidas por la ruta + orden del cartel → candado de cuatro cifras; después, reconocer en la hoja qué figura del panel es cada una. Los fallos cuestan una vida.
+- Foto del álbum en el abrigo; tarjeta «Monte Arabí» (Monumento Natural, Patrimonio Mundial UNESCO 1998).
+- Arreglo: la reanudación de partidas en el capítulo 11 rompía la carga.
