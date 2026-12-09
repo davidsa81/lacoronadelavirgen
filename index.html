@@ -2686,6 +2686,86 @@ function ponSenal(par,x,y,z,hx,hz,o){const l=Math.hypot(hx,hz)||1;hx/=l;hz/=l;co
 const relBrazo=(hx,hz,ang)=>{const dx=Math.cos(ang),dz=-Math.sin(ang);return Math.round(Math.atan2(dx*-hz+dz*hx,dx*hx+dz*hz)*180/Math.PI/45)*45};
 const noise=(g,w,h,base,v,n=4000)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){const k=(Math.random()-.5)*v;g.fillStyle=`rgba(${k>0?255:0},${k>0?255:0},${k>0?240:0},${Math.abs(k)})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3)}};
 const M=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.9},o));
+// ---------- SUELO Y TERRENO REALISTAS ----------
+// Busca las superficies horizontales grandes (calles, plazas, caminos, campo) y les pone textura fotográfica
+// proyectada en coordenadas del mundo, conservando el color que ya tenían. El asfalto lleva además imperfecciones:
+// parches de bacheo, grietas, manchas, zonas gastadas y un relieve irregular. Las losas y adoquines conservan su dibujo
+// y solo ganan relieve fino y algo de suciedad.
+const SUELO=(()=>{
+ const TL=new THREE.TextureLoader(),T={};let ok=0;
+ const ld=k=>new Promise(r=>TL.load('tex/'+k+'.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=R.capabilities.getMaxAnisotropy();T[k]=t;r(1)},undefined,()=>r(0)));
+ Promise.all(['asfalto_d','asfalto_n','tierra_d','tierra_n','hierba_d','hierba_n','detalle_n','roca_d'].map(ld)).then(r=>{ok=r.every(Boolean);if(ok)scan()});
+ const hsl={},cache=new Map(),memo=(k,f)=>{if(!cache.has(k))cache.set(k,f());return cache.get(k)};
+ // color medio y contraste de una textura de lienzo: distingue un suelo liso (ruido) de uno con dibujo (losas)
+ function analiza(t){return memo('a'+t.uuid,()=>{const im=t.image;if(!im||!(im.width>0))return null;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(im,0,0,64,64);
+  const d=g.getImageData(0,0,64,64).data;let r=0,gg=0,b=0,s=0,s2=0;const n=d.length/4;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];const l=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;s+=l;s2+=l*l}
+  const m=s/n;return{col:new THREE.Color(r/n/255,gg/n/255,b/n/255),std:Math.sqrt(Math.max(0,s2/n-m*m))}})}
+ const GLSL=`varying vec3 vWP;uniform sampler2D tD,tN;uniform vec3 uBase;uniform float uS,uK,uDet,uNS,uC;
+ float sh2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+ float sn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(sh2(i),sh2(i+vec2(1,0)),f.x),mix(sh2(i+vec2(0,1)),sh2(i+vec2(1,1)),f.x),f.y);}
+ float sf(vec2 q){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*sn(q);q=q*2.07+vec2(3.1,1.7);a*=.5;}return s;}`;
+ function parchea(m,P){const k=m.clone();k.userData.suelo=1;
+  k.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{tD:{value:P.d||T.tierra_d},tN:{value:P.n},uBase:{value:P.base||new THREE.Color(1,1,1)},uS:{value:P.s},uK:{value:P.k},uDet:{value:P.det?1:0},uNS:{value:P.ns},uC:{value:P.c||1}});
+   sh.vertexShader='varying vec3 vWP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+   sh.fragmentShader=GLSL+'\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    vec2 wq=vWP.xz;vec2 wuv=wq/uS;float big=sf(wq*.045);float rv=1.;
+    vec3 det=mix(texture2D(tD,wuv).rgb,texture2D(tD,wuv*.27+.37).rgb,.4)*2.;det=max(vec3(1.)+(det-1.)*uC,vec3(0.));
+    if(uDet<.5){diffuseColor.rgb=uBase*det*mix(.84,1.14,big);}
+    else{diffuseColor.rgb*=mix(1.,dot(det,vec3(.333)),.25)*mix(.9,1.05,big);}
+    if(uK>.5){
+     // bacheo: tramos rectangulares de asfalto más nuevo y oscuro, con borde irregular
+     vec2 cl=floor(wq/vec2(4.,7.));float pc=sh2(cl);vec2 fc=fract(wq/vec2(4.,7.));float bd=min(min(fc.x,1.-fc.x),min(fc.y,1.-fc.y))+(sn(wq*3.)-.5)*.06;
+     if(pc>.85&&bd>.08){diffuseColor.rgb*=.8;rv*=.88;}
+     // grietas finas que serpentean
+     float cr=abs(sf(wq*.32+vec2(7.,2.))-.5);float cr2=abs(sf(wq*.9+vec2(1.,9.))-.5);
+     diffuseColor.rgb*=mix(.6,1.,smoothstep(.0,.0045,cr))*mix(.8,1.,smoothstep(.0,.004,cr2));
+     // manchas de aceite y zonas gastadas, más claras y pulidas
+     float ma=sf(wq*.7+vec2(4.,4.));diffuseColor.rgb*=mix(1.,.84,smoothstep(.68,.8,ma));rv*=mix(1.,.8,smoothstep(.66,.8,ma));
+     float gs=sf(wq*.12);diffuseColor.rgb*=mix(1.,1.12,smoothstep(.55,.75,gs));
+    }`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor*=rv;')
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    {vec3 tn=texture2D(tN,wuv).xyz*2.-1.;vec3 ng=normalize((vec4(normal,0.)*viewMatrix).xyz);
+     // ondulación de gran escala: el suelo no es plano del todo
+     float e=.35,h0=sf(wq*.5),hx=sf((wq+vec2(e,0.))*.5),hz=sf((wq+vec2(0.,e))*.5);
+     vec3 nW=normalize(ng+vec3(tn.x,0.,-tn.y)*uNS+vec3(h0-hx,0.,h0-hz)*(uK>.5?.9:.5));normal=normalize((viewMatrix*vec4(nW,0.)).xyz);}`);};
+  k.customProgramCacheKey=()=>'suelo'+P.k+(P.det?1:0);return k}
+ const nm=new THREE.Matrix3(),v=new THREE.Vector3(),sz=new THREE.Vector3(),bx=new THREE.Box3();
+ // ¿es suelo? superficie ancha y casi horizontal
+ function esSuelo(o){const g=o.geometry,t=g.type;if(!g.attributes||!g.attributes.position)return false;if(!g.boundingBox)g.computeBoundingBox();bx.copy(g.boundingBox).applyMatrix4(o.matrixWorld);bx.getSize(sz);
+  if(sz.x*sz.z<12)return false;if(t==='BoxGeometry')return sz.y<.6;
+  const n=g.attributes.normal;if(!n)return false;nm.getNormalMatrix(o.matrixWorld);let up=0,c=0;const st=Math.max(1,Math.floor(n.count/200));
+  for(let i=0;i<n.count;i+=st){v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();up+=v.y;c++}
+  // los terrenos van subdivididos y pueden tener pendiente; una pieza simple solo cuenta si está plana (así los tejados no entran)
+  return up/c>(n.count>60?.8:.985)}
+ function vcol(g){const c=g.attributes.color;if(!c)return null;const r=new THREE.Color(0,0,0);const st=Math.max(1,Math.floor(c.count/300));let n=0;for(let i=0;i<c.count;i+=st){r.r+=c.getX(i);r.g+=c.getY(i);r.b+=c.getZ(i);n++}return r.multiplyScalar(1/n)}
+ function linVC(g){if(g.userData.vlin)return;g.userData.vlin=1;const c=g.attributes.color;for(let i=0;i<c.array.length;i++)c.array[i]=Math.pow(c.array[i],1.45);c.needsUpdate=true}
+ function clase(o){const m=o.material;let col=m.color.clone(),pat=false,std=0;if(m.vertexColors){const v=vcol(o.geometry);if(v)col.multiply(v)}
+  if(m.map){const a=analiza(m.map);if(!a)return null;col=a.col.multiply(m.color);pat=a.std>.018;std=a.std}
+  col.getHSL(hsl);const{h,s,l}=hsl;
+  if(h>.45&&h<.75&&s>.2)return null;
+  if(pat)return{k:0,det:1,std};
+  if((s<.085||(h>.5&&h<.7&&s<.15))&&l<.58)return{k:1,col,std};
+  if(h>.16&&h<.45&&s>.12)return{k:2,col,std};
+  if(h>.02&&h<.17&&((s>.2&&s<.6&&l<.78)||(s>.07&&l<.6)))return{k:3,col,std};
+  return{k:0,det:1,std}}
+ function mira(o){if(!o.isMesh||o.userData.suelo)return;o.userData.suelo=1;const m=o.material;if(!m||Array.isArray(m)||!m.isMeshStandardMaterial||m.transparent||m.userData.veg||m.userData.suelo)return;
+  if(o.isInstancedMesh||!esSuelo(o))return;const c=clase(o);o.userData.sInfo=c&&[c.k,c.std,c.col&&c.col.getHexString(),m.map?1:0];if(!c)return;
+  if(m.vertexColors&&c.k>0)linVC(o.geometry);
+  o.material=memo('m'+m.uuid,()=>{const lc=c.col?(m.vertexColors?m.color.clone():m.map?analiza(m.map).col.clone().convertSRGBToLinear().multiply(m.color):m.color.clone()):null;if(lc&&c.k===1)lc.multiplyScalar(1.35);if(lc&&!m.vertexColors&&!m.map&&c.k>1)lc.setRGB(Math.pow(lc.r,1.3),Math.pow(lc.g,1.3),Math.pow(lc.b,1.3));
+   if(c.k===1)return parchea(m,{d:T.asfalto_d,n:T.asfalto_n,base:lc,s:3.2,k:1,ns:.55,c:1.15});
+   if(c.k===2)return parchea(m,{d:T.hierba_d,n:T.hierba_n,base:lc,s:2.6,k:0,ns:.6,c:1.5});
+   if(c.k===3)return parchea(m,{d:T.tierra_d,n:T.tierra_n,base:lc,s:2.4,k:0,ns:.9,c:2.1});
+   return parchea(m,{d:T.asfalto_d,n:T.detalle_n,s:2.2,k:0,ns:.45,det:1})});
+  if(o.material!==m&&o.material.roughness>.9&&c.k===1)o.material.roughness=.86}
+ // el Monte Arabí: detalle de roca proyectado desde los tres ejes sobre su color por vértices
+ function monte(o){const m=o.material;if(!m.isMeshLambertMaterial||!m.vertexColors||o.userData.monte)return;o.userData.monte=1;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();if(o.geometry.boundingSphere.radius*o.scale.x<40)return;if(o.geometry.attributes.color)linVC(o.geometry);
+  const k=m.clone();k.onBeforeCompile=sh=>{sh.uniforms.tR={value:T.roca_d};sh.vertexShader='varying vec3 vWP;varying vec3 vWN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);');
+   sh.fragmentShader='varying vec3 vWP;varying vec3 vWN;uniform sampler2D tR;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   {vec3 w=pow(abs(vWN),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vWP/7.;float r=dot(texture2D(tR,q.zy).rgb*w.x+texture2D(tR,q.xz).rgb*w.y+texture2D(tR,q.xy).rgb*w.z,vec3(.333));
+    vec3 q2=vWP/31.;float r2=dot(texture2D(tR,q2.zy).rgb*w.x+texture2D(tR,q2.xz).rgb*w.y+texture2D(tR,q2.xy).rgb*w.z,vec3(.333));
+    diffuseColor.rgb*=mix(.55,1.35,r)*mix(.8,1.15,r2);}`)};k.customProgramCacheKey=()=>'monte';o.material=k}
+ function scan(){if(!ok)return;const L=[];sc.traverse(o=>{if(o.isMesh&&!o.userData.suelo)L.push(o)});for(const o of L){if(o.material&&o.material.isMeshLambertMaterial)monte(o);mira(o)}}
+ setInterval(scan,3000);return{scan,lista:()=>{const r=[];sc.traverse(o=>{if(o.isMesh&&o.material&&o.material.userData&&o.material.userData.suelo)r.push(o)});return r}}})();
 // ---------- LUZ DE CINE: sombras en todo lo que tiene volumen y corrección de color ----------
 const FX=(()=>{
  // gradación de color: ACES y después sombras algo frías, luces cálidas, un punto más de saturación y una curva en S suave

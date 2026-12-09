@@ -254,3 +254,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Módulo FX: todo lo que tiene volumen proyecta sombra (farolas, balcones, barandillas, bancos, personas); suelos, losas y carteles planos no. Todo recibe sombra. Las hojas sueltas de los árboles también proyectan sombra.
 - De día, algo más de sol y menos luz ambiental, para que las sombras tengan cuerpo.
 - Gradación de color tras ACES: sombras algo frías, luces cálidas, un punto más de saturación y una curva en S suave; viñeta ligera en los bordes.
+
+## Realismo · fase 3: suelo y terreno
+- Módulo SUELO: detecta las superficies anchas y horizontales (calles, plazas, caminos, campo) y las texturiza con fotos (CC0, Poly Haven) proyectadas en coordenadas del mundo, conservando su color. Los tejados no entran.
+- Asfalto con imperfecciones: grietas, parches de bacheo, manchas de aceite, zonas gastadas y una ondulación suave que se ve con el sol bajo.
+- Tierra con grava y hierba seca, con más contraste; las losas, baldosas y adoquines conservan su dibujo y solo ganan relieve fino y algo de suciedad.
+- Terrenos con color por vértices (Monte Arabí): corrección de gamma para que no salgan blanquecinos. El monte lleva detalle de roca proyectado desde los tres ejes.
