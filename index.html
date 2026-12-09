@@ -403,12 +403,12 @@ addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
 function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8&&DRV.dst===11)return DRV.salido?'Sigue las señales del <b>Monte Arabí</b> por la <b>carretera de Montealegre</b>. Al llegar, entra en el aparcamiento del monte, para y pulsa <b>E</b>.':'El <b>Monte Arabí</b> está a unos 15 km, por la <b>carretera de Montealegre</b>. Sal del pueblo hacia la <b>ronda</b>: pasarás junto a la <b>plaza de toros</b> y por dos rotondas.';if(f.ch11&&!f.lleg11&&!f.fin11&&!(DRV&&DRV.on))return 'Elvira, la guía, te espera en el <b>Monte Arabí</b>, a unos 15 km por la carretera de Montealegre. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.b8&&DRV.dst===10)return DRV.salido?'Sigue las señales del <b>Polígono industrial</b>. En <b>Muebles Lorente</b>, entra al patio por la verja, para y pulsa <b>E</b> para aparcar.':'La fábrica de <b>Muebles Lorente</b> está en el <b>polígono industrial</b>, a las afueras. Sal del pueblo hacia la <b>ronda</b> y busca tú el camino: no es el mismo que el de la bodega.';if(f.ch10&&!f.lleg10&&!f.fin10&&!(DRV&&DRV.on))return 'Rosario Lorente te espera en <b>Muebles Lorente</b>, en el polígono industrial, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la <b>ronda</b> y la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'La bodega está a las <b>afueras</b>, pasada la <b>ronda</b> que rodea el pueblo por el norte. Busca tú la salida: fíjate en el <b>sentido de las calles</b> y en las señales cuando salgas.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
- if(f.ch11){if(f.fin11)return '<b>Capítulo 11 completado.</b> Los pajes ya han visto las pinturas. Si quieres volver a Yecla, sube a <b>tu coche</b>, en el aparcamiento del monte.';
+ if(f.ch11){if(f.fin11)return '<b>Capítulo 11 completado.</b> Los pajes ya han visto las pinturas.'+(enMonte11()?' Si quieres volver a Yecla, sube a <b>tu coche</b>, en el aparcamiento del monte.':'');
   if(f.ded11)return 'Habla con <b>Elvira</b>, junto a la reja de los abrigos.';
   if(f.r11)return 'La reja está abierta. Ayuda a <b>Elvira</b> y a los niños con la lámina de las figuras.';
   if(!f.e11)return 'Elvira, la guía, te espera junto al <b>cartel de bienvenida</b> del Monte Arabí.';
   return 'Recorre el sendero del Monte Arabí y encuentra las <b>tablillas de Dani</b>. Cuando tengas las cuatro cifras, prueba el <b>candado</b> de la reja de los <b>Abrigos del Mediodía</b>.'}
- if(f.ch10){if(f.fin10)return '<b>Capítulo 10 completado.</b> El camión de Muebles Lorente ya reparte las piezas de las fiestas. Si quieres volver al pueblo, sube a <b>tu coche</b>.';
+ if(f.ch10){if(f.fin10)return '<b>Capítulo 10 completado.</b> El camión de Muebles Lorente ya reparte las piezas de las fiestas.'+(enFabrica10()?' Si quieres volver al pueblo, sube a <b>tu coche</b>.':'');
   if(f.ded10)return 'El camión está cargado. Avisa a <b>Rosario</b>, en la entrada de la nave.';
   if(!f.e10)return 'Rosario Lorente te espera en la entrada de la nave de <b>Muebles Lorente</b>, en el polígono.';
   return 'Averigua qué pieza hay en cada una de las <b>cinco cajas</b> y adónde va, y prepara el <b>orden de carga</b> del camión. El camión sale a la <b>una</b>.'+(listo10()?' Ya puedes preparar la carga en la <b>hoja de carga</b>, junto al muelle.':'')}
@@ -488,7 +488,7 @@ function toggleBag(v){const p=$('#invp');v=v===undefined?p.style.display!=='bloc
 function posPrompt(){$('#prompt').style.bottom=($('#inv').offsetHeight+26)+'px'}addEventListener('resize',()=>posPrompt());
 function renderHUD(){try{fotoPuntos()}catch(e){}try{virgen.visible=!(S.f.fin4||S.f.ch5)}catch(e){}try{capHechos()}catch(e){}
  const left=(7-S.day)*1440+CFG.bajadaMin-S.t;const h=Math.floor(left/60);
- $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}<small>${left>0?`Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})`:(S.day>=9?'Fiestas de la Virgen · la Subida, el domingo':S.day>=8?'8 de diciembre: día de la Purísima · procesión a las 18:00':'7 de diciembre: día de la Bajada')}</small>`;
+ $('#clock').innerHTML=`${S.day} de diciembre · ${hm(S.t)}${left>0?`<small>Faltan ${Math.floor(h/24)} d ${h%24} h para la Bajada (7 dic, ${CFG.bajada})</small>`:S.day>=9?'':S.day>=8?'<small>8 de diciembre: día de la Purísima · procesión a las 18:00</small>':'<small>7 de diciembre: día de la Bajada</small>'}`;
  {const v=vidas(),e=$('#vidas');e.textContent='❤'.repeat(Math.max(0,v));e.setAttribute('aria-label',v+(v===1?' vida':' vidas'));e.title=e.getAttribute('aria-label')}
  $('#obj').innerHTML=tE(objective());
  renderBag();posPrompt();
@@ -975,7 +975,7 @@ function tick5(dt,t){const c=C5;if(!c)return;fw6(dt);
  if(c.ex!=null){const T2=c.exT||91.6;if(c.ex<T2){c.ex=Math.min(T2,c.ex+(T2<90?1.2:.8)*dt)}else if(T2>=91.6&&c.andas.visible){c.andas.visible=false;for(const m of c.mem)if(m.a===null)m.h.visible=false}ax=CX+c.ex;az=50;c.yaw=Math.PI/2}
  c.andas.position.set(ax,groundY(ax,az),az);c.andas.rotation.y=c.yaw;
  // la puerta del crucero se abre al terminar la ceremonia de la bandera y queda abierta con la Virgen dentro
- {const PU=self.PUERTA5;if(PU){const w=(c.rueda!=null&&c.rueda>10)||(c.exT>=91.6&&c.ex!=null)||S.f.fin5?1:0;PU.a+=(w-PU.a)*Math.min(1,dt*1.1);if(Math.abs(w-PU.a)<.002)PU.a=w;PU.it.visible=PU.a>.02;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65*PU.a}}
+ {const PU=self.PUERTA5;if(PU){const w=(c.rueda!=null&&c.rueda>10)||(c.exT>=91.6&&c.ex!=null)||S.f.fin5?1:0;PU.a+=(w-PU.a)*Math.min(1,dt*1.1);if(Math.abs(w-PU.a)<.002)PU.a=w;PU.it.visible=false;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65*PU.a}}
  // las escuadras van disparando durante toda la Bajada
  if(!(c.m6?S.f.fin6:S.f.fin5)&&!c.fuegos&&P.x>400&&!DRV.on){c.tS=(c.tS||0)-dt;if(c.tS<0){c.tS=(.15+Math.random()*.55)*(c.juego&&!c.fin?.22:1);const ar=c.arcs||(c.arcs=c.mem.filter(m=>m.arc)),m=ar[(Math.random()*ar.length)|0],h=m.h,r=h.rotation.y,dd=Math.hypot(P.x-h.position.x,P.z-h.position.z);
   if(dd<160){puff5(h.position.x+Math.sin(r)*1+.24*Math.cos(r),h.position.y+1.95,h.position.z+Math.cos(r)*1-.24*Math.sin(r));shot(Math.max(.04,.5*(1-dd/120))*(.8+Math.random()*.4))}}}
@@ -1050,7 +1050,9 @@ const ACT5={
  pura(){const n='Pura',r='Vecina';adv(S.f.dani&&!S.f.remedios?4:1);
   if(S.f.dani&&!S.f.remedios)return dialog(n,r,'¿Remedios? ¡Claro que la conozco! Pero yo soy Pura, hijo, y mi pañuelo es rojo. El de Remedios es verde.',[['Perdone',null]]);
   dialog(n,r,'Aquí me he puesto, enfrente del Ayuntamiento, para ver bien los vivas.',[['Buen sitio',null]])},
- basilica(){adv(1);toast('La Basílica de la Purísima: fachada a la Plaza de España, atrio a la calle España y cúpula de franjas azules y blancas.')}};
+ basilica(){adv(1);toast(S.f.fin5?'La Basílica de la Purísima: fachada a la Plaza de España y cúpula de franjas azules y blancas. Está abierta: se entra por la puerta del crucero, en el atrio de la calle España.':'La Basílica de la Purísima: fachada a la Plaza de España, atrio a la calle España y cúpula de franjas azules y blancas.')},
+ virgenBas(){adv(1);toast('La Purísima pasa las fiestas en el altar mayor de la Basílica, bajo un dosel rojo y dorado, rodeada de flores y velas. Volverá al Castillo en la Subida.')},
+ cupulaBas(){adv(1);toast('Sobre el crucero, la cúpula: un tambor con ventanas llena de luz la iglesia, y la cúpula y las bóvedas están pintadas al fresco, con ángeles entre nubes.')}};
 Object.assign(ACT,ACT5);
 function deduce5(){const a={};
  const Q=[['¿Dónde esperará la abuela Remedios a Dani?',['En la puerta del Ayuntamiento','Junto a la Torre del Reloj','En el Atrio de la Basílica'],1],
@@ -1082,7 +1084,7 @@ function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
  const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
   if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
  // la puerta del crucero, abierta: la Virgen está dentro y la gente entra a verla
- {const PU=self.PUERTA5;if(PU){PU.a=1;PU.it.visible=true;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65}}
+ {const PU=self.PUERTA5;if(PU){PU.a=1;PU.it.visible=false;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65}}
  c.enc=mk('encarna6',{top:0x1b1b22,bottom:0x1b1b22,skirt:0x1b1b22,hair:0x5a4636,longHair:true,shoe:0x111111,h:.95},87.6,40.5,-Math.PI/2,'Hablar con Encarna');
  // Joaquín lleva hoy, sin saberlo, la banda nueva de Andrés (celeste vivo y sin medalla)
  c.joa=mk('joaquin',frac(0xd8d4cc,true,.95),87.8,36.8,-Math.PI/2+.3,'Hablar con Joaquín, antiguo Mayordomo');c.bJoa=banda(c.joa,mCel,false);
@@ -1578,6 +1580,15 @@ function policia8(mot,x0,z0,h0){const D=DRV;POL8.mot=mot||'rojo';if(!POL8.m){con
 function sirena8(on){const a=ac();if(!a)return;if(!on){if(POL8.au){try{POL8.au.o.stop()}catch(e){}POL8.au=null}return}if(POL8.au)return;
  const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1800;g.gain.value=.025;o.connect(f).connect(g).connect(a.destination);
  const T=a.currentTime;for(let i=0;i<240;i++)o.frequency.setValueAtTime(i%2?960:720,T+i*.55);o.start(T);o.stop(T+132);POL8.au={o,g}}
+// la Basílica se puede visitar desde que la Virgen entra en ella al final de la Bajada; la Purísima está en su camarín salvo mientras sale en procesión
+// fuera del pueblo (en el monte o en la fábrica): solo allí tiene sentido «vuelve en tu coche»
+function enMonte11(){const x=(DRV.on?DRV.x:P.x)-CX,z=DRV.on?DRV.z:P.z;return x>0&&z<-870}
+function enFabrica10(){const x=(DRV.on?DRV.x:P.x)-CX,z=DRV.on?DRV.z:P.z;return x>420&&z>40&&z<170}
+let ZONA_OBJ=null;function zonaObj(){const k=(S.f.fin11?enMonte11():0)+'|'+(S.f.fin10?enFabrica10():0)+'|'+!!DRV.on;if(k!==ZONA_OBJ){const pri=ZONA_OBJ!==null;ZONA_OBJ=k;if(pri)renderHUD()}}
+function basTick(){const B=self.BAS;if(!B)return;const f=S.f,ab=!!f.fin5,est=ab&&!(f.proc6&&!f.fin6);
+ if(B.ab!==ab){B.ab=ab;const i=COL.indexOf(B.door);if(ab&&i>=0)COL.splice(i,1);if(!ab&&i<0)COL.push(B.door)}
+ const PU=self.PUERTA5;if(PU&&!C5){const w=ab?1:0;if(PU.a!==w){PU.a=w;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65*w}}
+ if(B.est!==est){B.est=est;B.V.visible=est}}
 function tick8(dt){tickPol(dt);try{tick11(dt)}catch(e){}if(!C8)return;const c=C8;
  // semáforos
  if(c.luces){const e=luz8('ew'),n=luz8('ns');if(e!==c.le||n!==c.ln){c.le=e;c.ln=n;for(const L of c.luces){const s=luz8(L.k);L.r.color.setHex(s==='r'?0xff2b20:0x3a0d0b);L.a.color.setHex(s==='a'?0xffb21c:0x3a2a08);L.v.color.setHex(s==='v'?0x2bff6a:0x0b3a18)}}}
@@ -2439,7 +2450,7 @@ function tag(obj,id,label,focusY){obj.updateMatrixWorld(true);const b=new THREE.
 const FY=1.2;// suelo de la nave
 const LY=(x,z)=>-Math.max(0,-17.3-z)*.12;
 const CX=600;// el centro de Yecla está a 600 m del cerro en la escena
-const CRECTS=[[-6.6,15.9,-8.1,15.9],[-6.6,15.9,15.9,18.5],[-11.4,-6.6,-12,60],[-42.5,-11.4,10.3,13.7],[-20.15,-11.3,10.3,20.7],[-22.65,-11.3,20.4,23.75],[-22.65,-20.1,18.05,20.7],[-20.6,-11.4,-.1,10.4],[-50.5,-20.4,-.1,10.4],[-125,-57,-22,-13.9],[-66,-50,-22,10.6],[-57,-51.5,10.4,40],[15.9,31,10.5,15.7],[31,76,10.5,15.7],[44,51,-40,60],[76,85,-46,205],[85,124,-40,18],[85,91,18,70],[118.3,125.5,10.3,241],[125.5,157.5,10.3,18],[157.5,164.5,-14,241],[118.3,164.5,234,241],[125.5,157.5,212,234],
+const CRECTS=[[90.5,118,20,66],[-6.6,15.9,-8.1,15.9],[-6.6,15.9,15.9,18.5],[-11.4,-6.6,-12,60],[-42.5,-11.4,10.3,13.7],[-20.15,-11.3,10.3,20.7],[-22.65,-11.3,20.4,23.75],[-22.65,-20.1,18.05,20.7],[-20.6,-11.4,-.1,10.4],[-50.5,-20.4,-.1,10.4],[-125,-57,-22,-13.9],[-66,-50,-22,10.6],[-57,-51.5,10.4,40],[15.9,31,10.5,15.7],[31,76,10.5,15.7],[44,51,-40,60],[76,85,-46,205],[85,124,-40,18],[85,91,18,70],[118.3,125.5,10.3,241],[125.5,157.5,10.3,18],[157.5,164.5,-14,241],[118.3,164.5,234,241],[125.5,157.5,212,234],
  [125.5,157.5,77,83],[125.5,157.5,132,138],[125.5,157.5,187,193],[164.5,192,77,83],[164.5,192,132,138],[164.5,192,187,193],[104,118.3,132,138],[104,118.3,187,193],[104,118.3,234,241],[164.5,192,234,241],[118.3,125.5,241,276],[157.5,164.5,241,276],[85,104,132,138],[85,104,187,193],[64,76,140,156],[56,76,156,162]];
 const CY=(lx,lz)=>lx<-12?Math.min(2.6,(-12-lx)*.072):0;
 // camino de la Basílica: escaleras de la Plaza Mayor, calle peatonal en cuesta (llana en el cruce con la calle Niño Jesús) y, abajo, la calle España, la Plaza de España y el atrio
@@ -2451,7 +2462,7 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(lx>=20&&lx<=220&&z<=-880&&z>=-1135)return H11(lx,z);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(lx>94&&lx<115&&z>56.8&&z<65.5)return -5.85;if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(lx>=20&&lx<=220&&z<=-880&&z>=-1135)return H11(lx,z);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
@@ -3442,10 +3453,22 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
    g.fillStyle='rgba(150,80,55,.55)';for(const y of[60,150,230])g.fillRect(0,y,w,7)},rx,ry),roughness:1});
   const caja=(x1,x2,z1,z2,y1,y2,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),m);b.position.set(W((x1+x2)/2),(y1+y2)/2,(z1+z2)/2);b.castShadow=b.receiveShadow=true;sc.add(b);SOLID.push(b);return b};
   const mP=piedra(6,4),mPc=piedra(3,6,'#d6b78f');
-  caja(93.5,115.5,20,66,YB,YB+16,mP);                       // nave
-  caja(91,93.5,21,64,YB,YB+9,mamp(8,2));caja(115.5,118,21,64,YB,YB+9,mamp(8,2)); // capillas laterales
-  for(let z=24;z<62;z+=7.5){caja(91.4,93.5,z,z+1.2,YB+9,YB+13.5,mPc)}           // contrafuertes
-  const tr=caja(91,118,44,56,YB,YB+18,mP);                    // crucero
+  // nave, capillas y crucero, huecos por dentro (se puede visitar desde la Bajada): muros, cubiertas, sacristías y presbiterio
+  const mM=mamp(8,2);
+  caja(91,91.5,20,44,YB,YB+9,mM);caja(117.5,118,20,44,YB,YB+9,mM);                 // muros de las capillas
+  caja(91,93.5,20,44,YB+8.6,YB+9,mM);caja(115.5,118,20,44,YB+8.6,YB+9,mM);         // cubiertas de las capillas
+  caja(91,94,56,64,YB,YB+9,mM);caja(115,118,56,64,YB,YB+9,mM);                     // sacristías
+  caja(93.5,94,20,44,YB+9,YB+16,mP);caja(115,115.5,20,44,YB+9,YB+16,mP);           // muros altos de la nave
+  // caras de dentro: piedra clara, iluminada como el resto del interior
+  const mIn=(()=>{const t=tex(256,256,(g,w,h)=>{noise(g,w,h,'#ece2d0',.05,1500);g.strokeStyle='rgba(150,130,100,.25)';g.lineWidth=2;for(let y=0;y<h;y+=42){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}},4,4);const m=new THREE.MeshLambertMaterial({map:t});m.emissive=new THREE.Color(0xffffff);m.emissiveMap=t;m.emissiveIntensity=.55;return m})();
+  const ci=(b,k)=>{const a=[0,1,2,3,4,5].map(()=>b.material);a[k]=mIn;b.material=a;return b};
+  ci(caja(93.5,94,56,66,YB,YB+16,mP),0);ci(caja(115,115.5,56,66,YB,YB+16,mP),1);ci(caja(94,115,65.5,66,YB,YB+16,mP),5); // presbiterio y testero
+  for(let z=24;z<62;z+=7.5){if(z>42&&z<57)continue;caja(91.4,93.5,z,z+1.2,YB+9,YB+13.5,mPc)}  // contrafuertes
+  ci(caja(91,91.5,44,48.5,YB,YB+18,mP),0);ci(caja(91,91.5,51.5,56,YB,YB+18,mP),0);ci(caja(91,91.5,48.5,51.5,YB+5.2,YB+18,mP),0); // crucero, con la puerta
+  ci(caja(117.5,118,44,56,YB,YB+18,mP),1);
+  for(const [z1,z2] of[[44,44.5],[55.5,56]]){const k=z1<50?4:5;ci(caja(91.5,94,z1,z2,YB+8.6,YB+18,mP),k);ci(caja(94,115,z1,z2,YB+15.8,YB+18,mP),k);ci(caja(115,117.5,z1,z2,YB+8.6,YB+18,mP),k)}
+  {const s=new THREE.Shape();s.moveTo(-13.5,-6);s.lineTo(13.5,-6);s.lineTo(13.5,6);s.lineTo(-13.5,6);s.lineTo(-13.5,-6);const h=new THREE.Path();h.absarc(0,0,5.85,0,Math.PI*2,true);s.holes.push(h);
+   const t=new THREE.Mesh(new THREE.ShapeGeometry(s,24),mP);t.rotation.x=-Math.PI/2;t.position.set(W(104.5),YB+18.02,50);sc.add(t)}
   caja(88,91,16,20.5,YB,YB+22,piedra(1,5,'#d2b088'));       // torre de la esquina
   for(const y of[7,14,21.6]){const c=new THREE.Mesh(new THREE.BoxGeometry(3.5,.35,4.9),mPc);c.position.set(W(89.5),YB+y,18.25);sc.add(c)}
   // fachada principal (a la Plaza de España): pilastras, cornisas, puerta en arco, hornacina y óculo
@@ -3466,8 +3489,8 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
    tag(f,'basilica','La Basílica de la Purísima',YB+2)}
   // óculo del crucero mirando a la calle España
   {const t=tex(256,384,(g,w,h)=>{const K=w/12;noise(g,w,h,'#d3b48c',.07,1500);for(const x of[.8,11.2]){g.fillStyle='#e4cfaa';g.fillRect(x*K-.5*K,0,K,h)}g.fillStyle='#e8d6b4';g.fillRect(0,h-12*K,w,.6*K);g.beginPath();g.arc(6*K,h-14.5*K,1.8*K,0,7);g.fill();g.fillStyle='#4a5560';g.beginPath();g.arc(6*K,h-14.5*K,1.35*K,0,7);g.fill();
-    g.fillStyle='#e8d6b4';g.fillRect(4*K,h-5.4*K,4*K,5.4*K);g.beginPath();g.arc(6*K,h-5.4*K,2*K,Math.PI,0);g.fill();g.fillStyle='#4a2f1c';g.fillRect(4.5*K,h-5.2*K,3*K,5.2*K);g.beginPath();g.arc(6*K,h-5.2*K,1.5*K,Math.PI,0);g.fill();g.fillStyle='rgba(0,0,0,.35)';g.fillRect(5.97*K,h-6.6*K,.06*K,6.6*K);g.fillStyle='#c9a227';g.fillRect(5.6*K,h-2.8*K,.15*K,.15*K);g.fillRect(6.25*K,h-2.8*K,.15*K,.15*K)});
-   const p=new THREE.Mesh(new THREE.PlaneGeometry(12,18),M({map:t,roughness:.9}));p.position.set(W(90.98),YB+9,50);p.rotation.y=-Math.PI/2;sc.add(p)}
+    g.fillStyle='#e8d6b4';g.fillRect(4*K,h-5.4*K,4*K,5.4*K);g.beginPath();g.arc(6*K,h-5.4*K,2*K,Math.PI,0);g.fill();g.fillStyle='#4a2f1c';g.fillRect(4.5*K,h-5.2*K,3*K,5.2*K);g.beginPath();g.arc(6*K,h-5.2*K,1.5*K,Math.PI,0);g.fill();g.fillStyle='rgba(0,0,0,.35)';g.fillRect(5.97*K,h-6.6*K,.06*K,6.6*K);g.globalCompositeOperation='destination-out';g.fillRect(4.5*K,h-5.2*K,3*K,5.2*K);g.globalCompositeOperation='source-over'});
+   const p=new THREE.Mesh(new THREE.PlaneGeometry(12,18),M({map:t,roughness:.9,transparent:true,alphaTest:.5}));p.position.set(W(90.98),YB+9,50);p.rotation.y=-Math.PI/2;sc.add(p)}
   // puerta del crucero: dos hojas de madera que se abren hacia dentro cuando entra la Virgen; detrás, la nave con las velas encendidas
   {const dz=50,mW=M({color:0x4a2f1c,roughness:.7}),hojas=[];for(const s of[-1,1]){const piv=new THREE.Group();piv.position.set(W(90.93),YB,dz+s*1.5);const h=new THREE.Mesh(new THREE.BoxGeometry(.08,5.1,1.5),mW);h.position.set(0,2.55,-s*.75);piv.add(h);
     const ti=new THREE.Mesh(new THREE.BoxGeometry(.1,.12,.12),M({color:0xc9a227,metalness:.6}));ti.position.set(-.05,2.4,-s*1.3);piv.add(ti);sc.add(piv);hojas.push({piv,s})}
@@ -3477,16 +3500,136 @@ function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,r
   // cúpula de franjas azules y blancas sobre tambor con ventanas, linterna y cruz
   {const cx=W(104.5),cz=50,y0=YB+18;
    const dr=new THREE.Mesh(new THREE.CylinderGeometry(6.3,6.3,4.6,32,1,true),M({map:tex(512,64,(g,w,h)=>{noise(g,w,h,'#dcc39b',.06,1200);g.fillStyle='#e8d6b4';g.fillRect(0,0,w,6);for(let i=0;i<8;i++){const x=(i+.5)*w/8;g.fillStyle='#e8d6b4';g.fillRect(x-14,10,28,48);g.fillStyle='#2f3a46';g.fillRect(x-10,14,20,44)}},1,1),roughness:.9}));dr.position.set(cx,y0+2.3,cz);sc.add(dr);
-   const ri=new THREE.Mesh(new THREE.CylinderGeometry(6.6,6.6,.45,32),mPc);ri.position.set(cx,y0+4.7,cz);sc.add(ri);
+   const ri=new THREE.Mesh(new THREE.CylinderGeometry(6.6,6.6,.45,32,1,true),mPc);ri.position.set(cx,y0+4.7,cz);sc.add(ri);
    const st=tex(256,128,(g,w,h)=>{const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=Math.floor(x/w*12+y/h*5)%2,i=(y*w+x)*4,c=k?[238,241,244]:[42,79,156];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}g.putImageData(im,0,0)});/* franjas en espiral, como la cúpula de verdad */
    const dm=new THREE.Mesh(new THREE.SphereGeometry(6.4,40,20,0,Math.PI*2,0,Math.PI/2),M({map:st,roughness:.35,metalness:.1}));dm.scale.y=1.12;dm.position.set(cx,y0+4.9,cz);dm.castShadow=true;sc.add(dm);
    const lt=new THREE.Mesh(new THREE.CylinderGeometry(.9,1,2.2,12),mPc);lt.position.set(cx,y0+4.9+7.17+1,cz);sc.add(lt);const lc=new THREE.Mesh(new THREE.SphereGeometry(1,12,8,0,Math.PI*2,0,Math.PI/2),M({map:st}));lc.position.set(cx,y0+4.9+7.17+2.1,cz);sc.add(lc);
    const mCr=M({color:0x2a2a2e,metalness:.5});const v=new THREE.Mesh(new THREE.BoxGeometry(.12,1.4,.12),mCr);v.position.set(cx,y0+4.9+7.17+3.7,cz);sc.add(v);const h2=new THREE.Mesh(new THREE.BoxGeometry(.6,.1,.1),mCr);h2.position.set(cx,y0+4.9+7.17+3.9,cz);sc.add(h2)}
   // tejados de la nave y del crucero
   {const gab=(w,h,L)=>{const t=new THREE.Shape();t.moveTo(-w/2,0);t.lineTo(w/2,0);t.lineTo(0,h);t.lineTo(-w/2,0);const g=new THREE.ExtrudeGeometry(t,{depth:L,bevelEnabled:false});g.translate(0,0,-L/2);return new THREE.Mesh(g,mTeja)};
-   const r=gab(22.8,3.2,45.4);r.position.set(W(104.5),YB+16,43.2);sc.add(r);
-   const r2=gab(12.6,2.6,27.4);r2.rotation.y=Math.PI/2;r2.position.set(W(104.5),YB+18,50);sc.add(r2)}
-  COL.push({x1:W(91),x2:W(118),z1:18,z2:68},{x1:W(88),x2:W(91),z1:16,z2:20.5});
+   for(const [L,z] of[[23.75,32.375],[10.15,60.825]]){const r=gab(22.8,3.2,L);r.position.set(W(104.5),YB+16,z);sc.add(r)}
+   for(const x of[94.55,114.45]){const r2=gab(12.6,2.6,7.5);r2.rotation.y=Math.PI/2;r2.position.set(W(x),YB+18,50);sc.add(r2)}}
+  // ================= INTERIOR DE LA BASÍLICA (fotos): piedra clara con pilastras corintias, arcos de medio punto a las capillas, bóvedas y cúpula pintadas al fresco,
+  // suelo de mármol blanco y gris en rombos, bancos de madera, y al fondo el altar mayor con la Purísima bajo un dosel rojo y dorado.
+  {const X=W,Y0=YB,BAS={};self.BAS=BAS;
+   const Lm=(o,e=.5)=>{const m=new THREE.MeshLambertMaterial(o);m.emissive=new THREE.Color(o.color!=null?o.color:0xffffff);if(o.map)m.emissiveMap=o.map;m.emissiveIntensity=e;return m};
+   const piedraI=(rx,ry,c='#ece2d0')=>tex(256,256,(g,w,h)=>{noise(g,w,h,c,.05,1500);g.strokeStyle='rgba(150,130,100,.28)';g.lineWidth=2;for(let y=0;y<h;y+=42){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();for(let x=(y/42%2)*64;x<w;x+=128){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+42);g.stroke()}}},rx,ry);
+   const mPi=Lm({map:piedraI(4,4),side:THREE.DoubleSide},.55),mPiL=Lm({map:piedraI(2,3)},.55),mBl=Lm({color:0xf3eee4},.5),mOro=Lm({color:0xc9a24a},.45),mMad=Lm({color:0x6b3e22},.35),mMadO=Lm({color:0x4a2a16},.35);
+   const add=(geo,m,x,y,z,o={})=>{const k=new THREE.Mesh(geo,m);k.position.set(X(x),Y0+y,z);if(o.rx)k.rotation.x=o.rx;if(o.ry)k.rotation.y=o.ry;if(o.rz)k.rotation.z=o.rz;k.receiveShadow=true;sc.add(k);return k};
+   const bx=(x1,x2,y1,y2,z1,z2,m)=>add(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),m,(x1+x2)/2,(y1+y2)/2,(z1+z2)/2);
+   const col=(x1,x2,z1,z2)=>COL.push({x1:X(x1),x2:X(x2),z1,z2});
+   // perfil de la bóveda (medio punto rebajado): de x=94 a x=115, arranca a 11 m y sube a 15.7
+   const arcoN=(p,x0,x1,y0,rise,rev)=>{const cx=(x0+x1)/2,rx=(x1-x0)/2;const N=24;for(let i=0;i<=N;i++){const a=rev?Math.PI*i/N:Math.PI*(1-i/N);p.lineTo(cx+Math.cos(a)*rx,y0+Math.sin(a)*rise)}};
+   // suelo de mármol en rombos, como en las fotos
+   {const t=tex(256,256,(g,w,h)=>{const im=g.createImageData(w,h),d=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=Math.floor((x+y)/128),v=Math.floor((x-y+256)/128),k=(u+v)%2,i=(y*w+x)*4,n=(Math.random()-.5)*10,c=k?[236,233,226]:[78,80,86];d[i]=c[0]+n;d[i+1]=c[1]+n;d[i+2]=c[2]+n;d[i+3]=255}g.putImageData(im,0,0)},13,23);
+    add(new THREE.PlaneGeometry(26,45.5),Lm({map:t},.42),104.5,.025,42.75,{rx:-Math.PI/2});
+    const f=tex(256,32,(g,w,h)=>{g.fillStyle='#e9e4da';g.fillRect(0,0,w,h);g.fillStyle='#4e5056';g.fillRect(0,10,w,12)},1,24);add(new THREE.PlaneGeometry(1.6,40),Lm({map:f},.42),104.5,.03,42,{rx:-Math.PI/2})}
+   // fachada por dentro: gran puerta de madera, tribuna y óculo
+   {const t=tex(512,320,(g,w,h)=>{const K=w/26;noise(g,w,h,'#ece2d0',.05,2500);g.strokeStyle='rgba(150,130,100,.25)';for(let y=0;y<h;y+=K*.7){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+     const cx=13*K;g.fillStyle='#f4efe6';g.fillRect(cx-3*K,h-7.4*K,6*K,7.4*K);g.beginPath();g.arc(cx,h-7.4*K,3*K,Math.PI,0);g.fill();g.fillStyle='#4a2a16';g.fillRect(cx-2.3*K,h-6.9*K,4.6*K,6.9*K);g.beginPath();g.arc(cx,h-6.9*K,2.3*K,Math.PI,0);g.fill();
+     g.strokeStyle='#6b4226';g.lineWidth=4;for(const s of[-1,1])for(let r=0;r<3;r++)g.strokeRect(cx+(s<0?-2.1:.15)*K,h-(6.4-r*2)*K,1.95*K,1.8*K);
+     g.fillStyle='#c9a24a';g.fillRect(0,h-11.2*K,w,.35*K);g.fillStyle='#f4efe6';g.beginPath();g.arc(cx,h-13*K,1.6*K,0,7);g.fill();const gr=g.createRadialGradient(cx,h-13*K,.1*K,cx,h-13*K,1.3*K);gr.addColorStop(0,'#fff6d0');gr.addColorStop(.5,'#e9b84a');gr.addColorStop(1,'#3a64a8');g.fillStyle=gr;g.beginPath();g.arc(cx,h-13*K,1.3*K,0,7);g.fill();
+     for(const x of[3.3,22.7]){g.fillStyle='#f4efe6';g.fillRect(x*K-.5*K,0,K,h);g.fillStyle='#c9a24a';g.fillRect(x*K-.6*K,h-11.6*K,1.2*K,.5*K)}});
+    add(new THREE.PlaneGeometry(26,16),Lm({map:t},.55),104.5,8,20.03)}
+   // arcadas de la nave a las capillas: cuatro arcos de medio punto por lado, con pilastras corintias
+   {const ZS=[21.12,26.84,32.56,38.28];const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(24,0);s.lineTo(24,11);s.lineTo(0,11);s.lineTo(0,0);
+    for(const z of ZS){const a=z-20,h=new THREE.Path();h.moveTo(a,0);h.lineTo(a+4.6,0);h.lineTo(a+4.6,5.5);for(let i=1;i<=16;i++){const t=Math.PI*i/16;h.lineTo(a+2.3+Math.cos(t)*2.3,5.5+Math.sin(t)*2.3)}h.lineTo(a,0);s.holes.push(h)}
+    const g=new THREE.ExtrudeGeometry(s,{depth:.7,bevelEnabled:false,curveSegments:16});
+    for(const [x,sg] of[[94.2,-1],[114.8,1]]){const m=add(g,mPiL,x,0,20,{ry:sg<0?-Math.PI/2:Math.PI/2});if(sg>0)m.position.z=44;SOLID.push(m);
+     for(const z of[20,...ZS.map(z=>z+4.6)]){const z2=z===20?21.12:z+1.12;col(sg<0?93.4:114.8,sg<0?94.3:115.6,z,z2);
+      const px=sg<0?94.3:114.7;bx(px-.12,px+.12,0,10.2,z+(z2-z)/2-.4,z+(z2-z)/2+.4,mBl);bx(px-.2,px+.2,10.2,11,z+(z2-z)/2-.55,z+(z2-z)/2+.55,mOro);
+      const l=add(new THREE.SphereGeometry(.13,8,6),Lm({color:0xffe9b0},1.2),px+sg*-.25,3.6,z+(z2-z)/2)}
+     for(const z of ZS){const a=add(new THREE.TorusGeometry(2.35,.12,6,20,Math.PI),mOro,sg<0?94.32:114.68,5.5,z+2.3,{ry:Math.PI/2})}
+     bx(sg<0?94.2:114.5,sg<0?94.5:114.8,11,11.35,20,44,mOro)}
+    // capillas: muros, techo y un pequeño retablo en cada una
+    for(const [x,ry] of[[91.52,Math.PI/2],[117.48,-Math.PI/2]]){add(new THREE.PlaneGeometry(24,8.6),mPi,x,4.3,32,{ry});add(new THREE.PlaneGeometry(2,24),mBl,x<100?92.5:116.5,8.55,32,{rx:Math.PI/2});
+     for(const z of ZS){const r=tex(64,96,(g,w,h)=>{g.fillStyle='#c9a24a';g.fillRect(0,0,w,h);g.fillStyle='#7a5a2a';g.fillRect(8,8,w-16,h-16);const gr=g.createLinearGradient(0,10,0,h-10);gr.addColorStop(0,'#3d5f9a');gr.addColorStop(1,'#a07850');g.fillStyle=gr;g.fillRect(11,11,w-22,h-22);g.fillStyle='#efe2c8';g.beginPath();g.ellipse(w/2,h/2,8,22,0,0,7);g.fill();g.fillStyle='#e8c4a0';g.beginPath();g.arc(w/2,h/2-24,5,0,7);g.fill()});
+      add(new THREE.PlaneGeometry(1.6,2.4),Lm({map:r},.5),x+(x<100?.03:-.03),3.4,z+2.3,{ry});bx(x<100?91.5:116.9,x<100?92.1:117.5,0,1,z+1.4,z+3.2,mBl)}}}
+   // bóvedas de cañón de la nave y del presbiterio, pintadas al fresco entre arcos fajones dorados
+   const tBov=tex(512,256,(g,w,h)=>{g.fillStyle='#f1ebdf';g.fillRect(0,0,w,h);g.fillStyle='#c9a24a';g.fillRect(0,0,w,10);g.fillRect(0,h-10,w,10);
+     const pan=(x,y,rw,rh)=>{const gr=g.createRadialGradient(x,y,4,x,y,Math.max(rw,rh));gr.addColorStop(0,'#fbf1d6');gr.addColorStop(.45,'#9fc0e6');gr.addColorStop(1,'#5a86c4');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rw,rh,0,0,7);g.fill();
+      for(let i=0;i<14;i++){g.fillStyle=`rgba(255,250,240,${.4+Math.random()*.4})`;g.beginPath();g.ellipse(x+(Math.random()-.5)*rw*1.4,y+(Math.random()-.5)*rh*1.4,6+Math.random()*14,4+Math.random()*7,0,0,7);g.fill()}
+      for(let i=0;i<6;i++){const a=Math.random()*7,r=Math.random()*.7;g.fillStyle=['#c0442e','#e2b04a','#f0d8c0','#6a4a8a','#2f6a4a'][i%5];g.beginPath();g.ellipse(x+Math.cos(a)*rw*r,y+Math.sin(a)*rh*r,5+Math.random()*6,9+Math.random()*7,a,0,7);g.fill()}
+      g.strokeStyle='#c9a24a';g.lineWidth=5;g.beginPath();g.ellipse(x,y,rw,rh,0,0,7);g.stroke()};
+     pan(w/2,h/2,96,86);pan(w*.16,h/2,40,70);pan(w*.84,h/2,40,70);g.strokeStyle='rgba(180,150,90,.6)';g.lineWidth=3;g.strokeRect(14,14,w-28,h-28)});
+   const boveda=(z1,z2)=>{const L=z2-z1,gg=new THREE.CylinderGeometry(10.5,10.5,L,32,1,true,Math.PI/2,Math.PI);gg.rotateX(Math.PI/2);gg.scale(1,.45,1);const t=tBov.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,Math.max(1,Math.round(L/6)));
+    const m=add(gg,Lm({map:t,side:THREE.BackSide},.55),104.5,11,(z1+z2)/2);for(let z=z1;z<=z2+.01;z+=L/Math.max(1,Math.round(L/6))){const a=add(new THREE.TorusGeometry(10.45,.18,6,32,Math.PI),mOro,104.5,11,Math.min(z2-.2,Math.max(z1+.2,z)));a.scale.y=.45}};
+   boveda(20,44);boveda(56,65.5);
+   // muros de fondo del crucero, con los arcos hacia la nave, las capillas y el presbiterio
+   for(const [z,cap] of[[44.27,1],[55.73,0]]){const s=new THREE.Shape();s.moveTo(-13,0);s.lineTo(13,0);s.lineTo(13,15.8);s.lineTo(-13,15.8);s.lineTo(-13,0);
+    const h=new THREE.Path();h.moveTo(-10.5,0);h.lineTo(10.5,0);h.lineTo(10.5,11);for(let i=1;i<=24;i++){const a=Math.PI*i/24;h.lineTo(Math.cos(a)*10.5,11+Math.sin(a)*4.7)}h.lineTo(-10.5,0);s.holes.push(h);
+    if(cap)for(const sx of[-1,1]){const q=new THREE.Path();q.moveTo(sx*11,0);q.lineTo(sx*13,0);q.lineTo(sx*13,8.6);q.lineTo(sx*11,8.6);q.lineTo(sx*11,0);s.holes.push(q)}
+    add(new THREE.ShapeGeometry(s,16),mPi,104.5,0,z)}
+   // crucero: pilares del crucero, arcos torales, techo con el anillo de la cúpula
+   for(const [x1,z1] of[[93.6,44.4],[113.8,44.4],[93.6,54.0],[113.8,54.0]]){SOLID.push(bx(x1,x1+1.6,0,15.8,z1,z1+1.6,mPiL));col(x1,x1+1.6,z1,z1+1.6);bx(x1-.15,x1+1.75,13.4,14.2,z1-.15,z1+1.75,mOro)}
+   {const s=new THREE.Shape();s.moveTo(-13,-5.5);s.lineTo(13,-5.5);s.lineTo(13,5.5);s.lineTo(-13,5.5);s.lineTo(-13,-5.5);const h=new THREE.Path();h.absarc(0,0,5.3,0,Math.PI*2,true);s.holes.push(h);
+    add(new THREE.ShapeGeometry(s,32),mBl,104.5,15.8,50,{rx:Math.PI/2});const r=add(new THREE.TorusGeometry(5.3,.25,8,48),mOro,104.5,15.8,50,{rx:Math.PI/2})}
+   for(const [x,ry] of[[91.53,Math.PI/2],[117.47,-Math.PI/2]]){const s=new THREE.Shape();s.moveTo(-5.5,0);s.lineTo(5.5,0);s.lineTo(5.5,15.8);s.lineTo(-5.5,15.8);s.lineTo(-5.5,0);
+    if(x<100){const h=new THREE.Path();h.moveTo(-1.5,0);h.lineTo(-1.5,5.2);h.lineTo(1.5,5.2);h.lineTo(1.5,0);h.lineTo(-1.5,0);s.holes.push(h)}
+    add(new THREE.ShapeGeometry(s),mPi,x,0,50,{ry});
+    // óculo con vidriera sobre la puerta y en el testero del crucero
+    const v=tex(128,128,(g,w,h)=>{g.fillStyle='#e8dcc0';g.fillRect(0,0,w,h);for(let i=0;i<16;i++){g.fillStyle=['#3a6ad0','#e0b030','#c03a3a','#3aa070','#f4f0e0','#7a4ac0'][i%6];g.beginPath();g.moveTo(64,64);g.arc(64,64,58,i*Math.PI/8,(i+1)*Math.PI/8);g.fill()}g.fillStyle='#fff4c0';g.beginPath();g.arc(64,64,16,0,7);g.fill();g.strokeStyle='#5a4a3a';g.lineWidth=3;g.beginPath();g.arc(64,64,58,0,7);g.stroke()});
+    add(new THREE.CircleGeometry(1.7,32),Lm({map:v},.95),x+(x<100?.02:-.02),11.5,50,{ry});
+    if(x>100){const r=tex(128,192,(g,w,h)=>{g.fillStyle='#c9a24a';g.fillRect(0,0,w,h);g.fillStyle='#8a1f24';g.fillRect(14,14,w-28,h-28);g.fillStyle='#f0e6cc';g.beginPath();g.ellipse(w/2,h/2+10,22,50,0,0,7);g.fill();g.fillStyle='#e8c4a0';g.beginPath();g.arc(w/2,h/2-44,10,0,7);g.fill();g.fillStyle='#c9a24a';for(let i=0;i<3;i++)g.fillRect(14+i*40,6,20,10)});
+     add(new THREE.PlaneGeometry(3.6,5.4),Lm({map:r},.55),117.44,3.7,50,{ry});bx(116.3,117.5,0,1.1,48.3,51.7,mBl);col(116.2,117.5,48.2,51.8)}}
+   // púlpito en el pilar del crucero
+   {const p=add(new THREE.CylinderGeometry(.9,.5,1.2,6),mOro,113.4,3.6,45.6);const b=add(new THREE.CylinderGeometry(1.05,1.05,.2,6),mOro,113.4,5.3,45.6);const c=add(new THREE.ConeGeometry(1.2,.9,6),mOro,113.4,7.6,45.6);add(new THREE.CylinderGeometry(.14,.2,3,8),mOro,113.4,1.5,45.6);bx(113.7,113.8,4.2,7.6,45.1,46.1,Lm({color:0x7a1c22},.45))}
+   // tambor con ventanas y cúpula pintada (ángeles y nubes, con la linterna en lo alto)
+   {const t=tex(1024,128,(g,w,h)=>{g.fillStyle='#efe7d8';g.fillRect(0,0,w,h);g.fillStyle='#c9a24a';g.fillRect(0,0,w,8);g.fillRect(0,h-14,w,14);g.fillStyle='#2f7a8a';g.fillRect(0,h-30,w,14);g.fillStyle='#e8d29a';for(let x=8;x<w;x+=22)g.fillRect(x,h-26,10,6);
+     for(let i=0;i<8;i++){const x=(i+.5)*w/8;g.fillStyle='#fffbe8';g.fillRect(x-22,18,44,70);g.beginPath();g.arc(x,18,22,Math.PI,0);g.fill();g.strokeStyle='#c9a24a';g.lineWidth=3;g.strokeRect(x-22,18,44,70);g.fillStyle='#f6f0e2';g.fillRect(x+w/16-6,10,12,h-40)}});
+    add(new THREE.CylinderGeometry(5.3,5.3,7,32,1,true),Lm({map:t,side:THREE.BackSide},.7),104.5,19.3,50);
+    const d=tex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#fff3c8');gr.addColorStop(.18,'#f3d27a');gr.addColorStop(.3,'#7fb0e0');gr.addColorStop(.8,'#a9c8ea');gr.addColorStop(1,'#d8c49a');g.fillStyle=gr;g.fillRect(0,0,w,h);
+     for(let i=0;i<16;i++){const x=i*w/16;g.fillStyle=i%2?'#2f5aa8':'#c9a24a';g.fillRect(x,0,w/16,h*.2)}g.fillStyle='#fff6d0';g.fillRect(0,0,w,h*.06);
+     for(let i=0;i<70;i++){g.fillStyle=`rgba(255,250,240,${.5+Math.random()*.4})`;g.beginPath();g.ellipse(Math.random()*w,h*.32+Math.random()*h*.5,10+Math.random()*24,6+Math.random()*10,0,0,7);g.fill()}
+     for(let i=0;i<40;i++){const x=Math.random()*w,y=h*.35+Math.random()*h*.45;g.fillStyle=['#c0442e','#e2b04a','#f0d8c0','#6a4a8a','#2f6a4a','#f4f0e8'][i%6];g.beginPath();g.ellipse(x,y,5+Math.random()*5,10+Math.random()*8,Math.random()-.5,0,7);g.fill();g.fillStyle='#e8c4a0';g.beginPath();g.arc(x,y-14,4,0,7);g.fill()}
+     g.fillStyle='#c9a24a';g.fillRect(0,h-10,w,10)});
+    add(new THREE.SphereGeometry(5.3,40,16,0,Math.PI*2,0,Math.PI/2),Lm({map:d,side:THREE.BackSide},.7),104.5,22.8,50);
+    const lu=add(new THREE.CircleGeometry(.9,24),Lm({color:0xfff6dc},1.2),104.5,28.05,50,{rx:Math.PI/2});
+    BAS.cup=add(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshBasicMaterial({visible:false}),104.5,1.4,50)}
+   // presbiterio: gradas, altar y retablo con el camarín de la Virgen
+   {bx(94,115,0,.3,56.8,65.5,Lm({color:0xe9e4da},.45));bx(98,111,0,.15,56.2,56.8,Lm({color:0xe9e4da},.45));
+    for(const [x,ry] of[[94.05,Math.PI/2],[114.95,-Math.PI/2]])add(new THREE.PlaneGeometry(9.5,11),mPi,x,5.5,60.75,{ry});
+    SOLID.push(bx(102.3,106.7,.3,1.35,58.6,59.6,mBl));bx(102.2,106.8,1.35,1.45,58.5,59.7,Lm({color:0xf8f4ec},.6));col(102.1,106.9,58.4,59.8);
+    const re=tex(512,448,(g,w,h)=>{const K=w/16;noise(g,w,h,'#ece2d0',.05,2500);
+     for(const x of[1,5.2,10.8,15]){g.fillStyle='#f6f1e6';g.fillRect(x*K-.45*K,0,.9*K,h);g.fillStyle='#c9a24a';g.fillRect(x*K-.6*K,h-11.2*K,1.2*K,.6*K)}
+     g.fillStyle='#c9a24a';g.fillRect(0,h-11.6*K,w,.3*K);
+     for(const x of[3.1,12.9]){g.fillStyle='#d9ccb4';g.fillRect(x*K-1*K,h-9*K,2*K,3.4*K);g.beginPath();g.arc(x*K,h-9*K,K,Math.PI,0);g.fill();g.fillStyle='#f0e6d4';g.fillRect(x*K-.35*K,h-9.4*K,.7*K,3*K);g.beginPath();g.arc(x*K,h-9.5*K,.3*K,0,7);g.fill();
+      g.fillStyle='#3a2a1e';g.fillRect(x*K-1*K,h-4.6*K,2*K,4.6*K);g.beginPath();g.arc(x*K,h-4.6*K,K,Math.PI,0);g.fill();g.fillStyle='#c9a24a';g.font=`bold ${.45*K}px Georgia`;g.textAlign='center'}
+     const cx=8*K;g.fillStyle='#7a1c22';g.fillRect(cx-2.4*K,h-11.2*K,4.8*K,10.6*K);g.fillStyle='#c9a24a';g.fillRect(cx-2.6*K,h-11.6*K,5.2*K,.8*K);for(let i=0;i<12;i++)g.fillRect(cx-2.3*K+i*.4*K,h-10.8*K,.2*K,.3*K);
+     g.strokeStyle='#d8b050';g.lineWidth=3;g.strokeRect(cx-2.2*K,h-10.6*K,4.4*K,10*K);g.fillStyle='rgba(216,176,80,.8)';for(let y=0;y<7;y++)for(let s of[-1,1]){g.beginPath();g.arc(cx+s*1.85*K,h-(9.6-y*1.3)*K,.14*K,0,7);g.fill()}
+     const gr=g.createRadialGradient(cx,h-4.6*K,.3*K,cx,h-4.6*K,2.4*K);gr.addColorStop(0,'#fff4c8');gr.addColorStop(.6,'#e8bf58');gr.addColorStop(1,'rgba(160,110,40,.0)');g.fillStyle=gr;g.beginPath();g.ellipse(cx,h-4.6*K,1.7*K,3.2*K,0,0,7);g.fill();
+     g.strokeStyle='rgba(255,236,170,.9)';g.lineWidth=2;for(let i=0;i<36;i++){const a=i/36*Math.PI*2;g.beginPath();g.moveTo(cx+Math.cos(a)*.9*K,h-4.6*K+Math.sin(a)*2*K);g.lineTo(cx+Math.cos(a)*1.7*K,h-4.6*K+Math.sin(a)*3.2*K);g.stroke()}});
+    add(new THREE.PlaneGeometry(16,14),Lm({map:re},.6),104.5,7.3,65.44,{ry:Math.PI});
+    // la Purísima en su camarín: manto azul celeste, corona y resplandor
+    const V=new THREE.Group(),gold=Lm({color:0xd8b050},.55);
+    const tb=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.35,1.1),gold);tb.position.y=.675;V.add(tb);const pe=new THREE.Mesh(new THREE.CylinderGeometry(.5,.62,.6,16),gold);pe.position.y=1.65;V.add(pe);
+    const nu=new THREE.Mesh(new THREE.SphereGeometry(.62,14,10),Lm({color:0xf1ede6},.5));nu.scale.y=.5;nu.position.y=2.0;V.add(nu);
+    const ma=new THREE.Mesh(new THREE.ConeGeometry(.62,1.9,24),Lm({color:0x8fc3ec},.5));ma.position.y=3.15;V.add(ma);
+    const ve=new THREE.Mesh(new THREE.CylinderGeometry(.14,.22,.8,14),Lm({color:0xf6f1e8},.55));ve.position.set(0,2.95,.2);V.add(ve);
+    const ca=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10),Lm({color:0xe8c4a0},.5));ca.position.y=4.28;V.add(ca);
+    const co=new THREE.Mesh(new THREE.CylinderGeometry(.13,.1,.2,12),gold);co.position.y=4.5;V.add(co);
+    const rs=new THREE.Mesh(new THREE.TorusGeometry(.5,.02,6,32),gold);rs.position.set(0,4.3,-.12);V.add(rs);
+    for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=new THREE.Mesh(new THREE.BoxGeometry(.02,.18,.02),gold);r.position.set(Math.cos(a)*.6,4.3+Math.sin(a)*.6,-.12);r.rotation.z=a-Math.PI/2;V.add(r)}
+    for(let i=0;i<12;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),Lm({color:0xfff2b0},1));const a=i/12*Math.PI*2;s.position.set(Math.cos(a)*.72,4.3+Math.sin(a)*.72,-.12);V.add(s)}
+    V.position.set(X(104.5),Y0+.3,64.3);sc.add(V);BAS.V=V;
+    // flores y candelabros
+    const fl=[Lm({color:0xf7f3ea},.5),Lm({color:0xf3b6c8},.5),Lm({color:0xe9e2ff},.5),Lm({color:0xc8303a},.45)];BAS.flor=[];
+    for(const sx of[-1,1]){for(let i=0;i<14;i++){const f=add(new THREE.SphereGeometry(.16,8,6),fl[i%4],104.5+sx*(1.1+Math.random()*1.6),.5+Math.random()*1.2,63.6+Math.random()*1.4);BAS.flor.push(f)}
+     for(const dx of[2.6,3.4]){bx(104.5+sx*dx-.05,104.5+sx*dx+.05,.3,2.1,61.4,61.5,gold);for(const k of[-.25,0,.25]){add(new THREE.CylinderGeometry(.035,.035,.35,6),Lm({color:0xfff8e8},.8),104.5+sx*dx+k,2.3,61.45);add(new THREE.SphereGeometry(.04,6,4),Lm({color:0xffd070},1.4),104.5+sx*dx+k,2.52,61.45)}}}
+    BAS.tagV=add(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshBasicMaterial({visible:false}),104.5,1.9,60.3)}
+   // bancos de madera a ambos lados del pasillo central
+   {const n=16,seat=new THREE.InstancedMesh(new THREE.BoxGeometry(6.6,.08,.45),mMad,n*2),back=new THREE.InstancedMesh(new THREE.BoxGeometry(6.6,.5,.06),mMad,n*2),side=new THREE.InstancedMesh(new THREE.BoxGeometry(.08,.95,.6),mMadO,n*4),o=new THREE.Object3D();let k=0,q=0;
+    for(let i=0;i<n;i++){const z=23.2+i*1.2;for(const cx of[99.8,109.2]){o.position.set(X(cx),Y0+.45,z);o.updateMatrix();seat.setMatrixAt(k,o.matrix);o.position.set(X(cx),Y0+.82,z+.24);o.updateMatrix();back.setMatrixAt(k++,o.matrix);
+     for(const s of[-1,1]){o.position.set(X(cx+s*3.3),Y0+.48,z+.05);o.updateMatrix();side.setMatrixAt(q++,o.matrix)}}}
+    for(const m of[seat,back,side]){m.receiveShadow=true;sc.add(m)}col(96.4,103.2,22.8,42.6);col(105.8,112.6,22.8,42.6)}
+   // puerta del crucero: hueco en el muro (cerrado con las hojas mientras no se puede visitar)
+   BAS.door={x1:X(90.7),x2:X(91.6),z1:48.5,z2:51.5};
+   // colisiones de los muros
+   for(const r of[[91,91.55,20,44],[117.45,118,20,44],[91,91.55,44,48.5],[91,91.55,51.5,56],[117.45,118,44,56],[91,94.05,55.75,66],[114.95,118,55.75,66],[91,118,65.4,68],[91,118,18,20.05]])col(...r);
+  tag(BAS.tagV,'virgenBas','La Purísima, en su camarín',YB+1.6);INT[INT.length-1].on=()=>!!BAS.est;
+   tag(BAS.cup,'cupulaBas','Mirar la cúpula',YB+1.4);INT[INT.length-1].on=()=>!!BAS.ab;
+  }
+  COL.push({x1:W(88),x2:W(91),z1:16,z2:20.5});
   // las escaleras de la Plaza Mayor ya llevan a algún sitio: fuera el tope invisible que impedía bajar
   for(let i=COL.length-1;i>=0;i--){const c=COL[i];if(c.x1>=W(15.95)&&c.x2<=W(40)&&c.z1>=3.5&&c.z2<=16.2)COL.splice(i,1)}}
 
@@ -4422,7 +4565,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
  if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10();if(n===11)return startCh11()}

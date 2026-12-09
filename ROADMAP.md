@@ -217,3 +217,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Enigma: cuatro tablillas repartidas por la ruta + orden del cartel → candado de cuatro cifras; después, reconocer en la hoja qué figura del panel es cada una. Los fallos cuestan una vida.
 - Foto del álbum en el abrigo; tarjeta «Monte Arabí» (Monumento Natural, Patrimonio Mundial UNESCO 1998).
 - Arreglo: la reanudación de partidas en el capítulo 11 rompía la carga.
+
+## Interior de la Basílica de la Purísima (desde la Bajada)
+- Desde que la Virgen entra en la Basílica al final de la Bajada (capítulo 5), en todos los capítulos siguientes la puerta del crucero, en el atrio de la calle España, queda abierta y se puede visitar.
+- Interior a partir de fotos: suelo de mármol en rombos blancos y grises, bancos de madera, arcos de medio punto a las capillas con pilastras doradas, bóvedas pintadas al fresco, cúpula sobre tambor con ventanas, óculos con vidriera, púlpito, y en el presbiterio el altar mayor con la Purísima bajo un dosel rojo y dorado, entre flores y velas.
+- La Purísima no está en el camarín mientras sale en la procesión del 8 de diciembre.
+- Arreglos: tras el capítulo 11 (y el 10) el aviso «sube a tu coche» solo aparece si sigues fuera del pueblo; quitada la línea «Fiestas de la Virgen · la Subida, el domingo» del reloj.
