@@ -3437,7 +3437,6 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60}],RI=6,RO=14,RR=10;
  const SENP=[];
  // señales hacia la bodega: en el pueblo, al salir por la Corredera, antes de cada rotonda y por la ronda
  {const S8=(x,z,hx,hz,o)=>(SENP.push([x,z]),ponSenal)(CG,CX+x,GB(x,z),z,hx,hz,o),PI=Math.PI,C=RONDA.C;
-  S8(-15.5,11.1,1,0,{filas:[{t:'Corredera',a:-90},{t:'Bodega La Tinaja',a:-90,tur:1}],w:2.6,h:1.5,bajo:1.9});
   S8(-3.2,-207.5,0,-1,{filas:[{t:'Ronda Oeste',a:-90},{t:'Bodega La Tinaja',a:90,tur:1}],w:2.8,h:1.5});
   // antes de cada rotonda, a la derecha del carril, con el esquema de sus salidas
   const pre=(P,k,arms,dist)=>{let j=P.length-1-Math.round(dist/1.5);if(j%10===4)j--;const p=P[j],c=C[k],e=P[P.length-1];const hx=c.x-e[0],hz=c.z-e[1],l=Math.hypot(hx,hz);const q=P[j+1],dx=q[0]-p[0],dz=q[1]-p[1],m=Math.hypot(dx,dz);
