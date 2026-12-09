@@ -241,3 +241,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Basílica: 22 filas de bancos (4 más, hacia el altar).
 - Farola de la calle España sacada de la fachada de la casa de ladrillo.
 - La calle San Antonio sigue hacia el norte por el lado este de la Plaza de España (las casas del lado este se desplazan; quiosco, ciprés y banco movidos).
+
+## Realismo · fase 1: vegetación, rocas y cielo
+- Módulo VEG: recorre la escena y mejora solo lo natural; los edificios no se tocan.
+- Copas de árboles y matorral: racimos de hojas o acículas (texturas dibujadas en el propio juego) alrededor de un núcleo con textura de follaje; sombras con recorte de hojas.
+- Troncos con corteza fotográfica y rocas con piedra fotográfica (CC0, Poly Haven), en `tex/`. Las rocas conservan su color original. Si las fotos no cargan, todo queda como antes.
+- Setos con textura de hojas.
+- Cielo: nubes con volumen, sombra propia y borde iluminado, cirros altos y bruma en el horizonte; sigue el ciclo de día y noche.
