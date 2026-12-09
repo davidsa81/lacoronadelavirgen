@@ -266,3 +266,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Cueva Horadada: bóveda irregular con piedra fotográfica y rocas alrededor. Se mantienen la entrada y los tres huecos de luz del acertijo.
 - Vegetación del suelo: unas 4.200 matas de esparto (hojas finas y arqueadas, verdes y pajizas, agrupadas en manchas) y 420 matas de romero y tomillo.
 - Sendero irregular: ancho y trazado variables, bordes difuminados en el terreno y unas 320 piedras sueltas. El recorrido lógico (`c.sendero`) no cambia.
+
+## Realismo · Monte Arabí a escala real
+
+- El monte deja de ser un cono pequeño: ahora es un macizo de unos 7,5 km de punta a punta y 3,5 km de fondo, con tres muelas de cima plana (el Arabí, el Arabinejo al oeste y un espolón al este) y la cumbre a unos 380 m sobre la llanura.
+- Cortados de arenisca escalonados e irregulares, roca fotográfica en las paredes, manchas de pinar y matorral en los rellanos, y llanura de cultivo alrededor.
+- Se dibuja como fondo a escala reducida hacia la cámara, así que la distancia de visión del juego no lo recorta. Lo cercano (abrigos, Cueva Horadada, rocas, árboles) se pinta por delante.
+- Bruma de distancia real, más densa a ras de suelo.
