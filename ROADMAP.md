@@ -223,3 +223,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Interior a partir de fotos: suelo de mármol en rombos blancos y grises, bancos de madera, arcos de medio punto a las capillas con pilastras doradas, bóvedas pintadas al fresco, cúpula sobre tambor con ventanas, óculos con vidriera, púlpito, y en el presbiterio el altar mayor con la Purísima bajo un dosel rojo y dorado, entre flores y velas.
 - La Purísima no está en el camarín mientras sale en la procesión del 8 de diciembre.
 - Arreglos: tras el capítulo 11 (y el 10) el aviso «sube a tu coche» solo aparece si sigues fuera del pueblo; quitada la línea «Fiestas de la Virgen · la Subida, el domingo» del reloj.
+
+## Basílica de la Purísima en cruz latina (versión 1796843002-4e6e)
+- Siempre visitable; antes de la Bajada, crucifijo ante el dosel en lugar de la Virgen.
+- Nave central con cinco arcos por lado y bancos; naves laterales; crucero saliente; presbiterio con huecos laterales.
+- Ábside con evangelistas, bóveda con óculos, dosel rojo y lámpara; girola con tres capillas, confesionarios y cuadros; el altar solo se ve desde la girola por dos rejas negras.
+- Flores, fieles sentados en los bancos y visitantes que entran y salen.
+- El edificio de ladrillo avanza hasta la acera y deja la puerta del crucero en el rincón del atrio.
