@@ -2613,7 +2613,7 @@ function cohetes(){toast('12:30 · ¡Se oyen los 15 cohetes del Beneplácito des
 
 // ---------- ESCENA 3D (basada en las fotos del Santuario del Castillo) ----------
 const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xcfd9e8,90,460);
 const cam=new THREE.PerspectiveCamera(62,1,.05,1400);
 const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
@@ -2649,7 +2649,7 @@ const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMa
   gl_FragColor=vec4(c,1.);}`}));
 sc.add(SKY);
 const HEMI=new THREE.HemisphereLight(0xdde8ff,0x6b5a44,.7);sc.add(HEMI);
-const sun=new THREE.DirectionalLight(0xfff0d4,1.7);sun.position.set(-30,55,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
+const sun=new THREE.DirectionalLight(0xfff0d4,1.7);sun.position.set(-30,55,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;sun.shadow.radius=1.8;
 Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:200});sc.add(sun);
 // ---- BANDERAS AL VIENTO ----
 const WAVE=[];function ondea(m,anc,amp){const g=m.geometry,p=g.attributes.position;g.userData.b=Float32Array.from(p.array);g.computeBoundingBox();const bb=g.boundingBox;WAVE.push({m,g,anc,amp:amp||.12,x0:bb.min.x,x1:bb.max.x,ph:Math.random()*6})}
@@ -2686,6 +2686,31 @@ function ponSenal(par,x,y,z,hx,hz,o){const l=Math.hypot(hx,hz)||1;hx/=l;hz/=l;co
 const relBrazo=(hx,hz,ang)=>{const dx=Math.cos(ang),dz=-Math.sin(ang);return Math.round(Math.atan2(dx*-hz+dz*hx,dx*hx+dz*hz)*180/Math.PI/45)*45};
 const noise=(g,w,h,base,v,n=4000)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){const k=(Math.random()-.5)*v;g.fillStyle=`rgba(${k>0?255:0},${k>0?255:0},${k>0?240:0},${Math.abs(k)})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3)}};
 const M=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.9},o));
+// ---------- LUZ DE CINE: sombras en todo lo que tiene volumen y corrección de color ----------
+const FX=(()=>{
+ // gradación de color: ACES y después sombras algo frías, luces cálidas, un punto más de saturación y una curva en S suave
+ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',`vec3 CustomToneMapping( vec3 color ) {
+  vec3 c=ACESFilmicToneMapping(color);float l=dot(c,vec3(.2126,.7152,.0722));
+  c*=mix(vec3(.93,.98,1.08),vec3(1.),smoothstep(.0,.32,l));
+  c*=mix(vec3(1.),vec3(1.07,1.01,.91),smoothstep(.4,1.,l));
+  l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.14),0.);
+  vec3 g=pow(c,vec3(1./2.2));g=mix(g,g*g*(3.-2.*g),.34);return pow(g,vec3(2.2)); }`);
+ R.toneMapping=THREE.CustomToneMapping;
+ // viñeta suave sobre la imagen
+ const v=document.createElement('div');v.id='vineta';v.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(10,6,2,.32) 100%)';cv.after(v);
+ const b=new THREE.Box3(),t=new THREE.Vector3();
+ function mira(o){if(!o.isMesh||o.userData.fx)return;o.userData.fx=1;const m=o.material;if(!m||Array.isArray(m))return;
+  if(!(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial))return;
+  o.receiveShadow=true;if(o.castShadow||o.isInstancedMesh)return;
+  const k=o.geometry.type;if(k==='PlaneGeometry'||k==='CircleGeometry'||k==='RingGeometry'||k==='ShapeGeometry')return;
+  if(m.transparent||m.opacity<1||m.side===THREE.BackSide||(m.emissive&&m.emissiveIntensity*Math.max(m.emissive.r,m.emissive.g,m.emissive.b)>.3))return;
+  if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox);
+  const sz=new THREE.Vector3();b.getSize(sz);o.getWorldScale(t);sz.set(sz.x*Math.abs(t.x),sz.y*Math.abs(t.y),sz.z*Math.abs(t.z));
+  // fuera: suelos y losas (finos y anchos) y piezas enormes del paisaje
+  if(Math.max(sz.x,sz.y,sz.z)>40)return;if(Math.min(sz.x,sz.y,sz.z)<.25&&sz.x*sz.z>9&&sz.y<.25)return;
+  o.castShadow=true}
+ function scan(){const L=[];sc.traverse(o=>{if(o.isMesh&&!o.userData.fx)L.push(o)});for(const o of L)mira(o)}
+ setTimeout(scan,0);setInterval(scan,3000);return{scan}})();
 // ---------- VEGETACIÓN Y ROCAS REALISTAS ----------
 // Recorre la escena y mejora solo lo natural: copas de árboles y matorral (hojas y acículas en racimos),
 // troncos (corteza fotográfica) y rocas (piedra fotográfica). Los edificios no se tocan.
@@ -2741,7 +2766,7 @@ const VEG=(()=>{
   o.geometry=memo('s'+g.uuid,()=>g.clone().scale(.74,.74,.74));o.material=matNucleo(m);
   const h=o.isInstancedMesh?new THREE.InstancedMesh(cg,mh,o.instanceMatrix.count):new THREE.Mesh(cg,mh);
   if(o.isInstancedMesh){h.instanceMatrix=o.instanceMatrix;h.count=o.count;if(o.instanceColor)h.instanceColor=o.instanceColor;h.frustumCulled=false;h.onBeforeRender=()=>{h.count=o.count}}
-  h.castShadow=o.castShadow;h.receiveShadow=true;h.customDepthMaterial=prof(kind);h.userData.veg=1;o.add(h)}
+  h.castShadow=true;h.receiveShadow=true;h.customDepthMaterial=prof(kind);h.userData.veg=1;o.add(h)}
  function corteza(o){const m=o.material;m.color.getHSL(hsl);const claro=hsl.l>.45;
   o.material=memo('t'+m.uuid,()=>{const k=new THREE.MeshStandardMaterial({map:FOTO[claro?'claroD':'pinoD'],normalMap:FOTO[claro?'claroN':'pinoN'],roughness:.95,color:claro?0xe8e2d6:0xd8cfc4});
    k.map=k.map.clone();k.map.needsUpdate=true;k.map.repeat.set(1,2.5);k.normalMap=k.normalMap.clone();k.normalMap.needsUpdate=true;k.normalMap.repeat.set(1,2.5);k.userData.veg=1;return k})}
@@ -4728,6 +4753,8 @@ const LUZ=(()=>{const KF=[
   U.night.value=ss(-2,-11,e);U.tm.value=performance.now()/1000;
   sc.fog.color.copy(mix('fog',a,b,t));sun.color.copy(mix('sun',a,b,t));sun.intensity=a.si+(b.si-a.si)*t;
   HEMI.color.copy(mix('hs',a,b,t));HEMI.groundColor.copy(mix('hg',a,b,t));HEMI.intensity=a.hi+(b.hi-a.hi)*t;
+  // de día, algo más de sol y menos luz ambiental: sombras con más cuerpo
+  {const d=ss(2,15,e);sun.intensity*=1+.12*d;HEMI.intensity*=1-.2*d}
   // de noche la luz direccional es la luna, alta y del lado contrario
   if(e>-3){const el=Math.max(e,5)*Math.PI/180;L.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))}else{const el=40*Math.PI/180;L.set(-Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))}
   // farolas, ventanas y faros
@@ -4978,7 +5005,7 @@ function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspe
 const GQ={hi:false,gpu:''};try{const gl=R.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');GQ.gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}
 function setQuality(hi){GQ.hi=hi;try{localStorage.setItem('corona-gq',hi?'1':'0')}catch(e){}
  R.setPixelRatio(Math.min(devicePixelRatio,hi?2:1.5));const ms=hi?4096:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
- const e=hi?70:45;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,far:hi?260:200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=hi?3:1;
+ const e=hi?70:45;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,far:hi?260:200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=hi?2.6:1.8;
  const an=hi?R.capabilities.getMaxAnisotropy():1;TEXS.forEach(t=>{if(t.anisotropy!==an){t.anisotropy=an;t.needsUpdate=true}});sc.fog.far=hi?620:460;R.toneMappingExposure=hi?1:.95;
  $('#bgq').textContent='Gráficos: '+(hi?'alto':'normal');resize()}
 {let pref=null;try{pref=localStorage.getItem('corona-gq')}catch(e){}setQuality(pref?pref==='1':/RTX|GTX|Radeon RX|Radeon Pro|Arc\(TM\)|Apple M[1-9]/i.test(GQ.gpu))}

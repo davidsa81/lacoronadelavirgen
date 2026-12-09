@@ -248,3 +248,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Troncos con corteza fotográfica y rocas con piedra fotográfica (CC0, Poly Haven), en `tex/`. Las rocas conservan su color original. Si las fotos no cargan, todo queda como antes.
 - Setos con textura de hojas.
 - Cielo: nubes con volumen, sombra propia y borde iluminado, cirros altos y bruma en el horizonte; sigue el ciclo de día y noche.
+
+## Realismo · fase 2: sombras suaves y color de cine
+- Sombras del sol con borde difuminado (PCF con radio) y menos acné (normalBias).
+- Módulo FX: todo lo que tiene volumen proyecta sombra (farolas, balcones, barandillas, bancos, personas); suelos, losas y carteles planos no. Todo recibe sombra. Las hojas sueltas de los árboles también proyectan sombra.
+- De día, algo más de sol y menos luz ambiental, para que las sombras tengan cuerpo.
+- Gradación de color tras ACES: sombras algo frías, luces cálidas, un punto más de saturación y una curva en S suave; viñeta ligera en los bordes.
