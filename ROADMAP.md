@@ -273,3 +273,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Cortados de arenisca escalonados e irregulares, roca fotográfica en las paredes, manchas de pinar y matorral en los rellanos, y llanura de cultivo alrededor.
 - Se dibuja como fondo a escala reducida hacia la cámara, así que la distancia de visión del juego no lo recorta. Lo cercano (abrigos, Cueva Horadada, rocas, árboles) se pinta por delante.
 - Bruma de distancia real, más densa a ras de suelo.
+
+## Rendimiento en móvil
+
+- Cielo más ligero en pantallas táctiles: menos capas de ruido en las nubes y sin el cálculo de sombra propia (era lo más caro al mirar al frente, cuando el cielo ocupa media pantalla).
+- Resolución dinámica en móvil: si baja de unos 42 fotogramas por segundo, reduce la resolución interna (hasta el 60 %); cuando sobra rendimiento, la vuelve a subir.
+- Perfil móvil: resolución máxima 1,25×, mapa de sombras de 1024 y un 40 % menos de hojas por copa.

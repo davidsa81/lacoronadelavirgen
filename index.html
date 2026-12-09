@@ -2710,6 +2710,8 @@ R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shado
 const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xcfd9e8,90,460);
 const cam=new THREE.PerspectiveCamera(62,1,.05,1400);
 const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ // en móvil, nubes más baratas: menos capas de ruido y sin la sombra propia (el cielo ocupa media pantalla al mirar al frente)
+ defines:{OCT:TOUCH?4:6,WOCT:TOUCH?2:6,LOWSKY:TOUCH?1:0},
  uniforms:{top:{value:new THREE.Color(.25,.48,.85)},hor:{value:new THREE.Color(.86,.89,.93)},sunD:{value:new THREE.Vector3(-.4,.6,.6).normalize()},sunC:{value:new THREE.Color(1,.95,.85)},tm:{value:0},night:{value:0},cl:{value:.55}},
  vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`varying vec3 p;uniform vec3 top,hor,sunD,sunC;uniform float tm,night,cl;
@@ -2717,8 +2719,9 @@ const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMa
  float h3(vec3 q){return fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453);}
  float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
  const mat2 RO=mat2(.8,.6,-.6,.8);
- float fbm(vec2 q){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*vn(q);q=RO*q*2.02+vec2(1.7,9.2);a*=.5;}return s;}
- float nub(vec2 uv){vec2 w=vec2(fbm(uv*.6+vec2(tm*.004,0.)),fbm(uv*.6+vec2(5.2,1.3)));return fbm(uv+w*1.1);}
+ float fbm(vec2 q){float a=.5,s=0.;for(int i=0;i<OCT;i++){s+=a*vn(q);q=RO*q*2.02+vec2(1.7,9.2);a*=.5;}return s*(OCT==6?1.:1.07);}
+ float fbw(vec2 q){float a=.5,s=0.;for(int i=0;i<WOCT;i++){s+=a*vn(q);q=RO*q*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+ float nub(vec2 uv){vec2 w=vec2(fbw(uv*.6+vec2(tm*.004,0.)),fbw(uv*.6+vec2(5.2,1.3)));return fbm(uv+w*1.1);}
  void main(){float h=max(p.y,0.);
   // degradado del cielo con bruma clara junto al horizonte
   vec3 c=mix(hor,top,pow(h,.5));c=mix(c,hor*1.06,exp(-h*14.)*.45*(1.-night*.7));
@@ -2734,7 +2737,13 @@ const SKY=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMa
    c=mix(c,lc,smoothstep(.56,.86,ci)*.28*smoothstep(.05,.35,p.y)*(.4+cl));
    // cúmulos con volumen: densidad, sombra propia mirando hacia el sol y borde plateado a contraluz
    float n=nub(uv),k=smoothstep(1.-cl,1.-cl+.32,n);
-   if(k>.001){vec2 sdv=normalize(sunD.xz+vec2(1e-4))*.16;float n2=nub(uv+sdv);float lit=clamp(.62+(n-n2)*3.2,0.,1.);
+   if(k>.001){
+   #if LOWSKY==1
+   float lit=clamp(.95-(n-(1.-cl))*1.6,0.,1.);
+   #else
+   vec2 sdv=normalize(sunD.xz+vec2(1e-4))*.16;float n2=nub(uv+sdv);float lit=clamp(.62+(n-n2)*3.2,0.,1.);
+   #endif
+   
     vec3 sombra=mix(hor,top,.55)*.62+vec3(.06);vec3 cc=mix(sombra,lc,lit);
     cc+=sunC*pow(sd,5.)*(1.-k)*.9*(1.-night);cc=mix(cc,hor,exp(-p.y*9.)*.55);
     c=mix(c,cc,k*.95*smoothstep(.0,.18,p.y));}}
@@ -2933,7 +2942,7 @@ const VEG=(()=>{
   else if(t==='ConeGeometry')P={t:'cono',rb:p.radius,rt:0,h:p.height};
   else if(t==='CylinderGeometry')P={t:'cono',rb:p.radiusBottom,rt:p.radiusTop,h:p.height};else return;
   m.color.getHSL(hsl);const kind=(P.t==='cono'||hsl.l<.3)?'aguja':'hoja';
-  const n=P.t==='esf'?(P.r<1.2&&o.isInstancedMesh?40:96):Math.round(70+P.h*6);
+  const n=Math.round((P.t==='esf'?(P.r<1.2&&o.isInstancedMesh?40:96):70+P.h*6)*(TOUCH?.6:1));
   const cg=memo('c'+g.uuid+kind,()=>nube(kind,P,n)),mh=matHoja(m,kind);
   // el volumen original se queda dentro, más pequeño y más oscuro, para que la copa no se transparente
   o.geometry=memo('s'+g.uuid,()=>g.clone().scale(.74,.74,.74));o.material=matNucleo(m);
@@ -5177,8 +5186,8 @@ function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspe
 // ---------- CALIDAD GRÁFICA: «alto» para tarjetas dedicadas (RTX, GTX, Radeon RX…), «normal» para el resto ----------
 const GQ={hi:false,gpu:''};try{const gl=R.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');GQ.gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}
 function setQuality(hi){GQ.hi=hi;try{localStorage.setItem('corona-gq',hi?'1':'0')}catch(e){}
- R.setPixelRatio(Math.min(devicePixelRatio,hi?2:1.5));const ms=hi?4096:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
- const e=hi?70:45;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,far:hi?260:200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=hi?2.6:1.8;
+ GQ.prMax=Math.min(devicePixelRatio,hi?2:TOUCH?1.25:1.5);GQ.pr=GQ.prMax;R.setPixelRatio(GQ.pr);const ms=hi?4096:TOUCH?1024:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ const e=hi?70:45;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,far:hi?260:200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=hi?2.6:TOUCH?1.2:1.8;
  const an=hi?R.capabilities.getMaxAnisotropy():1;TEXS.forEach(t=>{if(t.anisotropy!==an){t.anisotropy=an;t.needsUpdate=true}});sc.fog.far=hi?620:460;R.toneMappingExposure=hi?1:.95;
  $('#bgq').textContent='Gráficos: '+(hi?'alto':'normal');resize()}
 {let pref=null;try{pref=localStorage.getItem('corona-gq')}catch(e){}setQuality(pref?pref==='1':/RTX|GTX|Radeon RX|Radeon Pro|Arc\(TM\)|Apple M[1-9]/i.test(GQ.gpu))}
@@ -5186,7 +5195,10 @@ $('#bgq').onclick=e=>{setQuality(!GQ.hi);e.target.blur()};
 addEventListener('resize',resize);resize();
 const rc=new THREE.Raycaster(),tmpV=new THREE.Vector3(),camPos=new THREE.Vector3(0,3,26),camLook=new THREE.Vector3(),eye=new THREE.Vector3();let camInit=false;
 let last=performance.now(),saveT=0,ambT=8;
-function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
+// resolución dinámica en móvil: si los fotogramas van lentos (p. ej. mirando al horizonte) baja la resolución interna, y la sube cuando sobra
+const DRS={n:0,s:0,cool:0,step(dt){if(!TOUCH||GQ.hi)return;this.n++;this.s+=dt;if(this.s<1)return;const fps=this.n/this.s;this.n=0;this.s=0;if(this.cool>0){this.cool--;return}
+ let pr=GQ.pr;if(fps<42)pr=Math.max(.6,pr-(fps<30?.15:.08));else if(fps>56)pr=Math.min(GQ.prMax,pr+.05);if(Math.abs(pr-GQ.pr)>.01){GQ.pr=pr;R.setPixelRatio(pr);resize();this.cool=1}}};
+function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((now-last)/1000);last=now;
  const open=isOpen();if(!open&&fp.on){fp.on=false;fp.target=null}
  let moving=0;
  if(!paused)vivo(dt,t);if(!paused&&!open)TRAF.tick(dt);AMB.duck(open||$('#dlg').style.display==='block');if(!paused)AMB.tick(dt);engTick(DRV.on&&!paused&&!open&&!DRV.dead,dt);
