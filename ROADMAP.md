@@ -260,3 +260,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Asfalto con imperfecciones: grietas, parches de bacheo, manchas de aceite, zonas gastadas y una ondulación suave que se ve con el sol bajo.
 - Tierra con grava y hierba seca, con más contraste; las losas, baldosas y adoquines conservan su dibujo y solo ganan relieve fino y algo de suciedad.
 - Terrenos con color por vértices (Monte Arabí): corrección de gamma para que no salgan blanquecinos. El monte lleva detalle de roca proyectado desde los tres ejes.
+
+## Monte Arabí: cuevas, vegetación y sendero
+- Abrigos del Mediodía: ya no son una pared con losa. Ahora son una oquedad abierta en la roca, con visera natural y masas de piedra que la funden con el monte. Las pinturas están sobre la roca, con la pátina desvaneciéndose hacia los bordes. La reja, el candado, el panel informativo y las colisiones siguen donde estaban.
+- Cueva Horadada: bóveda irregular con piedra fotográfica y rocas alrededor. Se mantienen la entrada y los tres huecos de luz del acertijo.
+- Vegetación del suelo: unas 4.200 matas de esparto (hojas finas y arqueadas, verdes y pajizas, agrupadas en manchas) y 420 matas de romero y tomillo.
+- Sendero irregular: ancho y trazado variables, bordes difuminados en el terreno y unas 320 piedras sueltas. El recorrido lógico (`c.sendero`) no cambia.
