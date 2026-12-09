@@ -230,3 +230,14 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Ábside con evangelistas, bóveda con óculos, dosel rojo y lámpara; girola con tres capillas, confesionarios y cuadros; el altar solo se ve desde la girola por dos rejas negras.
 - Flores, fieles sentados en los bancos y visitantes que entran y salen.
 - El edificio de ladrillo avanza hasta la acera y deja la puerta del crucero en el rincón del atrio.
+
+## Capítulo 12 · La Subida (14 de diciembre) — final del juego
+- La Virgen sale del atrio de la Basílica (17:30), se para ante el Ayuntamiento y la Iglesia Vieja y sube por el Paseo Barco de Ávila (20:00, de noche).
+- En la explanada del Santuario: arcas cerradas (los arcabuceros rodean la explanada y el Santuario y disparan sin parar), tres vueltas al pino con el Alférez jugando la bandera de cara a la Virgen, y entrada en el Santuario (callan los arcabuces). Mucho público.
+- Misión final: los fuegos de Joaquín. Cinco tarjetas (Matías, Remedios, Pilar, tío Fulgencio y Joaquín), cada una con una pista de su color; el orden es el del paso de la Virgen junto a cada uno. Se carga en el pupitre de disparo de Salvador, el pirotécnico (pistas de acierto «N en su sitio»).
+- Fuegos desde el mirador del Santuario con los colores elegidos; foto del álbum «Los fuegos del Castillo».
+- Final: todos dan la enhorabuena a Álex en el mirador (cámara cinematográfica) y pantalla de fin. Requiere el álbum completo.
+- Menú de capítulos: el 12 se puede jugar desde el menú si ya se terminó el 11.
+- Basílica: 22 filas de bancos (4 más, hacia el altar).
+- Farola de la calle España sacada de la fachada de la casa de ladrillo.
+- La calle San Antonio sigue hacia el norte por el lado este de la Plaza de España (las casas del lado este se desplazan; quiosco, ciprés y banco movidos).
