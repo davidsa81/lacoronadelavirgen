@@ -186,3 +186,14 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Botón «Capítulos» en la portada, «Cómo se juega» plegable con las teclas y diseño adaptado al móvil.
 - Señales de dirección (panel azul y destino turístico en marrón) en el camino a la Bodega La Tinaja desde la salida del pueblo (en la calle del Concejal no hay señal: el jugador debe averiguar que se sale por la Corredera): salida por la Corredera a la ronda, esquemas de la rotonda del olivo, de la rotonda de la tinaja y de la del Vendimiador, confirmación por la ronda y cartel en la puerta del patio. El cartel antiguo de la salida, que estaba de espaldas, se ha sustituido.
 - Capítulo 8: dentro del pueblo no hay rombo ni ruta marcada. El objetivo solo dice que la bodega está pasada la ronda y que hay que fijarse en el sentido de las calles; el rombo aparece al salir a la ronda.
+
+## Capítulo 10 · La fábrica de muebles (12 de diciembre)
+- Polígono industrial junto a la salida «Ronda Este»: nave de Muebles Lorente (fachada con rótulo, muelle de carga, taller de ebanistería, zona de barnizado, exposición y oficina acristalada), camión de reparto, aparcamiento y naves vecinas.
+- Misterio: cinco piezas para las fiestas (reclinatorio para el Mayordomo de este año, atril, vitrina, banco corrido y arcón) en cinco cajas iguales cuyas etiquetas se despegaron con el barniz húmedo. El camión sale a la una.
+- Pistas: la madera que asoma por la rendija de cada caja; el ebanista Julio enseña a reconocer seis maderas (una, el fresno, no está en ninguna caja); el libro de encargos (con la madera del banco tapada por una mancha); el tablón de la oficina (arcón al Santuario, vitrina al Museo); la ruta de Vicente, el transportista (y el atril para el Ayuntamiento); y Rubén, el aprendiz, que se equivoca (trampa).
+- Dos pruebas, cada fallo cuesta una vida: 1) etiquetar cada caja con su pieza y su destino; 2) el orden de carga, al revés del reparto (lo primero que se entrega va junto a la puerta).
+- Solución: caja 1 vitrina de haya → Casa de Cultura; caja 2 banco de pino → Basílica; caja 3 reclinatorio de nogal → Mayordomo; caja 4 atril de cerezo → Ayuntamiento; caja 5 arcón de roble → Santuario. Orden de carga: 3, 4, 1, 2, 5.
+- El rombo solo marca a Rosario al empezar y la hoja de carga cuando ya se tienen todas las pistas.
+- Foto del álbum: el taller de ebanistería. Tarjeta: «El mueble de Yecla» (Feria del Mueble desde 1961).
+- Al terminar, Vicente puede llevar al jugador a la Plaza Mayor. Gancho al capítulo 11: su hermana es guía en el Monte Arabí.
+- Arreglo: al recargar una partida fuera del pueblo ya no se devuelve al jugador al pueblo si el capítulo 8 está terminado.

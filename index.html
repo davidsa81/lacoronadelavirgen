@@ -225,6 +225,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 // ---------- ESTADO ----------
 const ITEMS={
+ encargo10:['El encargo de las fiestas','Cinco piezas: un reclinatorio para el Mayordomo de este año, un atril, una vitrina, un banco corrido y un arcón. Van en cinco cajas iguales, numeradas del 1 al 5, y las etiquetas se despegaron con la humedad del barniz. El camión de Vicente sale a la una.'],
+ muestrario10:['Lo que enseña Julio, el ebanista','Nogal: oscuro, color chocolate, con la veta ondulada. Cerezo: rojizo; con la luz brilla como el cobre. Roble: claro y dorado, veta muy marcada y reflejos plateados, como llamas, si lo miras de lado. Pino: amarillento, color miel, con nudos y olor a resina. Haya: clara, de tono rosado, poro finísimo y motitas rojizas. Fresno: casi blanco, color crema, con la veta marcada y sin motas.'],
+ libro10:['El libro de encargos','Fiestas de la Virgen. Reclinatorio: nogal. Atril: cerezo. Vitrina: haya. Banco corrido: (una mancha de barniz tapa la madera). Arcón: roble.'],
+ pedidos10:['El tablón de la oficina','Nota del Santuario del Castillo: «Os confirmamos el arcón, para guardar los mantos de la Virgen en el camarín». Correo de la Casa de Cultura: «La vitrina, para la sala del Museo, que mida 1,90 de alto, como hablamos».'],
+ ruta10:['La ruta de Vicente','Sale a la una. Reparte primero lo más alto y lejano, el Santuario del Castillo; baja a la Basílica; luego la Casa de Cultura; después el Ayuntamiento, en la Plaza Mayor; y termina en casa del Mayordomo. El atril es para el salón de plenos del Ayuntamiento. El camión se carga por detrás y las cajas no se pueden mover dentro: lo primero que entrega tiene que ir junto a la puerta.'],
+ ruben10:['Lo que dice Rubén, el aprendiz','Según él, la vitrina va a la Basílica, para los exvotos, y el banco corrido es de haya, porque lo barnizó él mismo.'],
+ cajas10:['Las cinco cajas del muelle','Todavía no has mirado ninguna.'],
  credencial:['Credencial de la Corte de Honor','Una tarjeta firmada por Encarna: «Su portador colabora con la Corte de Honor».'],
  foto:['Foto de ayer del camarín','Encarna hizo esta foto ayer por la tarde, al vestir a la Virgen.'],
  cera:['Gota de cera roja','Cera roja, dura, recogida del suelo del camarín. Aquí todas las velas son blancas.'],
@@ -299,6 +306,9 @@ function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>
  if(!f.ch9)return startCh9();
  if(!f.ded9){Object.assign(f,{e9:1,ded9:1});dar(['ruta9','pedestal9','blas9','placa9','eusebio9']);ninos9();save();renderHUD();toast('[Desarrollo] Ruta ordenada y caja abierta.');return finale9()}
  if(!f.fin9)return finale9b();
+ if(!f.ch10)return startCh10();
+ if(!f.ded10){Object.assign(f,{e10:1,et10:1,ded10:1,c10_1:1,c10_2:1,c10_3:1,c10_4:1,c10_5:1});dar(['encargo10','muestrario10','libro10','pedidos10','ruta10','ruben10','cajas10']);cargado10();save();renderHUD();toast('[Desarrollo] Camión cargado.');return finale10()}
+ if(!f.fin10)return finale10b();
  toast('[Desarrollo] No quedan misiones: el juego está terminado.')}
 // ---------- CAPÍTULOS: los terminados se pueden volver a jugar; los que faltan, no ----------
 const CAPS=[
@@ -310,18 +320,19 @@ const CAPS=[
  {t:'La medalla del Mayordomo',d:'8 de diciembre · Día de la Purísima',hecho:f=>f.fin6,F:{ch6:1,e6:1,joaquin:1,ded6:1,andres:1,medalla6:1,proc6:1,cast6:1,fin6:1},I:['foto6','firma6','lola6','ramiro6']},
  {t:'El Museo Arqueológico',d:'9 de diciembre · Casa de Cultura',hecho:f=>f.fin7,F:{ch7:1,e7:1,rafa7:1,ded7:1,fin7:1},I:['ficha7','amparo7','panel7','nuria7']},
  {t:'La bodega',d:'10 de diciembre · Bodega La Tinaja, a las afueras',hecho:f=>f.fin8,F:{ch8:1,e8:1,ded8:1,fin8:1},I:['encargo8','cuaderno8','elena8','toni8']},
- {t:'El pequeño filósofo',d:'11 de diciembre · Parque de la Constitución',hecho:f=>f.fin9,F:{ch9:1,e9:1,ded9:1,fin9:1},I:['ruta9','pedestal9','blas9','placa9','eusebio9']}];
+ {t:'El pequeño filósofo',d:'11 de diciembre · Parque de la Constitución',hecho:f=>f.fin9,F:{ch9:1,e9:1,ded9:1,fin9:1},I:['ruta9','pedestal9','blas9','placa9','eusebio9']},
+ {t:'La fábrica de muebles',d:'12 de diciembre · Polígono industrial, a las afueras',hecho:f=>f.fin10,F:{ch10:1,e10:1,ded10:1,fin10:1},I:['encargo10','muestrario10','libro10','pedidos10','ruta10','ruben10','cajas10']}];
 // capítulos que faltan, hasta la Subida del domingo siguiente
-const PROX=[['La fábrica de muebles','La industria del mueble'],['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
+const PROX=[['El Monte Arabí','Las pinturas rupestres'],['La Subida','De la Basílica al Santuario del Castillo']];
 const capActual=()=>{const i=CAPS.findIndex(c=>!c.hecho(S.f));return i<0?CAPS.length+1:i+1};
 // capítulos terminados alguna vez (se conserva aunque vuelvas a jugar uno anterior)
 function capHechos(){let h=0;try{h=+localStorage.getItem('corona1-hecho')||0}catch(e){}const a=capActual()-1;if(a>h){h=a;try{localStorage.setItem('corona1-hecho',h)}catch(e){}}return h}
 function capitulos(){const h=capHechos(),cur=capActual();
- const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':n===8&&!S.f.ch8?'<button class="btn pri" id="cap8go">Empezar</button>':n===9&&!S.f.ch9?'<button class="btn pri" id="cap9go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
+ const fila=(c,i)=>{const n=i+1,ok=n<=h,ahora=n===cur;return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1)"><div style="flex:1"><b>Capítulo ${n} · ${c.t}</b><br><small style="opacity:.75">${c.d}</small><br><small style="color:${ok?'#2e7d32':ahora?'#a06a00':'#888'};font-weight:600">${ok?'Completado':ahora?'En curso':'Bloqueado: termina antes el capítulo '+(n-1)}</small></div>${ok?`<button class="btn" data-cap="${n}">Volver a jugar</button>`:ahora?(n===6&&!S.f.ch6?'<button class="btn pri" id="cap6go">Empezar</button>':n===7&&!S.f.ch7?'<button class="btn pri" id="cap7go">Empezar</button>':n===8&&!S.f.ch8?'<button class="btn pri" id="cap8go">Empezar</button>':n===9&&!S.f.ch9?'<button class="btn pri" id="cap9go">Empezar</button>':n===10&&!S.f.ch10?'<button class="btn pri" id="cap10go">Empezar</button>':'<button class="btn pri" data-x>Seguir</button>'):'<button class="btn" disabled style="opacity:.4">🔒</button>'}</div>`};
  modal(`<div class="kick">La Corona de la Virgen</div><h2>Capítulos</h2><div style="max-height:58vh;overflow:auto;padding-right:6px">${CAPS.map(fila).join('')}
  ${PROX.map((c,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.1);opacity:.55"><div style="flex:1"><b>Capítulo ${CAPS.length+i+1} · ${c[0]}</b><br><small>${c[1]}</small><br><small style="font-weight:600">Próximamente</small></div><button class="btn" disabled>🔒</button></div>`).join('')}</div>
  <div class="row"><button class="btn" data-x>Cerrar</button></div>`);
- {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}{const g8=$('#cap8go');if(g8)g8.onclick=()=>{closeModal();startCh8()}}{const g9=$('#cap9go');if(g9)g9.onclick=()=>{closeModal();startCh9()}}
+ {const g6=$('#cap6go');if(g6)g6.onclick=()=>{closeModal();startCh6()}}{const g7=$('#cap7go');if(g7)g7.onclick=()=>{closeModal();startCh7()}}{const g8=$('#cap8go');if(g8)g8.onclick=()=>{closeModal();startCh8()}}{const g9=$('#cap9go');if(g9)g9.onclick=()=>{closeModal();startCh9()}}{const g10=$('#cap10go');if(g10)g10.onclick=()=>{closeModal();startCh10()}}
  $('#mbox').querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cap;
   modal(`<div class="kick">Capítulo ${n}</div><h2>¿Volver a jugar «${CAPS[n-1].t}»?</h2><p>La partida empezará al principio de este capítulo. Los capítulos que ya terminaste siguen disponibles aquí y las tarjetas de la fiesta se conservan.</p><div class="row"><button class="btn pri" id="capgo">Jugar el capítulo ${n}</button><button class="btn" data-x>Cancelar</button></div>`,capitulos);
   $('#capgo').onclick=()=>rejugar(n)})}
@@ -356,6 +367,7 @@ const CARDS={
  basilica:['La Basílica de la Purísima','Al final de la Bajada, la Virgen entra en la Basílica de la Purísima, donde pasa las fiestas antes de volver al Castillo. Su fachada principal da a la Plaza de España y su cúpula, de franjas azules y blancas, se ve desde buena parte del pueblo.'],
  purisima:['El 8 de diciembre','El día de la Purísima es el día grande de las fiestas. A las 18:00 sale de la Basílica la solemne procesión con la imagen de la Purísima Concepción. Al llegar a la Placeta de San Cayetano se dispara un castillo de fuegos artificiales, «Los Castillicos». La procesión sigue por la calle San José hasta la de San Francisco, donde el Alférez, Mayordomo de la Bandera, acompañado del Capitán, Mayordomo del Bastón, juega la bandera ante la Patrona entre el tronar de los arcabuces, hasta que la Virgen entra en la Basílica. Al terminar, la Compañía acompaña a los Mayordomos a sus casas.'],
  castillicos:['Los Castillicos','Tras la llegada de la Virgen a la Placeta de San Cayetano, el 8 de diciembre hacia las 20:00, se dispara un monumental castillo de fuegos artificiales, popularmente conocido como «Los Castillicos». La placeta y las calles de alrededor se llenan de gente para verlo.'],
+ mueble10:['El mueble de Yecla','Yecla es uno de los grandes centros del mueble de España. De los talleres de carpinteros y ebanistas nació, a mediados del siglo XX, una industria con cientos de empresas de fabricación, tapicería, barnizado y transporte. En 1961 se celebró la primera Feria del Mueble de Yecla, una de las más antiguas de España, que cada año reúne a fabricantes y compradores en el recinto ferial.','Feria del Mueble Yecla; Ayuntamiento de Yecla'],
  azorin9:['Azorín y Yecla','José Martínez Ruiz, «Azorín» (Monóvar, 1873 – Madrid, 1967), estudió interno en el colegio de los Escolapios de Yecla desde 1881. Yecla aparece en La voluntad (1902), y sus recuerdos del colegio, en Las confesiones de un pequeño filósofo (1904). Tomó su seudónimo de Antonio Azorín, el protagonista de esas novelas. En 1953 Yecla le dedicó un busto en el Parque de la Constitución, junto al estanque. También Pío Baroja pasó por Yecla: en Camino de perfección la llamó Yécora.','Real Academia Española; Universidad de Murcia'],
  vino8:['El vino de Yecla','La Denominación de Origen Yecla, reconocida en 1975, ampara los vinos de un solo término municipal, el de Yecla. Su uva reina es la Monastrell, que soporta bien el clima seco y los suelos calizos del altiplano. Cada septiembre, la Fiesta de la Vendimia celebra la cosecha. Según su crianza, un tinto puede ser joven, crianza (dos años, al menos seis meses en barrica), reserva (tres años, uno en barrica) o gran reserva (cinco años, dieciocho meses en barrica).','Consejo Regulador de la D.O.P. Yecla y normativa española del vino'],
  museo7:['El Museo Arqueológico','El Museo Arqueológico Municipal «Cayetano de Mergelina», en la Casa Municipal de Cultura de la calle España, frente a la Placeta Ortega, guarda lo que la tierra de Yecla ha ido devolviendo: útiles de sílex de la Prehistoria, cerámicas de la Edad del Bronce y de los íberos, restos de la villa romana de Los Torrejones, con el busto del emperador Adriano, su pieza estrella, y objetos de Hisn Yakka, el castillo andalusí del cerro del Castillo, de cuyo nombre viene el de Yecla.','Museo Arqueológico Municipal de Yecla, en la Casa Municipal de Cultura'],
@@ -375,6 +387,10 @@ addEventListener('click',e=>{if(!TOUCH)return;const t=e.target.closest&&e.target
 function toast(t){t=tE(t);const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function objective(){const o=objective0();let sin=false;try{sin=!LIBRO}catch(e){}return sin&&S.f.ch2&&!(DRV&&DRV.on)?o+'<br>📷 Recoge el <b>libro de fotos</b> en el <b>Ayuntamiento</b>, en la Plaza Mayor.':o}
 function objective0(){const f=S.f;if(DRV&&DRV.on&&DRV.b8)return DRV.salido?'Sigue la <b>ronda</b> y la carretera entre viñas hasta la <b>Bodega La Tinaja</b>, entra en el patio, para y pulsa <b>E</b>.':'La bodega está a las <b>afueras</b>, pasada la <b>ronda</b> que rodea el pueblo por el norte. Busca tú la salida: fíjate en el <b>sentido de las calles</b> y en las señales cuando salgas.';if(f.ch8&&!f.lleg8&&!f.fin8)return 'Marisa te espera en la <b>Bodega La Tinaja</b>, a las afueras. Sube a <b>tu coche</b> y conduce hasta allí.';if(DRV&&DRV.on&&DRV.up)return 'Sube en coche al <b>Santuario</b>: calle del Concejal Sebastián Pérez arriba, rodea la <b>Iglesia Vieja</b> y toma el Camino del Castillo. Arriba, para en la explanada y pulsa <b>E</b>.';if(DRV&&DRV.on)return 'Conduce cuesta abajo, bordea la <b>Iglesia Vieja</b> y baja por la calle del Concejal Sebastián Pérez. Aparca en un <b>hueco libre junto al bordillo</b>, para y pulsa <b>E</b> para bajarte e ir andando a la Plaza Mayor. <b>W/S</b>: acelerar y frenar · <b>A/D</b>: girar · <b>H</b>: claxon. Cuidado con los <b>peatones</b> y con rozar muros y vallas.';
+ if(f.ch10){if(f.fin10)return '<b>Capítulo 10 completado.</b> El camión de Muebles Lorente ya reparte las piezas de las fiestas. Si quieres volver al centro, habla con <b>Vicente</b>.';
+  if(f.ded10)return 'El camión está cargado. Avisa a <b>Rosario</b>, en la entrada de la nave.';
+  if(!f.e10)return 'Rosario Lorente te espera en la entrada de la nave de <b>Muebles Lorente</b>, en el polígono.';
+  return 'Averigua qué pieza hay en cada una de las <b>cinco cajas</b> y adónde va, y prepara el <b>orden de carga</b> del camión. El camión sale a la <b>una</b>.'+(listo10()?' Ya puedes preparar la carga en la <b>hoja de carga</b>, junto al muelle.':'')}
  if(f.ch9){if(f.fin9)return '<b>Capítulo 9 completado.</b> La lectura ante el busto de Azorín ha sido todo un éxito.';
   if(f.ded9)return 'La caja está abierta y llegan los alumnos. Avisa a <b>Inés</b>, junto al busto de Azorín.';
   if(!f.e9)return 'Ve andando al <b>Parque de la Constitución</b>: baja por la calle peatonal, cruza la calle España junto a la Basílica y sigue recto por la <b>calle San Francisco</b>. Inés te espera junto al <b>busto de Azorín</b>.';
@@ -1756,12 +1772,214 @@ function finale9b(){S.f.fin9=1;closeDlg();adv(5);
  modal(`<div class="kick">Capítulo 9 completado · 11 de diciembre, ${hm(S.t)}</div><h2>El pequeño filósofo</h2>
  <p>A la luz de las farolas del Parque de la Constitución, una clase entera ha leído ante el busto de Azorín. Las fichas de la otra clase, las de Pío Baroja, han vuelto a su dueño: también Baroja pasó por Yecla, aunque en su novela la llamara Yécora.</p>
  <p>Al despedirse, Pedro, el jardinero, te ha contado que su yerno trabaja en una <b>fábrica de muebles</b> y que allí andan de cabeza con un encargo para las fiestas…</p>
- <div class="note"><b>Fin del capítulo 9.</b> Próximamente, el capítulo 10: <b>la fábrica de muebles</b>, y después el Monte Arabí y la Subida de la Virgen al Castillo.</div>
+ <div class="note"><b>Fin del capítulo 9.</b> Te espera el capítulo 10: <b>la fábrica de muebles</b>, y después el Monte Arabí y la Subida de la Virgen al Castillo.</div>
  <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
- <div class="row"><button class="btn pri" data-x>Seguir explorando</button></div>`);renderHUD();save()}
+ <div class="row"><button class="btn pri" id="go10b">Empezar el capítulo 10</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#go10b');if(b)b.onclick=()=>{closeModal();startCh10()}}renderHUD();save()}
+
+// ---------- CAPÍTULO 10 · LA FÁBRICA DE MUEBLES (12 DE DICIEMBRE, POLÍGONO INDUSTRIAL) ----------
+// Muebles Lorente entrega cada año cinco piezas para las fiestas. Van en cinco cajas iguales y las etiquetas se despegaron con la humedad del barniz.
+// Hay que saber qué pieza hay en cada caja (por la madera que asoma), adónde va, y cargar el camión al revés del orden de reparto.
+let C10=null;
+const PZ10=['Reclinatorio','Atril','Vitrina','Banco corrido','Arcón'];
+const DS10=['Santuario del Castillo','Basílica de la Purísima','Casa de Cultura (Museo)','Ayuntamiento','Casa del Mayordomo'];
+// caja n (1–5): madera que asoma por la rendija, pieza y destino que le tocan
+const CJ10=['madera muy clara, de tono rosado pálido, con el poro finísimo y unas motitas alargadas rojizas',
+ 'madera amarillenta, color miel, con nudos oscuros y redondos; huele mucho a resina',
+ 'madera oscura, color chocolate, con la veta ondulada',
+ 'madera de tono rojizo que, al darle la luz, brilla como el cobre',
+ 'madera clara y dorada, con la veta muy marcada y unos reflejos plateados, como llamas, al mirarla de lado'];
+const SP10=[2,3,0,1,4],SD10=[2,1,4,3,0],CARGA10=[3,4,1,2,5];
+function listo10(){return ['muestrario10','libro10','pedidos10','ruta10','ruben10'].every(i=>has(i))&&[1,2,3,4,5].every(n=>S.f['c10_'+n])}
+function txtCajas10(){const v=[1,2,3,4,5].filter(n=>S.f['c10_'+n]).map(n=>'Caja '+n+': '+CJ10[n-1]+'.');ITEMS.cajas10[1]=v.length?'Cinco cajas iguales, sin etiqueta. '+v.join(' '):'Todavía no has mirado ninguna.'}
+function startCh10(){if(C5||C6||C7||C8||C9){S.f.ch10=1;S.replay=10;save();return location.reload()}
+ fadeMsg('12 de diciembre · 9:00 · Polígono industrial, a las afueras de Yecla',()=>{S.day=12;S.t=9*60;S.f.ch10=1;
+  if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
+  spawn10();syncDyn();
+  Object.assign(P,{x:CX+472,z:92,face:0,yaw:Math.PI,pitch:-.06});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
+  S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
+  setTimeout(()=>toast('Rosario Lorente te espera en la entrada de la nave de Muebles Lorente.'),700)},3200)}
+function ch10Prompt(){modal(`<div class="kick">Capítulo 10</div><h2>La fábrica de muebles</h2><p>12 de diciembre. En el polígono, a las afueras, la nave de Muebles Lorente huele a madera y a barniz. Como cada año, de allí salen piezas para las fiestas… y este año el camión sale a la una con un problema.</p><div class="row"><button class="btn pri" id="go10">Empezar el capítulo 10</button><button class="btn" data-x>Ahora no</button></div>`);$('#go10').onclick=()=>{closeModal();startCh10()}}
+function spawn10(){if(C10)return;hideEnc();const c={};C10=c;const Y=-1.3;
+ CRECTS.push([440,505,88,108.4],[465,477,70,88.6],[446.3,499.7,107.6,145.7]);
+ const G=new THREE.Group();G.position.set(CX,0,0);sc.add(G);DYN.push(G);c.G=G;
+ const add=(geo,mat,x,y,z,o={})=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(o.ry)m.rotation.y=o.ry;if(o.rx)m.rotation.x=o.rx;if(o.rz)m.rotation.z=o.rz;m.castShadow=o.sh!==false;m.receiveShadow=true;G.add(m);if(o.solid)SOLID.push(m);return m};
+ const col=(x1,x2,z1,z2)=>COL.push({x1:CX+x1,x2:CX+x2,z1,z2});
+ const caja=(w,h,d,mat,x,y,z,o={})=>{const m=add(new THREE.BoxGeometry(w,h,d),mat,x,y+h/2,z,o);if(o.col)col(x-w/2,x+w/2,z-d/2,z+d/2);return m};
+ const cartel=(w,h,px,py,fn)=>tex(px,py,(g,W,H)=>fn(g,W,H));
+ const asf=M({color:0x45464a,roughness:.95}),bl=new THREE.MeshBasicMaterial({color:0xe8e4d8}),amar=new THREE.MeshBasicMaterial({color:0xe2b62a});
+ // ---- exterior: entrada desde la ronda, patio y aparcamiento ----
+ add(new THREE.PlaneGeometry(12,20),asf,471,Y+.02,79,{rx:-Math.PI/2,sh:false});
+ add(new THREE.PlaneGeometry(66,21),asf,472.5,Y+.02,98,{rx:-Math.PI/2,sh:false});
+ for(let x=484;x<=502;x+=3)add(new THREE.PlaneGeometry(.12,4.6),bl,x,Y+.03,91.5,{rx:-Math.PI/2,sh:false});
+ const mVal=M({color:0x6f7378,metalness:.4,roughness:.5});
+ for(const [x1,x2] of[[438,465],[477,507]]){caja(x2-x1,.5,.25,M({color:0xcfc8b8}),(x1+x2)/2,Y,87.6,{col:true});for(let x=x1+.2;x<x2;x+=2.6)caja(.06,1.6,.06,mVal,x,Y+.5,87.6);caja(x2-x1,.05,.05,mVal,(x1+x2)/2,Y+2.05,87.6)}
+ caja(.25,2.1,20.6,M({color:0xcfc8b8}),438.2,Y,97.9,{col:true});caja(.25,2.1,20.6,M({color:0xcfc8b8}),506.8,Y,97.9,{col:true});
+ // coches de los trabajadores
+ const coche=(x,z,col_)=>{caja(1.8,.75,4.1,M({color:col_,metalness:.3,roughness:.5}),x,Y+.28,z,{col:true});caja(1.6,.6,2.2,M({color:0x26303a,metalness:.2,roughness:.3}),x,Y+1.03,z+.2)};
+ coche(485.5,91.5,0x9a1f1f);coche(491.5,91.5,0xd8d8d4);coche(500.5,91.5,0x2d4f7a);
+ // el camión de reparto, marcha atrás contra el muelle
+ {const mC=M({color:0xf1efe8,roughness:.6}),lg=cartel(0,0,512,128,(g,W,H)=>{g.fillStyle='#f1efe8';g.fillRect(0,0,W,H);g.fillStyle='#7a3b1c';g.font='bold 60px Georgia';g.textAlign='center';g.fillText('MUEBLES LORENTE',W/2,72);g.font='italic 30px Georgia';g.fillText('Yecla · desde 1964',W/2,112)});
+  caja(2.5,3.1,8.6,mC,453,Y+.9,101.9,{col:true});caja(2.4,2.2,2.6,M({color:0x7a3b1c,roughness:.5}),453,Y+.7,96.3,{col:true});caja(2.3,.9,.05,M({color:0x223040}),453,Y+2.1,94.98);
+  for(const sx of[-1,1])add(new THREE.PlaneGeometry(7,1.75),M({map:lg}),453+sx*1.27,Y+2.6,101.9,{ry:sx*Math.PI/2,sh:false});
+  for(const [x,z] of[[451.7,96.5],[454.3,96.5],[451.7,104.6],[454.3,104.6],[451.7,103.3],[454.3,103.3]]){const w=add(new THREE.CylinderGeometry(.48,.48,.35,14),M({color:0x1c1c1e}),x,Y+.48,z);w.rotation.z=Math.PI/2}
+  for(const sx of[-1,1]){const d=caja(1.22,2.9,.06,mC,453+sx*1.85,Y+1,106.5);d.rotation.y=sx*.25}
+  c.carga=[];for(let i=0;i<5;i++){const b=caja(1.15,1.15,1.15,M({color:0xd9b98a,roughness:.85}),452.4+(i%2)*1.2,Y+.95+(i>3?1.2:0),105.4-Math.floor(i/2)*1.3);b.visible=false;c.carga.push(b)}}
+ // ---- la nave ----
+ const mPared=M({color:0xd6d2c8,roughness:.9}),mZoc=M({color:0x8c8678,roughness:.9}),H=7;
+ const pared=(x1,x2,z1,z2)=>{caja(Math.max(.3,x2-x1),H,Math.max(.3,z2-z1),mPared,(x1+x2)/2,Y,(z1+z2)/2,{col:true});caja(Math.max(.32,x2-x1+.02),.6,Math.max(.32,z2-z1+.02),mZoc,(x1+x2)/2,Y,(z1+z2)/2)};
+ pared(446,449,107.85,108.15);pared(457,470,107.85,108.15);pared(478,500,107.85,108.15);
+ caja(8,H-4.6,.3,mPared,453,Y+4.6,108);caja(8,H-4.2,.3,mPared,474,Y+4.2,108);
+ pared(446,500,145.85,146.15);pared(445.85,446.15,108,146);pared(499.85,500.15,108,146);
+ // persiana del muelle subida y marcos
+ caja(8.2,.45,.5,M({color:0x9aa0a6,metalness:.5}),453,Y+4.2,107.8);caja(8.2,.45,.5,M({color:0x9aa0a6,metalness:.5}),474,Y+3.8,107.8);
+ // tejado: no da sombra para que la luz de los lucernarios llene la nave
+ {const r=add(new THREE.BoxGeometry(54.6,.3,38.6),M({color:0x9a9890,roughness:.8}),473,Y+H+.15,127,{sh:false});r.castShadow=false;
+  for(let z=114;z<=140;z+=6.5)add(new THREE.PlaneGeometry(50,1.6),new THREE.MeshBasicMaterial({color:0xf4f6f4}),473,Y+H-.02,z,{rx:Math.PI/2,sh:false})}
+ // rótulo de la fachada
+ {const t=cartel(0,0,1024,192,(g,W,H)=>{g.fillStyle='#7a3b1c';g.fillRect(0,0,W,H);g.strokeStyle='#e2c08a';g.lineWidth=8;g.strokeRect(10,10,W-20,H-20);g.fillStyle='#f6efe0';g.font='bold 92px Georgia';g.textAlign='center';g.fillText('MUEBLES LORENTE',W/2,104);g.font='italic 40px Georgia';g.fillText('Fábrica de muebles · Yecla',W/2,160)});
+  add(new THREE.PlaneGeometry(14,2.6),M({map:t}),474,Y+5.6,107.8,{ry:Math.PI,sh:false})}
+ // suelo de hormigón con pasillos pintados
+ add(new THREE.PlaneGeometry(53.6,37.6),M({color:0xb9b5ac,roughness:.95}),473,Y+.012,127,{rx:-Math.PI/2,sh:false});
+ for(const [x,z,w,d] of[[474,127,.18,37],[460,124,.18,32],[473,108.9,52,.18]])add(new THREE.PlaneGeometry(w,d),amar,x,Y+.02,z,{rx:-Math.PI/2,sh:false});
+ // ---- muelle de carga: las cinco cajas iguales, numeradas ----
+ c.cajas=[];
+ for(let n=1;n<=5;n++){const x=447.8+(n-1)*2.75,z=115.5;
+  const t=cartel(0,0,256,256,(g,W,H)=>{g.fillStyle='#d9b98a';g.fillRect(0,0,W,H);for(let i=0;i<26;i++){g.strokeStyle=`rgba(120,80,40,${.05+Math.random()*.08})`;g.lineWidth=1+Math.random()*2;g.beginPath();g.moveTo(0,Math.random()*H);g.bezierCurveTo(W*.3,Math.random()*H,W*.6,Math.random()*H,W,Math.random()*H);g.stroke()}
+   g.fillStyle='#1d1d1d';g.font='bold 150px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),W/2,H/2+6);g.font='bold 22px Arial';g.fillText('FRÁGIL · ↑ ESTE LADO ARRIBA ↑',W/2,30);
+   g.fillStyle='rgba(255,255,255,.55)';g.fillRect(150,196,86,40);g.strokeStyle='rgba(0,0,0,.35)';g.setLineDash([5,4]);g.strokeRect(150,196,86,40)});
+  const mt=M({map:t,roughness:.85}),mp=M({color:0xd9b98a,roughness:.85});
+  caja(1.5,.14,1.3,M({color:0xa88a5a}),x,Y,z);
+  const b=caja(1.5,1.5,1.3,[mp,mp,mp,mp,mp,mt],x,Y+.14,z,{col:true});c.cajas.push(b);tag(b,'caja10_'+n,'Caja '+n+' · Mirar por la rendija',Y+1.2)}
+ // atril con la hoja de carga
+ {caja(.08,1.1,.08,mVal,462.6,Y,112);const h=caja(.55,.05,.42,M({color:0x5a3a22}),462.6,Y+1.1,112);h.rotation.x=-.35;caja(.42,.01,.32,M({color:0xf6f3ea}),462.6,Y+1.15,112);tag(h,'muelle10','Hoja de carga del camión',Y+1.2)}
+ // ---- taller de ebanistería ----
+ const mBan=M({color:0xc49a62,roughness:.7}),mPat=M({color:0x8a6a42});
+ for(const [x,z] of[[486,116.5],[492.5,116.5],[486,122.5]]){caja(2.6,.12,.95,mBan,x,Y+.82,z,{col:true});for(const dx of[-1.1,1.1])for(const dz of[-.35,.35])caja(.12,.82,.12,mPat,x+dx,Y,z+dz);caja(.5,.1,.14,M({color:0x6a6e74,metalness:.6}),x+.6,Y+.94,z-.2);caja(.3,.08,.08,M({color:0xb33a2a}),x-.5,Y+.94,z+.1)}
+ {const mad=[0x5a3a24,0x9a4a2a,0xc8a064,0xe0c080,0xe8c8a8,0xf1e6cf];for(let i=0;i<6;i++)for(let k=0;k<7;k++)caja(3.6,.09,.22,M({color:mad[i],roughness:.75}),491.5,Y+.15+k*.1,128.6+i*.5);caja(3.8,.14,3.2,M({color:0x777777}),491.5,Y,129.9,{col:true});col(489.6,493.4,128.2,131.6)}
+ caja(1.2,2.2,1.6,M({color:0x3d6a4a,metalness:.3}),480.5,Y,129,{col:true});caja(.9,1,.9,M({color:0x3d6a4a,metalness:.3}),481,Y+2.2,129);
+ caja(2.8,1.05,1.2,M({color:0x4a5a6a,metalness:.4}),484.5,Y,124.5,{col:true});
+ // muestrario de maderas en la pared del taller: tablillas sin nombre
+ {const t=cartel(0,0,512,256,(g,W,H)=>{g.fillStyle='#3a2a1a';g.fillRect(0,0,W,H);const cs=['#5a3a24','#9a4a2a','#c8a064','#e0c080','#e8c8a8','#f1e6cf'];cs.forEach((cc,i)=>{g.fillStyle=cc;g.fillRect(24+i*80,40,64,176)});g.fillStyle='#f6efe0';g.font='bold 22px Georgia';g.textAlign='center';g.fillText('MUESTRARIO',W/2,28)});
+  const m=add(new THREE.PlaneGeometry(2.6,1.3),M({map:t}),499.75,Y+1.9,120,{ry:-Math.PI/2,sh:false});tag(m,'muestras10','Muestrario de maderas',Y+1.9)}
+ // ---- zona de barnizado ----
+ {const mCor=new THREE.MeshStandardMaterial({color:0xdfe6e8,transparent:true,opacity:.45,roughness:.3,side:THREE.DoubleSide});
+  add(new THREE.PlaneGeometry(13,3.2),mCor,454,Y+1.6,127.8,{sh:false});add(new THREE.PlaneGeometry(13,.15),M({color:0x8a8f96}),454,Y+3.25,127.8,{sh:false});col(447.5,460.5,127.7,127.9);
+  for(const [x,z] of[[450,133],[453,136],[457,133],[450,140],[456,140]]){caja(.5,.45,.5,M({color:0x9a4a2a,roughness:.3}),x,Y+.02,z);caja(.5,.6,.06,M({color:0x9a4a2a,roughness:.3}),x,Y+.47,z-.22);for(const dx of[-.2,.2])for(const dz of[-.2,.2])caja(.05,.02,.05,mVal,x+dx,Y,z+dz)}
+  caja(.8,1.2,.8,M({color:0x6a7a8a,metalness:.4}),448,Y,143.5,{col:true});}
+ // ---- exposición: piezas terminadas de la casa ----
+ {const mT=M({color:0x7a5236,roughness:.5}),mS=M({color:0x3f5a6a,roughness:.9});
+  caja(2.4,.42,.9,mS,474,Y+.02,141.5,{col:true});caja(2.4,.5,.22,mS,474,Y+.44,141.95);caja(1.2,.06,.7,mT,474,Y+.42,139.8,{col:true});
+  for(const [x,z] of[[468.5,140],[470.5,140]]){caja(.46,.05,.46,mT,x,Y+.45,z);caja(.46,.55,.05,mT,x,Y+.5,z+.2);for(const dx of[-.2,.2])for(const dz of[-.2,.2])caja(.04,.45,.04,mT,x+dx,Y,z+dz)}
+  caja(1.2,.75,.8,mT,469.5,Y,142.5,{col:true});
+  const t=cartel(0,0,256,384,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#16306b');gr.addColorStop(1,'#0d1f49');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#e2b84a';g.font='bold 30px Georgia';g.textAlign='center';g.fillText('FERIA',W/2,120);g.fillText('DEL MUEBLE',W/2,160);g.fillStyle='#f6efe0';g.font='bold 46px Georgia';g.fillText('YECLA',W/2,220);g.font='18px Arial';g.fillText('Desde 1961',W/2,262);g.strokeStyle='#e2b84a';g.lineWidth=4;g.strokeRect(16,16,W-32,H-32)});
+  const m=add(new THREE.PlaneGeometry(1.1,1.65),M({map:t}),446.2,Y+1.9,121,{ry:Math.PI/2,sh:false});tag(m,'feria10','Cartel de la Feria del Mueble',Y+1.9)}
+ // ---- oficina acristalada ----
+ {const mV=new THREE.MeshStandardMaterial({color:0xbfd6e0,transparent:true,opacity:.28,roughness:.1,metalness:.1,side:THREE.DoubleSide}),mM=M({color:0x6a6e74,metalness:.5});
+  const vid=(x1,x2,z1,z2)=>{const w=Math.max(.06,x2-x1),d=Math.max(.06,z2-z1);add(new THREE.BoxGeometry(w,2.6,d),mV,(x1+x2)/2,Y+1.3,(z1+z2)/2,{sh:false});caja(w+.04,.1,d+.04,mM,(x1+x2)/2,Y+2.6,(z1+z2)/2);col(x1-.05,x2+.05,z1-.05,z2+.05)};
+  vid(484,486,133.95,134.05);vid(488,499.8,133.95,134.05);vid(483.95,484.05,134,145.8);
+  caja(1.8,.06,.85,M({color:0x5a3a22,roughness:.6}),492.5,Y+.74,140.5,{col:true});for(const dx of[-.8,.8])caja(.06,.74,.8,M({color:0x5a3a22}),492.5+dx,Y,140.5);
+  caja(.5,.5,.5,M({color:0x26282c}),492.5,Y,141.6);
+  const lb=caja(.32,.06,.42,M({color:0x2a4a7a}),492.2,Y+.8,140.4);tag(lb,'libro10','Libro de encargos',Y+.95);
+  caja(.45,.3,.05,M({color:0x1a1c20}),493.2,Y+.95,140.8);
+  const t=cartel(0,0,256,192,(g,W,H)=>{g.fillStyle='#b9895a';g.fillRect(0,0,W,H);g.strokeStyle='#5a3a22';g.lineWidth=10;g.strokeRect(0,0,W,H);[[20,24,'#fff8dc'],[96,40,'#fde68a'],[170,20,'#ffffff'],[40,110,'#fff'],[140,104,'#fde68a']].forEach(([x,y,cc],i)=>{g.fillStyle=cc;g.save();g.translate(x+34,y+34);g.rotate((i%2?.06:-.05));g.fillRect(-34,-34,68,68);g.fillStyle='#555';for(let k=0;k<5;k++)g.fillRect(-26,-22+k*10,40+((k*13)%12),3);g.restore()})});
+  const tb=add(new THREE.PlaneGeometry(1.4,1.05),M({map:t}),499.75,Y+1.7,139,{ry:-Math.PI/2,sh:false});tag(tb,'tablon10','Tablón de la oficina',Y+1.7)}
+ // naves vecinas del polígono (de adorno)
+ for(const [x,z,w,d,cc,txt] of[[418,120,30,46,0xcfd3d6,'TAPICERÍAS DEL ALTIPLANO'],[530,118,34,50,0xd9cfbf,'BARNICES Y LACAS']]){caja(w,8,d,M({color:cc,roughness:.9}),x,Y,z,{col:true});
+  const t=cartel(0,0,1024,128,(g,W,H)=>{g.fillStyle='#24456a';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='bold 64px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H/2+4)});add(new THREE.PlaneGeometry(w*.7,w*.7/8),M({map:t}),x,Y+6.4,z-d/2-.02,{ry:Math.PI,sh:false})}
+ // farolas del patio
+ for(const x of[444,462,482,502]){caja(.12,5.5,.12,mVal,x,Y,88.4);caja(.8,.12,.3,mVal,x,Y+5.5,88.8)}
+ // ---- personas ----
+ const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
+  if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
+ c.ros=mk('rosario10',{top:0x2b3550,bottom:0x2b2b30,skirt:0x2b2b30,shirt:0xf4f4f4,jacketOpen:true,hair:0x2a1c14,longHair:true,h:.95},474,111.2,Math.PI,'Hablar con Rosario Lorente, la gerente');
+ c.jul=mk('julio10',{top:0x5a4a3a,bottom:0x3a3530,shirt:0xe8e2d4,hair:0x8a8a86,glasses:true,h:1},489.2,119.6,Math.PI,'Hablar con Julio, el ebanista');
+ {const d=new THREE.Mesh(new THREE.BoxGeometry(.36,.5,.04),M({color:0x7a5a3a}));d.position.set(0,1.0,.2);c.jul.add(d)}
+ c.rub=mk('ruben10',{top:0x3a6a8a,bottom:0x2b3a5a,hair:0x2a1c14,cap:0x3a6a8a,h:.96},458.5,130.5,Math.PI/2,'Hablar con Rubén, el aprendiz');
+ c.vic=mk('vicente10',{top:0x2a4a7a,bottom:0x2e2e32,hair:0x5a4a3a,cap:0x7a3b1c,h:1},457.2,99,-Math.PI/2,'Hablar con Vicente, el transportista');
+ mk(null,{top:0x8a6a3a,bottom:0x3a3530,hair:0x3a2618,h:.98},494.5,124.8,Math.PI);
+ mk(null,{top:0x5a5f4a,bottom:0x2e2e32,hair:0x6a625a,cap:0x5a5f4a,h:.97},466,132,0);
+ txtCajas10();if(S.f.ded10)cargado10();syncDyn()}
+// las cajas pasan al camión
+function cargado10(){const c=C10;if(!c)return;c.cajas.forEach(b=>{b.visible=false;const k=INT.findIndex(t=>t.obj===b);if(k>=0)INT.splice(k,1);const i=COL.findIndex(q=>Math.abs((q.x1+q.x2)/2-(CX+b.position.x))<.05&&Math.abs((q.z1+q.z2)/2-b.position.z)<.05);if(i>=0)COL.splice(i,1)});c.carga.forEach(b=>b.visible=true)}
+const ACT10={
+ rosario10(){const n='Rosario Lorente',r='Gerente de Muebles Lorente';adv(2);
+  if(S.f.fin10)return dialog(n,r,'Mi abuelo empezó en un taller de la calle de San Ramón con un banco y una garlopa. Qué diría si viera la nave… y si supiera que este año casi nos quedamos sin reparto. ¡Gracias!',[['Ha sido un placer',null]]);
+  if(S.f.ded10)return finale10();
+  if(!S.f.e10){S.f.e10=1;give('encargo10');renderHUD();save();
+   return dialog(n,r,'¡Qué alegría verte! Soy Rosario, la nieta del fundador. Desde hace sesenta años, esta casa hace piezas para las fiestas: este año, un <b>reclinatorio</b> para el <b>Mayordomo</b>, que cada año es uno distinto, un <b>atril</b>, una <b>vitrina</b>, un <b>banco corrido</b> y un <b>arcón</b>. Están embaladas en <b>cinco cajas iguales</b>, en el muelle. El problema: las etiquetas se pegaron ayer con el barniz aún húmedo, y esta mañana estaban todas en el suelo. Nadie sabe ya qué hay en cada caja. Y <b>Vicente</b> sale con el camión a la <b>una</b>.',[
+    ['¿No se pueden abrir las cajas?',()=>dialog(n,r,'Están grapadas y precintadas para el viaje: si las abrimos, no da tiempo a embalarlas otra vez. Pero por la <b>rendija</b> de cada tapa se ve un poco de la madera. <b>Julio</b>, el ebanista, sabe reconocer cualquier madera de un vistazo.',[['Entendido',null,true]]),true],
+    ['¿Quién sabe algo más?',()=>dialog(n,r,'En la <b>oficina</b> tienes el <b>libro de encargos</b> y el <b>tablón</b> con las notas de los clientes. <b>Vicente</b>, el transportista, está junto al camión. Y <b>Rubén</b>, el aprendiz, anda en la zona de barnizado… aunque lleva aquí dos semanas y todavía se lía un poco.',[['Voy a investigar',null,true]]),true]])}
+  dialog(n,r,['Cuando sepas qué hay en cada caja y adónde va, la <b>hoja de carga</b> está en el atril, junto al muelle.','Fíjate bien en la madera: es lo único que se ve de cada pieza.','Quedan '+Math.max(0,Math.floor((13*60-S.t)/60))+' horas y '+Math.max(0,(13*60-S.t)%60)+' minutos para la una.'][S.t%3],[['Sigo con ello',null]])},
+ julio10(){const n='Julio',r='Ebanista';adv(2);
+  if(!S.f.e10)return dialog(n,r,'Buenos días. Aquí, con las maderas, como desde hace cuarenta años.',[['Buenos días',null]]);
+  if(has('muestrario10'))return dialog(n,r,'Mira la madera con calma: el color engaña con poca luz, pero la veta y los nudos no mienten. Y el fresno no lo hemos usado este año.',[['Gracias, Julio',null]]);
+  give('muestrario10');renderHUD();save();
+  dialog(n,r,'¿Reconocer maderas? Eso es lo primero que aprende un ebanista. El <b>nogal</b> es oscuro, color chocolate, con la veta ondulada. El <b>cerezo</b>, rojizo: con la luz brilla como el cobre. El <b>roble</b> es claro y dorado, con la veta muy marcada, y si lo miras de lado tiene unos <b>reflejos plateados</b>, como llamas. El <b>pino</b> es amarillento, color miel, con <b>nudos</b> y olor a resina. La <b>haya</b>, clara y <b>rosada</b>, de poro finísimo, con motitas rojizas. Y el <b>fresno</b>, casi blanco, color crema, con la veta marcada y sin motas.',[['Me lo apunto',null,true]])},
+ ruben10(){const n='Rubén',r='Aprendiz de barnizador';adv(1);
+  if(!S.f.e10)return dialog(n,r,'¡Hola! Ojo, que el barniz está fresco.',[['Hola',null]]);
+  if(has('ruben10'))return dialog(n,r,'Te lo digo yo, que estuve en todo: la vitrina, a la Basílica, y el banco, de haya.',[['Vale, Rubén',null]]);
+  give('ruben10');renderHUD();save();
+  dialog(n,r,'¿Las cajas? ¡Uf, qué lío! Pero yo me acuerdo de todo: la <b>vitrina</b> va a la <b>Basílica</b>, para los exvotos. Y el <b>banco corrido</b> es de <b>haya</b>, que lo barnicé yo mismo… o eso creo.',[['Gracias, Rubén',null,true]])},
+ vicente10(){const n='Vicente',r='Transportista';adv(2);
+  if(S.f.fin10)return dialog(n,r,'Todo entregado en su sitio. ¿Te acerco al centro? Voy hacia allí.',[['Sí, llévame a la Plaza Mayor',()=>volver10()],['Me quedo un rato',null]]);
+  if(S.f.ded10)return dialog(n,r,'¡Cargado y en orden! Avisa a Rosario, que salgo en cuanto me dé el visto bueno.',[['Voy',null]]);
+  if(!S.f.e10)return dialog(n,r,'Buenas. Esperando la carga, como siempre.',[['Buenas',null]]);
+  if(has('ruta10'))return dialog(n,r,'Santuario, Basílica, Casa de Cultura, Ayuntamiento y Mayordomo. Y lo que entrego primero, junto a la puerta.',[['Entendido',null]]);
+  give('ruta10');renderHUD();save();
+  dialog(n,r,'Yo salgo a la <b>una</b>. La ruta la tengo clara: empiezo por lo más alto y más lejos, el <b>Santuario del Castillo</b>; bajo a la <b>Basílica</b>; luego la <b>Casa de Cultura</b>; después el <b>Ayuntamiento</b>, en la Plaza Mayor, que el <b>atril</b> es para el salón de plenos; y termino en casa del <b>Mayordomo</b>, que me pilla de vuelta. Y una cosa: el camión se carga por detrás y dentro <b>no se pueden mover</b> las cajas. Lo que entrego primero tiene que quedar junto a la puerta.',[['Muy útil, gracias',null,true]])},
+ caja10_1(){caja10(1)},caja10_2(){caja10(2)},caja10_3(){caja10(3)},caja10_4(){caja10(4)},caja10_5(){caja10(5)},
+ libro10(){adv(1);if(S.f.ch10&&S.f.e10&&!has('libro10')){give('libro10');renderHUD();save()}
+  dialog('Libro de encargos','Oficina de Muebles Lorente','Una página con el título <b>«Fiestas de la Virgen»</b>:<br>Reclinatorio — <b>nogal</b><br>Atril — <b>cerezo</b><br>Vitrina — <b>haya</b><br>Banco corrido — <i>una mancha de barniz tapa la madera</i><br>Arcón — <b>roble</b>',[['Apuntado',null]])},
+ tablon10(){adv(1);if(S.f.ch10&&S.f.e10&&!has('pedidos10')){give('pedidos10');renderHUD();save()}
+  dialog('Tablón','Oficina de Muebles Lorente','Entre recibos y catálogos, dos notas sujetas con chinchetas.<br>Del <b>Santuario del Castillo</b>: «Os confirmamos el <b>arcón</b>, para guardar los mantos de la Virgen en el camarín».<br>Un correo impreso de la <b>Casa de Cultura</b>: «La <b>vitrina</b>, para la sala del Museo, que mida 1,90 de alto, como hablamos».',[['Apuntado',null]])},
+ muestras10(){adv(1);dialog('Muestrario','Taller de ebanistería','Seis tablillas de madera, de la más oscura a la más clara. Antes tenían su nombre escrito debajo, pero las letras se han borrado con los años.',[['Seguir',null]])},
+ feria10(){adv(1);dialog('Cartel','Feria del Mueble de Yecla','Un cartel antiguo, enmarcado: <b>«Feria del Mueble · Yecla · Desde 1961»</b>. Rosario cuenta que su abuelo llevó a la primera feria una cómoda de nogal que todavía está en casa.',[['Seguir',null]])},
+ muelle10(){if(!S.f.ch10)return;if(!S.f.e10)return toast('La hoja de carga del camión. Habla primero con Rosario.');
+  if(S.f.ded10)return toast('El camión ya está cargado.');
+  const fal=[!has('muestrario10')&&'saber reconocer las maderas',[1,2,3,4,5].some(n=>!S.f['c10_'+n])&&'mirar todas las cajas',!has('libro10')&&'el libro de encargos',!has('pedidos10')&&'el tablón de la oficina',!has('ruta10')&&'la ruta del camión',!has('ruben10')&&'lo que recuerda el aprendiz'].filter(Boolean);
+  if(fal.length)return toast('Aún te falta información para preparar la carga: '+fal.join(', ')+'.');
+  S.f.et10?carga10():etiquetas10()}};
+Object.assign(ACT,ACT10);
+function caja10(n){adv(1);if(S.f.ch10&&S.f.e10&&!S.f['c10_'+n]){S.f['c10_'+n]=1;txtCajas10();if(!has('cajas10'))give('cajas10');renderHUD();save()}
+ dialog('Caja '+n,'Muelle de carga','Una caja de tablero, grapada y precintada, igual que las otras cuatro, con el número <b>'+n+'</b> pintado en negro. Donde iba la etiqueta solo queda un recuadro de cola. Por la rendija de la tapa asoma la madera de la pieza: <b>'+CJ10[n-1]+'</b>.',[['Seguir',null]])}
+const sel10=(id,ops,v)=>`<select id="${id}" style="font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid rgba(0,0,0,.3);background:#fffdf7;color:#2c2a26;width:100%"><option value="">—</option>${ops.map((o,i)=>`<option value="${i}"${v===i?' selected':''}>${o}</option>`).join('')}</select>`;
+function etiquetas10(){const V=S.e10v||{};
+ modal(`<div class="kick">Muelle de carga · Capítulo 10</div><h2>Las etiquetas</h2>
+ <p style="font-size:15px;margin:4px 0 10px">Escribe en la etiqueta de cada caja la pieza que lleva y adónde va. Repasa lo que has visto y lo que te han contado: no todo el mundo recuerda bien.</p>
+ <div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center">${[1,2,3,4,5].map(n=>`<b>Caja ${n}</b>${sel10('p10_'+n,PZ10,V['p'+n])}${sel10('d10_'+n,DS10,V['d'+n])}`).join('')}</div>
+ <p id="et10m" style="color:#a3291f;font-weight:600;min-height:1em"></p><div class="row"><button class="btn pri" id="ok10e">Pegar las etiquetas</button><button class="btn" data-x>Volver a investigar</button></div>`);
+ $('#ok10e').onclick=()=>{const m=$('#et10m'),p=[],d=[];for(let n=1;n<=5;n++){const a=$('#p10_'+n).value,b=$('#d10_'+n).value;p.push(a===''?null:+a);d.push(b===''?null:+b)}
+  S.e10v={};p.forEach((v,i)=>{S.e10v['p'+(i+1)]=v;S.e10v['d'+(i+1)]=d[i]});
+  if(p.includes(null)||d.includes(null)){m.textContent='Todavía quedan etiquetas sin rellenar.';return}
+  if(new Set(p).size<5||new Set(d).size<5){m.textContent='Cada pieza y cada destino solo pueden ir en una caja.';return}
+  adv(5);const ok=p.map((v,i)=>v===SP10[i]&&d[i]===SD10[i]);
+  if(ok.every(Boolean)){S.f.et10=1;delete S.e10v;save();closeModal();beep(880);toast('Las cinco etiquetas, en su sitio. Ahora, el orden de carga.');return setTimeout(carga10,600)}
+  const a=ok.filter(Boolean).length,v=falloDeduccion();save();
+  if(v!==null)m.innerHTML=`Rosario repasa las etiquetas y niega con la cabeza: ${a===0?'ninguna caja está':a===1?'solo una caja está':'solo '+a+' cajas están'} bien del todo. Comprueba de nuevo la madera de cada caja y quién te ha dado cada dato.`+v};
+}
+function carga10(){modal(`<div class="kick">Muelle de carga · Capítulo 10</div><h2>El orden de carga</h2>
+ <p style="font-size:15px;margin:4px 0 10px">Las cajas entran en el camión una detrás de otra, por la puerta de atrás, y dentro no se pueden mover. ¿En qué orden las cargas?</p>
+ <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center">${[1,2,3,4,5].map(k=>`<b>${k}.ª en entrar${k===1?' (al fondo)':k===5?' (junto a la puerta)':''}</b>${sel10('o10_'+k,[1,2,3,4,5].map(n=>'Caja '+n))}`).join('')}</div>
+ <p id="cg10m" style="color:#a3291f;font-weight:600;min-height:1em"></p><div class="row"><button class="btn pri" id="ok10c">Cargar el camión</button><button class="btn" data-x>Más tarde</button></div>`);
+ $('#ok10c').onclick=()=>{const m=$('#cg10m'),o=[1,2,3,4,5].map(k=>{const v=$('#o10_'+k).value;return v===''?null:+v+1});
+  if(o.includes(null)){m.textContent='Faltan cajas por colocar.';return}
+  if(new Set(o).size<5){m.textContent='Cada caja solo puede entrar una vez.';return}
+  adv(10);if(o.every((v,i)=>v===CARGA10[i])){S.f.ded10=1;if(S.t<12*60+40)S.t=12*60+40;closeModal();cargado10();renderHUD();save();beep(880);
+   talk([['narr','Con la carretilla, Vicente sube las cajas una a una: al fondo, la del Mayordomo; junto a la puerta, la del Santuario. Cierra las puertas del camión justo cuando suenan las campanadas de las doce y media.']]);toast('¡Camión cargado! Avisa a Rosario.');return}
+  const v=falloDeduccion();if(v!==null)m.innerHTML='Vicente se rasca la cabeza: «Así, en la primera parada tendría que sacar media carga». Piensa en qué orden reparte y qué queda junto a la puerta.'+v}}
+function finale10(){closeDlg();adv(3);save();
+ dialog('Rosario Lorente','Gerente de Muebles Lorente','¡Lo has conseguido! El arcón de roble, para el camarín del Santuario; el banco de pino, para la Basílica; la vitrina de haya, para el Museo; el atril de cerezo, para el Ayuntamiento; y el reclinatorio de nogal, para el Mayordomo de este año. Y Rubén… bueno, Rubén aprenderá. ¡Vicente, cuando quieras!',[['¡Buen viaje!',()=>{talk([['narr','A la una en punto, el camión de Muebles Lorente sale del polígono hacia el Castillo. En la nave, Julio vuelve a su banco y Rosario cuelga en el tablón una nota nueva: «Etiquetas, con el barniz seco».']]);setTimeout(()=>card('mueble10',finale10b),2200)},'¡Buen viaje!']])}
+function finale10b(){S.f.fin10=1;closeDlg();adv(5);
+ modal(`<div class="kick">Capítulo 10 completado · 12 de diciembre, ${hm(S.t)}</div><h2>La fábrica de muebles</h2>
+ <p>Cinco cajas iguales, seis maderas y un aprendiz con mala memoria: el camión de Muebles Lorente ha salido a su hora, cada pieza en su sitio y en el orden del reparto.</p>
+ <p>Mientras cargabais, Vicente te ha contado que su hermana es <b>guía en el Monte Arabí</b> y que mañana sube un grupo a ver las <b>pinturas rupestres</b>… si consiguen encontrar el camino.</p>
+ <div class="note"><b>Fin del capítulo 10.</b> Próximamente, el capítulo 11: <b>el Monte Arabí</b>, y después la Subida de la Virgen al Castillo.</div>
+ <p>Tarjetas descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
+ <div class="row"><button class="btn pri" id="vol10">Volver al centro con Vicente</button><button class="btn" data-x>Seguir explorando</button></div>`);{const b=$('#vol10');if(b)b.onclick=()=>{closeModal();volver10()}}renderHUD();save()}
+function volver10(){closeDlg();fadeMsg('Vicente te deja en la Plaza Mayor…',()=>{Object.assign(P,{x:CX+1.5,z:7.5,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2600)}
 
 // ---------- DEDUCCIÓN ----------
-function deduce(){if(S.f.ded)return S.f.ch9?ACT.caja9():S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
+function deduce(){if(S.f.ded)return S.f.ch10?ACT.muelle10():S.f.ch9?ACT.caja9():S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};
  const Q=[['¿Cómo se llevaron la corona?',['Forzaron la urna por la noche','Alguien de la Corte de Honor se la llevó','Hicieron un molde de la llave con cera y entraron con una copia'],2],
   ['¿Quién tuvo acceso a la llave?',['Alguien que sabía la combinación del armario o estuvo cerca de él','Cualquier visitante del museo','Nadie, la llave nunca salió del armario'],0],
   ['¿Dónde sigue la pista?',['En la Basílica de la Purísima','En una ferretería del centro de Yecla','En el Monte Arabí'],1]];
@@ -1990,7 +2208,7 @@ const YS6=(lx,z)=>-6.15-Math.max(0,lx-125.5)*.045-Math.max(0,z-18)*.005;
 const PK9={x1:270,x2:345,z1:-50,z2:60,zs:18,ze:24,ex1:288,ex2:327,yu:YS6(164.5,0)-105.5*.02,yl:YS6(164.5,0)-105.5*.02-1.2};
 const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)return PK9.yu;if(z<PK9.ze){if(lx>=PK9.ex1&&lx<=PK9.ex2){if(z<21)return PK9.yu;return PK9.yu-Math.min(8,Math.ceil((z-21)/3*8))*.15}return PK9.yl}return PK9.yl}
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
-const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
+const GB=(lx,z)=>{if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
 const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
 let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
@@ -3646,7 +3864,7 @@ const FOTOS=[
  {k:'adriano',cap:7,t:'El busto de Adriano',d:'El emperador Adriano, la pieza estrella del Museo Arqueológico.',pista:'En el Museo Arqueológico, delante del busto de Adriano.',need:()=>!!C7},
  {k:'barricas',cap:8,t:'La sala de barricas',d:'Las barricas de roble de la Bodega La Tinaja, en tres alturas.',pista:'Dentro de la Bodega La Tinaja, en la sala de barricas.',need:()=>!!C8},
  {k:'azorin',cap:9,t:'El busto de Azorín',d:'El busto de Azorín, de 1953, junto al estanque del Parque de la Constitución.',pista:'En el Parque de la Constitución, delante del busto de Azorín.',s:[CX+284.5,-10],v:[CX+292,2.6,-10],fov:46},
- {k:'muebles',cap:10,t:'La fábrica de muebles',prox:1},{k:'arabi',cap:11,t:'Las pinturas del Monte Arabí',prox:1},{k:'subida',cap:12,t:'La Subida',prox:1}];
+ {k:'muebles',cap:10,t:'El taller de ebanistería',d:'Los bancos de trabajo y las maderas del taller de Muebles Lorente, en el polígono.',pista:'En la nave de Muebles Lorente, junto a los bancos del ebanista.',need:()=>!!C10},{k:'arabi',cap:11,t:'Las pinturas del Monte Arabí',prox:1},{k:'subida',cap:12,t:'La Subida',prox:1}];
 const FOTO={};FOTOS.forEach(f=>FOTO[f.k]=f);const FOTN=FOTOS.filter(f=>!f.prox).length;
 let ALB={};try{ALB=JSON.parse(localStorage.getItem('corona1-album'))||{}}catch(e){}
 let LIBRO=false;try{LIBRO=localStorage.getItem('corona1-libro')==='1'}catch(e){}
@@ -3678,6 +3896,7 @@ function despeja(e0,v0){const e=new THREE.Vector3(...e0),d=new THREE.Vector3(...
 function fotoPuntos(){for(const f of FOTOS){if(f.prox||f.s0)continue;let x,z,v;
   if(f.k==='mirador'){const E=RT.E;f.s=[E.x+MIRF[0],E.z+MIRF[1]];const y=E.h(f.s[0],f.s[1]);f.e=[f.s[0]+1.1,y+2,f.s[1]+1.3];f.v=[466,-58,285];f.sy=y;f.abs=1;f.fov=40;despeja(f.e,f.v);f.cg=1}
   else if(f.k==='adriano'){const it=INT.find(i=>i.id==='adriano7');if(!it)continue;const a=Math.PI/4;f.s=[it.c.x+Math.sin(a)*2.6,it.c.z+Math.cos(a)*2.6];f.e=[f.s[0],groundY(f.s[0],f.s[1])+1.55,f.s[1]];f.v=[it.c.x,it.c.y-.1,it.c.z];f.abs=1;f.fov=50}
+  else if(f.k==='muebles'){if(!C10)continue;f.s=[CX+481,121.5];f.v=[CX+489,-.2,116.5];f.fov=62}
   else if(f.k==='barricas'){if(!C8)continue;f.s=[CX+318,309];f.v=[CX+304,1.3,320];f.fov=72}
   f.s0=1;const [sx,sz]=f.s,dx=f.v[0]-sx,dz=f.v[2]-sz,l=Math.hypot(dx,dz)||1,px=-dz/l*1.3,pz=dx/l*1.3;
   const gx=sx,gz=sz;senalFoto(f,gx,gz,f.sy!=null?f.sy:groundY(gx,gz),Math.atan2(dx,dz))}
@@ -3813,16 +4032,16 @@ function spawn3(){if(C3ON)return;C3ON=true;
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
-if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!RP)spawn9();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
+if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!S.f.ch10&&!RP)spawn9();if(S.f.ch10&&!RP)spawn10();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
 const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
 const D8W={i:0};
 function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;let q;if(!DRV.salido){mark.visible=false;MTGT=null;MTGTL='';return}{const Mp=RONDA.M;let bi=D8W.i,bd=1e9;for(let i=Math.max(0,D8W.i-20);i<Math.min(Mp.length,D8W.i+60);i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}D8W.i=bi;q=bi>Mp.length-25?(P.z<268?[240,272]:[289,311]):Mp[Math.min(Mp.length-1,bi+22)]}const v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL='Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
- let id=DRV.on?null:f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
+ let id=DRV.on?null:f.ch10?(f.fin10?null:f.ded10||!f.e10?'rosario10':listo10()?'muelle10':null):f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
  const t=INT.find(i=>i.id===id);MTGT=t?t.c:null;MTGTL=t?t.label:'';if(!t||fp.on){mark.visible=false;return}mark.visible=true;mark.position.set(t.c.x,(t.id==='cera'?t.c.y+.5:t.c.y+.75)+Math.sin(performance.now()/300)*.08,t.c.z);mark.rotation.y+=.03}
 
 // ---------- CONTROL: tercera persona al explorar, primera persona al hablar o examinar ----------
 const P={x:0,z:22,face:Math.PI,yaw:0,pitch:-.12,ph:0,spd:0};let K={},joy={x:0,y:0};
-if(S.pos){Object.assign(P,S.pos);if(S.f&&S.f.ch8&&!S.f.lleg8&&P.x-CX>150)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
+if(S.pos){Object.assign(P,S.pos);if(S.f&&S.f.ch8&&!S.f.lleg8&&!S.f.fin8&&P.x-CX>150)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
 if(S.f.museo)openMuseo();
 const fp={on:false,target:null,k:0};
 addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyS'&&e.altKey&&e.shiftKey){e.preventDefault();K.KeyS=0;saltarMision();return}if(isOpen()){if(/^Digit[1-9]$/.test(e.code)&&$('#dlg').style.display==='block'){const b=$('#opts').children[+e.code.slice(5)-1];b&&b.click()}if(e.code==='Escape'){closeModal();closeDlg()}return}
@@ -3912,8 +4131,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
  markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
- if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9()}
- if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500)};
+ if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10()}
+ if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500);else if(S.f.fin9&&!S.f.ch10)setTimeout(ch10Prompt,500)};
 $('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
 // ---- portada: progreso real de la partida, fondos del vídeo y chispas de luz ----
 const PORTADA=(()=>{const I=$('#intro'),TOT=CAPS.length+PROX.length;
