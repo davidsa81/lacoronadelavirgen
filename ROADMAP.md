@@ -197,3 +197,13 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Foto del álbum: el taller de ebanistería. Tarjeta: «El mueble de Yecla» (Feria del Mueble desde 1961).
 - Al terminar, Vicente puede llevar al jugador a la Plaza Mayor. Gancho al capítulo 11: su hermana es guía en el Monte Arabí.
 - Arreglo: al recargar una partida fuera del pueblo ya no se devuelve al jugador al pueblo si el capítulo 8 está terminado.
+
+## Capítulo 10 en coche y arreglo de las cajas
+- El capítulo 10 empieza en la calle del Concejal Sebastián Pérez: hay que coger el coche y conducir hasta Muebles Lorente, en el polígono industrial.
+- Nueva ruta, distinta de la de la bodega: rotonda 1 → norte → **rotonda de los pinos** → ronda del polígono → **rotonda de la silla** (monumento al mueble) → entrada de la fábrica. También se puede llegar por la rotonda 2.
+- Señales nuevas del «Polígono industrial» en el cruce de la Corredera, en las rotondas y por la ronda.
+- Tráfico nuevo en la ronda del polígono (tres recorridos más).
+- Rombo oculto hasta salir del pueblo, igual que en el capítulo 8; se aparca en el patio de la fábrica.
+- Al terminar, se vuelve al pueblo en tu propio coche.
+- Arreglo: las cajas, el muestrario, el libro, el tablón, el cartel de la Feria y el atril del muelle no se podían usar porque estaban registrados en un sitio equivocado.
+- Arreglo: hueco no conducible en la unión de las carreteras con las rotondas.
