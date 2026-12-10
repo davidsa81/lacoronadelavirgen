@@ -3264,6 +3264,8 @@ const RY=x=>-(Math.max(37,x)-37)*.13,RA=Math.atan(.13);
  const mFor=M({map:tex(128,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#1d2126';g.lineWidth=3;g.strokeRect(1,1,w-2,h-2);for(let x=0;x<w;x+=32){g.beginPath();g.ellipse(x+16,32,12,24,0,0,7);g.stroke();g.beginPath();g.arc(x+16,32,5,0,7);g.stroke()}}),transparent:true,alphaTest:.4,side:THREE.DoubleSide,metalness:.5});
  const bar=new THREE.Mesh(new THREE.PlaneGeometry(L2,.9),mFor);mFor.map.repeat.set(38,1);bar.position.set(X2,RY(X2)+1.05,.85);bar.rotation.z=-RA;sc.add(bar);
  {const mF0=mFor.clone();mF0.map=mFor.map.clone();mF0.map.repeat.set(2.1,1);mF0.map.needsUpdate=true;const b0=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.9),mF0);b0.position.set(36.2,1.05,.85);sc.add(b0)}
+ // remate: un tramo de pretil (mampostería y barandilla) une el murete con la primera piedra del mirador, sin hueco
+ {const w=new THREE.Mesh(new THREE.BoxGeometry(.56,.65,1.2),mMamp);w.position.set(35.5,.325,1.2);w.receiveShadow=true;sc.add(w);for(const y of[.68,1.5]){const r=new THREE.Mesh(new THREE.BoxGeometry(.03,.03,1.15),mHierro);r.position.set(35.5,y,1.2);sc.add(r)}for(const z of[.75,1.05,1.35,1.65])box(.03,.85,.03,mHierro,35.5,.65,z,false);COL.push({x1:35.2,x2:35.8,z1:.6,z2:1.8})}
  // muro de contención a la izquierda
  box(22,9,.8,mMamp,37,-8,-7.1,false);box(18,9,.8,mMamp,57,-10.5,-10.7,false);box(.8,9,3.6,mMamp,48,-10,-8.9,false);
  for(const x of[40,47,54,61])farol(x,.4,RY(x));for(const y of[0])farol(30.5,.2);
