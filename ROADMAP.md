@@ -289,3 +289,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 ## Arreglo · rampa del Paseo Barco de Ávila
 
 - La explanada (disco plano de 37 m) y el cerro que la sostiene tapaban el arranque de la bajada por el Paseo Barco de Ávila: se veía un escalón beige por encima de la calzada y el personaje se hundía en él. Ahora la explanada tiene un corte en ese pasillo y el borde del cerro baja con la calle, así que la calzada se ve entera.
+
+## Bajada del Paseo Barco de Ávila hasta Hisn Yakka
+- Se ha quitado el trozo de valla que sobresalía en la plaza.
+- La bajada llega a un ensanche donde el camino hace una curva de 180º y sigue bajando hacia el cementerio (se puede andar un tramo).
+- La cancela del yacimiento de Hisn Yakka está en el muro lateral de la curva: pilares de piedra seca, puertas de chapa gris con malla, armario de luz, murete con malla y barreras rojas y blancas.
+- El jugador ya no puede salir del camino por encima del pretil de piedra.

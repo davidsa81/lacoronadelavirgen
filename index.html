@@ -2992,7 +2992,7 @@ function tag(obj,id,label,focusY){obj.updateMatrixWorld(true);const b=new THREE.
 
 // ---- Alturas del suelo: escalinata y nave elevadas ----
 const FY=1.2;// suelo de la nave
-const LY=(x,z)=>-Math.max(0,-17.3-z)*.12;
+const LY=(x,z)=>-Math.min(62,Math.max(0,-17.3-z))*.12;// bajada del Paseo Barco de Ávila: cuesta hasta z=-79,3 y llano ante la cancela de las excavaciones
 const CX=600;// el centro de Yecla está a 600 m del cerro en la escena
 const CRECTS=[[90.5,118,20,62.5],[94,115,61.5,74.6],[-6.6,15.9,-8.1,15.9],[-6.6,15.9,15.9,18.5],[-11.4,-6.6,-12,60],[-42.5,-11.4,10.3,13.7],[-20.15,-11.3,10.3,20.7],[-22.65,-11.3,20.4,23.75],[-22.65,-20.1,18.05,20.7],[-20.6,-11.4,-.1,10.4],[-50.5,-20.4,-.1,10.4],[-125,-57,-22,-13.9],[-66,-50,-22,10.6],[-57,-51.5,10.4,40],[15.9,31,10.5,15.7],[31,76,10.5,15.7],[44,51,-40,60],[76,85,-46,205],[85,124,-40,18],[85,91,18,70],[118.3,125.5,10.3,241],[118.3,125.5,-52,10.3],[125.5,157.5,10.3,18],[157.5,164.5,-14,241],[118.3,164.5,234,241],[125.5,157.5,212,234],
  [125.5,157.5,77,83],[125.5,157.5,132,138],[125.5,157.5,187,193],[164.5,192,77,83],[164.5,192,132,138],[164.5,192,187,193],[104,118.3,132,138],[104,118.3,187,193],[104,118.3,234,241],[164.5,192,234,241],[118.3,125.5,241,276],[157.5,164.5,241,276],[85,104,132,138],[85,104,187,193],[64,76,140,156],[56,76,156,162]];
@@ -3008,9 +3008,11 @@ const Y9=(lx,z)=>{if(lx>=PK9.x1&&lx<=PK9.x2&&z>=PK9.z1&&z<=PK9.z2){if(z<PK9.zs)r
  return YS6(164.5,z)-(Math.min(lx,PK9.x1)-164.5)*.02};
 const GB=(lx,z)=>{if((lx>99.6&&lx<109.4&&z>57&&z<62)||(z>=62&&z<66.9&&Math.hypot(lx-104.5,z-62)<4.85))return -5.85;if(z<-201.5&&z>-216&&lx>-16&&lx<-2)return -1.3*Math.min(1,(-201.5-z)/12);if(lx>=434&&lx<=511&&z>=66&&z<=154)return -1.3;if(lx>=20&&lx<=220&&z<=-880&&z>=-1135)return H11(lx,z);if(RONDAG&&RONDAG.has(Math.floor(lx/2)+','+Math.floor(z/2)))return -1.3;if(lx>15.9){if(lx>=164.5&&lx<372&&z>-74&&z<84&&(lx>=196||z<62))return Y9(lx,z);if((lx>=278&&lx<=338&&z>=286&&z<=338)||(lx>=150&&lx<278&&z>=296&&z<=324)||(lx>=190&&lx<=210&&z>=296&&z<=380)||(lx>=224&&lx<=260&&z>=242&&z<=380))return -1.3;if(lx>=85&&lx<99.6&&z>138.8&&z<163.2)return -6.815;const enC=z>10.3&&z<15.9;if(enC&&lx<24.7)return -Math.min(16,Math.ceil((lx-15.9)/.55))*.17;if(enC&&lx<31)return -2.72;
  if(lx>=31&&lx<76&&(enC||(lx>=44&&lx<=51&&z>-46&&z<66)))return lx<44?-2.72-(lx-31)*.09:lx<=51?-3.89:-3.89-(lx-51)*.09;if(lx>=56&&lx<100&&z>=75&&z<215)return z<90?-6.15-(z-75)*.024:YS6(lx,z);if(lx>=76&&lx<118.5&&z>-60&&z<90)return -6.15;if(lx>=100&&lx<196&&z>-66&&z<280&&(lx>=118.5||z>=90))return YS6(lx,z)}return CY(lx,z)};
-const inL=(x,z)=>x>-28.3&&x<-23.6&&z<-6.2&&z>-44.4;
+const PXC=z=>-33.4-Math.max(0,z+80)*.3,PRL=z=>-7.44-Math.max(0,z+80)*.11;// tramo que vuelve hacia el norte tras la curva de 180º, camino del cementerio
+const inLeg=(x,z)=>z>-79.4&&z<-36&&Math.abs(x-PXC(z))<2;
+const inL=(x,z)=>(x>-28.3&&x<-23.6&&z<-6.2&&z>-79.3)||(x>-35.3&&x<-23.6&&z<=-79.2&&z>-89.7)||inLeg(x,z);
 let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
-function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
+function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return inLeg(x,z)?PRL(z):LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
 
 // cerro, explanada y llanura
 // el cerro y la explanada dejan libre el pasillo del Paseo Barco de Ávila, que baja desde z=-17,3 entre el pretil (x=-28,9) y el muro (x=-23): si no, tapan la calzada y forman un escalón
@@ -3037,10 +3039,10 @@ for(let i=0;i<14;i++){const a=Math.PI*.35+i*.5,r=40+i*4.2;const s=new THREE.Mesh
 const mMamp=M({map:tex(256,128,(g,w,h)=>{g.fillStyle='#8f8576';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){const x=Math.random()*w,y=Math.random()*h;g.fillStyle=`hsl(${30+Math.random()*15},${12+Math.random()*14}%,${52+Math.random()*20}%)`;g.beginPath();g.ellipse(x,y,10+Math.random()*16,7+Math.random()*9,Math.random()*3,0,7);g.fill()}g.fillStyle='#cfc6b4';g.fillRect(0,0,w,10)},1,1),roughness:.95});
 const mTileP=[0,1,2].map(k=>M({map:tex(64,64,(g,w,h)=>{g.fillStyle='#f1e7d2';g.fillRect(0,0,w,h);g.strokeStyle='#a8322a';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);g.fillStyle=['#2f5aa8','#a8322a','#c9962e'][k];g.beginPath();g.moveTo(32,12);g.lineTo(20,52);g.lineTo(44,52);g.fill();g.fillStyle='#e8c9a6';g.beginPath();g.arc(32,14,5,0,7);g.fill()}),roughness:.35}));
 {const N=72,R0=35.5,seg=2*Math.PI*R0/N+.05;const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(.03,.85,.03),mHierro,N*7),o=new THREE.Object3D();
- for(let i=0;i<N;i++){if(i>=70||i===0||(i>=37&&i<=45)){o.position.set(0,-200,0);o.updateMatrix();for(let k=0;k<7;k++)bars.setMatrixAt(i*7+k,o.matrix);continue}const a=i/N*Math.PI*2,x=Math.cos(a)*R0,z=Math.sin(a)*R0;const w=new THREE.Mesh(new THREE.BoxGeometry(seg,.65,.55),mMamp);w.position.set(x,.325,z);w.rotation.y=-a+Math.PI/2;w.receiveShadow=true;sc.add(w);
+ for(let i=0;i<N;i++){if(i>=70||i===0||(i>=37&&i<=46)){o.position.set(0,-200,0);o.updateMatrix();for(let k=0;k<7;k++)bars.setMatrixAt(i*7+k,o.matrix);continue}const a=i/N*Math.PI*2,x=Math.cos(a)*R0,z=Math.sin(a)*R0;const w=new THREE.Mesh(new THREE.BoxGeometry(seg,.65,.55),mMamp);w.position.set(x,.325,z);w.rotation.y=-a+Math.PI/2;w.receiveShadow=true;sc.add(w);
   for(let k=0;k<7;k++){const b=a+(k-3)/7*(2*Math.PI/N);o.position.set(Math.cos(b)*R0,1.07,Math.sin(b)*R0);o.updateMatrix();bars.setMatrixAt(i*7+k,o.matrix)}
   if(i%3===0&&Math.sin(a)<.6){const t=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),mTileP[i%9/3|0]);t.position.set(Math.cos(a)*(R0-.29),.3,Math.sin(a)*(R0-.29));t.lookAt(0,.3,0);sc.add(t)}}
- sc.add(bars);for(const y of[.68,1.5]){const st=Math.PI/N;for(const [a0,a1] of[[st,36.5*2*st],[45.5*2*st,69.5*2*st]]){const gg=new THREE.TorusGeometry(R0,.03,4,120,a1-a0);gg.rotateX(Math.PI/2);gg.rotateY(-a0);const r=new THREE.Mesh(gg,mHierro);r.position.y=y;sc.add(r)}}}
+ sc.add(bars);for(const y of[.68,1.5]){const st=Math.PI/N;for(const [a0,a1] of[[st,36.5*2*st],[46.5*2*st,69.5*2*st]]){const gg=new THREE.TorusGeometry(R0,.03,4,120,a1-a0);gg.rotateX(Math.PI/2);gg.rotateY(-a0);const r=new THREE.Mesh(gg,mHierro);r.position.y=y;sc.add(r)}}}
 const vista=box(1.6,1.1,.3,M({color:0x6f7b70,metalness:.3}),-6,0,34.2);tag(vista,'vista','Contemplar Yecla');
 // farolas de un farol junto al pretil y papeleras verdes
 function farol(x,z,y=0){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.12,3.2,10),mHierro);p.position.y=1.6;g.add(p);const l=new THREE.Mesh(new THREE.CylinderGeometry(.22,.13,.5,8),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.3}));l.position.y=3.45;g.add(l);const t=new THREE.Mesh(new THREE.ConeGeometry(.28,.25,8),mHierro);t.position.y=3.82;g.add(t);g.position.set(x,y,z);g.traverse(o=>o.castShadow=true);sc.add(g);COL.push({x1:x-.2,x2:x+.2,z1:z-.2,z2:z+.2})}
@@ -3302,13 +3304,15 @@ const RY=x=>-(Math.max(37,x)-37)*.13,RA=Math.atan(.13);
 {const g=new THREE.ConeGeometry(Math.SQRT1_2,1,4,1);g.rotateY(Math.PI/4);const r=new THREE.Mesh(g,mTeja);r.scale.set(14.4,2.4,12.4);r.position.set((MX1+MX2)/2,8.4+1.2,(MZ1+MZ2)/2);r.castShadow=true;sc.add(r)}
 // el cerro detrás del Santuario
 const HC=(x,z)=>Math.max(0,(-24-z))*.34+Math.sin(x*.21)*.8+Math.cos(z*.17+x*.05)*.7-(z>-27?2:0);
-{const g=new THREE.PlaneGeometry(110,60,44,24);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-54;p.setY(i,x<-23.4?LY(-26,z)-1.5-(-23.4-x)*.8:HC(x,z)-.3);p.setZ(i,z)}g.computeVertexNormals();
+{const g=new THREE.PlaneGeometry(110,68,44,27);g.rotateX(-Math.PI/2);const p=g.attributes.position,sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
+ // las dos columnas junto a la bajada se pegan a su borde (x=-23,4): así la ladera no tapa la calzada; junto al muro arranca a la altura de su remate y sube hacia el cerro
+ for(let i=0;i<p.count;i++){const x0=p.getX(i),x=x0===-25?-23.45:x0===-22.5?-23.3:x0,z=p.getZ(i)-58;const gq=sm(-80.5,-82.5,z)*(1-sm(-87,-89,z)),bh=LY(-26,z)+3.9-3*sm(-72,-77,z)-1.05*gq;p.setY(i,x<-23.4?LY(-26,z)-1.5-(-23.4-x)*.8:x<-19.5?bh+(HC(x,z)-.3-bh)*sm(-23.3+5.8*gq,-19.5+4*gq,x):HC(x,z)-.3);p.setX(i,x);p.setZ(i,z)}g.computeVertexNormals();
  const m=new THREE.Mesh(g,M({map:tex(256,256,(c,w,h)=>{noise(c,w,h,'#b9a37f',.18,6000);for(let i=0;i<40;i++){c.fillStyle=`rgba(${Math.random()<.5?'230,222,205':'120,104,80'},.35)`;c.beginPath();c.ellipse(Math.random()*w,Math.random()*h,6+Math.random()*20,4+Math.random()*10,0,0,7);c.fill()}},6,3),roughness:1}));m.receiveShadow=true;sc.add(m)}
 {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(2,10,7),M({color:0x35552b}),36),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.24,3,6),M({color:0x5a3d26}),36),o=new THREE.Object3D();
- for(let i=0;i<36;i++){let x=-21+Math.random()*71,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HC(x,z);o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
+ for(let i=0;i<36;i++){let x=-17+Math.random()*67,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HC(x,z);o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
 // excavaciones: muros blancos de cimentación del castillo andalusí
 {const mEx=M({color:0xe6dcc6,roughness:.95});const wall=(x,z,w,d,h=.7)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mEx);m.position.set(x,HC(x,z)+h/2-.2,z);m.castShadow=true;sc.add(m)};
- for(let gx=0;gx<5;gx++)for(let gz=0;gz<3;gz++){const x=-22+gx*4.2,z=-46-gz*3.8;wall(x,z,4.2,.35);wall(x-2.1,z-1.9,.35,3.8);if((gx+gz)%2)wall(x,z-1.9,.35,2.2)}
+ for(let gx=0;gx<5;gx++)for(let gz=0;gz<3;gz++){const x=-17+gx*4.2,z=-46-gz*3.8;wall(x,z,4.2,.35);wall(x-2.1,z-1.9,.35,3.8);if((gx+gz)%2)wall(x,z-1.9,.35,2.2)}
  for(let gx=0;gx<4;gx++)for(let gz=0;gz<2;gz++){const x=14+gx*4,z=-36-gz*4;wall(x,z,4,.35,.9);wall(x+2,z-2,.35,4,.9);if(gx%2)wall(x,z-1.6,1.8,1.8,.4)}
  // recinto tapiado con la caseta de tejado rojo
  const cx=1,cz=-40;for(const [x,z,w,d] of[[cx,cz-6,16,.3],[cx,cz+6,16,.3],[cx-8,cz,.3,12],[cx+8,cz,.3,12]])wall(x,z,w,d,1.1);
@@ -3326,22 +3330,62 @@ const HC=(x,z)=>Math.max(0,(-24-z))*.34+Math.sin(x*.21)*.8+Math.cos(z*.17+x*.05)
  cierre(-8.9,-15,-5.2,-15,true);cierre(5.2,-21.5,7.8,-21.5,false);cierre(22.3,-19.4,26.2,-19.4,false)}
 // ---- PASEO BARCO DE ÁVILA: bajada por la izquierda, pegada a la terraza del camarín octogonal (fotos «bajada izquierda castillo 1-4») ----
 {const road=(x1,x2,z1,z2,sx,sz)=>{const g=new THREE.PlaneGeometry(x2-x1,z2-z1,sx,sz);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+(x1+x2)/2,z=p.getZ(i)+(z1+z2)/2;p.setXYZ(i,x,LY(x,z)+.02,z)}g.computeVertexNormals();const m=new THREE.Mesh(g,mAsfalto);m.receiveShadow=true;sc.add(m)};
- road(-28.6,-23.4,-45,-5,4,40);
- // ladera que cae hacia el oeste, por debajo del pretil
- {const g=new THREE.PlaneGeometry(36,46,18,23);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-46.7,z=p.getZ(i)-25;p.setXYZ(i,x,LY(-28.5,Math.min(z,-6))-1.1-(-28.7-x)*.75,z)}g.computeVertexNormals();sc.add(new THREE.Mesh(g,M({color:0x9a8466,roughness:1})))}
+ road(-28.6,-23.4,-79.3,-5,4,74);
+ // ladera que cae hacia el oeste: ensanche de la curva de 180º, isleta entre los dos tramos y el tramo que sigue bajando hacia el cementerio
+ const HT=(x,z)=>{if(z<-79.3)return -7.49-Math.hypot(Math.max(0,-35.7-x),Math.max(0,-90-z))*.6;const xc=PXC(z),rl=PRL(z),e=xc+2.3,w=xc-2.3,up=LY(-28.5,Math.min(z,-6));
+  if(x>=e){const t=Math.min(1,(x-e)/Math.max(.01,-28.6-e));return rl-.05+t*(up-.3-rl)+Math.sin(t*Math.PI)*.35}return x>=w?rl-.05:rl-.05-(w-x)*.6};
+ {const g=new THREE.PlaneGeometry(43.4,98,44,98);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-50.3,z=p.getZ(i)-51;p.setXYZ(i,x,HT(x,z),z)}g.computeVertexNormals();const m=new THREE.Mesh(g,M({color:0x9a8466,roughness:1}));m.receiveShadow=true;sc.add(m)}
+ // asfalto del ensanche de la curva y del tramo de vuelta
+ road(-35.7,-23.4,-90,-79.3,6,6);
+ {const pos=[],uv=[],ix=[];let n=0;for(let z=-79.3;z<=-22;z+=.5){const xc=PXC(z),y=PRL(z)+.05,v=(z+79.3)/74.3;pos.push(xc-2.3,y,z,xc+2.3,y,z);uv.push(0,v,1,v);if(n){const k=n*2;ix.push(k-2,k,k-1,k-1,k,k+1)}n++}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();if(g.attributes.normal.getY(0)<0){ix.reverse();g.setIndex(ix);g.computeVertexNormals()}const m=new THREE.Mesh(g,mAsfalto);m.receiveShadow=true;sc.add(m)}
  // pretil de piedra a la izquierda (mirando a Yecla) y muro de mampostería con la roca a la derecha
  const mPre=M({color:0xd8c9a8,roughness:.95});
- for(let z=-6;z>-45;z-=3){const y=LY(-28.5,z-1.5);const w=new THREE.Mesh(new THREE.BoxGeometry(.5,1.9,3.05),mMamp);w.position.set(-28.85,y-.35,z-1.5);sc.add(w);const t=new THREE.Mesh(new THREE.BoxGeometry(.6,.1,3.05),mPre);t.position.set(-28.85,y+.65,z-1.5);sc.add(t)}
+ for(let z=-6;z>-72;z-=3){const y=LY(-28.5,z-1.5);const w=new THREE.Mesh(new THREE.BoxGeometry(.5,1.9,3.05),mMamp);w.position.set(-28.85,y-.35,z-1.5);sc.add(w);const t=new THREE.Mesh(new THREE.BoxGeometry(.6,.1,3.05),mPre);t.position.set(-28.85,y+.65,z-1.5);sc.add(t)}
  {const w=new THREE.Mesh(new THREE.BoxGeometry(.5,1.3,8.2),mMamp);w.position.set(-32.1,.3,-3.8);w.rotation.y=Math.atan2(6.6,-4.4);sc.add(w);const t=new THREE.Mesh(new THREE.BoxGeometry(.6,.1,8.2),mPre);t.position.set(-32.1,.98,-3.8);t.rotation.y=w.rotation.y;sc.add(t)}
- for(let z=-17.3;z>-45;z-=3){const y=LY(-23.3,z-1.5);box(.7,4.6,3.05,mMamp,-23.05,y-.6,z-1.5,false)}COL.push({x1:-23.4,x2:-22.7,z1:-45,z2:-17.3});
+ for(let z=-17.3;z>-74;z-=3){const y=LY(-23.3,z-1.5);box(.7,4.6,3.05,mMamp,-23.05,y-.6,z-1.5,false)}COL.push({x1:-23.4,x2:-22.7,z1:-74.3,z2:-17.3});
   // pinos al borde del pretil
- for(const z of[-10,-19.5,-26,-33,-40]){const x=-27.9,y=LY(x,z);const tr=new THREE.Mesh(new THREE.CylinderGeometry(.16,.26,4.5,8),M({color:0x5a3d26}));tr.position.set(x,y+2.25,z);tr.rotation.z=.15;sc.add(tr);const c=new THREE.Mesh(new THREE.SphereGeometry(2.3,12,8),M({color:0x35552b}));c.scale.y=.5;c.position.set(x-.6,y+4.8,z);c.castShadow=true;sc.add(c);COL.push({x1:x-.3,x2:x+.3,z1:z-.3,z2:z+.3})}
+ for(const z of[-10,-19.5,-26,-33,-40,-48,-56,-64]){const x=-27.9,y=LY(x,z);const tr=new THREE.Mesh(new THREE.CylinderGeometry(.16,.26,4.5,8),M({color:0x5a3d26}));tr.position.set(x,y+2.25,z);tr.rotation.z=.15;sc.add(tr);const c=new THREE.Mesh(new THREE.SphereGeometry(2.3,12,8),M({color:0x35552b}));c.scale.y=.5;c.position.set(x-.6,y+4.8,z);c.castShadow=true;sc.add(c);COL.push({x1:x-.3,x2:x+.3,z1:z-.3,z2:z+.3})}
  // señal de 20 km/h y placa de la calle
  {const z=-21,y=LY(-23.9,z);const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2,6),M({color:0x9aa0a6,metalness:.6}));p.position.set(-23.9,y+1,z);sc.add(p);
   const s=new THREE.Mesh(new THREE.CircleGeometry(.3,24),M({map:tex(64,64,(g,w,h)=>{g.fillStyle='#fff';g.beginPath();g.arc(32,32,30,0,7);g.fill();g.strokeStyle='#c8202a';g.lineWidth=8;g.beginPath();g.arc(32,32,26,0,7);g.stroke();g.fillStyle='#111';g.font='bold 24px Arial';g.fillText('20',18,41)}),side:THREE.DoubleSide}));s.position.set(-23.9,y+2.1,z);s.rotation.y=-Math.PI/2;sc.add(s)}
  const placa=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.45),M({map:tex(160,52,(g,w,h)=>{g.fillStyle='#f4efe4';g.fillRect(0,0,w,h);g.strokeStyle='#2f5aa8';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#16306b';g.font='bold 15px Georgia';g.fillText('PASEO',56,22);g.fillText('BARCO DE ÁVILA',16,42)}),roughness:.3}));placa.position.set(-23.42,LY(-23.4,-18.6)+2.2,-18.6);placa.rotation.y=-Math.PI/2;sc.add(placa);tag(placa,'barco','Placa del Paseo Barco de Ávila',LY(-23.4,-18.6)+2.2);
- // pilares de piedra con cancela de forja al final del tramo
- {const z=-44.8,y=LY(-26,z);for(const x of[-28,-24])box(.8,2.4,.8,mMamp,x,y,z);for(let i=0;i<16;i++)box(.03,1.8,.03,mHierro,-27.5+i*.22,y,z,false);box(3.3,.05,.05,mHierro,-26,y+1.75,z,false);box(3.3,.05,.05,mHierro,-26,y+.3,z,false);COL.push({x1:-28.5,x2:-23.5,z1:-45.2,z2:-44.5})}
+ // final de la bajada (Street View, «21 Cam. Castillo»): el camino hace una curva de 180º y sigue bajando hacia el cementerio;
+ // en el lateral de la curva, la cancela del yacimiento de Hisn Yakka: pilares de piedra seca, puertas de chapa gris, armario de luz, murete con malla y barrera roja y blanca
+ {const y0=-7.44,zA=-82.4,zB=-86.8,xw=-23.05;
+  const mSeca=M({map:tex(256,128,(g,w,h)=>{g.fillStyle='#cdbb98';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle=`hsl(${32+Math.random()*12},${14+Math.random()*16}%,${66+Math.random()*20}%)`;g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,9+Math.random()*13,5+Math.random()*6,Math.random()*.6,0,7);g.fill()}}),roughness:.95});
+  const mGris=M({color:0x6f757c,metalness:.45,roughness:.55}),mTierra=M({color:0xb9a17c,roughness:1});
+  const mMalla=M({map:tex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#5d6369';g.lineWidth=2;for(let i=0;i<=w;i+=8){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.moveTo(0,i);g.lineTo(w,i);g.stroke()}}),transparent:true,alphaTest:.35,side:THREE.DoubleSide,metalness:.4});
+  // tierra ante la cancela y pista que entra en el cerro tras ella
+  {const t=new THREE.Mesh(new THREE.PlaneGeometry(2.4,5.8),mTierra);t.rotation.x=-Math.PI/2;t.position.set(-24.6,y0+.045,(zA+zB)/2);t.receiveShadow=true;sc.add(t);
+   const t2=new THREE.Mesh(new THREE.PlaneGeometry(3,4.2),mTierra);t2.rotation.x=-Math.PI/2;t2.position.set(-21.6,y0+.05,(zA+zB)/2);sc.add(t2)}
+  // pilares de piedra seca a los lados de la cancela
+  for(const z of[zA,zB])box(.75,2.5,.75,mSeca,xw,y0,z);
+  // puertas de chapa: zócalo macizo, malla arriba y bastidor (en el muro de la derecha, mirando a la curva)
+  for(const [z1,z2] of[[zA-.4,-84.58],[-84.62,zB+.4]]){const cz=(z1+z2)/2,w=z1-z2;box(.05,.95,w,mGris,xw,y0+.1,cz,false);
+   const ml=new THREE.Mesh(new THREE.PlaneGeometry(w,.95),mMalla);ml.rotation.y=Math.PI/2;ml.position.set(xw,y0+1.53,cz);sc.add(ml);
+   for(const yy of[y0+1.03,y0+2.0])box(.06,.06,w,mGris,xw,yy,cz,false);for(const zz of[z1-.03,z2+.03])box(.06,1.95,.06,mGris,xw,y0+.08,zz,false)}
+  COL.push({x1:xw-.45,x2:xw+.45,z1:zB,z2:zA});
+  {const c=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),M({map:tex(124,84,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.strokeStyle='#a8322a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#16306b';g.textAlign='center';g.font='bold 13px Georgia';g.fillText('HISN YAKKA',w/2,24);g.font='10px Georgia';g.fillText('Yacimiento arqueológico',w/2,44);g.fillStyle='#a8322a';g.font='bold 10px Arial';g.fillText('PROHIBIDO EL PASO',w/2,66)}),roughness:.4}));c.rotation.y=-Math.PI/2;c.position.set(xw-.06,y0+1.45,-85.4);sc.add(c)}
+  box(.35,1.3,.55,M({color:0x9aa0a4,roughness:.6}),-23.6,y0,zA+.9);
+  // murete de piedra con malla metálica a la derecha, delante de la ladera, a ambos lados de la cancela
+  const murete=(za,zb)=>{for(let z=za;z>zb+.05;z-=2.4){const zc=Math.max(zb,z-2.4),y=LY(-23,(z+zc)/2),L=z-zc;box(.55,.85,L,mSeca,xw,y-.15,(z+zc)/2,false);
+   const ml=new THREE.Mesh(new THREE.PlaneGeometry(L,1.45),mMalla);ml.rotation.y=Math.PI/2;ml.position.set(xw,y+1.45,(z+zc)/2);sc.add(ml);box(.07,1.6,.07,mGris,xw,y+.65,z,false)}};
+  murete(-74.3,zA+.38);murete(zB-.38,-90.2);COL.push({x1:-23.4,x2:-22.7,z1:-90.4,z2:-74.3});
+  // barrera roja y blanca sobre postes al borde del terraplén
+  const mBar=M({map:tex(128,16,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f2f0ea':'#c8202a';g.fillRect(i*16,0,16,h)}}),roughness:.5});
+  const barrera=(pts,hf)=>{for(let i=0;i<pts.length;i++){const [x,z]=pts[i];box(.08,.8,.08,mGris,x,hf(x,z)-.05,z,false);if(!i)continue;const [xa,za]=pts[i-1],ya=hf(xa,za),yb=hf(x,z),L=Math.hypot(x-xa,z-za);if(L<.01)continue;
+   const bm=mBar.clone();bm.map=mBar.map.clone();bm.map.repeat.set(Math.max(1,L/2.2),1);bm.map.needsUpdate=true;
+   const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.22,Math.hypot(L,ya-yb)),bm);b.position.set((x+xa)/2,(ya+yb)/2+.62,(z+za)/2);b.rotation.order='YXZ';b.rotation.y=Math.atan2(x-xa,z-za);b.rotation.x=Math.atan2(ya-yb,L);sc.add(b)}};
+  const hB=(x,z)=>z<-79.3?y0:PRL(z),hA=(x,z)=>LY(0,z);
+  // borde de arriba (tramo que baja) y punta de la isleta
+  {const p=[];for(let z=-71.8;z>-79.2;z-=2.5)p.push([-28.75,z]);p.push([-28.75,-79.45],[-31.2,-79.45]);barrera(p,(x,z)=>z<-79.3?y0:hA(x,z))}
+  // lado de la isleta que da al tramo de vuelta
+  {const p=[];for(let z=-79.45;z<-36;z+=2.6)p.push([PXC(z)+2.45,z]);barrera(p,hB)}
+  // borde exterior de la curva y del tramo que sigue bajando
+  {const p=[[-23.6,-90.2]];for(let x=-26;x>-31;x-=2.5)p.push([x,-90.2]);for(let k=0;k<=6;k++){const a=k/6*Math.PI/2;p.push([-31-4.7*Math.sin(a),-85.5-4.7*Math.cos(a)])}for(let z=-82.8;z<-36;z+=2.7)p.push([PXC(z)-2.45,z]);barrera(p,hB)}
+  // pinos: en la isleta, en la ladera y al fondo del tramo que baja hacia el cementerio
+  for(const [x,z] of[[-31.3,-71],[-32.6,-61],[-34.3,-51],[-41,-87],[-42.5,-71],[-47,-57],[-52,-44],[-47.2,-29],[-50.8,-25.5],[-46,-23],[-54,-31]]){const y=HT(x,z);const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,5.5,8),M({color:0x5a3d26}));tr.position.set(x,y+2.75,z);tr.rotation.z=-.12;sc.add(tr);const c=new THREE.Mesh(new THREE.SphereGeometry(2.6,12,8),M({color:0x35552b}));c.scale.y=.55;c.position.set(x+.5,y+5.8,z);c.castShadow=true;sc.add(c)}}
  // el indicio: un jirón de plástico amarillo enganchado en el pretil
  const pla=new THREE.Mesh(new THREE.PlaneGeometry(.35,.22),M({color:0xf2c81f,roughness:.6,side:THREE.DoubleSide}));const yz=LY(-28.5,-24);pla.position.set(-28.5,yz+.78,-24);pla.rotation.set(-.3,Math.PI/2,.2);sc.add(pla);tag(pla,'plastico','Algo amarillo en el pretil',yz+.78)}
 // ---- PRESBITERIO Y CAMARÍN (fotos del Santuario): gradas, alfombra roja, retablo dorado, mural azul de ángeles ----
@@ -5189,7 +5233,9 @@ function bajarMirador(){const D=DRV,E=RT.E;if(Math.abs(D.v)>.8){toast('Frena del
  INT.push({obj:CAR,id:'cocheM',label:'Tu coche · Subir',c:new THREE.Vector3(D.x,D.y+1.4,D.z)});renderHUD()}
 function subirMirador(){const i=INT.findIndex(o=>o.id==='cocheM');if(i>=0)INT.splice(i,1);MIRA=null;Object.assign(DRV,{on:true,v:0});P.x=DRV.x;P.z=DRV.z;ALEX.visible=false;camInit=false;fp.on=false;fp.target=null;renderHUD()}
 function use(){if(DRV.on){if(paused||isOpen())return;if(DRV.x<400){if(DRV.pk2)return aparcarCastillo();if(enMirador())return bajarMirador();toast(DRV.up?'Sigue subiendo hasta el Santuario y aparca en la explanada, donde estaba el coche.':'Primero baja con el coche hasta el centro: no hay atajos.');return}aparcar();return}if(paused||!hover)return;ac();fp.target=hover;fp.on=true;const it=hover;P.face=Math.atan2(it.c.x-P.x,it.c.z-P.z);ACT[it.id]&&ACT[it.id]()}
-function collide(x,z){const r=.32;if(MIRA){const E=RT.E;if(Math.hypot(x-E.x,z-E.z)>E.r-1.1)return true;const c=Math.cos(MIRA.h),s=Math.sin(MIRA.h),dx=x-MIRA.x,dz=z-MIRA.z,a=dx*s+dz*c,b=dx*c-dz*s;return Math.abs(a)<2.5&&Math.abs(b)<1.4}if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;if(Math.hypot(x,z)>35&&!(x>30&&x<63&&z<.25&&z>(x<48.6?-6.3:-9.9)))return true;const gy=groundY(x,z);for(const c of COL)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;
+function collide(x,z){const r=.32;if(MIRA){const E=RT.E;if(Math.hypot(x-E.x,z-E.z)>E.r-1.1)return true;const c=Math.cos(MIRA.h),s=Math.sin(MIRA.h),dx=x-MIRA.x,dz=z-MIRA.z,a=dx*s+dz*c,b=dx*c-dz*s;return Math.abs(a)<2.5&&Math.abs(b)<1.4}if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;
+ // el pretil del Paseo Barco de Ávila (recto en x=-28,85 y en diagonal hasta la explanada) cierra el paso: no se puede salir del camino por detrás
+ if(x<-28.3&&z<-6)return true;if(x<-28&&(6.81*(z+1.52)+4.56*(x+35.5))/8.2<.35)return true;if(Math.hypot(x,z)>35&&!(x>30&&x<63&&z<.25&&z>(x<48.6?-6.3:-9.9)))return true;const gy=groundY(x,z);for(const c of COL)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;
  if(Math.abs(groundY(P.x,P.z)-gy)>.35)return true;return false}
 
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
