@@ -279,3 +279,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Cielo más ligero en pantallas táctiles: menos capas de ruido en las nubes y sin el cálculo de sombra propia (era lo más caro al mirar al frente, cuando el cielo ocupa media pantalla).
 - Resolución dinámica en móvil: si baja de unos 42 fotogramas por segundo, reduce la resolución interna (hasta el 60 %); cuando sobra rendimiento, la vuelve a subir.
 - Perfil móvil: resolución máxima 1,25×, mapa de sombras de 1024 y un 40 % menos de hojas por copa.
+
+## Arreglo · murete de la bajada del Santuario
+
+- El murete blanco con barandilla de forja de la salida de la explanada era una sola pieza inclinada que empezaba 4 m antes de la pendiente y quedaba en el aire sobre la explanada. Ahora va plano por la explanada y baja con la calle desde donde empieza la cuesta.
