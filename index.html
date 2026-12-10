@@ -3013,8 +3013,12 @@ let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de
 function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
 
 // cerro, explanada y llanura
-const cerro=new THREE.Mesh(new THREE.CylinderGeometry(37,95,70,48,4),M({color:0x8c7a5c}));cerro.position.y=-35.05;cerro.receiveShadow=true;sc.add(cerro);
-const explanada=new THREE.Mesh(new THREE.CircleGeometry(37,64),mAsfalto);explanada.rotation.x=-Math.PI/2;explanada.receiveShadow=true;sc.add(explanada);
+// el cerro y la explanada dejan libre el pasillo del Paseo Barco de Ávila, que baja desde z=-17,3 entre el pretil (x=-28,9) y el muro (x=-23): si no, tapan la calzada y forman un escalón
+const PBX1=-29.2,PBX2=-22.8,PBZ=-17.3,enPB=(x,z)=>x>PBX1&&x<PBX2&&z<PBZ+.01;
+const cerro=new THREE.Mesh((()=>{const g=new THREE.CylinderGeometry(37,95,70,192,4,true),p=g.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)<34.9)continue;const x=p.getX(i),z=p.getZ(i);if(enPB(x,z))p.setY(i,LY(x,z)-.45+35.05)}g.computeVertexNormals();return g})(),M({color:0x8c7a5c}));cerro.position.y=-35.05;cerro.receiveShadow=true;sc.add(cerro);
+const explanada=new THREE.Mesh((()=>{const sh=new THREE.Shape(),N=256;let first=true;const pt=(x,z)=>{if(first){sh.moveTo(x,-z);first=false}else sh.lineTo(x,-z)};let cut=false;
+ for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,x=Math.cos(a)*37,z=Math.sin(a)*37;if(enPB(x,z)){if(!cut){pt(PBX1,-Math.sqrt(37*37-PBX1*PBX1));pt(PBX1,PBZ);pt(PBX2,PBZ);pt(PBX2,-Math.sqrt(37*37-PBX2*PBX2));cut=true}continue}pt(x,z)}
+ return new THREE.ShapeGeometry(sh)})(),mAsfalto);explanada.rotation.x=-Math.PI/2;explanada.receiveShadow=true;sc.add(explanada);
 const llano=new THREE.Mesh(new THREE.PlaneGeometry(2600,2600),M({map:tex(256,256,(g,w,h)=>{for(let i=0;i<50;i++){g.fillStyle=`hsl(${30+Math.random()*60},${20+Math.random()*20}%,${36+Math.random()*16}%)`;g.fillRect(Math.random()*w,Math.random()*h,40+Math.random()*80,20+Math.random()*60)}},30,30)}));
 llano.rotation.x=-Math.PI/2;llano.position.y=-70;sc.add(llano);
 // sierras lejanas: nunca encima del pueblo, de la ronda ni de las carreteras de las afueras

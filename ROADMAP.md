@@ -285,3 +285,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El murete blanco con barandilla de forja de la salida de la explanada era una sola pieza inclinada que empezaba 4 m antes de la pendiente y quedaba en el aire sobre la explanada. Ahora va plano por la explanada y baja con la calle desde donde empieza la cuesta.
 - El tramo plano del murete termina donde empieza el pretil de piedra del mirador, sin meterse en la explanada.
 - Un tramo de pretil (mampostería y barandilla) une el murete con la primera piedra del mirador: ya no queda hueco entre ambos.
+
+## Arreglo · rampa del Paseo Barco de Ávila
+
+- La explanada (disco plano de 37 m) y el cerro que la sostiene tapaban el arranque de la bajada por el Paseo Barco de Ávila: se veía un escalón beige por encima de la calzada y el personaje se hundía en él. Ahora la explanada tiene un corte en ese pasillo y el borde del cerro baja con la calle, así que la calzada se ve entera.
