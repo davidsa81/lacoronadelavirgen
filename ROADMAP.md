@@ -295,3 +295,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - La bajada llega a un ensanche donde el camino hace una curva de 180º y sigue bajando hacia el cementerio (se puede andar un tramo).
 - La cancela del yacimiento de Hisn Yakka está en el muro lateral de la curva: pilares de piedra seca, puertas de chapa gris con malla, armario de luz, murete con malla y barreras rojas y blancas.
 - El jugador ya no puede salir del camino por encima del pretil de piedra.
+- Entrada a las excavaciones ajustada a la foto de Street View:
+  - la ladera sube en pendiente desde el murete, con arenisca clara y rosada y matorral seco (ya no es una pared beige);
+  - puertas gris oscuro con lamas abajo y barrotes arriba;
+  - pilares y muros de piedra blanca, con un muro alto a la izquierda;
+  - malla fina con bastidor sobre el murete;
+  - farola de báculo y armario de luz.

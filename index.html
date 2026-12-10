@@ -3304,12 +3304,22 @@ const RY=x=>-(Math.max(37,x)-37)*.13,RA=Math.atan(.13);
 {const g=new THREE.ConeGeometry(Math.SQRT1_2,1,4,1);g.rotateY(Math.PI/4);const r=new THREE.Mesh(g,mTeja);r.scale.set(14.4,2.4,12.4);r.position.set((MX1+MX2)/2,8.4+1.2,(MZ1+MZ2)/2);r.castShadow=true;sc.add(r)}
 // el cerro detrás del Santuario
 const HC=(x,z)=>Math.max(0,(-24-z))*.34+Math.sin(x*.21)*.8+Math.cos(z*.17+x*.05)*.7-(z>-27?2:0);
+// altura real de la ladera: junto a la bajada arranca del remate del muro; pasado el muro alto (z<-74) sube en pendiente desde el murete y desde la cancela del yacimiento
+const HG=(x,z)=>{const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};const gq=sm(-80.5,-82.5,z)*(1-sm(-87,-89,z)),bh=LY(-26,z)+3.9-3*sm(-72,-77,z)-1.05*gq;
+ if(x<-23.4)return LY(-26,z)-1.5-(-23.4-x)*.8;const y0=x<-19.5?bh+(HC(x,z)-.3-bh)*sm(-23.3+5.8*gq,-19.5+4*gq,x):HC(x,z)-.3,q=sm(-71,-75.5,z);if(!q)return y0;
+ const yr=Math.min(HC(x,z)-.3,bh+Math.max(0,x-(-23.3+2.6*gq))*.62+Math.sin(x*.9+z*.7)*.25);return y0+(yr-y0)*q};
 {const g=new THREE.PlaneGeometry(110,68,44,27);g.rotateX(-Math.PI/2);const p=g.attributes.position,sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
  // las dos columnas junto a la bajada se pegan a su borde (x=-23,4): así la ladera no tapa la calzada; junto al muro arranca a la altura de su remate y sube hacia el cerro
- for(let i=0;i<p.count;i++){const x0=p.getX(i),x=x0===-25?-23.45:x0===-22.5?-23.3:x0,z=p.getZ(i)-58;const gq=sm(-80.5,-82.5,z)*(1-sm(-87,-89,z)),bh=LY(-26,z)+3.9-3*sm(-72,-77,z)-1.05*gq;p.setY(i,x<-23.4?LY(-26,z)-1.5-(-23.4-x)*.8:x<-19.5?bh+(HC(x,z)-.3-bh)*sm(-23.3+5.8*gq,-19.5+4*gq,x):HC(x,z)-.3);p.setX(i,x);p.setZ(i,z)}g.computeVertexNormals();
- const m=new THREE.Mesh(g,M({map:tex(256,256,(c,w,h)=>{noise(c,w,h,'#b9a37f',.18,6000);for(let i=0;i<40;i++){c.fillStyle=`rgba(${Math.random()<.5?'230,222,205':'120,104,80'},.35)`;c.beginPath();c.ellipse(Math.random()*w,Math.random()*h,6+Math.random()*20,4+Math.random()*10,0,0,7);c.fill()}},6,3),roughness:1}));m.receiveShadow=true;sc.add(m)}
+ for(let i=0;i<p.count;i++){const x0=p.getX(i),x=x0===-25?-23.45:x0===-22.5?-23.3:x0,z=p.getZ(i)-58;p.setXYZ(i,x,HG(x,z),z)}g.computeVertexNormals();
+ // color por vértice: arenisca ocre y rojiza donde la ladera es empinada, tierra clara y manchas de matorral (fotos de la cancela de Hisn Yakka)
+ const col=[],nr=g.attributes.normal,cc=new THREE.Color();for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ny=nr.getY(i),r=Math.sin(x*1.7+z*.9)*.5+Math.sin(x*.43-z*1.3)*.5,ro=Math.min(1,Math.max(0,(.93-ny)*3.2+r*.25));
+  cc.setRGB(.8,.75,.65);cc.lerp(new THREE.Color(r>0?0xc9a690:0xc2b29a),ro);if(Math.sin(x*3.1)*Math.cos(z*2.7)>.55&&ny>.6)cc.lerp(new THREE.Color(0x8b8a6c),.5);cc.convertSRGBToLinear();col.push(cc.r,cc.g,cc.b)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;sc.add(m)}
 {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(2,10,7),M({color:0x35552b}),36),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.24,3,6),M({color:0x5a3d26}),36),o=new THREE.Object3D();
- for(let i=0;i<36;i++){let x=-17+Math.random()*67,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HC(x,z);o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
+ for(let i=0;i<36;i++){let x=-17+Math.random()*67,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HG(x,z)+.3;o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
+// matorral seco (esparto y romero) en la ladera que sube tras la cancela del yacimiento
+{const bm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.5,1),M({color:0x76714f,roughness:1}),70),o=new THREE.Object3D();
+ for(let i=0;i<70;i++){const x=-21.5+Math.random()*20,z=-75-Math.random()*16,y=HG(x,z),sx=.6+Math.random()*.9;o.position.set(x,y+.1,z);o.scale.set(sx,sx*(.3+Math.random()*.2),sx*(.8+Math.random()*.4));o.rotation.y=Math.random()*6;o.updateMatrix();bm.setMatrixAt(i,o.matrix)}bm.castShadow=true;sc.add(bm)}
 // excavaciones: muros blancos de cimentación del castillo andalusí
 {const mEx=M({color:0xe6dcc6,roughness:.95});const wall=(x,z,w,d,h=.7)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mEx);m.position.set(x,HC(x,z)+h/2-.2,z);m.castShadow=true;sc.add(m)};
  for(let gx=0;gx<5;gx++)for(let gz=0;gz<3;gz++){const x=-17+gx*4.2,z=-46-gz*3.8;wall(x,z,4.2,.35);wall(x-2.1,z-1.9,.35,3.8);if((gx+gz)%2)wall(x,z-1.9,.35,2.2)}
@@ -3353,8 +3363,8 @@ const HC=(x,z)=>Math.max(0,(-24-z))*.34+Math.sin(x*.21)*.8+Math.cos(z*.17+x*.05)
  // final de la bajada (Street View, «21 Cam. Castillo»): el camino hace una curva de 180º y sigue bajando hacia el cementerio;
  // en el lateral de la curva, la cancela del yacimiento de Hisn Yakka: pilares de piedra seca, puertas de chapa gris, armario de luz, murete con malla y barrera roja y blanca
  {const y0=-7.44,zA=-82.4,zB=-86.8,xw=-23.05;
-  const mSeca=M({map:tex(256,128,(g,w,h)=>{g.fillStyle='#cdbb98';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle=`hsl(${32+Math.random()*12},${14+Math.random()*16}%,${66+Math.random()*20}%)`;g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,9+Math.random()*13,5+Math.random()*6,Math.random()*.6,0,7);g.fill()}}),roughness:.95});
-  const mGris=M({color:0x6f757c,metalness:.45,roughness:.55}),mTierra=M({color:0xb9a17c,roughness:1});
+  const mSeca=M({map:tex(256,128,(g,w,h)=>{g.fillStyle='#a9a194';g.fillRect(0,0,w,h);for(let y=4;y<h;y+=15)for(let x=-10+Math.random()*12;x<w;x+=16+Math.random()*14){g.fillStyle=`hsl(${35+Math.random()*10},${6+Math.random()*10}%,${84+Math.random()*10}%)`;g.beginPath();g.ellipse(x+8,y+6,7+Math.random()*5,5+Math.random()*2.5,Math.random()*.4-.2,0,7);g.fill()}}),roughness:.95});
+  const mGris=M({color:0x3e444b,metalness:.5,roughness:.5}),mLama=M({map:tex(64,64,(g,w,h)=>{g.fillStyle='#454b52';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){g.fillStyle='#2b3035';g.fillRect(0,y+6,w,2);g.fillStyle='#596068';g.fillRect(0,y,w,1)}}),metalness:.5,roughness:.5}),mBarrotes=M({map:tex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#3a4046';for(let x=2;x<w;x+=10)g.fillRect(x,0,3,h)}),transparent:true,alphaTest:.4,side:THREE.DoubleSide,metalness:.5}),mTierra=M({color:0xb9a17c,roughness:1});
   const mMalla=M({map:tex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#5d6369';g.lineWidth=2;for(let i=0;i<=w;i+=8){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.moveTo(0,i);g.lineTo(w,i);g.stroke()}}),transparent:true,alphaTest:.35,side:THREE.DoubleSide,metalness:.4});
   // tierra ante la cancela y pista que entra en el cerro tras ella
   {const t=new THREE.Mesh(new THREE.PlaneGeometry(2.4,5.8),mTierra);t.rotation.x=-Math.PI/2;t.position.set(-24.6,y0+.045,(zA+zB)/2);t.receiveShadow=true;sc.add(t);
@@ -3362,16 +3372,22 @@ const HC=(x,z)=>Math.max(0,(-24-z))*.34+Math.sin(x*.21)*.8+Math.cos(z*.17+x*.05)
   // pilares de piedra seca a los lados de la cancela
   for(const z of[zA,zB])box(.75,2.5,.75,mSeca,xw,y0,z);
   // puertas de chapa: zócalo macizo, malla arriba y bastidor (en el muro de la derecha, mirando a la curva)
-  for(const [z1,z2] of[[zA-.4,-84.58],[-84.62,zB+.4]]){const cz=(z1+z2)/2,w=z1-z2;box(.05,.95,w,mGris,xw,y0+.1,cz,false);
-   const ml=new THREE.Mesh(new THREE.PlaneGeometry(w,.95),mMalla);ml.rotation.y=Math.PI/2;ml.position.set(xw,y0+1.53,cz);sc.add(ml);
+  for(const [z1,z2] of[[zA-.4,-84.58],[-84.62,zB+.4]]){const cz=(z1+z2)/2,w=z1-z2;{const lg=new THREE.BoxGeometry(.05,.95,w);const lm=new THREE.Mesh(lg,mLama);lm.position.set(xw,y0+.575,cz);lm.castShadow=true;sc.add(lm)}
+   const ml=new THREE.Mesh(new THREE.PlaneGeometry(w,.95),mBarrotes);ml.geometry.attributes.uv.array.forEach((v,k,a)=>{if(!(k%2))a[k]=v*w/.6});ml.rotation.y=Math.PI/2;ml.position.set(xw,y0+1.53,cz);sc.add(ml);
    for(const yy of[y0+1.03,y0+2.0])box(.06,.06,w,mGris,xw,yy,cz,false);for(const zz of[z1-.03,z2+.03])box(.06,1.95,.06,mGris,xw,y0+.08,zz,false)}
   COL.push({x1:xw-.45,x2:xw+.45,z1:zB,z2:zA});
   {const c=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),M({map:tex(124,84,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.strokeStyle='#a8322a';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#16306b';g.textAlign='center';g.font='bold 13px Georgia';g.fillText('HISN YAKKA',w/2,24);g.font='10px Georgia';g.fillText('Yacimiento arqueológico',w/2,44);g.fillStyle='#a8322a';g.font='bold 10px Arial';g.fillText('PROHIBIDO EL PASO',w/2,66)}),roughness:.4}));c.rotation.y=-Math.PI/2;c.position.set(xw-.06,y0+1.45,-85.4);sc.add(c)}
-  box(.35,1.3,.55,M({color:0x9aa0a4,roughness:.6}),-23.6,y0,zA+.9);
+  box(.32,1.55,.6,M({color:0xb3b6b4,roughness:.55}),-23.55,y0,zA+.85);
   // murete de piedra con malla metálica a la derecha, delante de la ladera, a ambos lados de la cancela
   const murete=(za,zb)=>{for(let z=za;z>zb+.05;z-=2.4){const zc=Math.max(zb,z-2.4),y=LY(-23,(z+zc)/2),L=z-zc;box(.55,.85,L,mSeca,xw,y-.15,(z+zc)/2,false);
-   const ml=new THREE.Mesh(new THREE.PlaneGeometry(L,1.45),mMalla);ml.rotation.y=Math.PI/2;ml.position.set(xw,y+1.45,(z+zc)/2);sc.add(ml);box(.07,1.6,.07,mGris,xw,y+.65,z,false)}};
-  murete(-74.3,zA+.38);murete(zB-.38,-90.2);COL.push({x1:-23.4,x2:-22.7,z1:-90.4,z2:-74.3});
+   const mg=new THREE.PlaneGeometry(L,1.45);mg.attributes.uv.array.forEach((v,k,a)=>{a[k]=v*(k%2?1.45:L)/.45});const ml=new THREE.Mesh(mg,mMalla);ml.rotation.y=Math.PI/2;ml.position.set(xw,y+1.45,(z+zc)/2);sc.add(ml);box(.06,1.6,.06,mGris,xw,y+.65,z,false);for(const yy of[y+.72,y+2.14])box(.05,.05,L,mGris,xw,yy,(z+zc)/2,false)}};
+  murete(-74.3,zA+.38);
+  // a la izquierda de la cancela, muro alto de piedra blanca hasta el borde del terraplén
+  box(.6,2.2,3.4,mSeca,xw,y0,(zB-.38-90.2)/2,false);box(.7,.08,3.4,M({color:0xe8e2d6,roughness:.9}),xw,y0+2.2,(zB-.38-90.2)/2,false);
+  // farola de báculo junto al murete
+  {const fz=-78.6,fy=LY(-22.6,fz);box(.16,.4,.16,mSeca,-22.55,fy-.1,fz,false);const pf=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,8,8),M({color:0x9ea4a8,metalness:.6,roughness:.4}));pf.position.set(-22.55,fy+4.2,fz);pf.rotation.z=.05;sc.add(pf);
+   const br=new THREE.Mesh(new THREE.BoxGeometry(.9,.06,.06),pf.material);br.position.set(-22.95,fy+8.15,fz);sc.add(br);const lu=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.22),M({color:0x80868b,metalness:.4}));lu.position.set(-23.4,fy+8.1,fz);sc.add(lu);
+   const cj=new THREE.Mesh(new THREE.BoxGeometry(.03,.32,.24),M({color:0xf2f2ee}));cj.position.set(-22.62,fy+3.2,fz);sc.add(cj)}COL.push({x1:-23.4,x2:-22.7,z1:-90.4,z2:-74.3});
   // barrera roja y blanca sobre postes al borde del terraplén
   const mBar=M({map:tex(128,16,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f2f0ea':'#c8202a';g.fillRect(i*16,0,16,h)}}),roughness:.5});
   const barrera=(pts,hf)=>{for(let i=0;i<pts.length;i++){const [x,z]=pts[i];box(.08,.8,.08,mGris,x,hf(x,z)-.05,z,false);if(!i)continue;const [xa,za]=pts[i-1],ya=hf(xa,za),yb=hf(x,z),L=Math.hypot(x-xa,z-za);if(L<.01)continue;
