@@ -304,3 +304,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 ## Capítulo 12 sin coche
 - Durante la Subida no hay coches en el recorrido: tu coche y el del Camino del Castillo desaparecen y no se pueden usar hasta terminar el capítulo.
+
+## Capítulo 12: pistas de dónde están las tarjetas
+- Joaquín, si se le pregunta «¿Dónde los encuentro?», dice dónde está la siguiente tarjeta y apunta en la libreta una entrada nueva, «Dónde están las tarjetas».
+- Encarna da la misma pista si se vuelve a hablar con ella.
+- Cada persona que entrega una tarjeta dice dónde está la siguiente, en el orden en que pasa la Virgen: Matías (atrio de la Basílica) → Remedios (Plaza Mayor, esquina de la Corredera con la calle del Concejal Sebastián Pérez) → Pilar (Iglesia Vieja) → tío Fulgencio (pino del Santuario).
+- El objetivo en pantalla recuerda que se puede preguntar a Joaquín o a Encarna.
