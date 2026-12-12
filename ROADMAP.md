@@ -332,3 +332,5 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Está animada solo con CSS, así que se sigue moviendo mientras el juego construye la escena.
 - Antes de quitarla se compilan ya los shaders de lo visible, para que no haya parón al empezar a jugar.
 - Si algo falla, tiene una red de seguridad: se quita sola.
+- Al elegir jugar, volver a jugar o reiniciar un capítulo, tras la pantalla de carga se entra directamente en el capítulo, sin volver a la portada. Lo mismo al volver a un punto de control a mitad de partida.
+- El sonido se activa con el primer toque o tecla, porque el navegador no deja reproducir audio sin una interacción.

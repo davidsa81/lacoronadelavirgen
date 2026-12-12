@@ -256,7 +256,9 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 <script>
 {
 // recargar la página mostrando antes la pantalla de carga, con el capítulo que se va a jugar
-function recargaJuego(){let m='';try{const r=JSON.parse(localStorage.getItem('corona1')||'{}').replay;if(r&&typeof CAPS!=='undefined'&&CAPS[r-1])m='Capítulo '+r+' · '+CAPS[r-1].t}catch(e){}window.recargar?recargar(m):location.reload()}
+function recargaJuego(){let m='';try{const raw=localStorage.getItem('corona1'),r=JSON.parse(raw||'{}').replay;if(r&&typeof CAPS!=='undefined'&&CAPS[r-1])m='Capítulo '+r+' · '+CAPS[r-1].t;
+ // si se va a jugar un capítulo (o se vuelve a un punto de control a mitad de partida), tras recargar se entra directamente, sin pasar por la portada
+ const it=document.getElementById('intro');if(raw&&(r||(it&&it.style.display==='none')))sessionStorage.setItem('corona-directo','1')}catch(e){}window.recargar?recargar(m):location.reload()}
 // ---------- CONFIGURACIÓN (horas a confirmar) ----------
 const CFG={alborada:'6:00',bajada:'9:00',bajadaMin:9*60};
 const $=s=>document.querySelector(s);
@@ -5532,7 +5534,7 @@ const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.dis
  const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
  $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
-{const st=$('#start').onclick;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro4')}catch(x){}
+{const st=$('#start').onclick;window.__st0=st;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro4')}catch(x){}
   if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
  $('#vintro').onclick=()=>INTRO.play(null)}
 // panel plegable y menú en pantallas pequeñas
@@ -5598,6 +5600,9 @@ var ARCOS=(()=>{const G=new THREE.Group();G.visible=false;CG.add(G);
 try{ARCOS.init()}catch(e){console.warn(e)}
 renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 // juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
+{let dir=false;try{dir=sessionStorage.getItem('corona-directo')==='1';sessionStorage.removeItem('corona-directo')}catch(e){}
+ // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
+ if(dir){try{__st0()}catch(e){console.warn(e)}const des=()=>{removeEventListener('pointerdown',des,true);removeEventListener('keydown',des,true);try{ac();if(AMB.on)AMB.start()}catch(e){}};addEventListener('pointerdown',des,true);addEventListener('keydown',des,true)}}
 requestAnimationFrame(()=>{try{R.compile(sc,cam)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
 }
 </script>
