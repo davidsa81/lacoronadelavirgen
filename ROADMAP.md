@@ -310,3 +310,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Encarna da la misma pista si se vuelve a hablar con ella.
 - Cada persona que entrega una tarjeta dice dónde está la siguiente, en el orden en que pasa la Virgen: Matías (atrio de la Basílica) → Remedios (Plaza Mayor, esquina de la Corredera con la calle del Concejal Sebastián Pérez) → Pilar (Iglesia Vieja) → tío Fulgencio (pino del Santuario).
 - El objetivo en pantalla recuerda que se puede preguntar a Joaquín o a Encarna.
+
+## Botón «Reiniciar» del capítulo en curso
+- En el menú Capítulos, el capítulo en curso tiene, debajo de «Seguir», un botón «↺ Reiniciar».
+- Pide confirmación y vuelve al principio del capítulo.
+- Conserva el álbum de fotos, las tarjetas de la fiesta y los capítulos ya terminados. Sirve si te quedas atascado.
