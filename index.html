@@ -2419,6 +2419,12 @@ function sub12(c,mv,pa,dt,t){
  if(c.final)cine12(c,dt,t)}
 // el arcabucero apunta al aire al disparar
 function P2a(h){const q=h.userData.P;if(q){q.upR.rotation.x=-1.25;q.upL.rotation.x=-1.05}}
+// ya en el Santuario, se puede bajar andando al pueblo a por las tarjetas que falten y volver a subir
+const falta12=()=>['tarj12_m','tarj12_r','tarj12_p'].some(t=>!has(t));
+function bajar12(){closeDlg();fadeMsg('Bajas andando por el Paseo Barco de Ávila hasta el pueblo…<br><small>La Virgen te espera en la explanada</small>',()=>{Object.assign(P,{x:CX-50,z:-3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.05});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;syncDyn();S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2200)}
+function subir12(){closeDlg();fadeMsg('Subes andando por el Paseo Barco de Ávila hasta el Santuario…',()=>{Object.assign(P,{x:28,z:-1.5,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.05});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;syncDyn();S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2200)}
+// en el pueblo, con la Virgen ya arriba: opción de volver a subir en las conversaciones de quienes guardan las tarjetas
+const sube12=o=>S.f.asc12&&P.x>400?[...o,['Subir al Santuario',subir12,'Me subo al Santuario.']]:o;
 function ascenso12(){const c=C5;if(!c||c.castle)return;
  fadeMsg('La Compañía sube por el serpenteante Paseo Barco de Ávila…<br><small>20:00 · Ya es de noche cuando la Virgen llega a la explanada del Santuario</small>',()=>{if(S.t<20*60)S.t=20*60;S.f.asc12=1;adv(0);Object.assign(P,{x:28,z:-1.5,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.05});castillo12(c);
  ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;syncDyn();
@@ -2549,23 +2555,23 @@ const ACT12={
   if(!S.f.e12){S.f.e12=1;adv(2);renderHUD();
    return dialog(n,r,'¡Álex! Hoy la Virgen vuelve a su casa del Castillo: es el día más bonito y el más triste de las fiestas. Mira qué guapa va. Oye, Joaquín te anda buscando: va detrás de las andas, con los Mayordomos. Dice que tiene una sorpresa para esta noche y que sin ti no puede ser.',[['Voy a buscarlo',null,'Voy a buscarlo ahora mismo.']])}
   if(c&&c.dentro)return dialog(n,r,'Ya está en su casa. Hasta el año que viene, Madre… Vamos al mirador, que desde allí se ve todo Yecla.',[['Vamos',null]]);
-  if(c&&c.castle)return dialog(n,r,'Tres vueltas al pino, y luego, dentro. Cada año me emociono igual.',[['Y yo',null]]);
+  if(c&&c.castle)return falta12()?dialog(n,r,'Tres vueltas al pino, y luego, dentro. ¿Todavía te faltan tarjetas de Joaquín? '+sig12()+' Baja tranquilo, que aquí te esperamos.',[['Bajar al pueblo',bajar12,'Bajo al pueblo a buscarlas.'],['Me quedo',null]]):dialog(n,r,'Tres vueltas al pino, y luego, dentro. Cada año me emociono igual.',[['Y yo',null]]);
   if(!S.f.j12)return dialog(n,r,'Vamos despacito, que la cuesta del Castillo es larga. ¿Has hablado ya con Joaquín? Va detrás de las andas, con los Mayordomos.',[['Voy a buscarlo',null]]);
   return dialog(n,r,nTarj12()>=5?'¿Ya lo tienes todo? Pues sube al mirador, que Salvador te espera.':'¿Andas buscando a alguien? '+sig12(),[['Gracias, Encarna',null]])},
  joaquin12(){const n='Joaquín',r='Antiguo Mayordomo de la Bandera';
   if(!S.f.j12){adv(3);return dialog(n,r,'Álex, ven, que no me oye nadie. Hace cincuenta años yo fui Mayordomo de la Bandera, y este año quiero despedir a la Virgen a lo grande: he pagado los fuegos artificiales de esta noche. Se verán desde el mirador del Santuario, cuando Ella ya esté dentro.',[['¡Qué sorpresa!',()=>dialog(n,r,'Salvador, el pirotécnico, tiene cinco carcasas de colores. Le dije que el orden lo ponía yo… y me ha dado por hacer un juego: lo he escondido en cinco tarjetas, y le he dado una a cada persona que ha sido importante para mí en estas fiestas. Tú las conoces a todas.',[['¿Y el orden?',()=>dialog(n,r,'Las carcasas salen en el orden en que la Virgen pase junto a cada uno durante la Subida. La mía, la última: cuando Ella ya esté dentro del Santuario. Aquí tienes mi tarjeta, y te he apuntado quién tiene las otras. Junta las cinco y dale el orden a Salvador, que estará en el mirador.',[['Cuente conmigo',()=>{S.f.j12=1;give('regla12');give('pistas12');give('tarj12_j');adv(2);save();closeDlg();renderHUD();toast('Joaquín te ha dado su tarjeta y una nota con pistas. Míralas en tu libreta (N).')},'Cuente conmigo, Joaquín.']])]])]])}
   const k=nTarj12();if(k>=5)return dialog(n,r,'¡Las cinco! Ahora, a Salvador, en el mirador. Yo no digo nada, que es sorpresa.',[['Voy',null]]);
   return dialog(n,r,'Llevas '+k+' de 5. Mira mi nota: una la tiene quien cuida la casa de la Virgen en el pueblo; otra, quien le borda; otra, la abuela de un paje que se pierde con facilidad; y otra, uno que lleva cincuenta años disparando.',[['¿Dónde los encuentro?',()=>{give('lugares12');save();dialog(n,r,'Están todos en el camino de la Virgen, en el orden en que Ella pasa. '+sig12()+' Te lo he apuntado todo en la libreta.',[['Gracias, Joaquín',null]])},'¿Dónde los encuentro?'],['Sigo buscando',null]])},
- matias12(){const n='Matías',r='Sacristán de la Basílica';if(has('tarj12_m'))return dialog(n,r,'Esta noche la Basílica se queda muy sola. Hasta el año que viene.',[['Hasta el año que viene',null]]);
+ matias12(){const n='Matías',r='Sacristán de la Basílica';if(has('tarj12_m'))return dialog(n,r,'Esta noche la Basílica se queda muy sola. Hasta el año que viene.',sube12([['Hasta el año que viene',null]]));
   if(!S.f.j12)return dialog(n,r,'Buenas tardes. Joaquín me ha dejado una cosa para alguien de su parte… ¿Te manda él?',[['Todavía no he hablado con él',null]]);
-  adv(2);give('tarj12_m');return dialog(n,r,'¡Ah, eres tú! Toma, la tarjeta de Joaquín. Ya sabes que yo de colores entiendo poco, pero de lo que hay dentro de la Basílica, todo. '+sig12(),[['Gracias, Matías',null]])},
- remedios12(){const n='Remedios',r='Abuela de Dani';if(has('tarj12_r'))return dialog(n,r,'¡Mira, Dani, ya viene! ¡Guapa, guapa!',[['¡Guapa!',null]]);
+  adv(2);give('tarj12_m');return dialog(n,r,'¡Ah, eres tú! Toma, la tarjeta de Joaquín. Ya sabes que yo de colores entiendo poco, pero de lo que hay dentro de la Basílica, todo. '+sig12(),sube12([['Gracias, Matías',null]]))},
+ remedios12(){const n='Remedios',r='Abuela de Dani';if(has('tarj12_r'))return dialog(n,r,'¡Mira, Dani, ya viene! ¡Guapa, guapa!',sube12([['¡Guapa!',null]]));
   if(!S.f.j12)return dialog(n,r,'¡Hola, hijo! Hoy no le suelto la mano a Dani ni un momento, que ya sabes cómo es.',[['Hace bien',null]]);
-  adv(2);give('tarj12_r');return dialog(n,r,'¡Hombre, Álex! Joaquín me dio esto para ti. Dice que es un juego… ¡con lo serio que es él! Ya sé de qué color es lo mío, pero eso lo tienes que adivinar tú. '+sig12(),[['Gracias, Remedios',null]])},
+  adv(2);give('tarj12_r');return dialog(n,r,'¡Hombre, Álex! Joaquín me dio esto para ti. Dice que es un juego… ¡con lo serio que es él! Ya sé de qué color es lo mío, pero eso lo tienes que adivinar tú. '+sig12(),sube12([['Gracias, Remedios',null]]))},
  dani12(){return dialog('Dani','Paje de la Virgen','¡Hoy no me he perdido! La yaya no me suelta la mano ni para rascarme la nariz. Si buscas a alguien, pregúntale a ella, que conoce a todo Yecla.',[['Así me gusta',null]])},
- pilar12(){const n='Pilar',r='Bordadora';if(has('tarj12_p'))return dialog(n,r,'Mírala por la cuesta, con su manto… Cada puntada mereció la pena.',[['Ya lo creo',null]]);
+ pilar12(){const n='Pilar',r='Bordadora';if(has('tarj12_p'))return dialog(n,r,'Mírala por la cuesta, con su manto… Cada puntada mereció la pena.',sube12([['Ya lo creo',null]]));
   if(!S.f.j12)return dialog(n,r,'Aquí, ante la Iglesia Vieja, siempre se para un ratito. Fue su casa hasta 1868.',[['No lo sabía',null]]);
-  adv(2);give('tarj12_p');return dialog(n,r,'Toma, esto es de Joaquín. Me dijo: «Pilar, tú se la das a Álex, que de colores sabes más que nadie». Y es verdad: se lo he cosido yo. '+sig12(),[['Gracias, Pilar',null]])},
+  adv(2);give('tarj12_p');return dialog(n,r,'Toma, esto es de Joaquín. Me dijo: «Pilar, tú se la das a Álex, que de colores sabes más que nadie». Y es verdad: se lo he cosido yo. '+sig12(),sube12([['Gracias, Pilar',null]]))},
  fulgencio12(){const n='Tío Fulgencio',r='Tiraor veterano';if(has('tarj12_f'))return dialog(n,r,'Mira el pino: tres vueltas le da. Ni una más ni una menos.',[['Tres',null]]);
   adv(2);give('tarj12_f');if(nTarj12()>=5)setTimeout(()=>toast('Ya tienes las cinco tarjetas de Joaquín.'),600);
   return dialog(n,r,'¡Zagal! Cincuenta años llevo disparando en la Subida, y este año ya solo miro. Joaquín me dio esto para ti. Toma, que yo la letra pequeña ya no la veo.'+(nTarj12()>=5?' Y ahora, al mirador: Salvador te espera con su pupitre.':' '+sig12()),[['Gracias, tío Fulgencio',null]])},
@@ -2584,7 +2590,7 @@ function obj12(){const f=S.f,c=C5;
  if(c&&c.fw12)return ALB.subida?'Mira los fuegos desde el <b>mirador</b> y habla con <b>Encarna</b>.':'Haz la <b>foto</b> de los fuegos desde el <b>mirador</b> del Santuario: busca la señal FOTO.';
  if(f.ok12)return c&&c.dentro?'La Virgen ya está dentro. Ve al <b>mirador</b> del Santuario: van a empezar los fuegos.':'Mira cómo la Virgen da <b>tres vueltas al pino</b> de la explanada.';
  if(k>=5)return 'Ya tienes las cinco tarjetas. Pon el orden de las carcasas en el <b>pupitre de disparo</b> de <b>Salvador</b>, en el mirador del Santuario.';
- return 'Reúne las tarjetas de Joaquín (<b>'+k+'/5</b>): sus pistas están en tu libreta (<b>N</b>). Si no sabes dónde buscar, pregunta a <b>Joaquín</b> o a <b>Encarna</b>. '+(f.asc12?'Ya estáis en el Castillo.':'La Virgen sigue su camino hacia el Castillo.')}
+ return 'Reúne las tarjetas de Joaquín (<b>'+k+'/5</b>): sus pistas están en tu libreta (<b>N</b>). Si no sabes dónde buscar, pregunta a <b>Joaquín</b> o a <b>Encarna</b>. '+(f.asc12?(P.x>400?'La Virgen ya está en el Castillo: cuando acabes aquí, pide a Matías, Remedios o Pilar que te indiquen el camino de subida.':'Ya estáis en el Castillo. Si te faltan tarjetas del pueblo, habla con <b>Encarna</b> para bajar.'):'La Virgen sigue su camino hacia el Castillo.')}
 
 // ---------- DEDUCCIÓN ----------
 function deduce(){if(S.f.ded)return S.f.ch11?ACT.reja11():S.f.ch10?ACT.muelle10():S.f.ch9?ACT.caja9():S.f.ch8?puzzle8():S.f.ch7?puzzle7():S.f.ch6?deduce6():S.f.ch5?deduce5():S.f.ch4?deduce4():S.f.ch3?deduce3():deduce2();const a={};

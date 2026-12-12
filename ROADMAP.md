@@ -315,3 +315,4 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - En el menú Capítulos, el capítulo en curso tiene, debajo de «Seguir», un botón «↺ Reiniciar».
 - Pide confirmación y vuelve al principio del capítulo.
 - Conserva el álbum de fotos, las tarjetas de la fiesta y los capítulos ya terminados. Sirve si te quedas atascado.
+- Capítulo 12: si llegas al Santuario sin las tarjetas del pueblo, Encarna te ofrece «Bajar al pueblo». Bajas andando, en una transición, hasta la Iglesia Vieja. Para volver arriba, Matías, Remedios y Pilar ofrecen «Subir al Santuario».
