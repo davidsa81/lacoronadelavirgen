@@ -179,8 +179,45 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 @media(max-width:700px) and (min-height:561px){#tl{max-width:calc(100vw - 128px)}}
 @media(max-height:500px){#tr.open{display:grid;grid-template-columns:repeat(2,auto);justify-items:stretch}#tr.open #bmenu{grid-column:1/3;justify-self:end;min-width:0}#toast{font-size:14px!important;padding:8px 14px!important;max-width:60vw!important}#use{bottom:64px}#use button{width:68px;height:68px}#inv{bottom:10px}#bag{min-height:38px;padding:6px 12px;font-size:14px}}
 </style>
+<style>
+/* ---- pantalla de carga: animada solo con CSS para que siga moviéndose aunque el juego esté ocupado construyendo la escena ---- */
+#carga{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#1a1730 0%,#0b0c18 55%,#06070e 100%);color:#f3ead6;transition:opacity .7s ease;font-family:Inter,system-ui,sans-serif}
+#carga.fuera{opacity:0;pointer-events:none}
+#carga .chs{position:absolute;inset:0;pointer-events:none}
+#carga .chs i{position:absolute;top:102%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,1) 0%,rgba(255,196,96,.75) 35%,rgba(255,170,60,0) 72%);opacity:0;will-change:transform,opacity;animation:cSube var(--d) linear var(--w) infinite}
+@keyframes cSube{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:var(--a)}50%{transform:translate3d(var(--dx),-55vh,0)}88%{opacity:var(--a)}100%{transform:translate3d(0,-112vh,0);opacity:0}}
+#carga .cc{position:relative;text-align:center;padding:24px;width:min(420px,88vw)}
+#carga svg{width:84px;height:60px;filter:drop-shadow(0 0 14px rgba(255,200,90,.45));animation:cLat 2.6s ease-in-out infinite}
+@keyframes cLat{0%,100%{transform:translateY(0);opacity:.92}50%{transform:translateY(-4px);opacity:1}}
+#carga .ct{margin-top:10px;font:600 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e2b84a}
+#carga .cm{margin-top:12px;min-height:1.3em;font:italic 22px/1.3 Georgia,serif;color:#f3ead6}
+#carga .cb{margin:22px auto 0;width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(226,184,74,.25)}
+#carga .cb b{display:block;height:100%;transform-origin:0 50%;transform:scaleX(.03);border-radius:5px;background:linear-gradient(90deg,#a87a22,#e2b84a 55%,#fbe7a6);box-shadow:0 0 12px rgba(255,200,90,.7);animation:cLlena 20s cubic-bezier(.3,.55,.45,1) forwards}
+@keyframes cLlena{from{transform:scaleX(.03)}to{transform:scaleX(.92)}}
+#carga .cl{margin-top:12px;font-size:13px;letter-spacing:.06em;color:rgba(243,234,214,.75)}
+#carga .cl span{display:inline-block;animation:cPt 1.4s infinite}#carga .cl span:nth-child(2){animation-delay:.2s}#carga .cl span:nth-child(3){animation-delay:.4s}
+@keyframes cPt{0%,60%,100%{opacity:.15}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#carga .chs i{animation-duration:calc(var(--d)*3)}}
+</style>
 </head>
 <body>
+<div id="carga" role="status" aria-live="polite"><div class="chs" aria-hidden="true"></div><div class="cc">
+<svg viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="gcc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".55" stop-color="#e2b84a"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs><path d="M10 70 L4 22 L32 44 L60 8 L88 44 L116 22 L110 70 Z" fill="url(#gcc)" stroke="#7a5512" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="68" width="100" height="12" rx="3" fill="url(#gcc)" stroke="#7a5512" stroke-width="2"/><circle cx="60" cy="8" r="5" fill="#fbe7a6"/><circle cx="4" cy="22" r="4" fill="#fbe7a6"/><circle cx="116" cy="22" r="4" fill="#fbe7a6"/><circle cx="60" cy="56" r="5" fill="#c8202a"/><circle cx="36" cy="60" r="3.5" fill="#2f5aa8"/><circle cx="84" cy="60" r="3.5" fill="#2f8a4a"/></svg>
+<div class="ct">La Corona de la Virgen</div><div class="cm"></div><div class="cb"><b></b></div><div class="cl">Cargando<span>.</span><span>.</span><span>.</span></div></div></div>
+<script>
+// pantalla de carga: chispas doradas en CSS, mensaje del capítulo que se va a cargar y salida suave cuando el juego está listo
+(function(){var C=document.getElementById('carga'),ch=C.querySelector('.chs'),h='';for(var i=0;i<60;i++){var sz=(4+Math.random()*10).toFixed(1);h+='<i style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz+'px;--d:'+(7+Math.random()*9).toFixed(1)+'s;--w:-'+(Math.random()*16).toFixed(1)+'s;--a:'+(.35+Math.random()*.6).toFixed(2)+';--dx:'+(Math.random()*40-20).toFixed(0)+'px"></i>'}ch.innerHTML=h;
+ var m='';try{m=sessionStorage.getItem('corona-carga')||'';sessionStorage.removeItem('corona-carga')}catch(e){}C.querySelector('.cm').textContent=m||'Yecla · Fiestas de la Virgen';
+ var t0=Date.now(),hecho=false;
+ window.CARGA={
+  mostrar:function(msg){C.style.display='flex';C.classList.remove('fuera');C.querySelector('.cm').textContent=msg||'Un momento';var b=C.querySelector('.cb b');b.style.transition='';b.style.transform='';b.style.animation='none';void b.offsetWidth;b.style.animation='';hecho=false},
+  listo:function(){if(hecho)return;hecho=true;var esp=Math.max(0,700-(Date.now()-t0));setTimeout(function(){var b=C.querySelector('.cb b'),tr=getComputedStyle(b).transform;b.style.animation='none';b.style.transform=tr==='none'?'scaleX(.9)':tr;void b.offsetWidth;b.style.transition='transform .4s ease-out';b.style.transform='scaleX(1)';
+   setTimeout(function(){C.classList.add('fuera');setTimeout(function(){if(C.classList.contains('fuera'))C.style.display='none'},750)},450)},esp)}};
+ // al recargar (cambio de capítulo, reinicio…) se muestra la pantalla antes de que la página se quede en negro
+ window.recargar=function(msg){try{sessionStorage.setItem('corona-carga',msg||'')}catch(e){}CARGA.mostrar(msg);requestAnimationFrame(function(){setTimeout(function(){location.reload()},80)})};
+ // red de seguridad: si algo falla al arrancar, la pantalla no se queda para siempre
+ window.addEventListener('error',function(){setTimeout(function(){CARGA.listo()},4000)});setTimeout(function(){CARGA.listo()},45000)})();
+</script>
 <div id="intro" role="dialog" aria-label="La Corona de la Virgen">
 <div class="bg"></div><div class="bg"></div><div class="velo"></div><canvas class="chispas" aria-hidden="true"></canvas>
 <div class="lugar" aria-hidden="true"></div>
@@ -218,6 +255,8 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
+// recargar la página mostrando antes la pantalla de carga, con el capítulo que se va a jugar
+function recargaJuego(){let m='';try{const r=JSON.parse(localStorage.getItem('corona1')||'{}').replay;if(r&&typeof CAPS!=='undefined'&&CAPS[r-1])m='Capítulo '+r+' · '+CAPS[r-1].t}catch(e){}window.recargar?recargar(m):location.reload()}
 // ---------- CONFIGURACIÓN (horas a confirmar) ----------
 const CFG={alborada:'6:00',bajada:'9:00',bajadaMin:9*60};
 const $=s=>document.querySelector(s);
@@ -298,7 +337,7 @@ const has=i=>S.inv.includes(i);
 function checkpoint(){try{const c=JSON.parse(JSON.stringify(S));delete c.vidas;localStorage.setItem('corona1-ck',JSON.stringify(c))}catch(e){}}
 try{if(!localStorage.getItem('corona1-ck')&&!S.f.ded)localStorage.setItem('corona1-ck',JSON.stringify(base))}catch(e){}
 function reiniciaMision(){let c;try{c=JSON.parse(localStorage.getItem('corona1-ck'))}catch(e){}c=c||structuredClone(base);c.vidas=3;c.cards=[...new Set([...(c.cards||[]),...S.cards])];
- try{localStorage.setItem('corona1',JSON.stringify(c))}catch(e){}location.reload()}
+ try{localStorage.setItem('corona1',JSON.stringify(c))}catch(e){}recargaJuego()}
 // atajo de desarrollo (Alt+Mayús+S): da por resuelta la misión en curso
 function saltarMision(){closeDlg();closeModal();const f=S.f,dar=l=>l.forEach(i=>{if(!has(i))S.inv.push(i)});
  if(!f.ded){Object.assign(f,{encarna:1,spot:1,urna:1,museo:1,gines2:1,ded:1});dar(['credencial','foto','cera','llave','tique','testimonio']);save();renderHUD();toast('[Desarrollo] Capítulo 1 resuelto.');return win()}
@@ -375,7 +414,7 @@ function rejugar(n){capHechos();const s=structuredClone(base);s.cards=[...S.card
  for(let k=0;k<n-1;k++){Object.assign(s.f,CAPS[k].F);for(const i of CAPS[k].I)if(!s.inv.includes(i))s.inv.push(i)}
  if(n===2){s.t=13*60}if(n>=3){s.park={x:CX-30,z:1.2,h:Math.PI/2};s.pos={x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.1};s.t=20*60}if(n>=4){s.day=6}if(n>=6){s.day=7;s.t=13*60}
  if(n>=2)s.replay=n;
- try{localStorage.setItem('corona1',JSON.stringify(s));const c=structuredClone(s);delete c.vidas;delete c.replay;localStorage.setItem('corona1-ck',JSON.stringify(c));}catch(e){}location.reload()}
+ try{localStorage.setItem('corona1',JSON.stringify(s));const c=structuredClone(s);delete c.vidas;delete c.replay;localStorage.setItem('corona1-ck',JSON.stringify(c));}catch(e){}recargaJuego()}
 function falloDeduccion(){S.vidas=vidas()-1;save();renderHUD();beep(220);
  if(S.vidas>0)return ' Pierdes una vida: te '+(S.vidas===1?'queda 1 vida.':'quedan '+S.vidas+' vidas.');
  return sinVidas('Has fallado demasiadas deducciones y te has quedado sin vidas.')}
@@ -725,7 +764,7 @@ function win2(){for(let i=0;i<9;i++)setTimeout(()=>shot(0.5+Math.random()*.4),i*
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b></p>
  <div class="row"><button class="btn pri" id="go3">Capítulo 3 · El Paseo</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
  $('#go3').onclick=()=>{closeModal();startCh3()};
- $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
+ $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};renderHUD();save()}
 
 // ---------- CAPÍTULO 3 · EL BESO DE LA BANDERA ----------
 function startCh3(){fadeMsg('6 de diciembre · El Paseo',()=>{S.day=6;S.t=17*60;S.f.ch3=1;spawn3();
@@ -761,7 +800,7 @@ function finale(){S.inv=S.inv.filter(i=>i!=='corona');S.f.fin=1;adv(10);for(let 
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
  <div class="row"><button class="btn pri" id="go4c">Capítulo 4 · La Bajada</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
  $('#go4c').onclick=()=>{closeModal();startCh4()};
- $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
+ $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};renderHUD();save()}
 
 // ---------- CAPÍTULO 4 · EL MANTO DE LA BAJADA ----------
 function quedan(){const m=9*60-S.t;return S.day===7&&m>0?(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'):null}
@@ -840,7 +879,7 @@ function finale4(){S.inv=S.inv.filter(i=>i!=='manto');S.f.fin4=1;const tarde=S.t
   <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
   <div class="row"><button class="btn pri" id="go5b">Capítulo 5 · La Bajada</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
   $('#go5b').onclick=()=>{closeModal();startCh5()};
-  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
+  $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};
   setTimeout(()=>card('bajada'),600);save()},3200)}
 
 Object.assign(ACT,ACT4);
@@ -1044,7 +1083,7 @@ function finale5(){S.f.fin5=1;closeDlg();adv(5);if(C5){if(C5.ex==null)C5.ex=80.5
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b> · Vidas extra encontradas: <b>${['vx1','vx2','vx3'].filter(k=>S.f[k]).length}/3</b></p>
  <div class="row"><button class="btn pri" id="go6b">Capítulo 6 · 8 de diciembre</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`,()=>card('basilica'));
  $('#go6b').onclick=()=>{closeModal();startCh6()};
- $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
+ $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};renderHUD();save()}
 const ACT5={
  encarna5(){const n='Encarna',r='Camarera de la Corte de Honor';
   if(S.f.proc6&&!S.f.fin6)return dialog(n,r,!S.f.cast6?'Vamos hacia la Placeta de San Cayetano: allí se disparan los Castillicos. ¡No te los pierdas!':'Ahora, por la calle San José hasta la de San Francisco. Allí empieza el juego de la bandera: es lo más emocionante de la tarde.',[['Vamos',null]]);if(S.f.fin5&&!S.f.ch6)return ch6Prompt();if(S.f.fin5)return dialog(n,r,'¡Qué fiestas más bonitas!',[['Gracias, Encarna',null]]);
@@ -1094,7 +1133,7 @@ function deduce5(){const a={};
 // ---------- CAPÍTULO 6 · LA MEDALLA DEL MAYORDOMO (8 DE DICIEMBRE, DÍA DE LA PURÍSIMA) ----------
 // Por la tarde, antes de la procesión de las 18:00. Joaquín, antiguo Mayordomo veterano, no encuentra su medalla: ayer, en la terraza del quiosco, se cambiaron las bandas sin darse cuenta.
 let C6=null;
-function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return location.reload()}
+function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return recargaJuego()}
  fadeMsg('8 de diciembre · 16:00 · Día de la Purísima',()=>{S.day=8;S.t=16*60;S.f.ch6=1;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
   spawn6();syncDyn();
@@ -1265,7 +1304,7 @@ function finale6b(){S.f.fin6=1;if(C5){C5.fin5x=1;if(C5.ex==null)C5.ex=88;C5.exT=
 let C7=null;
 const PZ7=['Punta de flecha de sílex','Vasija lisa y bruñida, hecha a mano','Vaso pintado con bandas rojas, hecho a torno','Fragmento de mosaico','Candil verde de piquera','Moneda de cobre de Felipe IV'];
 const KC7=['Prehistoria · hace más de 5.000 años','Edad del Bronce · hace unos 4.000 años','Íberos · siglos V–I a. C.','Roma · siglos I–V','Hisn Yakka · siglos XI–XIII','Siglo XVII · Felipe IV, 1642'];
-function startCh7(){if(C5||C6){S.f.ch7=1;S.replay=7;save();return location.reload()}
+function startCh7(){if(C5||C6){S.f.ch7=1;S.replay=7;save();return recargaJuego()}
  fadeMsg('9 de diciembre · 10:30 · Casa de Cultura',()=>{S.day=9;S.t=10*60+30;S.f.ch7=1;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
   spawn7();syncDyn();
@@ -1409,7 +1448,7 @@ const KC8=['2012 · Gran Reserva','2016 · Reserva','2019 · Crianza','2021 · C
 // botella k = etiqueta k. Cierre y polvo de cada una (0 = sin polvo … 4 = mucho)
 const BOT8=[{cap:'#a3191a',lacre:1,polvo:4},{cap:'#5e1622',polvo:3},{cap:'#5e1622',piedra:1,polvo:2},{cap:'#d9a521',polvo:1},{cap:'#5e1622',polvo:0}];
 const OB8=[2,4,0,3,1];// orden de las botellas en la mesa, de izquierda a derecha (A–E)
-function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return location.reload()}
+function startCh8(){if(C5||C6||C7){S.f.ch8=1;S.replay=8;save();return recargaJuego()}
  fadeMsg('10 de diciembre · 11:00 · Bodega La Tinaja, a las afueras de Yecla',()=>{S.day=10;S.t=11*60;S.f.ch8=1;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
   spawn8();delete S.f.lleg8;S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();
@@ -1743,7 +1782,7 @@ const FIC9=['<u>Nace</u> en Monóvar, en la provincia de Alicante.',
  'Escribe la larga serie de novelas «Memorias de un hombre de <u>acción</u>».'];
 const OF9=[8,3,10,0,6,5,11,2,7,4,9,1];// orden en que aparecen las fichas sueltas
 const CLAVE9='NOVELA';
-function startCh9(){if(C5||C6||C7||C8){S.f.ch9=1;S.replay=9;save();return location.reload()}
+function startCh9(){if(C5||C6||C7||C8){S.f.ch9=1;S.replay=9;save();return recargaJuego()}
  fadeMsg('11 de diciembre · 16:00 · Plaza Mayor',()=>{S.day=11;S.t=16*60;S.f.ch9=1;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
   spawn9();syncDyn();
@@ -1854,7 +1893,7 @@ const CJ10=['madera muy clara, de tono rosado pálido, con el poro finísimo y u
 const SP10=[2,3,0,1,4],SD10=[2,1,4,3,0],CARGA10=[3,4,1,2,5];
 function listo10(){return ['muestrario10','libro10','pedidos10','ruta10','ruben10'].every(i=>has(i))&&[1,2,3,4,5].every(n=>S.f['c10_'+n])}
 function txtCajas10(){const v=[1,2,3,4,5].filter(n=>S.f['c10_'+n]).map(n=>'Caja '+n+': '+CJ10[n-1]+'.');ITEMS.cajas10[1]=v.length?'Cinco cajas iguales, sin etiqueta. '+v.join(' '):'Todavía no has mirado ninguna.'}
-function startCh10(){if(C5||C6||C7||C8||C9){S.f.ch10=1;S.replay=10;save();return location.reload()}
+function startCh10(){if(C5||C6||C7||C8||C9){S.f.ch10=1;S.replay=10;save();return recargaJuego()}
  fadeMsg('12 de diciembre · 9:00 · Calle del Concejal Sebastián Pérez',()=>{S.day=12;S.t=9*60;S.f.ch10=1;delete S.f.lleg10;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
   spawn10();S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();
@@ -2072,7 +2111,7 @@ function rocaTex(g,W,H){g.fillStyle='#b98055';g.fillRect(0,0,W,H);for(let i=0;i<
 const FIG11P=[['toro',112,82,1],['ciervo',96,112,1],['arquero',108,84,1.2],['cabra',100,96,1.1]];
 const FIG11N=['Ciervo','Cabra montés','Toro','Caballo','Arquero','Jabalí'],FIG11S=[2,0,4,1];
 function figImg11(i){const c=document.createElement('canvas');c.width=220;c.height=150;const g=c.getContext('2d');rocaTex(g,220,150);const f=FIG11P[i];FIG11(g,f[0],f[1],f[2],f[3],0);return c.toDataURL('image/jpeg',.85)}
-function startCh11(){if(C5||C6||C7||C8||C9||C10){S.f.ch11=1;S.replay=11;save();return location.reload()}
+function startCh11(){if(C5||C6||C7||C8||C9||C10){S.f.ch11=1;S.replay=11;save();return recargaJuego()}
  fadeMsg('13 de diciembre · 9:30 · Calle del Concejal Sebastián Pérez',()=>{S.day=13;S.t=9*60+30;S.f.ch11=1;delete S.f.lleg11;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
   spawn11();S.park={x:CX-30,z:1.2,h:Math.PI/2};placeC2(S.park.x,S.park.z,S.park.h);self.C2.visible=true;syncDyn();
@@ -2365,7 +2404,7 @@ const SIG12={tarj12_m:'Matías, el sacristán, no se mueve del atrio de la Basí
 const sig12=()=>{const k=['tarj12_m','tarj12_r','tarj12_p','tarj12_f'].find(t=>!has(t));return k?SIG12[k]:'Ya tienes las cinco. Llévale el orden a Salvador, en el mirador del Santuario.'};
 const PINO12={x:-3.5,z:9,r:4.6};
 function hideNPC(k){const e=NPC[k];if(!e||!e.visible)return;e.visible=false;const i=INT.findIndex(t=>t.obj===e);if(i>=0)INT.splice(i,1);const j=COL.findIndex(c=>Math.abs((c.x1+c.x2)/2-e.position.x)<.05&&Math.abs((c.z1+c.z2)/2-e.position.z)<.05);if(j>=0)COL.splice(j,1)}
-function startCh12(){if(C5||C6||C7||C8||C9||C10||C11){S.f.ch12=1;S.replay=12;save();return location.reload()}
+function startCh12(){if(C5||C6||C7||C8||C9||C10||C11){S.f.ch12=1;S.replay=12;save();return recargaJuego()}
  fadeMsg('14 de diciembre · 17:00 · Día de la Subida',()=>{S.day=14;S.t=17*60;S.f.ch12=1;
   if(DRV.on){DRV.on=false;DRV.up=0;DRV.v=0}Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);delete S.park;if(self.C2)self.C2.visible=false;
   for(const c of TRAF.cars){c.on=false;c.m.visible=false}
@@ -2610,7 +2649,7 @@ function win(){for(let i=0;i<9;i++)setTimeout(()=>shot(0.5+Math.random()*.4),i*2
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b></p>
  <div class="row"><button class="btn pri" id="go2">Ir al coche · Capítulo 2</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
  $('#go2').onclick=()=>{closeModal();checkpoint();toast('Ve andando hasta tu coche, aparcado al principio del Camino del Castillo (sigue el rombo dorado), y pulsa E para subirte.')};
- $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};renderHUD();save()}
+ $('#again').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};renderHUD();save()}
 function notebook(){const f=S.f;
  const clues=[f.spot&&'La corona falta, hay una vela roja que ayer no estaba y el cristal de la urna está abierto.',f.urna&&'La urna no está forzada: quien la abrió tenía una llave.',...S.inv.map(i=>'<b>'+ITEMS[i][0]+'</b>: '+ITEMS[i][1])].filter(Boolean);
  modal(`<div class="kick">Cuaderno de investigación</div><h2>Lo que sé</h2><div class="nb"><div><h3 style="font-size:22px">Pistas</h3><ul>${clues.map(c=>'<li>'+c+'</li>').join('')||'<li>Todavía nada.</li>'}</ul></div>
@@ -5333,7 +5372,7 @@ let SHF=0;
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
  if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10();if(n===11)return startCh11();if(n===12)return startCh12()}
  if(!S.f.encarna)toast('Encarna te espera en la escalinata del Santuario. Sigue el rombo dorado.');else if(S.f.ded&&!S.f.ch2)toast('Capítulo 2: tu coche está al principio del Camino del Castillo. Sigue el rombo dorado.');else if(S.f.fin6&&!S.f.ch7)setTimeout(ch7Prompt,500);else if(S.f.fin7&&!S.f.ch8)setTimeout(ch8Prompt,500);else if(S.f.fin8&&!S.f.ch9)setTimeout(ch9Prompt,500);else if(S.f.fin9&&!S.f.ch10)setTimeout(ch10Prompt,500);else if(S.f.fin10&&!S.f.ch11)setTimeout(ch11Prompt,500);else if(S.f.fin11&&!S.f.ch12)setTimeout(ch12Prompt,500)};
-$('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}location.reload()};
+$('#reset').onclick=()=>{try{localStorage.removeItem('corona1');localStorage.removeItem('corona1-ck')}catch(e){}recargaJuego()};
 // ---- portada: progreso real de la partida, fondos del vídeo y chispas de luz ----
 const PORTADA=(()=>{const I=$('#intro'),TOT=CAPS.length+PROX.length;
  const cur=S.replay||capActual(),hechos=Math.max(capHechos(),S.replay?S.replay-1:0),empezada=!!(S.replay||S.f.encarna||S.t>base.t||hechos>0);
@@ -5558,6 +5597,8 @@ var ARCOS=(()=>{const G=new THREE.Group();G.visible=false;CG.add(G);
  return {init,tick,G,get n(){return n}}})();
 try{ARCOS.init()}catch(e){console.warn(e)}
 renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
+// juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
+requestAnimationFrame(()=>{try{R.compile(sc,cam)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
 }
 </script>
 </body>

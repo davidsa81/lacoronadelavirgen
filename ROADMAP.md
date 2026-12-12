@@ -325,3 +325,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Móvil, luces: de noche se calculan 6 luces puntuales en vez de 11 (2 farolas que siguen al jugador; sin luz propia en los corazones de vidas extra ni en la nave del capítulo 10).
 - Móvil, sombras: se actualizan cada dos fotogramas.
 - Móvil, resolución: la dinámica ya no baja de la nativa en píxeles CSS (antes llegaba a 0,6). El máximo sube a 1,75 y se recupera antes, por encima de 50 fps.
+
+## Pantalla de carga
+- Al abrir el juego, al cambiar o reiniciar capítulo y en cualquier otra recarga, sale una pantalla de carga en lugar de la pantalla negra.
+- Lleva chispas doradas que ascienden, como en la portada, la corona, el nombre del capítulo que se carga, una barra dorada y «Cargando…».
+- Está animada solo con CSS, así que se sigue moviendo mientras el juego construye la escena.
+- Antes de quitarla se compilan ya los shaders de lo visible, para que no haya parón al empezar a jugar.
+- Si algo falla, tiene una red de seguridad: se quita sola.
