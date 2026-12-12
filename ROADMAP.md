@@ -301,3 +301,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
   - pilares y muros de piedra blanca, con un muro alto a la izquierda;
   - malla fina con bastidor sobre el murete;
   - farola de báculo y armario de luz.
+
+## Capítulo 12 sin coche
+- Durante la Subida no hay coches en el recorrido: tu coche y el del Camino del Castillo desaparecen y no se pueden usar hasta terminar el capítulo.
