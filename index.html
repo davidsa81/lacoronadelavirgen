@@ -1504,7 +1504,7 @@ function spawn8(){if(C8)return;hideEnc();const c={};C8=c;const T=T8(),Y=B8.y;
  add(new THREE.PlaneGeometry(29.5,21.5),M({map:T.suelo}),315,Y+.02,311,{rx:-Math.PI/2,sh:false});
  // luces de la nave
  {const bm=new THREE.MeshBasicMaterial({color:0xfff3d6});for(const x of[306,315,324])for(const z of[306,316]){add(new THREE.BoxGeometry(2.4,.08,.3),bm,x,Y+6.2,z,{sh:false})}
-  for(const [x,z] of[[309,311],[321,311]]){const l=new THREE.PointLight(0xffe7c4,1.1,22,1.6);l.position.set(x,Y+5.6,z);G.add(l)}}
+  if(!TOUCH)for(const [x,z] of[[309,311],[321,311]]){const l=new THREE.PointLight(0xffe7c4,1.1,22,1.6);l.position.set(x,Y+5.6,z);G.add(l)}}
  // ---- depósitos de acero inoxidable, en fila junto al muro norte ----
  {const ms=M({color:0xc9cdd3,metalness:.55,roughness:.28}),mp=M({color:0x8a8f96,metalness:.6,roughness:.4}),dg=new THREE.CylinderGeometry(1.35,1.35,4.6,28),cg=new THREE.ConeGeometry(1.35,.7,28),bg=new THREE.ConeGeometry(1.35,.35,28);
   for(let i=0;i<6;i++){const x=304.2+i*4.15,z=302.75;add(dg,ms,x,Y+.8+2.3,z);add(cg,ms,x,Y+.8+4.6+.35,z);const b=add(bg,ms,x,Y+.8-.17,z);b.rotation.x=Math.PI;
@@ -2431,7 +2431,7 @@ function ascenso12(){const c=C5;if(!c||c.castle)return;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('subida12',()=>toast('La Virgen llega a la explanada del Santuario. Ponte cerca del pino para verla.')),800)},3600)}
 // el Castillo: ruta por el final de la carretera, tres vueltas al pino y entrada en el Santuario; arcabuceros alrededor y mucha gente
-function castillo12(c){c.castle=1;c.tiros=0;c.tgt=0;c.juego=0;c.par12=null;hideNPC('fulgencio');hideNPC('gines');hideEnc();
+function castillo12(c){if(!FW.luz){FW.luz=new THREE.PointLight(0xffffff,0,160,1.4);sc.add(FW.luz)}/* la luz de los fuegos se crea ya aquí, tras el fundido: si apareciera con la primera carcasa, se recompilarían todos los shaders en pleno espectáculo */c.castle=1;c.tiros=0;c.tgt=0;c.juego=0;c.par12=null;hideNPC('fulgencio');hideNPC('gines');hideEnc();
  const RC=[];for(let i=34;i>=0;i-=2)RC.push([RT.x[i]-CX,RT.z[i]]);RC.push([20-CX,-1]);const iE=RC.length-1;
  const a0=Math.atan2(-1-PINO12.z,20-PINO12.x),aF=Math.atan2(-5-PINO12.z,0-PINO12.x)-6*Math.PI;let iV0=0;
  for(let a=a0;a>aF;a-=Math.PI/12){RC.push([PINO12.x+Math.cos(a)*PINO12.r-CX,PINO12.z+Math.sin(a)*PINO12.r]);if(!iV0)iV0=RC.length-1}
@@ -5003,7 +5003,7 @@ const LUZ=(()=>{const KF=[
  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const L=new THREE.Vector3(-.4,.7,.55).normalize(),SD=new THREE.Vector3();
  const lamps=[],wins=[],pos=[],PL=[],colas=[];let CL=null;let cur=null,on=0,pT=0,ready=false;
- for(let i=0;i<4;i++){const l=new THREE.PointLight(0xffc27a,0,16,2);sc.add(l);PL.push(l)}
+ for(let i=0;i<(TOUCH?2:4);i++){const l=new THREE.PointLight(0xffc27a,0,16,2);l.visible=false;sc.add(l);PL.push(l)}
  function init(){const warm=[0xffd890,0xffe2a0,0xfff0c0,0xfff4dd];const seen=new Set();
   sc.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.emissive||Array.isArray(m))return;if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&!seen.has(m)){seen.add(m);m.userData.e0=m.emissiveIntensity;lamps.push(m)}
    if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&o.geometry&&o.geometry.type==='CylinderGeometry'){const v=new THREE.Vector3();o.getWorldPosition(v);pos.push(v)}
@@ -5031,18 +5031,19 @@ const LUZ=(()=>{const KF=[
   on=1-ss(-1,7,e);if(!ready)return;try{ARCOS.tick(on)}catch(x){}
   for(const m of lamps)m.emissiveIntensity=m.userData.e0+on*2.4;for(const m of wins)m.emissiveIntensity=on*.95;
   pT-=dt;if(pT<=0){pT=.5;const p=new THREE.Vector3(wx,wy,wz);const near=on>.02?pos.map(v=>[v.distanceToSquared(p),v]).sort((x,y)=>x[0]-y[0]).slice(0,PL.length):[];
-   PL.forEach((l,k)=>{const n=near[k];if(n&&n[0]<45*45){l.position.copy(n[1]);l.position.y-=.3;l.visible=true}else l.visible=false})}
-  for(const l of PL)l.intensity=on*1.8;
+   PL.forEach((l,k)=>{const n=near[k];if(n&&n[0]<45*45){l.position.copy(n[1]);l.position.y-=.3;l.userData.k=1}else l.userData.k=0})}
+  // cambiar cuántas luces hay visibles obliga a recompilar todos los shaders (tirones): solo se hace al anochecer y al amanecer; entre medias, cada farola se apaga con su intensidad
+  {const vis=on>.02;for(const l of PL){if(l.visible!==vis)l.visible=vis;l.intensity=on*1.8*(l.userData.k||0)}}
   for(const m of colas)m.emissiveIntensity=on*1.3;
   // luces del coche del jugador: encendidas de noche mientras conduce; los pilotos, más fuertes al frenar
   const dv=DRV.on&&!DRV.dead?on:0,fr=DRV.on&&ENGS.brk?1:0;for(const m of CAR.userData.faro||[])m.emissiveIntensity=.3+dv*2.6;for(const m of CAR.userData.cola||[])m.emissiveIntensity=dv*1.1+fr*(.6+dv*1.2);
-  if(CL){CL.sp.intensity=dv*2.4;CL.sp.visible=dv>.01;CL.rr.intensity=dv*(.5+fr*.9);CL.rr.visible=dv>.01}}
+  if(CL){const vis=on>.02;CL.sp.intensity=dv*2.4;CL.rr.intensity=dv*(.5+fr*.9);if(CL.sp.visible!==vis){CL.sp.visible=CL.rr.visible=vis}}}
  return {init,tick,L,get on(){return on}}})();
 // ---- VIDAS ESCONDIDAS: tres corazones por el pueblo (cerro del Santuario, mirador del Paso de la Bandera y tras el Arco de los Reyes Católicos) ----
 const VEXTRA=[];{const sh=new THREE.Shape();sh.moveTo(0,-.5);sh.bezierCurveTo(-.15,-.3,-.55,-.1,-.55,.2);sh.bezierCurveTo(-.55,.48,-.2,.55,0,.3);sh.bezierCurveTo(.2,.55,.55,.48,.55,.2);sh.bezierCurveTo(.55,-.1,.15,-.3,0,-.5);
  const g=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});g.center();const mat=M({color:0xe0242c,emissive:0xff2a2a,emissiveIntensity:.55,roughness:.3,metalness:.2});
  for(const [id,x,z,y,donde] of[['vx1',-26,22,0,'en el cerro del Santuario'],['vx2',RT.E.x,RT.E.z,RT.E.h(RT.E.x,RT.E.z),'en el mirador del Paso de la Bandera'],['vx3',CX-54.2,38,2.62,'tras el Arco de los Reyes Católicos']]){
-  const m=new THREE.Mesh(g,mat);m.position.set(x,y+1.2,z);m.scale.setScalar(.9);sc.add(m);const l=new THREE.PointLight(0xff4040,.8,6);l.position.set(x,y+1.4,z);sc.add(l);VEXTRA.push({id,m,l,x,z,y,donde});if(S.f[id]){m.visible=false;l.visible=false}}}
+  const m=new THREE.Mesh(g,mat);m.position.set(x,y+1.2,z);m.scale.setScalar(.9);sc.add(m);const l=new THREE.PointLight(0xff4040,.8,6);l.position.set(x,y+1.4,z);if(!TOUCH)sc.add(l);VEXTRA.push({id,m,l,x,z,y,donde});if(S.f[id]){m.visible=false;l.intensity=0}}}
 // ---- ÁLBUM DE FOTOS: una foto de recuerdo por capítulo, en lugares marcados con una señal de fotografía ----
 // s: donde se pone el jugador (y la cámara); v: a qué mira la foto; need: cuándo existe el lugar
 const FOTOS=[
@@ -5129,7 +5130,7 @@ function vivo(dt,t){
  if(C5)tick5(dt,t);
  for(const q of SFOTO){if(q.av||!q.g.visible||ALB[q.f.k]||q.f.coche||isOpen())continue;q.aro.scale.setScalar(1+Math.sin(t*3)*.12);}
  for(const v of VEXTRA){if(!v.m.visible)continue;v.m.rotation.y=t*1.8;v.m.position.y=v.y+1.2+Math.sin(t*2.2)*.15;
-  const d=Math.hypot(P.x-v.x,P.z-v.z);if(d<(DRV.on?2.6:1.4)){v.m.visible=v.l.visible=false;S.f[v.id]=1;S.vidas=vidas()+1;save();beep(880);const k=['vx1','vx2','vx3'].filter(i=>S.f[i]).length;toast('¡Vida extra encontrada '+v.donde+'! Ahora tienes '+S.vidas+' vidas ('+k+'/3 vidas escondidas).');renderHUD()}}
+  const d=Math.hypot(P.x-v.x,P.z-v.z);if(d<(DRV.on?2.6:1.4)){v.m.visible=false;v.l.intensity=0;S.f[v.id]=1;S.vidas=vidas()+1;save();beep(880);const k=['vx1','vx2','vx3'].filter(i=>S.f[i]).length;toast('¡Vida extra encontrada '+v.donde+'! Ahora tienes '+S.vidas+' vidas ('+k+'/3 vidas escondidas).');renderHUD()}}
  const D=DRV,isOpen_=isOpen();
  for(const p of PEAT){if(p.c7&&!(S.f.ch7&&!C5)){p.m.visible=false;continue}const q=peatPos(p);const far=Math.hypot(q.x-P.x,q.z-P.z)>140;if(far&&!D.on){p.m.visible=false;continue}p.m.visible=true;
   if(!p.down&&!isOpen_){
@@ -5225,7 +5226,7 @@ function spawn3(){if(C3ON)return;C3ON=true;
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1),M({map:tex(140,100,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5aa8';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.font='bold 40px Georgia';g.textAlign='center';g.fillText('AM',w/2,64)}),side:THREE.DoubleSide}));fl.position.set(1.02,2.55,-.1);h.add(fl)}
   sc.add(h);DYN.push(h);h.userData.col={x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35};COL.push(h.userData.col);tag(h,k,lab,groundY(x,z)+1.62);C3H.push(h)}}
 if(S.f.ch3&&!S.f.ch4)spawn3();if(S.f.ch4)spawn4();const RP=S.replay;if(S.f.ch5&&!S.f.ch6&&!RP)spawn5();if(S.f.ch6&&!S.f.ch7&&!RP)spawn6();if(S.f.ch7&&!S.f.ch8&&!RP)spawn7();if(S.f.ch8&&!S.f.ch9&&!RP)spawn8();if(S.f.ch9&&!S.f.ch10&&!RP)spawn9();if(S.f.ch10&&!S.f.ch11&&!RP)spawn10();if(S.f.ch11&&!S.f.ch12&&!RP)spawn11();if(S.f.ch12&&!S.f.fin12&&!RP)spawn12();if(S.f.proc6&&!S.f.fin6&&!RP){ruta6();spawn5()}
-const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>[v.m,v.l]).filter(Boolean));
+const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshBasicMaterial({color:0xffc63a}));sc.add(mark);DYN.push(mark,ALEX,...Object.values(NPC),...PEAT.map(p=>p.m),...VEXTRA.flatMap(v=>TOUCH?[v.m]:[v.m,v.l]).filter(Boolean));
 const D8W={i:0};
 function markTarget(){const f=S.f;const t4=['ramon','lucia','julian','maribel'];if(DRV.on&&DRV.b8){const lx=P.x-CX;let q;if(!DRV.salido){mark.visible=false;MTGT=null;MTGTL='';return}if(DRV.dst===11){const Mp=RONDA.M11;let bi=0,bd=1e9;for(let i=0;i<Mp.length;i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}q=bd>40||bi>Mp.length-14?(P.z>-896?[108,-898]:[100,-906]):Mp[Math.min(Mp.length-1,bi+22)]}else if(DRV.dst===10){const Mp=RONDA.M10;let bi=0,bd=1e9;for(let i=0;i<Mp.length;i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}q=bd>40||bi>Mp.length-18?(P.z<84?[470,84]:[493,93]):Mp[Math.min(Mp.length-1,bi+22)]}else{const Mp=RONDA.M;let bi=D8W.i,bd=1e9;for(let i=Math.max(0,D8W.i-20);i<Math.min(Mp.length,D8W.i+60);i++){const d=Math.hypot(Mp[i][0]-lx,Mp[i][1]-P.z);if(d<bd){bd=d;bi=i}}D8W.i=bi;q=bi>Mp.length-25?(P.z<268?[240,272]:[289,311]):Mp[Math.min(Mp.length-1,bi+22)]}const v=new THREE.Vector3(CX+q[0],GB(q[0],q[1])+1.4,q[1]);MTGT=v;MTGTL=DRV.dst===11?'Monte Arabí':DRV.dst===10?'Muebles Lorente':'Bodega La Tinaja';mark.visible=true;mark.position.set(v.x,v.y+.75+Math.sin(performance.now()/300)*.08,v.z);mark.rotation.y+=.03;return}
  let id=DRV.on?null:f.ch12?(f.fin12?null:!f.e12?'encarna12':!f.j12?'joaquin12':C5&&C5.faltan?'encarna12':nTarj12()>=5&&!f.ok12?'salvador12':null):f.ch11?(f.fin11?null:!f.lleg11?'coche2':!f.e11?'elvira11':f.r11?'elvira11b':null):f.ch10?(f.fin10?null:!f.lleg10?'coche2':f.ded10||!f.e10?'rosario10':listo10()?'muelle10':null):f.ch9?(f.fin9?null:f.ded9||!f.e9?'ines9':!has('pedestal9')?'busto9':!has('blas9')?'blas9':!has('placa9')?'escultura9':!has('eusebio9')?'eusebio9':'caja9'):f.ch8?(f.fin8?null:!f.lleg8?'coche2':f.ded8||!f.e8?'marisa8':!has('cuaderno8')?'bautista8':!has('elena8')?'elena8':!has('toni8')?'toni8':'mesa8'):f.ch7?(f.fin7?null:f.ded7||!f.e7?'carmen7':!has('amparo7')?'amparo7':!has('panel7')?'vit7c':!has('nuria7')?'nuria7':'mesa7'):f.ch6?(f.fin6||f.proc6?null:f.medalla6?'joaquin':!f.e6?'encarna6':!f.joaquin?'joaquin':!has('firma6')?'matias':!has('lola6')?'lola':!has('ramiro6')?'ramiro':!f.ded6?null:!has('medalla')?'andres':'joaquin'):f.ch5?(f.fin5?null:!f.e5?'encarna5':!f.dani?'dani':!f.remedios&&!has('pista_ans')?'anselmo':!f.remedios&&!f.ded5?null:!f.remedios?'remedios':'encarna5'):f.ch4?(f.fin4?null:!f.e4?'encarna':!f.pilar?(P.x>400?'pilar':'coche'):!has('rocio')?'rocio':!f.ded4?null:!has('manto')?'anselmo':P.x>400?(S.park?'coche2':null):'encarna'):f.ch3?(!f.capitan||!f.zurdo?'capitan':!has('cena')?'bar':!t4.every(k=>f['t_'+k])?'t_'+t4.find(k=>!f['t_'+k]):!f.ded3?null:!f.julian?'t_julian':!has('corona')?'lorenzo':!f.fin?(P.x>400?'coche2':'urna'):null):f.ded?(f.ded2&&!f.ch3)?'coche2':(!f.ch2?'coche':!f.rosa?'rosa':(!f.pascual&&!f.paco)?'pascual':!f.paco?'paco':!has('molde')?'tomas':null):!f.encarna||!f.spot||(f.spot&&!has('credencial'))?'encarna':(!f.urna||!has('cera'))?(!f.urna?'urna':'cera'):!f.gines2?'gines':!has('llave')?'armario':!has('testimonio')?'fulgencio':null;
@@ -5276,7 +5277,7 @@ function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspe
 // ---------- CALIDAD GRÁFICA: «alto» para tarjetas dedicadas (RTX, GTX, Radeon RX…), «normal» para el resto ----------
 const GQ={hi:false,gpu:''};try{const gl=R.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');GQ.gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}
 function setQuality(hi){GQ.hi=hi;try{localStorage.setItem('corona-gq',hi?'1':'0')}catch(e){}
- GQ.prMax=Math.min(devicePixelRatio,hi?2:TOUCH?1.25:1.5);GQ.pr=GQ.prMax;R.setPixelRatio(GQ.pr);const ms=hi?4096:TOUCH?1024:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ GQ.prMax=Math.min(devicePixelRatio,hi?2:TOUCH?1.75:1.5);GQ.prMin=Math.min(GQ.prMax,TOUCH?Math.max(1,Math.min(devicePixelRatio,1.25)):GQ.prMax);GQ.pr=GQ.prMax;R.setPixelRatio(GQ.pr);const ms=hi?4096:TOUCH?1024:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
  const e=hi?70:45;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,far:hi?260:200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.radius=hi?2.6:TOUCH?1.2:1.8;
  const an=hi?R.capabilities.getMaxAnisotropy():1;TEXS.forEach(t=>{if(t.anisotropy!==an){t.anisotropy=an;t.needsUpdate=true}});sc.fog.far=hi?620:460;R.toneMappingExposure=hi?1:.95;
  $('#bgq').textContent='Gráficos: '+(hi?'alto':'normal');resize()}
@@ -5287,7 +5288,7 @@ const rc=new THREE.Raycaster(),tmpV=new THREE.Vector3(),camPos=new THREE.Vector3
 let last=performance.now(),saveT=0,ambT=8;
 // resolución dinámica en móvil: si los fotogramas van lentos (p. ej. mirando al horizonte) baja la resolución interna, y la sube cuando sobra
 const DRS={n:0,s:0,cool:0,step(dt){if(!TOUCH||GQ.hi)return;this.n++;this.s+=dt;if(this.s<1)return;const fps=this.n/this.s;this.n=0;this.s=0;if(this.cool>0){this.cool--;return}
- let pr=GQ.pr;if(fps<42)pr=Math.max(.6,pr-(fps<30?.15:.08));else if(fps>56)pr=Math.min(GQ.prMax,pr+.05);if(Math.abs(pr-GQ.pr)>.01){GQ.pr=pr;R.setPixelRatio(pr);resize();this.cool=1}}};
+ let pr=GQ.pr;if(fps<38)pr=Math.max(GQ.prMin||1,pr-(fps<28?.15:.08));else if(fps>50)pr=Math.min(GQ.prMax,pr+.08);if(Math.abs(pr-GQ.pr)>.01){GQ.pr=pr;R.setPixelRatio(pr);resize();this.cool=1}}};
 function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((now-last)/1000);last=now;
  const open=isOpen();if(!open&&fp.on){fp.on=false;fp.target=null}
  let moving=0;
@@ -5326,7 +5327,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;R.render(sc,cam);requestAnimationFrame(loop)}
+let SHF=0;
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
  if(S.replay){const n=S.replay;delete S.replay;save();if(n===3)return startCh3();if(n===4)return startCh4();if(n===5)return startCh5();if(n===6)return startCh6();if(n===7)return startCh7();if(n===8)return startCh8();if(n===9)return startCh9();if(n===10)return startCh10();if(n===11)return startCh11();if(n===12)return startCh12()}

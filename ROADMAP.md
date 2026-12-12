@@ -316,3 +316,12 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Pide confirmación y vuelve al principio del capítulo.
 - Conserva el álbum de fotos, las tarjetas de la fiesta y los capítulos ya terminados. Sirve si te quedas atascado.
 - Capítulo 12: si llegas al Santuario sin las tarjetas del pueblo, Encarna te ofrece «Bajar al pueblo». Bajas andando, en una transición, hasta la Iglesia Vieja. Para volver arriba, Matías, Remedios y Pilar ofrecen «Subir al Santuario».
+
+## Rendimiento nocturno y resolución en móvil
+- Tirones de noche:
+  - las farolas cercanas, las luces del coche y las de las vidas extra cambiaban de visibilidad mientras andabas, y cada cambio recompilaba todos los shaders;
+  - ahora el número de luces solo cambia al anochecer y al amanecer, y entre medias se apagan con su intensidad;
+  - la luz de los fuegos del capítulo 12 se crea al llegar al Santuario, tras el fundido.
+- Móvil, luces: de noche se calculan 6 luces puntuales en vez de 11 (2 farolas que siguen al jugador; sin luz propia en los corazones de vidas extra ni en la nave del capítulo 10).
+- Móvil, sombras: se actualizan cada dos fotogramas.
+- Móvil, resolución: la dinámica ya no baja de la nativa en píxeles CSS (antes llegaba a 0,6). El máximo sube a 1,75 y se recupera antes, por encima de 50 fps.
