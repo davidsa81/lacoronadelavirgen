@@ -339,3 +339,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El macizo deja de ser una muela escalonada de arenisca: ahora es una cúpula de cumbre cónica (más empinada a levante) con lomas largas y bajas a los lados, como se ve desde la llanura.
 - Menos altura y volumen: ya no tapa el horizonte desde el aparcamiento ni desde la carretera.
 - Laderas cubiertas de pinar y matorral verde oscuro; la caliza gris crema solo aflora en repisas sueltas de la mitad alta.
+
+## Coches más realistas y motor más suave
+- Nuevo modelo de turismo: perfil lateral curvo con cantos redondeados, capó y maletero inclinados, lunas, pilares, pasos de rueda, llantas, paragolpes, retrovisores, faldones y matrículas.
+- Sin coste de rendimiento: la geometría se crea una vez y la comparten todos los coches, con 7 mallas por coche (antes ~11).
+- Motor más sutil: onda suave en lugar de diente de sierra, menos volumen y chirridos de frenada y derrape más bajos.

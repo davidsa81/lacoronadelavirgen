@@ -2748,8 +2748,8 @@ function beep(f){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.crea
 let ENG=null;const ENGS={v:0,f:0,brk:0,scr:0};
 function noiseBuf(a,sec){const len=a.sampleRate*sec,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return b}
 function engOn(){const a=ac();if(!a||ENG)return;const o1=a.createOscillator(),o2=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),fl=a.createBiquadFilter(),g=a.createGain();
- o1.type='sawtooth';o2.type='square';o2.detune.value=-1200;lf.frequency.value=9;lg.gain.value=4;lf.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
- fl.type='lowpass';fl.frequency.value=400;fl.Q.value=2;const g2=a.createGain();g2.gain.value=.5;o1.connect(fl);o2.connect(g2).connect(fl);fl.connect(g);g.gain.value=0;g.connect(a.destination);
+ o1.type='triangle';o2.type='sine';o2.detune.value=-1200;lf.frequency.value=9;lg.gain.value=1.5;lf.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);
+ fl.type='lowpass';fl.frequency.value=300;fl.Q.value=.7;const g2=a.createGain();g2.gain.value=.8;o1.connect(fl);o2.connect(g2).connect(fl);fl.connect(g);g.gain.value=0;g.connect(a.destination);
  const nz=a.createBufferSource();nz.buffer=noiseBuf(a,2);nz.loop=true;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=4;const sg=a.createGain();sg.gain.value=0;nz.connect(bp).connect(sg).connect(a.destination);
  const rb=a.createBiquadFilter();rb.type='lowpass';rb.frequency.value=500;const rg=a.createGain();rg.gain.value=0;nz.connect(rb).connect(rg).connect(a.destination);
  for(const o of[o1,o2,lf,nz])o.start();ENG={a,o1,o2,lf,fl,g,sg,rg,all:[o1,o2,lf,nz],off:0}}
@@ -2757,8 +2757,8 @@ function engTick(act,dt){if(act)engOn();if(!ENG)return;const {a}=ENG,T=a.current
  if(!act){ENG.g.gain.setTargetAtTime(0,T,.08);ENG.sg.gain.setTargetAtTime(0,T,.05);ENG.rg.gain.setTargetAtTime(0,T,.05);ENG.off+=dt;if(ENG.off>1.5){const E=ENG;ENG=null;for(const o of E.all)try{o.stop()}catch(e){}}return}ENG.off=0;
  const v=Math.abs(ENGS.v),gear=Math.min(4,Math.floor(v/3.6)),r=Math.min(1,(v-gear*3.6)/3.6),thr=Math.max(0,ENGS.f);
  const fq=(38+r*55+gear*9)*(1+thr*.12);ENG.o1.frequency.setTargetAtTime(fq,T,.06);ENG.o2.frequency.setTargetAtTime(fq,T,.06);ENG.lf.frequency.setTargetAtTime(7+fq*.12,T,.1);
- ENG.fl.frequency.setTargetAtTime(260+thr*900+v*35,T,.08);ENG.g.gain.setTargetAtTime(.045+thr*.06+v*.002,T,.08);
- ENG.sg.gain.setTargetAtTime(ENGS.brk&&v>4.5?.03+.05*Math.min(1,v/12):0,T,.04);ENG.rg.gain.setTargetAtTime(ENGS.scr?.12+Math.min(.15,v*.015):0,T,.05);ENGS.scr=0}
+ ENG.fl.frequency.setTargetAtTime(200+thr*380+v*14,T,.12);ENG.g.gain.setTargetAtTime(.022+thr*.022+v*.0008,T,.12);
+ ENG.sg.gain.setTargetAtTime(ENGS.brk&&v>4.5?.008+.014*Math.min(1,v/12):0,T,.06);ENG.rg.gain.setTargetAtTime(ENGS.scr?.05+Math.min(.06,v*.006):0,T,.06);ENGS.scr=0}
 function golpe(n){const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=noiseBuf(a,.4);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;const g=a.createGain();const T=a.currentTime;g.gain.setValueAtTime(Math.min(.9,.25+n*.03),T);g.gain.exponentialRampToValueAtTime(.001,T+.35);s.connect(f).connect(g).connect(a.destination);s.start();
  const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(140,T);o.frequency.exponentialRampToValueAtTime(50,T+.2);og.gain.setValueAtTime(.25,T);og.gain.exponentialRampToValueAtTime(.001,T+.25);o.connect(og).connect(a.destination);o.start();o.stop(T+.3)}
 function claxon(){const a=ac();if(!a)return;const T=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.09,T+.02);g.gain.setValueAtTime(.09,T+.45);g.gain.linearRampToValueAtTime(0,T+.55);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;f.connect(g).connect(a.destination);for(const fr of[392,494]){const o=a.createOscillator();o.type='square';o.frequency.value=fr;o.connect(f);o.start(T);o.stop(T+.6)}
@@ -3589,11 +3589,42 @@ const ALEX=human({top:0x1f2733,bottom:0x2f3f5c,shirt:0xd9d4c8,jacketOpen:true,ha
 // ================= CAPÍTULO 2 · CENTRO DE YECLA (fotos «centro» y «calles»: Plaza Mayor, Ayuntamiento, Torre del Reloj, Oficina de Turismo, calle Corredera, calle del Concejal Sebastián Pérez e Iglesia Vieja) =================
 // El centro está en la misma escena, lejos del cerro (x = CX + coordenada local); se llega en coche.
 const _c0=sc.children.length;// a partir de aquí, la escena del centro
-function coche(color){const g=new THREE.Group();const mc=M({color,metalness:.4,roughness:.35}),mv=M({color:0x1d2430,metalness:.5,roughness:.15});
- const b=new THREE.Mesh(new THREE.BoxGeometry(1.75,.62,4.1),mc);b.position.y=.62;g.add(b);const c=new THREE.Mesh(new THREE.BoxGeometry(1.55,.55,2.1),mv);c.position.set(0,1.18,-.15);g.add(c);const tp=new THREE.Mesh(new THREE.BoxGeometry(1.5,.06,1.9),mc);tp.position.set(0,1.47,-.15);g.add(tp);
- for(const [x,z] of[[-.82,1.3],[.82,1.3],[-.82,-1.35],[.82,-1.35]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.24,14),M({color:0x141414}));w.rotation.z=Math.PI/2;w.position.set(x,.33,z);g.add(w)}
- for(const x of[-.55,.55]){const f=new THREE.Mesh(new THREE.BoxGeometry(.3,.12,.04),M({color:0xfff4d6,emissive:0xfff0c0,emissiveIntensity:.3}));f.position.set(x,.72,2.06);g.add(f);const t=new THREE.Mesh(new THREE.BoxGeometry(.3,.1,.04),M({color:0x8a0d10,emissive:0xff0805,emissiveIntensity:0}));t.position.set(x,.75,-2.06);g.add(t);(g.userData.faro=g.userData.faro||[]).push(f.material);(g.userData.cola=g.userData.cola||[]).push(t.material)}
- g.traverse(o=>o.castShadow=true);return g}
+// ---- turismo: carrocería con perfil curvo, lunas, pasos de rueda, llantas y paragolpes ----
+// Las geometrías se crean una sola vez y las comparten todos los coches; cada pieza va fundida por material
+// (carrocería, lunas, molduras, neumáticos, llantas, faros y pilotos: 7 mallas por coche).
+const CARG=(()=>{const T=THREE;
+ const une=gs=>{const pos=[],nor=[];for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;g.computeVertexNormals();pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array)}const r=new T.BufferGeometry();r.setAttribute('position',new T.Float32BufferAttribute(pos,3));r.setAttribute('normal',new T.Float32BufferAttribute(nor,3));return r};
+ // perfil lateral (z hacia delante, y arriba) extruido a lo ancho con canto redondeado
+ const perfil=(pts,ancho,bev,arcos)=>{const sh=new T.Shape();pts.forEach(([z,y],i)=>i?sh.lineTo(-z,y):sh.moveTo(-z,y));
+   const g=new T.ExtrudeGeometry(sh,{depth:ancho-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.8,bevelSegments:3,curveSegments:6});g.rotateY(Math.PI/2);g.translate(-(ancho-2*bev)/2,0,0);return g};
+ const ZR=1.33,RR=.34;
+ // carrocería: maletero, techo bajo el habitáculo, capó caído y paragolpes; huecos de rueda en arco
+ const arco=(zc,dir)=>{const r=[];for(let k=0;k<=10;k++){const a=Math.PI*k/10;r.push([zc+dir*Math.cos(a)*(RR+.08),.26+Math.sin(a)*(RR+.1)])}return r};
+ const cuerpo=[[-2.08,.28],[-2.12,.5],[-2.1,.74],[-2.02,.86],[-1.6,.93],[-1.2,.95],[.9,.93],[1.5,.88],[1.95,.8],[2.1,.66],[2.12,.46],[2.06,.28],...arco(ZR,1),...arco(-ZR,1)];
+ const body=perfil(cuerpo,1.76,.09);
+ // techo y pilares (color carrocería)
+ const techo=perfil([[-1.02,1.36],[-.98,1.43],[.38,1.44],[.46,1.37]],1.44,.04);
+ const pil=[];for(const x of[-.7,.7]){const g=new T.BoxGeometry(.06,.5,.08);g.rotateX(-.75);g.translate(x,1.16,.68);pil.push(g);const h=new T.BoxGeometry(.06,.5,.08);h.rotateX(.55);h.translate(x,1.16,-1.08);pil.push(h)}
+ const carro=une([body,techo,...pil]);
+ // lunas: invernadero trapecial
+ const luna=une([perfil([[-1.32,.93],[-1.0,1.37],[.42,1.38],[.98,.93]],1.52,.05)]);
+ // molduras negras: paragolpes bajos, rejilla, retrovisores, faldones y matrícula
+ const m1=[];const bx=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);m1.push(g)};
+ bx(1.8,.16,.14,0,.36,2.1);bx(1.8,.16,.14,0,.36,-2.1);bx(1.0,.14,.04,0,.6,2.15);bx(.18,.09,.12,-.93,1.0,.75);bx(.18,.09,.12,.93,1.0,.75);bx(.04,.08,2.0,-.89,.33,0);bx(.04,.08,2.0,.89,.33,0);
+ const moldura=une(m1);
+ const mat=[];const pb=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);mat.push(g)};pb(.52,.12,.02,0,.5,-2.13);pb(.52,.12,.02,0,.42,2.18);
+ const tire=[],rim=[];for(const [x,z] of[[-.79,ZR],[.79,ZR],[-.79,-ZR],[.79,-ZR]]){const t=new T.CylinderGeometry(RR,RR,.22,18);t.rotateZ(Math.PI/2);t.translate(x,RR,z);tire.push(t);
+   const r=new T.CylinderGeometry(.21,.21,.235,10);r.rotateZ(Math.PI/2);r.translate(x,RR,z);rim.push(r)}
+ const neum=une(tire),llanta=une([...rim,...mat]);
+ const faros=une([-.6,.6].map(x=>{const g=new T.BoxGeometry(.38,.13,.06);g.translate(x,.73,2.09);return g}));
+ const pilotos=une([-.62,.62].map(x=>{const g=new T.BoxGeometry(.36,.12,.06);g.translate(x,.76,-2.1);return g}));
+ return {carro,luna,moldura,neum,llanta,faros,pilotos}})();
+const CARM={},CARMC={luna:M({color:0x1a222c,metalness:.6,roughness:.08}),moldura:M({color:0x16171a,roughness:.7}),neum:M({color:0x121212,roughness:.9}),llanta:M({color:0xb9bcc0,metalness:.7,roughness:.3})};
+function coche(color){const g=new THREE.Group();const mc=CARM[color]||(CARM[color]=M({color,metalness:.45,roughness:.32}));
+ const add=(geo,m)=>{const o=new THREE.Mesh(geo,m);o.castShadow=true;g.add(o);return o};
+ add(CARG.carro,mc);add(CARG.luna,CARMC.luna);add(CARG.moldura,CARMC.moldura);add(CARG.neum,CARMC.neum);add(CARG.llanta,CARMC.llanta);
+ const f=M({color:0xfff4d6,emissive:0xfff0c0,emissiveIntensity:.3}),t=M({color:0x8a0d10,emissive:0xff0805,emissiveIntensity:0});add(CARG.faros,f);add(CARG.pilotos,t);
+ g.userData.faro=[f];g.userData.cola=[t];return g}
 {const W=(lx)=>CX+lx;
  const K=20;// píxeles por metro en las fachadas pintadas
  const mSill=M({map:tex(256,256,(g,w,h)=>{g.fillStyle='#cdb894';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=32)for(let x=-(y/32%2)*40;x<w;x+=80){g.fillStyle=`hsl(${34+Math.random()*8},${24+Math.random()*12}%,${62+Math.random()*12}%)`;g.fillRect(x+1,y+1,78,30)}g.strokeStyle='rgba(120,100,70,.35)';g.lineWidth=2;for(let y=0;y<h;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}noise(g,w,h,'rgba(0,0,0,0)',.05,2000)},3,3),roughness:.95});
