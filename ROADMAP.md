@@ -372,3 +372,5 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Estadísticas de juego: tiempo, capítulos, fallos, sesiones y tipo de dispositivo.
 - Al terminar el juego, el jugador puede firmar el libro de honor con su nombre, su correo y la fecha. La firma no se puede modificar.
 - Hay un panel privado de estadísticas, solo para el autor.
+
+- La peña del Santuario ahora es redondeada: bultos de caliza suaves, sin picos, como en la foto real.
