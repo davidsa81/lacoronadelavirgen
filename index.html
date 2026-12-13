@@ -312,7 +312,7 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 <script>
 {
 // recargar la página mostrando antes la pantalla de carga, con el capítulo que se va a jugar
-function recargaJuego(){let m='';try{const raw=localStorage.getItem('corona1'),r=JSON.parse(raw||'{}').replay;if(r&&typeof CAPS!=='undefined'&&CAPS[r-1])m='Capítulo '+r+' · '+CAPS[r-1].t;
+function recargaJuego(){let m='';try{const raw=localStorage.getItem('corona1'),r=JSON.parse(raw||'{}').replay;if(r&&typeof CAPS!=='undefined'&&CAPS[r-1])m='Capítulo '+r+' - '+CAPS[r-1].t;
  // si se va a jugar un capítulo (o se vuelve a un punto de control a mitad de partida), tras recargar se entra directamente, sin pasar por la portada
  const it=document.getElementById('intro');if(raw&&(r||(it&&it.style.display==='none')))sessionStorage.setItem('corona-directo','1')}catch(e){}window.recargar?recargar(m):location.reload()}
 // ---------- CONFIGURACIÓN (horas a confirmar) ----------
@@ -844,7 +844,7 @@ function win2(){for(let i=0;i<9;i++)setTimeout(()=>shot(0.5+Math.random()*.4),i*
 function startCh3(){fadeMsg('6 de diciembre · El Paseo',()=>{S.day=6;S.t=17*60;S.f.ch3=1;spawn3();
   Object.assign(P,{x:CX+1.5,z:7.5,face:0,yaw:0,pitch:-.08});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('beso',()=>toast('La Compañía forma en la Plaza Mayor. Habla con el Capitán.')),700)},3200)}
-function ch3Prompt(){modal(`<div class="kick">Capítulo 3</div><h2>El Beso de la Bandera</h2><p>Pasa la noche y llega el 6 de diciembre. Esta tarde la Compañía desfila por Yecla en el Paseo y, entre sus tiradores, está quien tenía prisa por salir hoy… y las manos negras de pólvora.</p><div class="row"><button class="btn pri" id="go3b">Empezar el capítulo 3</button><button class="btn" data-x>Ahora no</button></div>`);$('#go3b').onclick=()=>{closeModal();startCh3()}}
+function ch3Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 3 - El Beso de la Bandera</h2><p>Pasa la noche y llega el 6 de diciembre. Esta tarde la Compañía desfila por Yecla en el Paseo y, entre sus tiradores, está quien tenía prisa por salir hoy… y las manos negras de pólvora.</p><div class="row"><button class="btn pri" id="go3b">Empezar el capítulo 3</button><button class="btn" data-x>Ahora no</button></div>`);$('#go3b').onclick=()=>{closeModal();startCh3()}}
 function deduce3(){const a={};
  const Q=[['¿Quién se llevó la corona?',['Ramón Gil','Luis Martínez','Julián Ortega','Manuel Soler'],2],
   ['¿Por qué lo sabes?',['Es el que más prisa tenía por salir en el Paseo','Es zurdo, como la huella del molde, y se fue de la cena antes de las once','Lleva una bolsa amarilla de ferretería'],1],
@@ -883,7 +883,7 @@ function startCh4(){fadeMsg('7 de diciembre · 6:30 · Día de la Bajada',()=>{S
   Object.assign(P,{x:38.5,z:-4,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.1});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('alborada',()=>toast('Todavía es de noche. Encarna te espera en el Santuario: dice que es urgente.')),700)},3200)}
-function ch4Prompt(){modal(`<div class="kick">Capítulo 4</div><h2>El manto de la Bajada</h2><p>Amanece el 7 de diciembre, el día grande. A las ${CFG.bajada} la Virgen bajará del Castillo. De madrugada, Encarna te llama otra vez: algo falta en el camarín… y esta vez no es la corona.</p><div class="row"><button class="btn pri" id="go4">Empezar el capítulo 4</button><button class="btn" data-x>Ahora no</button></div>`);$('#go4').onclick=()=>{closeModal();startCh4()}}
+function ch4Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 4 - El manto de la Bajada</h2><p>Amanece el 7 de diciembre, el día grande. A las ${CFG.bajada} la Virgen bajará del Castillo. De madrugada, Encarna te llama otra vez: algo falta en el camarín… y esta vez no es la corona.</p><div class="row"><button class="btn pri" id="go4">Empezar el capítulo 4</button><button class="btn" data-x>Ahora no</button></div>`);$('#go4').onclick=()=>{closeModal();startCh4()}}
 // la Compañía del capítulo 3 se va de la Plaza Mayor
 let C3H=[];function hide3(){if(!C3ON)return;for(const h of C3H){h.visible=false;const i=COL.indexOf(h.userData.col);if(i>=0)COL.splice(i,1);const k=INT.findIndex(t=>t.obj===h);if(k>=0)INT.splice(k,1)}C3H=[]}
 let C4ON=false;function spawn4(){if(C4ON)return;C4ON=true;
@@ -980,7 +980,7 @@ function startCh5(){fadeMsg('7 de diciembre · 11:00 · La Virgen, ante la Igles
   Object.assign(P,{x:CX-49,z:6.5,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('iglesiavieja',()=>toast('La Bajada se ha parado ante la Iglesia Vieja. Encarna va junto a la Virgen: ve a hablar con ella.')),700)},3200)}
-function ch5Prompt(){modal(`<div class="kick">Capítulo 5</div><h2>La Bajada</h2><p>La Virgen ya baja del Castillo con su corona y su manto. Encarna te pide que la acompañes por las calles de Yecla, desde la Iglesia Vieja hasta la Basílica de la Purísima.</p><div class="row"><button class="btn pri" id="go5">Empezar el capítulo 5</button><button class="btn" data-x>Ahora no</button></div>`);$('#go5').onclick=()=>{closeModal();startCh5()}}
+function ch5Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 5 - La Bajada</h2><p>La Virgen ya baja del Castillo con su corona y su manto. Encarna te pide que la acompañes por las calles de Yecla, desde la Iglesia Vieja hasta la Basílica de la Purísima.</p><div class="row"><button class="btn pri" id="go5">Empezar el capítulo 5</button><button class="btn" data-x>Ahora no</button></div>`);$('#go5').onclick=()=>{closeModal();startCh5()}}
 // pañuelo de cabeza y bastón para las abuelas
 function abuela(top,panuelo,baston,h){const m=human({top,bottom:0x2b2b30,skirt:0x2b2b30,hair:0xd8d4cc,glasses:true,h:h||.9});const P2=m.userData.P;
  const pa=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10,0,Math.PI*2,0,Math.PI*.6),M({color:panuelo,roughness:.8}));pa.position.set(0,.015,-.01);pa.rotation.x=-.3;P2.head.add(pa);
@@ -1214,7 +1214,7 @@ function startCh6(){if(C5){S.f.ch6=1;S.replay=6;save();return recargaJuego()}
   Object.assign(P,{x:CX+82.6,z:30,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>card('purisima',()=>toast('Encarna te espera en el atrio de la Basílica. Sigue el rombo dorado.')),700)},3200)}
-function ch6Prompt(){modal(`<div class="kick">Capítulo 6</div><h2>La medalla del Mayordomo</h2><p>8 de diciembre, día de la Purísima. A las 18:00 la Virgen saldrá en procesión desde la Basílica. Por la tarde, Encarna te llama desde el atrio: a Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, le falta algo muy suyo.</p><div class="row"><button class="btn pri" id="go6">Empezar el capítulo 6</button><button class="btn" data-x>Ahora no</button></div>`);$('#go6').onclick=()=>{closeModal();startCh6()}}
+function ch6Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 6 - La medalla del Mayordomo</h2><p>8 de diciembre, día de la Purísima. A las 18:00 la Virgen saldrá en procesión desde la Basílica. Por la tarde, Encarna te llama desde el atrio: a Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, le falta algo muy suyo.</p><div class="row"><button class="btn pri" id="go6">Empezar el capítulo 6</button><button class="btn" data-x>Ahora no</button></div>`);$('#go6').onclick=()=>{closeModal();startCh6()}}
 function spawn6(){if(C6)return;hideEnc();const c={};C6=c;
  const mCel=M({color:0x6fa6e8,roughness:.45}),mVieja=M({color:0xcfdbe6,roughness:.9}),mOro=M({color:0xd4af37,metalness:.75,roughness:.3});
  const frac=(hair,gl,h)=>({top:0x111114,bottom:0x111114,shirt:0xf4f4f4,jacketOpen:true,hair,glasses:gl,h:h||.97});
@@ -1385,7 +1385,7 @@ function startCh7(){if(C5||C6){S.f.ch7=1;S.replay=7;save();return recargaJuego()
   Object.assign(P,{x:CX+1.5,z:7.5,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Ve andando hasta la Casa de Cultura, en la Placeta Ortega de la calle España. El mapa te marca el camino (M para ampliarlo).'),700)},3200)}
-function ch7Prompt(){modal(`<div class="kick">Capítulo 7</div><h2>El Museo Arqueológico</h2><p>9 de diciembre. Las fiestas siguen hasta la Subida del domingo. Esta mañana te llaman de la Casa de Cultura, en la calle España: a las doce se inaugura una vitrina nueva en el Museo Arqueológico… y algo se ha descolocado.</p><div class="row"><button class="btn pri" id="go7">Empezar el capítulo 7</button><button class="btn" data-x>Ahora no</button></div>`);$('#go7').onclick=()=>{closeModal();startCh7()}}
+function ch7Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 7 - El Museo Arqueológico</h2><p>9 de diciembre. Las fiestas siguen hasta la Subida del domingo. Esta mañana te llaman de la Casa de Cultura, en la calle España: a las doce se inaugura una vitrina nueva en el Museo Arqueológico… y algo se ha descolocado.</p><div class="row"><button class="btn pri" id="go7">Empezar el capítulo 7</button><button class="btn" data-x>Ahora no</button></div>`);$('#go7').onclick=()=>{closeModal();startCh7()}}
 function spawn7(){if(C7)return;hideEnc();const c={};C7=c;const M7=self.MUS7;
  M7.abre(true);{const k=INT.findIndex(t=>t.id==='puerta7');if(k>=0)INT.splice(k,1)}
  if(!CRECTS.some(q=>q[0]===85&&q[1]===99))CRECTS.push([85,99,139.4,162.6]);
@@ -1542,7 +1542,7 @@ function aparcar8(){const D=DRV,d10=D.dst===10,d11=D.dst===11;if(POL8.on&&!POL8.
  Object.assign(CAR.position,{x:CARP.x,y:RY(CARP.x),z:CARP.z});CAR.rotation.set(RA,CARP.h,0);
  fadeMsg(d11?'Aparcas al pie del Monte Arabí.':d10?'Aparcas en el patio de Muebles Lorente.':'Aparcas en el patio de la Bodega La Tinaja.',()=>{const C=self.C2COL;if(d11){const px=Math.cos(D.h),pz=-Math.sin(D.h);let q=null;for(const r of[2,2.6,3.3,4.2])for(const sg of[1,-1]){if(q)break;const x=D.x+px*r*sg,z=D.z+pz*r*sg;if(!collide(x,z))q={x,z}}q=q||{x:D.x+px*2.2,z:D.z+pz*2.2};Object.assign(P,{x:q.x,z:q.z,face:Math.PI,yaw:0,pitch:-.08})}else if(d10){const x=(C.x1+C.x2)/2;Object.assign(P,{x,z:C.z2+.8,face:0,yaw:Math.PI,pitch:-.08});if(collide(P.x,P.z))P.z=C.z1-.8}else Object.assign(P,{x:(C.x1+C.x2)/2,z:C.z1>307.6?C.z1-.75:C.z2+.75,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;adv(15);
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();setTimeout(()=>toast(d11?'Elvira, la guía, te espera junto al cartel de bienvenida.':d10?'Rosario Lorente te espera en la entrada de la nave.':'Marisa te espera en la puerta de la nave.'),800)})}
-function ch8Prompt(){modal(`<div class="kick">Capítulo 8</div><h2>La bodega</h2><p>10 de diciembre. A las afueras de Yecla, entre viñas de Monastrell, la Bodega La Tinaja prepara su regalo para el Mayordomo de este año… pero esta mañana nadie sabe qué botella es cuál.</p><div class="row"><button class="btn pri" id="go8">Empezar el capítulo 8</button><button class="btn" data-x>Ahora no</button></div>`);$('#go8').onclick=()=>{closeModal();startCh8()}}
+function ch8Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 8 - La bodega</h2><p>10 de diciembre. A las afueras de Yecla, entre viñas de Monastrell, la Bodega La Tinaja prepara su regalo para el Mayordomo de este año… pero esta mañana nadie sabe qué botella es cuál.</p><div class="row"><button class="btn pri" id="go8">Empezar el capítulo 8</button><button class="btn" data-x>Ahora no</button></div>`);$('#go8').onclick=()=>{closeModal();startCh8()}}
 // texturas de la bodega (se pintan una vez)
 const T8=(()=>{let t=null;return()=>t||(t={
  duela:tex(256,128,(g,w,h)=>{g.fillStyle='#8a5530';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){g.fillStyle=`hsl(24,${38+Math.random()*12}%,${30+Math.random()*10}%)`;g.fillRect(x,0,15,h);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+15,0,1,h)}
@@ -1863,7 +1863,7 @@ function startCh9(){if(C5||C6||C7||C8){S.f.ch9=1;S.replay=9;save();return recarg
   Object.assign(P,{x:CX+1.5,z:7.5,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Inés te espera en el Parque de la Constitución, junto al busto de Azorín. Baja por la calle peatonal, cruza la calle España junto a la Basílica y sigue recto por la calle San Francisco.'),700)},3200)}
-function ch9Prompt(){modal(`<div class="kick">Capítulo 9</div><h2>El pequeño filósofo</h2><p>11 de diciembre. Al final de la calle San Francisco, en el Parque de la Constitución, el busto de Azorín recuerda al escritor que estudió de niño en Yecla. Esta tarde, unos alumnos van a leer ante él… si su profesora consigue poner en orden su ruta.</p><div class="row"><button class="btn pri" id="go9">Empezar el capítulo 9</button><button class="btn" data-x>Ahora no</button></div>`);$('#go9').onclick=()=>{closeModal();startCh9()}}
+function ch9Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 9 - El pequeño filósofo</h2><p>11 de diciembre. Al final de la calle San Francisco, en el Parque de la Constitución, el busto de Azorín recuerda al escritor que estudió de niño en Yecla. Esta tarde, unos alumnos van a leer ante él… si su profesora consigue poner en orden su ruta.</p><div class="row"><button class="btn pri" id="go9">Empezar el capítulo 9</button><button class="btn" data-x>Ahora no</button></div>`);$('#go9').onclick=()=>{closeModal();startCh9()}}
 function spawn9(){if(C9)return;hideEnc();const c={};C9=c;if(self.CAJA9)CAJA9.visible=true;
  const mk=(k,o,lx,z,r,lab)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;sc.add(h);DYN.push(h);
   if(k){COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});tag(h,k,lab,groundY(x,z)+1.62*(o.h||1))}return h};
@@ -1974,7 +1974,7 @@ function startCh10(){if(C5||C6||C7||C8||C9){S.f.ch10=1;S.replay=10;save();return
   Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Rosario Lorente te espera en su fábrica de muebles, en el polígono industrial. Sube a tu coche (E) y busca el camino.'),700)},3200)}
-function ch10Prompt(){modal(`<div class="kick">Capítulo 10</div><h2>La fábrica de muebles</h2><p>12 de diciembre. En el polígono, a las afueras, la nave de Muebles Lorente huele a madera y a barniz. Como cada año, de allí salen piezas para las fiestas… y este año el camión sale a la una con un problema.</p><div class="row"><button class="btn pri" id="go10">Empezar el capítulo 10</button><button class="btn" data-x>Ahora no</button></div>`);$('#go10').onclick=()=>{closeModal();startCh10()}}
+function ch10Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 10 - La fábrica de muebles</h2><p>12 de diciembre. En el polígono, a las afueras, la nave de Muebles Lorente huele a madera y a barniz. Como cada año, de allí salen piezas para las fiestas… y este año el camión sale a la una con un problema.</p><div class="row"><button class="btn pri" id="go10">Empezar el capítulo 10</button><button class="btn" data-x>Ahora no</button></div>`);$('#go10').onclick=()=>{closeModal();startCh10()}}
 function spawn10(){if(C10)return;hideEnc();const c={};C10=c;const Y=-1.3;
  CRECTS.push([440,505,88,108.4],[465,477,70,88.6],[446.3,499.7,107.6,145.7]);
  const G=new THREE.Group();G.position.set(CX,0,0);sc.add(G);DYN.push(G);c.G=G;G.updateMatrixWorld(true);
@@ -2208,7 +2208,7 @@ function startCh11(){if(C5||C6||C7||C8||C9||C10){S.f.ch11=1;S.replay=11;save();r
   Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>toast('Elvira, la guía, te espera en el Monte Arabí, a unos 15 km por la carretera de Montealegre. Sube a tu coche (E).'),700)},3200)}
-function ch11Prompt(){modal(`<div class="kick">Capítulo 11</div><h2>El Monte Arabí</h2><p>13 de diciembre. A unos quince kilómetros de Yecla, por la carretera de Montealegre, el Monte Arabí guarda en sus abrigos pinturas de hace miles de años. Elvira, la hermana de Vicente, es guía allí… y esta mañana tiene un problema con una reja.</p><div class="row"><button class="btn pri" id="go11">Empezar el capítulo 11</button><button class="btn" data-x>Más tarde</button></div>`);{const b=$('#go11');if(b)b.onclick=()=>{closeModal();startCh11()}}}
+function ch11Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 11 - El Monte Arabí</h2><p>13 de diciembre. A unos quince kilómetros de Yecla, por la carretera de Montealegre, el Monte Arabí guarda en sus abrigos pinturas de hace miles de años. Elvira, la hermana de Vicente, es guía allí… y esta mañana tiene un problema con una reja.</p><div class="row"><button class="btn pri" id="go11">Empezar el capítulo 11</button><button class="btn" data-x>Más tarde</button></div>`);{const b=$('#go11');if(b)b.onclick=()=>{closeModal();startCh11()}}}
 function conducir11(){DRV.dst=11;DRV.b8=1;D8W.i=0;T11.toros=0;startSubida();DRV.b8=1;DRV.dst=11;DRV.up=1;renderHUD()}
 const T11={toros:0};
 function tick11(dt){
@@ -2516,7 +2516,7 @@ function startCh12(){if(C5||C6||C7||C8||C9||C10||C11){S.f.ch12=1;S.replay=12;sav
   Object.assign(P,{x:CX+97,z:2,face:-Math.PI/2,yaw:Math.PI/2,pitch:-.08});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
   S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();checkpoint();renderHUD();
   setTimeout(()=>{talk([['narr','Catorce de diciembre, día de la Subida. El Capitán ha recogido al Alférez en su casa y la Compañía se ha formado en la Plaza de España. La Virgen ya espera en el atrio de su Basílica para volver al Castillo.']]);toast('La Virgen está en el atrio de la Basílica. Busca a Encarna junto a las andas.')},700)},3200)}
-function ch12Prompt(){modal(`<div class="kick">Capítulo 12 · el último</div><h2>La Subida</h2><p>14 de diciembre. Se acaban las fiestas: la Virgen deja la Basílica y vuelve a su Santuario del Castillo, acompañada por la Compañía, los arcabuces y todo Yecla. Joaquín, el antiguo Mayordomo, prepara una sorpresa para la noche.</p><div class="row"><button class="btn pri" id="go12">Empezar el capítulo 12</button><button class="btn" data-x>Más tarde</button></div>`);{const b=$('#go12');if(b)b.onclick=()=>{closeModal();startCh12()}}}
+function ch12Prompt(){modal(`<div class="kick">El último capítulo</div><h2>Capítulo 12 - La Subida</h2><p>14 de diciembre. Se acaban las fiestas: la Virgen deja la Basílica y vuelve a su Santuario del Castillo, acompañada por la Compañía, los arcabuces y todo Yecla. Joaquín, el antiguo Mayordomo, prepara una sorpresa para la noche.</p><div class="row"><button class="btn pri" id="go12">Empezar el capítulo 12</button><button class="btn" data-x>Más tarde</button></div>`);{const b=$('#go12');if(b)b.onclick=()=>{closeModal();startCh12()}}}
 // el día de la Subida no hay coches en el recorrido: ni el tuyo ni el del Camino del Castillo se pueden usar
 const SIN12=()=>!!(S.f.ch12&&!S.f.fin12);
 function spawn12(){if(C5)return;ruta12();spawn5();if(typeof CAR!=="undefined"){CAR.visible=false;const i=COL.indexOf(CARCOL);if(i>=0)COL.splice(i,1)}if(self.C2)self.C2.visible=false}
@@ -2758,7 +2758,7 @@ function deduce(){if(S.f.ded)return S.f.ch11?ACT.reja11():S.f.ch10?ACT.muelle10(
 function win(){for(let i=0;i<9;i++)setTimeout(()=>shot(0.5+Math.random()*.4),i*260);
  modal(`<div class="kick">Capítulo 1 completado · ${S.day} de diciembre, ${hm(S.t)}</div><h2>Una copia de la llave</h2>
  <p>Alguien compró cera de modelar roja el 4 de diciembre, sacó un molde de la llave del camarín y, la noche del 4 al 5, entró con una copia. Se llevó la corona en una bolsa amarilla de ferretería y bajó por el Paseo Barco de Ávila.</p>
- <div class="note"><b>Capítulo 2 · La ferretería.</b> Bajas al centro de Yecla mientras los Tíos de las Punchas recorren las calles. ¿Quién compró esa cera?</div>
+ <div class="note"><b>Capítulo 2 - La ferretería.</b> Bajas al centro de Yecla mientras los Tíos de las Punchas recorren las calles. ¿Quién compró esa cera?</div>
  <p>Tarjetas de la fiesta descubiertas: <b>${S.cards.length}/${Object.keys(CARDS).length}</b></p>
  <div class="row"><button class="btn pri" id="go2">Ir al coche · Capítulo 2</button><button class="btn" data-x>Seguir explorando</button><button class="btn" id="again">Empezar de nuevo</button></div>`);
  $('#go2').onclick=()=>{closeModal();checkpoint();toast('Ve andando hasta tu coche, aparcado al principio del Camino del Castillo (sigue el rombo dorado), y pulsa E para subirte.')};
@@ -5680,9 +5680,41 @@ const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.dis
  const fin=()=>{if(hecho)return;hecho=true;removeEventListener('keydown',tec,true);try{v.pause()}catch(e){}o.style.display='none';v.onended=v.onerror=null;try{localStorage.setItem('corona1-intro4','1')}catch(e){}cb&&cb()};
  const tec=e=>{if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();e.stopPropagation();fin()}};addEventListener('keydown',tec,true);
  $('#vskip').onclick=e=>{e.stopPropagation();fin()};v.onended=fin;v.onerror=fin;try{v.currentTime=0}catch(e){}
- const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin)})}};
+ v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(fin);
+  // sin un toque previo el navegador no deja sonar el vídeo: arranca en silencio y recupera el sonido al primer toque
+  const son=()=>{removeEventListener('pointerdown',son,true);removeEventListener('keydown',son,true);if(!hecho){v.muted=false;try{ac()}catch(e){}}};addEventListener('pointerdown',son,true);addEventListener('keydown',son,true)})}};
+// tras el vídeo de la introducción: unos 3 segundos de pantalla de carga con el capítulo 1, y el juego arranca por debajo
+const TRAS_INTRO=cb=>()=>{try{CARGA.mostrar('Capítulo 1 - '+CAPS[0].t)}catch(e){}cb();setTimeout(()=>{try{CARGA.listo()}catch(e){}},2200)};
+// ---- música de misterio, solo en la pantalla principal: bordón grave, acordes lentos en re menor y notas sueltas de caja de música con eco ----
+const MUSI=(()=>{let N=null,quiere=true,gesto=false;try{quiere=localStorage.getItem('corona1-musint')!=='0'}catch(e){}
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ const ACO=[[50,57,62,65],[46,53,58,62],[43,50,55,58],[45,52,57,61]];// Rem, Sib, Solm, La
+ const MEL=[62,64,65,67,69,70,73,74,77,81];
+ const arranca=()=>{const a=ac();if(!a||N)return;const T=a.currentTime,m=a.createGain();m.gain.setValueAtTime(0,T);m.gain.linearRampToValueAtTime(.1,T+4);m.connect(a.destination);
+  // eco de sala: respuesta de ruido que se apaga en tres segundos
+  const len=a.sampleRate*3.2,ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+  const rv=a.createConvolver();rv.buffer=ir;const rg=a.createGain();rg.gain.value=.55;rv.connect(rg).connect(m);
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=.6;lp.connect(m);lp.connect(rv);
+  const lf=a.createOscillator(),lfg=a.createGain();lf.frequency.value=.05;lfg.gain.value=260;lf.connect(lfg).connect(lp.frequency);lf.start();
+  const dr=[];for(const [f,ty,g] of[[hz(38),'sine',.32],[hz(50),'triangle',.07]]){const o=a.createOscillator(),gg=a.createGain();o.type=ty;o.frequency.value=f;gg.gain.value=g;o.connect(gg).connect(lp);o.start();dr.push(o)}
+  N={a,m,lp,rv,dr,lf,k:0,tA:T+.5,tN:T+3,vivos:[]}};
+ const acorde=(t)=>{const {a,lp}=N,ch=ACO[N.k++%ACO.length];for(const n of ch)for(const dt of[-6,6]){const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=hz(n);o.detune.value=dt;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+3);g.gain.setValueAtTime(.022,t+6.5);g.gain.linearRampToValueAtTime(0,t+10);o.connect(g).connect(lp);o.start(t);o.stop(t+10.2)}};
+ const nota=(t)=>{const {a,m,rv}=N,f=hz(MEL[Math.floor(Math.random()*MEL.length)]);for(const [mul,gv] of[[1,.06],[2.76,.012],[5.4,.005]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*mul;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gv,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.4/mul);o.connect(g);g.connect(m);g.connect(rv);o.start(t);o.stop(t+2.6)}};
+ const para=()=>{if(!N)return;const n=N;N=null;const T=n.a.currentTime;n.m.gain.cancelScheduledValues(T);n.m.gain.setValueAtTime(n.m.gain.value,T);n.m.gain.linearRampToValueAtTime(0,T+1.5);setTimeout(()=>{try{[...n.dr,n.lf].forEach(o=>o.stop())}catch(e){}n.m.disconnect()},1700)};
+ const visible=()=>{const i=$('#intro'),v=$('#vid');return i&&getComputedStyle(i).display!=='none'&&!(v&&getComputedStyle(v).display!=='none')};
+ setInterval(()=>{if(!visible()||!quiere){para();return}if(!gesto)return;if(!N)arranca();if(!N)return;const t=N.a.currentTime;
+  while(N.tA<t+1.5){acorde(N.tA);N.tA+=8}
+  while(N.tN<t+1.5){nota(N.tN);if(Math.random()<.3)nota(N.tN+.35);N.tN+=1.4+Math.random()*2.6}},400);
+ const g=()=>{gesto=true;removeEventListener('pointerdown',g,true);removeEventListener('keydown',g,true)};addEventListener('pointerdown',g,true);addEventListener('keydown',g,true);
+ // botón para quitarla o ponerla
+ {const mi=document.querySelector('#intro .mini');if(mi){const b=document.createElement('button');const txt=()=>b.textContent=quiere?'♪ Música: sí':'♪ Música: no';txt();
+   b.onclick=e=>{e.stopPropagation();quiere=!quiere;try{localStorage.setItem('corona1-musint',quiere?'1':'0')}catch(x){}txt()};mi.prepend(b)}}
+ return {para}})();
 {const st=$('#start').onclick;window.__st0=st;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro4')}catch(x){}
-  if(vista||S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(()=>st(e))};
+  // al empezar el capítulo 1 (partida nueva o rejugándolo) siempre se ve la introducción; se puede saltar
+  if(S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(TRAS_INTRO(()=>st(e)))};
  $('#vintro').onclick=()=>INTRO.play(null)}
 // panel plegable y menú en pantallas pequeñas
 {const tl=$('#tl'),pill=tl.querySelector('.pill'),t=document.createElement('button');t.id='tlt';t.setAttribute('aria-label','Mostrar u ocultar el objetivo');pill.appendChild(t);
@@ -5749,6 +5781,7 @@ renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 // juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
 {let dir=false;try{dir=sessionStorage.getItem('corona-directo')==='1';sessionStorage.removeItem('corona-directo')}catch(e){}
  // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
+ if(dir&&S.t<=base.t){try{CARGA.listo()}catch(e){}INTRO.play(TRAS_INTRO(()=>{try{__st0()}catch(e){console.warn(e)}try{ac();if(AMB.on)AMB.start()}catch(e){}}));dir=false}
  if(dir){try{__st0()}catch(e){console.warn(e)}const des=()=>{removeEventListener('pointerdown',des,true);removeEventListener('keydown',des,true);try{ac();if(AMB.on)AMB.start()}catch(e){}};addEventListener('pointerdown',des,true);addEventListener('keydown',des,true)}}
 requestAnimationFrame(()=>{try{R.compile(sc,cam)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
 }

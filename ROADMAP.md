@@ -358,3 +358,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Capítulo 10: las etiquetas se escriben sobre cajas de madera tocando piezas y destinos, y el camión se carga hueco a hueco desde el fondo hasta la puerta.
 - Capítulo 11: la lámina de los pajes se rellena tocando los nombres bajo cada figura.
 - Ya no queda ninguna prueba con desplegables ni con campo de texto.
+
+## Portada, introducción y títulos de capítulo
+- Música de misterio en la pantalla principal, generada en el propio juego (bordón grave, acordes lentos en re menor y notas sueltas de caja de música con eco), a volumen bajo. Arranca al primer toque (los navegadores no dejan sonar nada antes), se apaga con un fundido al empezar a jugar o al ver el vídeo, y tiene botón «♪ Música: sí/no» que se recuerda. Es la única música del juego.
+- El vídeo de la introducción sale siempre al empezar el capítulo 1 (partida nueva o rejugándolo desde Capítulos) y se puede saltar. Si el navegador no deja sonar el vídeo sin un toque previo, arranca en silencio y recupera el sonido al primer toque.
+- Tras el vídeo, unos 3 segundos de pantalla de carga con «Capítulo 1 - El día del Beneplácito»; el juego arranca por debajo.
+- Las portadas de los capítulos 3 a 12 y las pantallas de carga muestran «Capítulo X - Nombre del capítulo».
