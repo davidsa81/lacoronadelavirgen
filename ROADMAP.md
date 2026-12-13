@@ -351,3 +351,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El anillo es transitable hasta el bordillo exterior y el borde de la isleta es montable.
 - En cualquier bordillo, en vez de pararse en seco, el coche busca el rumbo libre más cercano y se arrima rozando, perdiendo algo de velocidad.
 - Probado con un piloto simulado (trazada limpia y conductores bruscos con teclado y retraso) en todas las rutas de la ronda: antes se clavaban en la entrada de la primera rotonda; ahora todas se completan.
+
+## Pruebas más realistas
+- Candado de combinación de latón con arco de acero y ruedas cilíndricas que se giran tocando arriba/abajo, arrastrando, con la rueda del ratón o con las flechas; hace clic al girar y el arco salta al acertar. Se usa en el armario del Museo (cap. 1), la caja de Inés (cap. 9, letras) y la reja de los Abrigos del Arabí (cap. 11).
+- Fuegos (cap. 12): pupitre de disparo con cinco canales y morteros; las carcasas de colores están en su caja de madera y se colocan tocando carcasa y mortero. Sin desplegables.
+- Capítulo 10: las etiquetas se escriben sobre cajas de madera tocando piezas y destinos, y el camión se carga hueco a hueco desde el fondo hasta la puerta.
+- Capítulo 11: la lámina de los pajes se rellena tocando los nombres bajo cada figura.
+- Ya no queda ninguna prueba con desplegables ni con campo de texto.
