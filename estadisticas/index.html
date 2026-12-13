@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Estadísticas · La Corona de la Virgen</title>
+<style>
+:root{--azul:#1d2f5c;--oro:#c9962e;--papel:#f6f1e6;--tinta:#1f2430}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta)}
+header{background:var(--azul);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font:600 20px Georgia,serif;flex:1}
+header small{opacity:.75}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid #0001;border-radius:12px;padding:16px;margin-bottom:14px}
+.login{max-width:380px;margin:8vh auto}
+.login h2{margin:0 0 4px;font:600 22px Georgia,serif}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:9px 11px;border-radius:8px;border:1px solid #0004}
+button{font:inherit;font-weight:600;padding:9px 16px;border-radius:9px;border:0;background:var(--azul);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--azul);border:1px solid #1d2f5c55}
+button:disabled{opacity:.6;cursor:default}
+.err{color:#a3291f;font-weight:600;min-height:1.2em;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #0001;border-radius:12px;padding:12px}
+.kpi .t{font-size:12px;opacity:.7}.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+h3{font:600 17px Georgia,serif;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;border-bottom:1px solid #0003;padding:5px 6px;white-space:nowrap}
+td{border-bottom:1px solid #0001;padding:5px 6px}
+td.n,th.n{text-align:right}
+.scroll{overflow:auto;max-height:420px}
+.barra{height:10px;border-radius:5px;background:var(--oro);min-width:2px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fila .esp{flex:1}
+.nota{font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<header><h1>👑 La Corona de la Virgen · Estadísticas</h1><small id="quien"></small><button class="sec" id="salir" hidden>Cerrar sesión</button></header>
+<main id="app"></main>
+<script>
+// Configuración de Supabase: la misma que en el juego (index.html). La clave "anon" es pública por diseño;
+// los datos solo se pueden leer con el usuario y la contraseña de un administrador.
+const SUPA={url:'',key:''};
+
+const CAPS=['El día del Beneplácito','La ferretería','El Beso de la Bandera','El manto de la Bajada','La Bajada','La medalla del Mayordomo','El Museo Arqueológico','La bodega','El pequeño filósofo','La fábrica de muebles','El Monte Arabí','La Subida'];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const dur=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' h '+m+' min':m+' min'};
+const fecha=iso=>{if(!iso)return '';try{return new Date(iso).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(x){return iso}};
+const med=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,mediana=a=>{if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};
+let ses=null;try{ses=JSON.parse(sessionStorage.getItem('corona-est-ses')||'null')}catch(x){}
+
+async function api(path,opt={}){const r=await fetch(SUPA.url+path,{...opt,headers:{apikey:SUPA.key,'Content-Type':'application/json',...(ses?{Authorization:'Bearer '+ses.access_token}:{}),...(opt.headers||{})}});
+ if(!r.ok){let m='';try{const j=await r.json();m=j.error_description||j.msg||j.message||''}catch(x){}const e=new Error(m||('Error '+r.status));e.status=r.status;throw e}return r.json()}
+
+async function refresca(){if(!ses||!ses.refresh_token)throw new Error('sin sesión');const j=await fetch(SUPA.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SUPA.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.refresh_token})});if(!j.ok)throw new Error('sesión caducada');guardaSes(await j.json())}
+function guardaSes(j){ses={access_token:j.access_token,refresh_token:j.refresh_token,email:j.user&&j.user.email,exp:Date.now()+(j.expires_in||3600)*1000};try{sessionStorage.setItem('corona-est-ses',JSON.stringify(ses))}catch(x){}}
+function salir(){ses=null;try{sessionStorage.removeItem('corona-est-ses')}catch(x){}$('#salir').hidden=true;$('#quien').textContent='';login()}
+$('#salir').onclick=salir;
+
+function login(msg){
+ app.innerHTML=`<form class="card login" id="lf"><h2>Acceso del autor</h2><p class="nota">Entra con el correo y la contraseña de tu usuario de Supabase.</p>
+ <label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+ <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+ <p class="err" id="er">${esc(msg||'')}</p><button type="submit">Entrar</button></form>`;
+ $('#lf').onsubmit=async ev=>{ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;$('#er').textContent='';
+  try{const r=await fetch(SUPA.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPA.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value.trim(),password:$('#pw').value})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===400?'Correo o contraseña incorrectos.':(j.error_description||j.msg||'No se ha podido entrar.'));guardaSes(j);carga()}
+  catch(e){$('#er').textContent=e.message;b.disabled=false}}}
+
+async function todo(tabla,sel){let out=[],o=0;for(;;){const p=await api(`/rest/v1/${tabla}?select=${sel}&order=id&limit=1000&offset=${o}`);out=out.concat(p);if(p.length<1000)return out;o+=1000}}
+
+async function carga(){
+ $('#salir').hidden=false;$('#quien').textContent=ses.email||'';app.innerHTML='<div class="card">Cargando…</div>';
+ let J,F;try{if(ses.exp&&Date.now()>ses.exp-60000)await refresca();[J,F]=await Promise.all([todo('jugadores','id,datos,creado,actualizado'),todo('finales','id,nombre,correo,fecha,datos')])}
+ catch(e){if(e.status===401){try{await refresca();return carga()}catch(x){}return salir()}app.innerHTML=`<div class="card"><p class="err">No se han podido leer los datos: ${esc(e.message)}</p></div>`;return}
+ pinta(J.map(r=>({...(r.datos||{}),_ultima:r.actualizado,_creado:r.creado})),F.map(r=>({...(r.datos||{}),nombre:r.nombre,correo:r.correo,fecha:r.fecha})))}
+
+function pinta(J,F){
+ const semana=J.filter(j=>Date.now()-Date.parse(j._ultima||j.ultima||0)<7*864e5).length,mov=J.filter(j=>j.disp==='móvil').length;
+ const kpi=(t,v)=>`<div class="kpi"><div class="t">${t}</div><div class="v">${v}</div></div>`;
+ const caps=CAPS.map((t,i)=>{const n=i+1,ll=J.filter(j=>(j.capMax||0)>=n).length,ts=J.map(j=>j.cap&&j.cap[n]&&j.cap[n].seg).filter(Boolean),pc=J.length?Math.round(ll/J.length*100):0;
+  return `<tr><td>${n}. ${esc(t)}</td><td class="n">${ll}</td><td style="width:30%"><div class="barra" style="width:${pc}%"></div></td><td class="n">${pc}%</td><td class="n">${ts.length?esc(dur(med(ts))):'—'}</td></tr>`}).join('');
+ // jugadores nuevos por día (últimos 30 días)
+ const dias=[];for(let d=29;d>=0;d--){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-d);dias.push({d:x,n:0})}
+ J.forEach(j=>{const t=Date.parse(j.inicio||j._creado||0);for(const z of dias)if(t>=z.d&&t<z.d.getTime()+864e5)z.n++});const mx=Math.max(1,...dias.map(z=>z.n));
+ const dia=`<div style="display:flex;align-items:flex-end;gap:3px;height:90px">${dias.map(z=>`<div title="${esc(z.d.toLocaleDateString('es-ES'))}: ${z.n}" style="flex:1;background:var(--azul);opacity:${z.n?1:.15};height:${Math.max(3,z.n/mx*86)}px;border-radius:3px 3px 0 0"></div>`).join('')}</div><div class="nota" style="display:flex;justify-content:space-between"><span>hace 30 días</span><span>hoy</span></div>`;
+ F.sort((a,b)=>Date.parse(b.fecha)-Date.parse(a.fecha));J.sort((a,b)=>Date.parse(b._ultima||0)-Date.parse(a._ultima||0));
+ app.innerHTML=`<div class="fila"><span class="nota">Actualizado ${esc(fecha(new Date().toISOString()))}</span><span class="esp"></span><button class="sec" id="rec">↻ Recargar</button><button class="sec" id="csv">⬇ Finalistas (CSV)</button></div>
+ <div class="kpis">${kpi('Jugadores',J.length)}${kpi('Han terminado',F.length+(J.length?' ('+Math.round(F.length/J.length*100)+'%)':''))}${kpi('Activos últimos 7 días',semana)}
+ ${kpi('Tiempo medio de juego',esc(dur(med(J.map(j=>j.seg||0)))))}${kpi('Tiempo mediano hasta terminar',F.length?esc(dur(mediana(F.map(f=>f.seg||0)))):'—')}${kpi('Fallos medios',med(J.map(j=>j.fallos||0)).toFixed(1))}
+ ${kpi('Se quedaron sin vidas',J.filter(j=>j.sinVidas).length)}${kpi('Sesiones medias',med(J.map(j=>j.sesiones||0)).toFixed(1))}${kpi('Móvil / ordenador',mov+' / '+(J.length-mov))}</div>
+ <div class="card"><h3>Jugadores nuevos por día</h3>${dia}</div>
+ <div class="card"><h3>Hasta dónde llegan</h3><div style="overflow:auto"><table><tr><th>Capítulo</th><th class="n">Lo terminaron</th><th></th><th class="n">%</th><th class="n">Tiempo medio</th></tr>${caps}</table></div></div>
+ <div class="card"><h3>Libro de honor (${F.length})</h3><div class="scroll"><table><tr><th>Nombre</th><th>Correo</th><th>Fecha</th><th class="n">Tiempo</th><th class="n">Fotos</th><th class="n">Tarjetas</th><th class="n">Fallos</th><th>Disp.</th></tr>
+ ${F.map(f=>`<tr><td>${esc(f.nombre)}</td><td>${esc(f.correo)}</td><td>${esc(fecha(f.fecha))}</td><td class="n">${esc(dur(f.seg))}</td><td class="n">${esc(f.fotos??'')}</td><td class="n">${esc(f.tarjetas??'')}</td><td class="n">${esc(f.fallos||0)}</td><td>${esc(f.disp)}</td></tr>`).join('')||'<tr><td colspan="8" class="nota">Todavía nadie ha firmado.</td></tr>'}</table></div></div>
+ <div class="card"><h3>Últimas partidas</h3><div class="scroll"><table><tr><th>Empezó</th><th>Último acceso</th><th class="n">Capítulos</th><th class="n">Tiempo</th><th class="n">Fallos</th><th class="n">Sesiones</th><th>Disp.</th></tr>
+ ${J.slice(0,200).map(j=>`<tr><td>${esc(fecha(j.inicio))}</td><td>${esc(fecha(j._ultima))}</td><td class="n">${esc(j.capMax||0)}/12${j.terminado?' ✓':''}</td><td class="n">${esc(dur(j.seg))}</td><td class="n">${esc(j.fallos||0)}</td><td class="n">${esc(j.sesiones||0)}</td><td>${esc(j.disp)}</td></tr>`).join('')||'<tr><td colspan="7" class="nota">Sin datos todavía. Si ya hay partidas, comprueba que tu usuario está en la tabla admins.</td></tr>'}</table></div></div>`;
+ $('#rec').onclick=carga;
+ $('#csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv='﻿'+['nombre;correo;fecha;tiempo_min;fotos;tarjetas;fallos;dispositivo',...F.map(f=>[f.nombre,f.correo,fecha(f.fecha),Math.round((f.seg||0)/60),f.fotos,f.tarjetas,f.fallos||0,f.disp].map(q).join(';'))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='finalistas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}
+
+if(!SUPA.url||!SUPA.key)app.innerHTML='<div class="card login"><h2>Falta configurar Supabase</h2><p>Pon la URL del proyecto y la clave pública (anon) en <code>estadisticas/index.html</code> y en <code>index.html</code>.</p></div>';
+else if(ses)carga();else login();
+</script>
+</body>
+</html>

@@ -378,3 +378,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El murete de la peña es ahora un abombamiento del pretil del mirador: sale de él en curva suave, pasa por delante de la peña y vuelve a él. La peña tiene laderas tendidas en los extremos.
 - El corazón de vida extra del cerro del Santuario se ha movido junto al pretil, fuera del recinto de la peña. La gente del capítulo 12 ya no aparece dentro del recinto.
 - La música de la pantalla principal suena más alta.
+
+## Página de estadísticas aparte (Supabase)
+- Nueva página `estadisticas/` con acceso por correo y contraseña (Supabase Auth). Muestra los indicadores, los jugadores nuevos por día, hasta qué capítulo llegan, el libro de honor y las últimas partidas. Los finalistas se pueden descargar en CSV.
+- `supabase.sql` crea las tablas y los permisos. Los jugadores solo escriben a través de dos funciones (`guardar_partida` y `firmar_final`, una sola vez y sin poder modificarla). Solo los usuarios de la tabla `admins` pueden leer.
+- El juego envía las estadísticas anónimas y la firma a Supabase en cuanto `SUPA` tiene la URL y la clave pública. Los siete toques en la corona abren la página de estadísticas.
