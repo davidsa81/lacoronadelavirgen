@@ -345,3 +345,9 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Sin coste de rendimiento: la geometría se crea una vez y la comparten todos los coches, con 7 mallas por coche (antes ~11).
 - Motor más sutil: onda suave en lugar de diente de sierra, menos volumen y chirridos de frenada y derrape más bajos.
 - Luces traseras, faros, rejilla, matrículas y paragolpes sacados fuera del canto redondeado de la carrocería, que los tapaba.
+
+## Rotondas sin atascos
+- Las bocas de entrada y salida de las rotondas se abren en abanico (hasta 9 m antes del anillo), así que el coche ya no se queda en la esquina del bordillo al girar.
+- El anillo es transitable hasta el bordillo exterior y el borde de la isleta es montable.
+- En cualquier bordillo, en vez de pararse en seco, el coche busca el rumbo libre más cercano y se arrima rozando, perdiendo algo de velocidad.
+- Probado con un piloto simulado (trazada limpia y conductores bruscos con teclado y retraso) en todas las rutas de la ronda: antes se clavaban en la entrada de la primera rotonda; ahora todas se completan.

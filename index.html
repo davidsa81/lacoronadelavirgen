@@ -4853,7 +4853,8 @@ const RONDA=(()=>{const C=[{x:122,z:-238},{x:396,z:60},{x:470,z:64},{x:116,z:-33
  for(const k in V)for(const p of V[k]){const q=key(p[0],p[1]);if(!G.has(q))G.set(q,[]);G.get(q).push(p)}
  const dRoad=(x,z)=>{let d=1e9;const cx=Math.floor(x/6),cz=Math.floor(z/6);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=G.get((cx+i)+','+(cz+j));if(L)for(const p of L){const e=Math.hypot(p[0]-x,p[1]-z);if(e<d)d=e}}return d};
  const dRing=(x,z)=>Math.min(...C.map(c=>Math.hypot(x-c.x,z-c.z)));
- const on=(x,z)=>{const r=dRing(x,z);if(r<RI+.9)return false;if(r<RO-.7)return true;const d=dRoad(x,z);return d<3.2||r<RO+2&&d<4.3};
+ // calzada: anillo completo y, en cada entrada y salida, la boca se abre en abanico para poder girar sin quedarse en el bordillo
+ const on=(x,z)=>{const r=dRing(x,z);if(r<RI+.35)return false;if(r<RO+.2)return true;const d=dRoad(x,z);return d<3.5||r<RO+9&&d<3.5+(RO+9-r)*.75};
  const cerca=(x,z,m)=>dRing(x,z)<RO+m||dRoad(x,z)<4+m;
  // alturas: la ronda va a ras del llano
  RONDAG=new Set();for(const k in V)for(const p of V[k])for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++)RONDAG.add(Math.floor(p[0]/2+i)+','+Math.floor(p[1]/2+j));
@@ -5261,6 +5262,10 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
  let ok=q,X=nx,Z=nz;
  // contra el bordillo, el coche se desliza a lo largo de la calzada en vez de pararse en seco
  if(!ok&&nx>60&&nx<400){const cq=RT.q(nx,nz);if(cq&&Math.abs(cq.off)<6){const k=cq.off-Math.sign(cq.off)*2.5;X=nx-Math.cos(cq.h)*k;Z=nz+Math.sin(cq.h)*k;ok=drvOK(X,Z);if(ok){let th=cq.h;if(Math.cos(th-D.h)<0)th+=Math.PI;let d=th-D.h;d=Math.atan2(Math.sin(d),Math.cos(d));D.h+=d*Math.min(1,dt*3);dano((2+Math.abs(D.v)*2.2)*dt);ENGS.scr=1;D.v*=1-Math.min(.9,dt*1.5)}}}
+ // en cualquier otro bordillo (rotondas, salidas, calles): se busca el rumbo libre más cercano y el coche se arrima rozando
+ if(!ok&&Math.abs(D.v)>.3){const st2=D.v*dt;let bd=null;for(const dd of[.1,-.1,.22,-.22,.38,-.38,.6,-.6,.85,-.85]){const h2=D.h+dd,q2=drvOK(D.x+Math.sin(h2)*st2*Math.cos(dd),D.z+Math.cos(h2)*st2*Math.cos(dd));if(q2){bd=[dd,q2];break}}
+  if(bd){const [dd,q2]=bd;X=D.x+Math.sin(D.h+dd)*st2*Math.cos(dd);Z=D.z+Math.cos(D.h+dd)*st2*Math.cos(dd);ok=q2;D.h+=dd*Math.min(1,dt*5);D.v*=1-Math.min(.5,dt*(.6+Math.abs(dd)*2.5));
+   if(Math.abs(dd)>.3&&Math.abs(D.v)>3){ENGS.scr=1;dano((1+Math.abs(D.v)*1.2)*dt)}}}
  if(ok){D.x=X;D.z=Z;D.y+=(ok.y-D.y)*Math.min(1,dt*14);D.best=Math.max(D.best,ok.i||0)}
  else{const cq=D.x<400&&RT.q(D.x,D.z);if(cq){let th=cq.h;if(Math.cos(th-D.h)<0)th+=Math.PI;let d=th-D.h;d=Math.atan2(Math.sin(d),Math.cos(d));D.h+=d*.3}if(Math.abs(D.v)>.8&&performance.now()-D.hit>450){D.hit=performance.now();golpe(Math.abs(D.v));dano(4+Math.abs(D.v)*2.2,1)}D.v*=.35;if(performance.now()-D.bump>2500&&Math.abs(D.v)>1){D.bump=performance.now();beep(160)}}
  const fx=Math.sin(D.h),fz=Math.cos(D.h),a=drvY(D.x+fx*1.6,D.z+fz*1.6),b=drvY(D.x-fx*1.6,D.z-fz*1.6),pit=a&&b?Math.atan2(a.y-b.y,3.2):0;
