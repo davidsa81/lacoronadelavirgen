@@ -364,3 +364,11 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El vídeo de la introducción sale siempre al empezar el capítulo 1 (partida nueva o rejugándolo desde Capítulos) y se puede saltar. Si el navegador no deja sonar el vídeo sin un toque previo, arranca en silencio y recupera el sonido al primer toque.
 - Tras el vídeo, unos 3 segundos de pantalla de carga con «Capítulo 1 - El día del Beneplácito»; el juego arranca por debajo.
 - Las portadas de los capítulos 3 a 12 y las pantallas de carga muestran «Capítulo X - Nombre del capítulo».
+
+## Peñón del Santuario, estadísticas y salida al menú
+- El peñón del Santuario ahora es una peña caliza clara, alta y estriada. Está sobre una plataforma y detrás de un murete curvo con albardilla y azulejos del Vía Crucis. Ese murete continúa el pretil del mirador: sale del pretil, rodea la peña y vuelve a él. En ese tramo no hay barandilla.
+- El humilladero está sobre la plataforma, delante de la peña.
+- En la ventana Capítulos hay un botón para salir a la pantalla principal.
+- Estadísticas de juego: tiempo, capítulos, fallos, sesiones y tipo de dispositivo.
+- Al terminar el juego, el jugador puede firmar el libro de honor con su nombre, su correo y la fecha. La firma no se puede modificar.
+- Hay un panel privado de estadísticas, solo para el autor.
