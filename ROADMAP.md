@@ -374,3 +374,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Hay un panel privado de estadísticas, solo para el autor.
 
 - La peña del Santuario ahora es redondeada: bultos de caliza suaves, sin picos, como en la foto real.
+
+- El murete de la peña es ahora un abombamiento del pretil del mirador: sale de él en curva suave, pasa por delante de la peña y vuelve a él. La peña tiene laderas tendidas en los extremos.
+- El corazón de vida extra del cerro del Santuario se ha movido junto al pretil, fuera del recinto de la peña. La gente del capítulo 12 ya no aparece dentro del recinto.
+- La música de la pantalla principal suena más alta.

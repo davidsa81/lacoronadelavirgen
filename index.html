@@ -2616,7 +2616,7 @@ function crowd12(c){const ROPA=[[0x7a2e2e,0x2b2f3a],[0x2f5aa8,0x3a3a40],[0x3c6b3
  for(let i=0;i<5200&&pts.length<520;i++){const a=Math.random()*Math.PI*2,r=6+Math.sqrt(Math.random())*27.5,x=Math.cos(a)*r,z=Math.sin(a)*r;
   const dp=Math.hypot(x-PINO12.x,z-PINO12.z);if(dp<7.4)continue;if(camino.some(([p,q])=>dseg(x,z,p,q)<2.4))continue;
   if(x>-10&&x<10&&z<-2)continue;if(z>19.5&&x>-15&&x<9)continue;if(Math.hypot(x-9.2,z-16.8)<1.6)continue;if(Math.hypot(x,z)>27.6&&Math.hypot(x,z)<31.2)continue;
-  if(collide(x,z)||collide(x+.3,z+.3)||collide(x-.3,z-.3))continue;const kk=Math.round(x/.6)+','+Math.round(z/.6);if(occ.has(kk))continue;occ.add(kk);
+  if(dentroPena(x,z)||collide(x,z)||collide(x+.3,z+.3)||collide(x-.3,z-.3))continue;const kk=Math.round(x/.6)+','+Math.round(z/.6);if(occ.has(kk))continue;occ.add(kk);
   pts.push({g:(n++)%N,x,z,r:Math.atan2(PINO12.x-x,PINO12.z-z)+(Math.random()-.5)*.8,h:Math.random()<.12?.6+Math.random()*.1:.9+Math.random()*.14})}
  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:THREE.DoubleSide}),m4=new THREE.Matrix4(),qq=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s3=new THREE.Vector3(),tint=new THREE.Color(),wh=new THREE.Color(1,1,1);c.crowd=[];
  for(let i=0;i<N;i++){const L=pts.filter(p=>p.g===i);if(!L.length)continue;const im=new THREE.InstancedMesh(geos[i],mat,L.length);
@@ -3213,44 +3213,55 @@ for(let i=0;i<14;i++){const a=Math.PI*.35+i*.5,r=40+i*4.2;const s=new THREE.Mesh
 const mMamp=M({map:tex(256,128,(g,w,h)=>{g.fillStyle='#8f8576';g.fillRect(0,0,w,h);for(let i=0;i<90;i++){const x=Math.random()*w,y=Math.random()*h;g.fillStyle=`hsl(${30+Math.random()*15},${12+Math.random()*14}%,${52+Math.random()*20}%)`;g.beginPath();g.ellipse(x,y,10+Math.random()*16,7+Math.random()*9,Math.random()*3,0,7);g.fill()}g.fillStyle='#cfc6b4';g.fillRect(0,0,w,10)},1,1),roughness:.95});
 const mTileP=[0,1,2].map(k=>M({map:tex(64,64,(g,w,h)=>{g.fillStyle='#f1e7d2';g.fillRect(0,0,w,h);g.strokeStyle='#a8322a';g.lineWidth=6;g.strokeRect(3,3,w-6,h-6);g.fillStyle=['#2f5aa8','#a8322a','#c9962e'][k];g.beginPath();g.moveTo(32,12);g.lineTo(20,52);g.lineTo(44,52);g.fill();g.fillStyle='#e8c9a6';g.beginPath();g.arc(32,14,5,0,7);g.fill()}),roughness:.35}));
 {const N=72,R0=35.5,seg=2*Math.PI*R0/N+.05;const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(.03,.85,.03),mHierro,N*7),o=new THREE.Object3D();
- for(let i=0;i<N;i++){if(i>=70||i===0||(i>=37&&i<=46)||(i>=32&&i<=34)){o.position.set(0,-200,0);o.updateMatrix();for(let k=0;k<7;k++)bars.setMatrixAt(i*7+k,o.matrix);continue}const a=i/N*Math.PI*2,x=Math.cos(a)*R0,z=Math.sin(a)*R0;const w=new THREE.Mesh(new THREE.BoxGeometry(seg,.65,.55),mMamp);w.position.set(x,.325,z);w.rotation.y=-a+Math.PI/2;w.receiveShadow=true;sc.add(w);
+ for(let i=0;i<N;i++){if(i>=70||i===0||(i>=25&&i<=46)){o.position.set(0,-200,0);o.updateMatrix();for(let k=0;k<7;k++)bars.setMatrixAt(i*7+k,o.matrix);continue}const a=i/N*Math.PI*2,x=Math.cos(a)*R0,z=Math.sin(a)*R0;const w=new THREE.Mesh(new THREE.BoxGeometry(seg,.65,.55),mMamp);w.position.set(x,.325,z);w.rotation.y=-a+Math.PI/2;w.receiveShadow=true;sc.add(w);
   for(let k=0;k<7;k++){const b=a+(k-3)/7*(2*Math.PI/N);o.position.set(Math.cos(b)*R0,1.07,Math.sin(b)*R0);o.updateMatrix();bars.setMatrixAt(i*7+k,o.matrix)}
   if(i%3===0&&Math.sin(a)<.6){const t=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),mTileP[i%9/3|0]);t.position.set(Math.cos(a)*(R0-.29),.3,Math.sin(a)*(R0-.29));t.lookAt(0,.3,0);sc.add(t)}}
- sc.add(bars);for(const y of[.68,1.5]){const st=Math.PI/N;for(const [a0,a1] of[[st,31.6*2*st],[34.6*2*st,36.5*2*st],[46.5*2*st,69.5*2*st]]){const gg=new THREE.TorusGeometry(R0,.03,4,120,a1-a0);gg.rotateX(Math.PI/2);gg.rotateY(-a0);const r=new THREE.Mesh(gg,mHierro);r.position.y=y;sc.add(r)}}}
+ sc.add(bars);for(const y of[.68,1.5]){const st=Math.PI/N;for(const [a0,a1] of[[st,24.5*2*st],[46.5*2*st,69.5*2*st]]){const gg=new THREE.TorusGeometry(R0,.03,4,120,a1-a0);gg.rotateX(Math.PI/2);gg.rotateY(-a0);const r=new THREE.Mesh(gg,mHierro);r.position.y=y;sc.add(r)}}}
 const vista=box(1.6,1.1,.3,M({color:0x6f7b70,metalness:.3}),-6,0,34.2);tag(vista,'vista','Contemplar Yecla');
 // farolas de un farol junto al pretil y papeleras verdes
 function farol(x,z,y=0){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.12,3.2,10),mHierro);p.position.y=1.6;g.add(p);const l=new THREE.Mesh(new THREE.CylinderGeometry(.22,.13,.5,8),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.3}));l.position.y=3.45;g.add(l);const t=new THREE.Mesh(new THREE.ConeGeometry(.28,.25,8),mHierro);t.position.y=3.82;g.add(t);g.position.set(x,y,z);g.traverse(o=>o.castShadow=true);sc.add(g);COL.push({x1:x-.2,x2:x+.2,z1:z-.2,z2:z+.2})}
 [[-24,24],[-12,32],[10,32.2],[24,24.5],[31,10]].forEach(([x,z])=>farol(x,z));
 for(const [x,z] of[[-3,33.6],[20,27.5]]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.25,.22,.8,12),M({color:0x2f6b3c,roughness:.6}));p.position.set(x,.4,z);sc.add(p)}
 // la peña del Castillo, con pinos, pinos grandes y el humilladero
-const mRoca=M({color:0xd2c8b4,roughness:1});
-{const cx=-28,cz=7,R=7.6,T=.5,RP=35.5,HP=.35,HW=.65;
- // el murete sale del pretil del mirador, rodea la peña por delante y vuelve a él: ángulos donde el anillo corta el pretil
- const dC=Math.hypot(cx,cz),fi=Math.atan2(cz,cx),Rm=R+T/2,de=Math.acos((RP*RP-dC*dC-Rm*Rm)/(2*Rm*dC)),A0=fi+de-2*Math.PI,A1=fi-de;
- // plataforma elevada: el trozo del círculo de la peña que queda dentro del pretil
- {const sh=new THREE.Shape();const N=40;for(let i=0;i<=N;i++){const t=A0+(A1-A0)*i/N;const x=Math.cos(t)*(R+.05),y=Math.sin(t)*(R+.05);i?sh.lineTo(x,y):sh.moveTo(x,y)}
-  const pa=Math.atan2(cz+Math.sin(A1)*R,cx+Math.cos(A1)*R),pb=Math.atan2(cz+Math.sin(A0)*R,cx+Math.cos(A0)*R);for(let i=0;i<=12;i++){const t=pa+(pb-pa)*i/12;sh.lineTo(Math.cos(t)*(RP-.25)-cx,Math.sin(t)*(RP-.25)-cz)}
-  const pl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:HP,bevelEnabled:false}),M({color:0xa99a80,roughness:1}));pl.rotation.x=Math.PI/2;pl.position.set(cx,HP,cz);pl.receiveShadow=true;sc.add(pl)}
- // murete curvo de la misma mampostería que el pretil, con su albardilla
+const mRoca=M({color:0xd2c8b4,roughness:1,flatShading:true});
+var dentroPena=()=>false;
+{const RP=35.5,T=.5,HP=.35,HW=.65,ST=Math.PI/36;
+ // el murete es el propio pretil del mirador que se abomba hacia la explanada para rodear la peña:
+ // sale del pretil en curva suave (tramo 25), corre por delante de la peña y vuelve a él antes del Paseo Barco de Ávila (tramo 36)
+ const A0=24.5*ST,A1=36.5*ST,B=12,ss5=t=>t<=0?0:t>=1?1:t*t*t*(t*(t*6-15)+10);
+ const rho=a=>RP-B*Math.min(ss5((a-A0)/(2.5-A0)),ss5((A1-a)/(A1-2.95)));
+ dentroPena=(x,z)=>{const a=Math.atan2(z,x);return a>A0&&a<A1&&Math.hypot(x,z)>rho(a)-T/2-.4};
+ const NP=90,cen=[],nor=[];for(let i=0;i<=NP;i++){const a=A0+(A1-A0)*i/NP,r=rho(a);cen.push([Math.cos(a)*r,Math.sin(a)*r])}
+ for(let i=0;i<=NP;i++){const p0=cen[Math.max(0,i-1)],p1=cen[Math.min(NP,i+1)];let tx=p1[0]-p0[0],tz=p1[1]-p0[1];const l=Math.hypot(tx,tz);tx/=l;tz/=l;let nx=tz,nz=-tx;if(nx*cen[i][0]+nz*cen[i][1]>0){nx=-nx;nz=-nz}nor.push([nx,nz])}
+ // nor apunta hacia la explanada
+ const lado=d=>cen.map((c,i)=>[c[0]+nor[i][0]*d,c[1]+nor[i][1]*d]);
+ const cinta=(d0,d1)=>{const sh=new THREE.Shape(),A=lado(d1),Bk=lado(d0).reverse();A.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));Bk.forEach(p=>sh.lineTo(p[0],p[1]));return sh};
+ // plataforma elevada entre el murete y el borde del mirador
+ {const sh=new THREE.Shape(),A=lado(-T/2);A.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));for(let i=0;i<=24;i++){const a=A1-(A1-A0)*i/24;sh.lineTo(Math.cos(a)*(RP-.2),Math.sin(a)*(RP-.2))}
+  const pl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:HP,bevelEnabled:false}),M({color:0xa99a80,roughness:1}));pl.rotation.x=Math.PI/2;pl.position.y=HP;pl.receiveShadow=true;sc.add(pl)}
+ // murete de la misma mampostería que el pretil, con su albardilla
  const mmp=mMamp.clone();mmp.map=mMamp.map.clone();mmp.map.needsUpdate=true;mmp.map.repeat.set(.33,1/HW);mmp.map.offset.set(0,1-1/HW);
- const anillo=(r0,r1,t0,t1)=>{const sh=new THREE.Shape();sh.absarc(0,0,r1,t0,t1,false);sh.absarc(0,0,r0,t1,t0,true);return sh};
- const mu=new THREE.Mesh(new THREE.ExtrudeGeometry(anillo(R,R+T,A0,A1),{depth:HW,bevelEnabled:false,curveSegments:56}),mmp);mu.rotation.x=Math.PI/2;mu.position.set(cx,HW,cz);mu.castShadow=mu.receiveShadow=true;sc.add(mu);SOLID.push(mu);
- const al=new THREE.Mesh(new THREE.ExtrudeGeometry(anillo(R-.04,R+T+.04,A0,A1),{depth:.06,bevelEnabled:false,curveSegments:56}),M({color:0xd8cfbd,roughness:.85}));al.rotation.x=Math.PI/2;al.position.set(cx,HW+.06,cz);al.castShadow=al.receiveShadow=true;sc.add(al);
- // con rotation.x=+PI/2 la forma (x,y) queda en (x,z): el ángulo crece hacia +z
- // azulejos del Vía Crucis en la cara exterior
+ const mu=new THREE.Mesh(new THREE.ExtrudeGeometry(cinta(-T/2,T/2),{depth:HW,bevelEnabled:false}),mmp);mu.rotation.x=Math.PI/2;mu.position.y=HW;mu.castShadow=mu.receiveShadow=true;sc.add(mu);SOLID.push(mu);
+ const al=new THREE.Mesh(new THREE.ExtrudeGeometry(cinta(-T/2-.04,T/2+.04),{depth:.06,bevelEnabled:false}),M({color:0xd8cfbd,roughness:.85}));al.rotation.x=Math.PI/2;al.position.y=HW+.06;al.castShadow=al.receiveShadow=true;sc.add(al);
+ // azulejos del Vía Crucis en la cara que da a la explanada
  const azu=M({map:tex(48,64,(c,w,h)=>{c.fillStyle='#f3efe4';c.fillRect(0,0,w,h);c.strokeStyle='#2c5aa0';c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);c.fillStyle='#2c5aa0';c.fillRect(21,14,6,32);c.fillRect(13,22,22,5);c.fillStyle='#c79a3a';c.fillRect(8,50,32,4)}),roughness:.25});
  const ga=new THREE.PlaneGeometry(.24,.32);
- for(let i=0;i<14;i++){const t=A0+.3+(A1-A0-.6)*i/13,r=R+T+.012;const z=new THREE.Mesh(ga,azu);z.position.set(cx+Math.cos(t)*r,.34,cz+Math.sin(t)*r);z.rotation.y=Math.PI/2-t;sc.add(z)}
+ {const L=[0];for(let i=1;i<=NP;i++)L.push(L[i-1]+Math.hypot(cen[i][0]-cen[i-1][0],cen[i][1]-cen[i-1][1]));
+  for(let k=0;k<14;k++){const obj=L[NP]*(.12+.76*k/13);let i=0;while(i<NP-1&&L[i+1]<obj)i++;const c=cen[i],n=nor[i],d=T/2+.012;const z=new THREE.Mesh(ga,azu);z.position.set(c[0]+n[0]*d,.34,c[1]+n[1]*d);z.rotation.y=Math.atan2(n[0],n[1]);sc.add(z)}}
  // colisiones del murete
- const N=30;for(let i=0;i<N;i++){const t0=A0+(A1-A0)*i/N,t1=A0+(A1-A0)*(i+1)/N,xs=[],zs=[];for(const t of[t0,t1])for(const r of[R,R+T]){xs.push(cx+Math.cos(t)*r);zs.push(cz+Math.sin(t)*r)}COL.push({x1:Math.min(...xs)-.08,x2:Math.max(...xs)+.08,z1:Math.min(...zs)-.08,z2:Math.max(...zs)+.08})}
+ for(let i=0;i<NP;i+=2){const xs=[],zs=[];for(const j of[i,Math.min(NP,i+2)])for(const d of[-T/2,T/2]){xs.push(cen[j][0]+nor[j][0]*d);zs.push(cen[j][1]+nor[j][1]*d)}COL.push({x1:Math.min(...xs)-.08,x2:Math.max(...xs)+.08,z1:Math.min(...zs)-.08,z2:Math.max(...zs)+.08})}
  // la peña caliza: un risco alto y estriado y dos masas menores
- const rocas=[[-29.4,6.6,5.2,6.6,0],[-28.4,11.8,3,4.2,2],[-28.6,2.2,3.1,4.6,4]];
- for(const [x,z,r,h,sd] of rocas){const g=new THREE.IcosahedronGeometry(r,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)/r,Y=p.getY(i)/r,Z=p.getZ(i)/r;
-   // bultos grandes y redondeados de caliza, sin picos: ruido de baja frecuencia y cima abombada
-   let k=1+.13*Math.sin(X*2.6+sd)*Math.cos(Z*2.2-sd)+.08*Math.sin(Y*3.1+X*1.7+sd*2)+.05*Math.sin(Z*4.3-X*3.1+sd)+.05*Math.cos(Z*3.4+Y*2.3)+.025*Math.sin(X*7+Y*6+Z*5);
-   if(Y>.55)k*=1-.12*(Y-.55);
-   p.setXYZ(i,X*r*k,Y*r*k,Z*r*k)}
-  g.computeVertexNormals();const m=new THREE.Mesh(g,mRoca);m.scale.y=h/r;m.position.set(x,h*.32+HP*.5,z);m.rotation.y=sd*.7;m.castShadow=m.receiveShadow=true;sc.add(m);SOLID.push(m);COL.push({x1:x-r*.85,x2:x+r*.85,z1:z-r*.85,z2:z+r*.85})}}
+ const rocas=[[-30.4,6.8,5,7.2,0,1.45],[-30.6,15.2,3.2,3.6,2,1.5],[-31.2,-1.2,3.2,3.8,4,1.5]];
+ for(const [x,z,r,h,sd,lz] of rocas){const g=new THREE.IcosahedronGeometry(r,3),p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)/r,Y=p.getY(i)/r,Z=p.getZ(i)/r,an=Math.atan2(Z,X),hz=Math.hypot(X,Z);
+   // peña caliza: bloques abombados, grietas verticales y cima irregular con salientes, sin agujas
+   let k=1+.13*Math.sin(X*2.6+sd)*Math.cos(Z*2.2-sd)+.08*Math.sin(Y*3.1+X*1.7+sd*2)+.06*Math.sin(Z*4.3-X*3.1+sd)+.035*Math.sin(X*8+Y*7+Z*6);
+   k-=.07*Math.pow(Math.abs(Math.sin(an*5+sd+Y*.8)),6)*hz;
+   if(Y>.2)k*=1-.3*(Y-.2);
+   for(const [dx,dy,dz,am] of[[.45,.75,.35,.3],[-.5,.65,-.45,.26],[.15,.8,-.6,.22],[-.3,.5,.75,.2]]){const q=(X-dx)**2+(Y-dy)**2+(Z-dz)**2;k+=am*Math.exp(-q/.09)}
+   const est=Y*4.5+.3*Math.sin(an*2+sd);k*=1+.045*(est-Math.floor(est)-.5);
+   // laderas tendidas: la base se abre, sobre todo a lo largo del mirador
+   const ab=Math.max(0,.5-Y);p.setXYZ(i,X*r*k*(1+.22*ab),Y*r*k,Z*r*k*lz*(1+.75*ab))}
+  g.computeVertexNormals();const m=new THREE.Mesh(g,mRoca);m.scale.y=h/r;m.position.set(x,h*.32+HP*.5,z);m.castShadow=m.receiveShadow=true;sc.add(m);SOLID.push(m);COL.push({x1:x-r*.85,x2:x+r*.85,z1:z-r*.85*lz,z2:z+r*.85*lz})}}
 {const mTr=M({color:0x5b4130}),mCo=M({color:0x3d5a2f,roughness:.9});
  for(const [x,z,s2,inc,yb=0] of[[-21.5,0,1.15,.18],[-29.9,-8,1.05,-.12,-2.2],[-32.6,10.8,1.05,.1,.35],[-32.2,2.6,.95,-.12,.35],[-25.4,13.4,.8,.16,.35]]){const g=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.2*s2,.34*s2,7*s2,8),mTr);tr.position.y=3.5*s2;g.add(tr);
   for(const [dx,dy,dz,r] of[[0,7.4,0,2.8],[1.6,6.6,.6,2],[-1.5,6.8,-.5,2.1],[.4,8.2,-.8,1.8]]){const c=new THREE.Mesh(new THREE.SphereGeometry(r*s2,10,7),mCo);c.scale.y=.45;c.position.set(dx*s2,dy*s2,dz*s2);c.castShadow=true;g.add(c)}
@@ -3260,7 +3271,7 @@ const pilon=new THREE.Group();{const g=pilon;const b=new THREE.Mesh(new THREE.Bo
  const fr=new THREE.Mesh(new THREE.BoxGeometry(.9,1.3,.06),mRojo);fr.position.set(0,1.45,.41);g.add(fr);const ar=new THREE.Mesh(new THREE.CircleGeometry(.45,20,0,Math.PI),mRojo);ar.position.set(0,2.1,.44);g.add(ar);
  const im=new THREE.Mesh(new THREE.PlaneGeometry(.6,.95),M({map:tex(64,96,(c,w,h)=>{c.fillStyle='#e9dcc0';c.fillRect(0,0,w,h);c.fillStyle='#6f93cf';c.beginPath();c.moveTo(32,18);c.lineTo(14,86);c.lineTo(50,86);c.fill();c.fillStyle='#e8c9a6';c.beginPath();c.arc(32,16,6,0,7);c.fill();c.fillStyle='#c9962e';c.fillRect(26,4,12,5);c.strokeStyle='#2f5aa8';c.lineWidth=3;c.strokeRect(2,2,w-4,h-4)}),roughness:.3}));im.position.set(0,1.45,.45);g.add(im);
  const c1=new THREE.Mesh(new THREE.BoxGeometry(.05,.75,.05),mHierro);c1.position.y=3.3;g.add(c1);const c2=new THREE.Mesh(new THREE.BoxGeometry(.45,.05,.05),mHierro);c2.position.y=3.45;g.add(c2);const c3=new THREE.Mesh(new THREE.TorusGeometry(.1,.015,4,12),mHierro);c3.position.y=3.45;g.add(c3);
- {const t=.32;g.position.set(-28+Math.cos(t)*6.1,.35,7+Math.sin(t)*6.1);g.rotation.y=Math.PI/2-t}g.traverse(o=>o.castShadow=true);sc.add(g);tag(g,'pilon','El humilladero de la Virgen',2.1)}
+ {const a=2.86,r=24.5;g.position.set(Math.cos(a)*r,.35,Math.sin(a)*r);g.rotation.y=Math.PI/2-(a-Math.PI)}g.traverse(o=>o.castShadow=true);sc.add(g);tag(g,'pilon','El humilladero de la Virgen',2.1)}
 
 
 // ---- SANTUARIO: fachada de sillería con dos torres ----
@@ -5255,7 +5266,7 @@ const LUZ=(()=>{const KF=[
 // ---- VIDAS ESCONDIDAS: tres corazones por el pueblo (cerro del Santuario, mirador del Paso de la Bandera y tras el Arco de los Reyes Católicos) ----
 const VEXTRA=[];{const sh=new THREE.Shape();sh.moveTo(0,-.5);sh.bezierCurveTo(-.15,-.3,-.55,-.1,-.55,.2);sh.bezierCurveTo(-.55,.48,-.2,.55,0,.3);sh.bezierCurveTo(.2,.55,.55,.48,.55,.2);sh.bezierCurveTo(.55,-.1,.15,-.3,0,-.5);
  const g=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});g.center();const mat=M({color:0xe0242c,emissive:0xff2a2a,emissiveIntensity:.55,roughness:.3,metalness:.2});
- for(const [id,x,z,y,donde] of[['vx1',-26,22,0,'en el cerro del Santuario'],['vx2',RT.E.x,RT.E.z,RT.E.h(RT.E.x,RT.E.z),'en el mirador del Paso de la Bandera'],['vx3',CX-54.2,38,2.62,'tras el Arco de los Reyes Católicos']]){
+ for(const [id,x,z,y,donde] of[['vx1',-17.8,28.9,0,'en el cerro del Santuario'],['vx2',RT.E.x,RT.E.z,RT.E.h(RT.E.x,RT.E.z),'en el mirador del Paso de la Bandera'],['vx3',CX-54.2,38,2.62,'tras el Arco de los Reyes Católicos']]){
   const m=new THREE.Mesh(g,mat);m.position.set(x,y+1.2,z);m.scale.setScalar(.9);sc.add(m);const l=new THREE.PointLight(0xff4040,.8,6);l.position.set(x,y+1.4,z);if(!TOUCH)sc.add(l);VEXTRA.push({id,m,l,x,z,y,donde});if(S.f[id]){m.visible=false;l.intensity=0}}}
 // ---- ÁLBUM DE FOTOS: una foto de recuerdo por capítulo, en lugares marcados con una señal de fotografía ----
 // s: donde se pone el jugador (y la cámara); v: a qué mira la foto; need: cuándo existe el lugar
@@ -5794,7 +5805,7 @@ const MUSI=(()=>{let N=null,quiere=true,gesto=false;try{quiere=localStorage.getI
  const hz=m=>440*Math.pow(2,(m-69)/12);
  const ACO=[[50,57,62,65],[46,53,58,62],[43,50,55,58],[45,52,57,61]];// Rem, Sib, Solm, La
  const MEL=[62,64,65,67,69,70,73,74,77,81];
- const arranca=()=>{const a=ac();if(!a||N)return;const T=a.currentTime,m=a.createGain();m.gain.setValueAtTime(0,T);m.gain.linearRampToValueAtTime(.1,T+4);m.connect(a.destination);
+ const arranca=()=>{const a=ac();if(!a||N)return;const T=a.currentTime,m=a.createGain();m.gain.setValueAtTime(0,T);m.gain.linearRampToValueAtTime(.25,T+4);const cp=a.createDynamicsCompressor();cp.threshold.value=-20;cp.ratio.value=3;cp.attack.value=.02;cp.release.value=.4;m.connect(cp);cp.connect(a.destination);
   // eco de sala: respuesta de ruido que se apaga en tres segundos
   const len=a.sampleRate*3.2,ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
   const rv=a.createConvolver();rv.buffer=ir;const rg=a.createGain();rg.gain.value=.55;rv.connect(rg).connect(m);
