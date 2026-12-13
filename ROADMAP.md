@@ -334,3 +334,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Si algo falla, tiene una red de seguridad: se quita sola.
 - Al elegir jugar, volver a jugar o reiniciar un capítulo, tras la pantalla de carga se entra directamente en el capítulo, sin volver a la portada. Lo mismo al volver a un punto de control a mitad de partida.
 - El sonido se activa con el primer toque o tecla, porque el navegador no deja reproducir audio sin una interacción.
+
+## Monte Arabí con su forma real
+- El macizo deja de ser una muela escalonada de arenisca: ahora es una cúpula de cumbre cónica (más empinada a levante) con lomas largas y bajas a los lados, como se ve desde la llanura.
+- Menos altura y volumen: ya no tapa el horizonte desde el aparcamiento ni desde la carretera.
+- Laderas cubiertas de pinar y matorral verde oscuro; la caliza gris crema solo aflora en repisas sueltas de la mitad alta.

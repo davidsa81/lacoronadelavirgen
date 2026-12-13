@@ -2151,35 +2151,41 @@ function spawn11(){if(C11)return;hideEnc();const c={};C11=c;const Y=-1.3,PI=Math
   {const n=320,im=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),mAre2,n),o=new THREE.Object3D();for(let i=0;i<n;i++){const v=pts[Math.floor(Math.random()*pts.length)],s=.06+Math.pow(Math.random(),3)*.26,x=v.x+(Math.random()-.5)*3.4,z=v.z+(Math.random()-.5)*3.4;o.position.set(x,H(x,z)+s*.25,z);o.scale.set(s*1.3,s*.7,s);o.rotation.set(Math.random(),Math.random()*6,0);o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.position.x=0;G.add(im)}
   c.sendero=pts.map(v=>[v.x,v.z]);for(let i=10;i<pts.length-6;i+=24){const v=pts[i],x=v.x+1.6,z=v.z;caja(.14,.9,.14,mMad,x,H(x,z),z);caja(.15,.12,.15,M({color:0xf2f2f2}),x,H(x,z)+.7,z);caja(.15,.08,.15,M({color:0x3f8a3a}),x,H(x,z)+.62,z)}}
  const dTr=(x,z)=>{let d=1e9;for(const p of c.sendero){const e=Math.hypot(p[0]-x,p[1]-z);if(e<d)d=e}return d};
- {// ---- el macizo del Arabí, a escala real: unos 7,5 km de punta a punta y 3,5 km de fondo ----
-  // Tres muelas de cima plana (el Arabí, el Arabinejo al oeste y un espolón al este), con cortados escalonados de arenisca,
-  // pinar en las laderas suaves y llanura de cultivo alrededor. Se dibuja como fondo, detrás de todo, para que la
+ {// ---- el macizo del Arabí: cúpula de cumbre cónica con lomas bajas a los lados ----
+  // Laderas cubiertas de pinar y matorral, repisas de caliza sólo cerca de la cima y llanura de cultivo alrededor. Se dibuja como fondo, detrás de todo, para que la
   // distancia de visión del juego no lo recorte; lo cercano (rocas, abrigos, árboles) se pinta por delante.
   const OX=120,OZ=-1100,KS=.12;let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
   const vn=(x,y)=>{const ix=Math.floor(x),iy=Math.floor(y);let fx=x-ix,fy=y-iy;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);const a=hs(ix,iy),b=hs(ix+1,iy),c2=hs(ix,iy+1),d=hs(ix+1,iy+1);return a+(b-a)*fx+(c2-a)*fy+(a-b-c2+d)*fx*fy};
   const fb=(x,y,o=5)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*vn(x,y);x=x*2.03+1.7;y=y*2.03+9.2;a*=.5}return s};
-  // muelas: centro, radios, altura y giro
-  const MU=[[0,-930,1900,880,380,.08],[-2500,-820,1150,560,230,-.12],[2700,-1350,1250,650,300,.15],[1050,-2050,900,520,250,.3]];
+  // el Arabí: cúpula redondeada con la cumbre algo cónica y más tendida a poniente; a los lados, lomas largas y bajas
+  const MU=[[150,-990,1350,900,285,.08,1],[-2150,-760,1750,470,92,-.1,0],[2350,-1150,1650,520,118,.12,0],[950,-1950,950,520,135,.3,0]];
   const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-  // escalones de arenisca: la ladera sube a saltos (cortado, rellano, cortado)
-  const esc=t=>{const n=5,f=t*n,i=Math.floor(f),r=f-i;return Math.min(1,(i+ss(.3,.5,r)*.85+r*.15)/n)};
-  const alt=(x,z)=>{let h=0;for(const [cx,cz,ax,az,H0,ro] of MU){const dx=x-cx,dz=z-cz,c=Math.cos(ro),s=Math.sin(ro),u=(dx*c-dz*s)/ax,w=(dx*s+dz*c)/az;
-    // el borde se come con la erosión: barrancos y entrantes
-    const er=ss(120,700,Math.hypot(x-10,z)),d=Math.sqrt(u*u+w*w)+((fb(x*.0016,z*.0016)-.5)*.42+(fb(x*.006,z*.006)-.5)*.12)*er;const t=ss(1.05,.62,d),tq=Math.min(1,Math.max(0,t+(fb(x*.0045+2,z*.0045)-.5)*.22+(fb(x*.02,z*.02)-.5)*.05));h=Math.max(h,H0*(esc(tq)*.82+t*.18)*(.93+.1*fb(x*.002+5,z*.002)))}
-   // laderas de derrubios al pie y lomas suaves en la llanura
-   return h+18*fb(x*.0011+3,z*.0011)*ss(700,2200,Math.hypot(x-10,z-300))-3};
+  // repisas de caliza sólo en lo alto
+  const esc=t=>{const n=6,f=t*n,i=Math.floor(f),r=f-i;return Math.min(1,(i+ss(.35,.6,r)*.8+r*.2)/n)};
+  const alt=(x,z)=>{let h=0;for(const [cx,cz,ax,az,H0,ro,pk] of MU){const dx=x-cx,dz=z-cz,c=Math.cos(ro),s=Math.sin(ro),u=(dx*c-dz*s)/ax,w=(dx*s+dz*c)/az;
+    const er=ss(120,700,Math.hypot(x-10,z)),d=Math.sqrt(u*u+w*w)+((fb(x*.0016,z*.0016)-.5)*.3+(fb(x*.006,z*.006)-.5)*.08)*er;
+    let t=ss(1,0,d)*.45+Math.pow(Math.max(0,1-d),1.3)*.55;
+    if(pk){// la cumbre, desplazada a levante: por ese lado cae más fuerte
+     const dp=Math.hypot((dx-260)/(dx>260?560:760),(dz+80)/480);t=t*.58+Math.pow(Math.max(0,1-dp),1.5)*.48}
+    t=Math.max(0,t+(fb(x*.0045+2,z*.0045)-.5)*.08*t);
+    // repisas de caliza sueltas, no anillos: sólo donde aflora la roca y desfasadas
+    const ro2=ss(.3,.55,t)*ss(.36,.52,fb(x*.004+20,z*.004))*.75,te=Math.min(1,t+(fb(x*.003+9,z*.003)-.5)*.07);h=Math.max(h,H0*(t*(1-ro2)+(esc(te)+t-te)*ro2)*(.95+.07*fb(x*.002+5,z*.002)))}
+   return h+14*fb(x*.0011+3,z*.0011)*ss(700,2200,Math.hypot(x-10,z-300))-3};
   const NX=260,NZ=230,pos=[],col=[],idx=[];
   for(let j=0;j<=NZ;j++){const v=j/NZ,z=v<.1?1500-v/.1*1400:v<.82?100-(v-.1)/.72*1900:-1800-Math.pow((v-.82)/.18,1.2)*1800;for(let i=0;i<=NX;i++){const u=i/NX*2-1,x=Math.sign(u)*Math.pow(Math.abs(u),1.35)*4600;
    const wx=OX+x,wz=OZ+z,h=alt(x,z);
    // al pie, la llanura sigue la pendiente del terreno del sendero para que el monte arranque donde acaba
    const base=-1.3+.055*Math.min(Math.max(-928-wz,0),400)*Math.max(0,1-Math.abs(x)/1800);
    pos.push(x,base+h-2,z);
-   // color: arenisca en bandas (crema, ocre, rojizo), pinar en lo poco empinado y alto, campos en la llanura
-   const band=[[.76,.62,.48],[.72,.57,.43],[.66,.52,.4],[.78,.67,.54],[.7,.56,.44]][(Math.floor(h/14+fb(x*.002,z*.002)*1.2)%5+5)%5];
-   const pinar=ss(15,60,h)*ss(.5,.68,fb(x*.004+7,z*.004))*(1-ss(.8,1,h/380));
-   const campo=1-ss(4,26,h),k=fb(x*.0025,z*.0025+40);const fc=k>.55?[.62,.56,.36]:k>.45?[.56,.5,.32]:[.66,.52,.36];
-   let cc=band.map((b,q)=>b*(1-pinar)+[.2,.23,.13][q]*pinar);cc=cc.map((b,q)=>b*(1-campo)+fc[q]*campo);const jt=(.94+rr()*.1)*.76;col.push(Math.pow(cc[0]*jt,2.2),Math.pow(cc[1]*jt,2.2),Math.pow(cc[2]*jt,2.2))}}
+   // color: pinar y matorral verde oscuro en casi todo el monte; caliza gris crema en repisas altas; campos en la llanura
+   const kv=fb(x*.004+7,z*.004),kv2=fb(x*.018,z*.018+3);
+   const verde=kv>.56?[.17,.21,.12]:kv>.44?[.23,.27,.15]:[.31,.32,.2];
+   const roca=ss(80,170,h)*ss(.33,.5,fb(x*.003+11,z*.009+h*.006))*.95+ss(.62,.75,kv2)*ss(40,120,h)*.25;
+   const lima=[.74,.71,.64],pinar=ss(6,24,h);
+   let cc=verde.map((g2,q)=>g2*(1-roca)+lima[q]*roca);
+   const campo=1-pinar,k=fb(x*.0025,z*.0025+40);const fc=k>.55?[.62,.56,.36]:k>.45?[.56,.5,.32]:[.66,.52,.36];
+   cc=cc.map((b,q)=>b*(1-campo)+fc[q]*campo);const jt=(.94+rr()*.1)*.76;col.push(Math.pow(cc[0]*jt,2.2),Math.pow(cc[1]*jt,2.2),Math.pow(cc[2]*jt,2.2))}}
   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c2=a+NX+1,d=c2+1;idx.push(a,b,c2,b,d,c2)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
   const tRoca=new THREE.TextureLoader().load('tex/roca_d.jpg');tRoca.wrapS=tRoca.wrapT=THREE.RepeatWrapping;tRoca.encoding=THREE.sRGBEncoding;tRoca.anisotropy=4;
@@ -2189,17 +2195,18 @@ function spawn11(){if(C11)return;hideEnc();const c={};C11=c;const Y=-1.3,PI=Math
    sh.fragmentShader='varying vec3 vMP;varying vec3 vVP;varying vec3 vON;uniform vec3 uFog;uniform float uKS;uniform sampler2D tR;\nfloat mh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}\nfloat mn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1,0)),f.x),mix(mh(i+vec2(0,1)),mh(i+vec2(1,1)),f.x),f.y);}\n'
     +sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     // estratos finos de la arenisca y moteado de matorral
-    float st=mn(vec2(vMP.y*.9,vMP.x*.004))*.5+mn(vMP.xz*.05)*.5;diffuseColor.rgb*=.74+.42*st;
+    float st=mn(vec2(vMP.y*.9,vMP.x*.004))*.5+mn(vMP.xz*.05)*.5;diffuseColor.rgb*=.9+.18*st;
     // roca fotográfica en triplanar: en los cortados se ven las capas; en lo llano, el moteado
     vec3 bw=pow(abs(normalize(vON)),vec3(4.));bw/=bw.x+bw.y+bw.z;
     vec3 rk=texture2D(tR,vMP.zy*.045).rgb*bw.x+texture2D(tR,vMP.xz*.03).rgb*bw.y+texture2D(tR,vMP.xy*.045).rgb*bw.z;
     rk+=texture2D(tR,vMP.xz*.004+vMP.y*.002).rgb;rk*=.5;
     float cl=1.-smoothstep(.55,.85,abs(normalize(vON).y));
-    diffuseColor.rgb*=mix(vec3(1.),clamp(rk/vec3(.36,.34,.3),0.,2.2),.45+.4*cl);
-    diffuseColor.rgb*=1.-.22*cl;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.7,.67,.6),cl*.55);
+    diffuseColor.rgb*=mix(vec3(1.),clamp(rk/vec3(.36,.34,.3),0.,2.2),.12+.6*cl);
+    diffuseColor.rgb*=1.-.15*cl;
     // matorral y pinos sueltos en rellanos y laderas tendidas: motas oscuras
-    float fl=smoothstep(.3,.75,normalize(vON).y),ve=smoothstep(.4,.62,mn(vMP.xz*.012)*.55+mn(vMP.xz*.11)*.45)*fl*(1.-smoothstep(330.,380.,vMP.y));
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.065,.035)*(.7+.6*mn(vMP.xz*.4)),ve*.85);`)
+    float fl=smoothstep(.3,.75,normalize(vON).y),ve=smoothstep(.4,.62,mn(vMP.xz*.012)*.55+mn(vMP.xz*.11)*.45)*fl;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.06,.085,.045)*(.7+.6*mn(vMP.xz*.4)),ve*.7);`)
     .replace('#include <fog_fragment>',`#include <fog_fragment>
     // bruma de la distancia (la real, no la de la escena reducida)
     {float dd=length(vVP)/uKS;float hz=(1.-exp(-dd/3200.))*.8;hz=max(hz,(1.-smoothstep(0.,140.,vMP.y))*smoothstep(500.,2500.,dd)*.75);gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog,hz);}`)};
