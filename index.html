@@ -3610,14 +3610,14 @@ const CARG=(()=>{const T=THREE;
  const luna=une([perfil([[-1.32,.93],[-1.0,1.37],[.42,1.38],[.98,.93]],1.52,.05)]);
  // molduras negras: paragolpes bajos, rejilla, retrovisores, faldones y matrícula
  const m1=[];const bx=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);m1.push(g)};
- bx(1.8,.16,.14,0,.36,2.1);bx(1.8,.16,.14,0,.36,-2.1);bx(1.0,.14,.04,0,.6,2.15);bx(.18,.09,.12,-.93,1.0,.75);bx(.18,.09,.12,.93,1.0,.75);bx(.04,.08,2.0,-.89,.33,0);bx(.04,.08,2.0,.89,.33,0);
+ bx(1.8,.16,.14,0,.36,2.16);bx(1.8,.16,.14,0,.36,-2.16);bx(1.0,.14,.04,0,.6,2.19);bx(.18,.09,.12,-.93,1.0,.75);bx(.18,.09,.12,.93,1.0,.75);bx(.04,.08,2.0,-.89,.33,0);bx(.04,.08,2.0,.89,.33,0);
  const moldura=une(m1);
- const mat=[];const pb=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);mat.push(g)};pb(.52,.12,.02,0,.5,-2.13);pb(.52,.12,.02,0,.42,2.18);
+ const mat=[];const pb=(w,h,d,x,y,z)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y,z);mat.push(g)};pb(.52,.12,.02,0,.52,-2.2);pb(.52,.12,.02,0,.5,2.2);
  const tire=[],rim=[];for(const [x,z] of[[-.79,ZR],[.79,ZR],[-.79,-ZR],[.79,-ZR]]){const t=new T.CylinderGeometry(RR,RR,.22,18);t.rotateZ(Math.PI/2);t.translate(x,RR,z);tire.push(t);
    const r=new T.CylinderGeometry(.21,.21,.235,10);r.rotateZ(Math.PI/2);r.translate(x,RR,z);rim.push(r)}
  const neum=une(tire),llanta=une([...rim,...mat]);
- const faros=une([-.6,.6].map(x=>{const g=new T.BoxGeometry(.38,.13,.06);g.translate(x,.73,2.09);return g}));
- const pilotos=une([-.62,.62].map(x=>{const g=new T.BoxGeometry(.36,.12,.06);g.translate(x,.76,-2.1);return g}));
+ const faros=une([-.6,.6].map(x=>{const g=new T.BoxGeometry(.38,.13,.06);g.translate(x,.73,2.12);return g}));
+ const pilotos=une([-.6,.6].map(x=>{const g=new T.BoxGeometry(.42,.14,.06);g.translate(x,.74,-2.18);return g}));
  return {carro,luna,moldura,neum,llanta,faros,pilotos}})();
 const CARM={},CARMC={luna:M({color:0x1a222c,metalness:.6,roughness:.08}),moldura:M({color:0x16171a,roughness:.7}),neum:M({color:0x121212,roughness:.9}),llanta:M({color:0xb9bcc0,metalness:.7,roughness:.3})};
 function coche(color){const g=new THREE.Group();const mc=CARM[color]||(CARM[color]=M({color,metalness:.45,roughness:.32}));

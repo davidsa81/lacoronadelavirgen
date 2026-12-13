@@ -344,3 +344,4 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Nuevo modelo de turismo: perfil lateral curvo con cantos redondeados, capó y maletero inclinados, lunas, pilares, pasos de rueda, llantas, paragolpes, retrovisores, faldones y matrículas.
 - Sin coste de rendimiento: la geometría se crea una vez y la comparten todos los coches, con 7 mallas por coche (antes ~11).
 - Motor más sutil: onda suave en lugar de diente de sierra, menos volumen y chirridos de frenada y derrape más bajos.
+- Luces traseras, faros, rejilla, matrículas y paragolpes sacados fuera del canto redondeado de la carrocería, que los tapaba.
