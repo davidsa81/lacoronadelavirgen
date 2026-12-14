@@ -395,3 +395,11 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - El esqueleto antiguo sigue moviéndolos (invisible): andar, hablar (abren la mandíbula), sentarse, arrodillarse, aplaudir. Cada fotograma se copia su postura a los huesos del avatar (0,15 ms con 74 personajes).
 - Las estatuas usan el mismo modelo con material de bronce o piedra. Lo que se cuelga de la cabeza (pañuelos, bicornio) se ajusta a la cabeza real.
 - Formato: glTF en JSON (`av/*.json`) y texturas WebP (`av/<modelo>/`), unos 13 MB en total; se cargan en segundo plano y, si fallan, se queda la figura anterior.
+
+## Trajes de fiesta, personajes distintos y ajustes de escenario
+- Pajes con su traje: el niño con casaca azul de galón dorado, pechera blanca, charreteras, bicornio y espadín; la niña con vestido rosa de volantes, mangas de farol, capota con pluma y vara con corazón y lazos.
+- Tiradores de arcabuz con frac negro de faldones, camisa blanca, pajarita, guantes negros, banda celeste anudada y sombrero de fieltro con borlas; arcabuz de culata tallada, cañón de latón y cordón rojo. El Capitán, el Alférez y Pascual, el Tío de la Puncha, también van de tirador.
+- Seis variantes de cara y pelo para los tiradores, para que no salgan todos iguales.
+- Cada personaje con nombre tiene su propio cuerpo, y quien reaparece en otro capítulo conserva el suyo (Ginés y el tío Fulgencio ya no se parecen).
+- La gota de cera roja del Santuario queda escondida entre el altar y el retablo, y solo se recoge después de examinar la urna.
+- Árboles y casas de la bajada del Santuario asentados sobre el terreno: los pinos toman la altura real de la ladera y las casas llevan zócalo hasta el suelo.

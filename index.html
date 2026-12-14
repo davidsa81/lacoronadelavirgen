@@ -995,13 +995,13 @@ function hideEnc(){const e=NPC.encarna;if(!e.visible)return;e.visible=false;cons
 function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.visible=false;const i=COL.indexOf(self.C2COL);if(i>=0)COL.splice(i,1)}const m6=!!(S.f.proc6&&!S.f.fin6),m12=!!(S.f.ch12&&!S.f.fin12);
  const mk=(o,lx,z,r)=>{const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r||0;sc.add(h);DYN.push(h);return h};
  const c={mem:[],s:0,tgt:0,yaw:YAW5[0],puffs:[],m6,m12};C5=c;
- const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a};
- const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),gold=M({color:0xc9a227,metalness:.75,roughness:.3});
+ const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a,traje:'arcabucero'};
+ const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7}),gold=M({color:0xc9a227,metalness:.75,roughness:.3});
  const add=(h,a,l,o={})=>{const m={h,a,l,w:0,ph:Math.random()*6,...o};c.mem.push(m);return m};
  // la Compañía: arcabuceros delante (solo los hombres disparan), el Capitán con su bastón y, detrás, el Alférez (Mayordomo de la Bandera)
  const pel=[0x2a2018,0x3a2a1e,0x1e1a16,0x5a4a3a,0x8a8580,0x2b1d14];
  // escuadras de arcabuceros formadas delante de la Virgen: cada una con su cabo al frente y sus tiradores en dos filas
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.BoxGeometry(.07,.12,.55),mArc);cu.position.z=-.2;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.05,8),mCan);ca.rotation.x=Math.PI/2;ca.position.z=.55;g.add(ca);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
  const mBanda=M({color:0xb3261e,roughness:.7});let nT=0;
  for(let e=0;e<3;e++){const a0=6.6+e*6.4;
   {const h=mk({...trj,hair:pel[(e+3)%6],h:1},0,0);const bd=new THREE.Mesh(new THREE.BoxGeometry(.46,.09,.36),mBanda);bd.position.set(0,.36,0);bd.rotation.z=.75;h.userData.P.torso.add(bd);arma(h);add(h,a0+4.7,0,{arc:1})}
@@ -1016,10 +1016,8 @@ function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.vi
   const fg=new THREE.Group();const asta=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.7,8),M({color:0xcfd2d6,metalness:.7,roughness:.3}));fg.add(asta);
   const pa=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.35,12,6),M({map:fx,side:THREE.DoubleSide,roughness:.8}));pa.position.set(.9,.17,0);fg.add(pa);ondea(pa,-1,.12);
   fg.position.set(.2,1.35,.25);h.add(fg);c.ban=add(h,2.2,0,{fg})}
- {const h=mk({top:0x3c78c8,bottom:0xf4f4f4,shirt:0xf4f4f4,shoe:0x111111,hair:0x6a4a2a,h:.6},0,0);const P2=h.userData.P;const bi=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.08,3),M({color:0x111114}));bi.rotation.set(Math.PI/2,0,Math.PI/2);bi.scale.set(1.3,1,.6);bi.position.y=.12;P2.head.add(bi);
-  for(const sx of[-1,1]){const ch=new THREE.Mesh(new THREE.BoxGeometry(.09,.03,.09),M({color:0xd8b040,metalness:.6}));ch.position.set(sx*.22,.6,0);P2.torso.add(ch)}c.paje1=add(h,2.6,-.75)}
- {const h=mk({top:0xf6f1ec,bottom:0xf6f1ec,skirt:0xf1c8d2,longHair:true,hair:0xc79a5a,h:.6},0,0);const va=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.3,6),M({color:0xf4f4f4}));va.position.set(.28,.62,.08);h.add(va);
-  const lz=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),M({color:0xf7f3ea}));lz.position.set(.28,1.3,.08);h.add(lz);c.paje2=add(h,2.6,.75)}
+ {const h=mk({av:'Male_Child_01@Paje_Nino',traje:'paje',top:0x24566e,bottom:0xf1eee6,shirt:0xf4f4f4,shoe:0x111111,hair:0x6a4a2a,h:.7},0,0);c.paje1=add(h,2.6,-.75)}
+ {const h=mk({av:'Female_Child_01@Paje_Nina',traje:'paja',top:0xefbec5,bottom:0xf6ece8,skirt:0xefbec5,longHair:true,hair:0xc79a5a,h:.68},0,0);c.paje2=add(h,2.6,.75)}
  // las andas con la Virgen: varales, faldón, flores, faroles, manto azul celeste, corona y resplandor; cuatro portadores
  {const g=new THREE.Group();const red=M({color:0x7a1c22,roughness:.8});
   for(const s of[-1,1]){const v=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3,8),M({color:0x5a3a22}));v.rotation.x=Math.PI/2;v.position.set(s*.75,1.12,0);g.add(v)}
@@ -2590,15 +2588,15 @@ function castillo12(c){if(!FW.luz){FW.luz=new THREE.PointLight(0xffffff,0,160,1.
  for(let a=-Math.PI;a<Math.PI;a+=.105){const x=Math.cos(a)*29.5,z=Math.sin(a)*29.5;if(Math.abs(a+.134)<.3||Math.abs(a-1.744)<.42||z<-21)continue;if(ok(x,z))pts.push([x,z])}
  for(let z=-3.2;z>-30;z-=2.2)for(const x of[-9.3,9.3])if(ok(x,z))pts.push([x,z]);for(let x=-8;x<=8;x+=2.2)if(ok(x,-27.5))pts.push([x,-27.5]);
  for(let x=-13;x<=13;x+=2.1)if(Math.abs(x)>3.2&&ok(x,-3))pts.push([x,-3]);
- const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a};
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.BoxGeometry(.07,.12,.55),mArc);cu.position.z=-.2;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.05,8),mCan);ca.rotation.x=Math.PI/2;ca.position.z=.55;g.add(ca);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
+ const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7}),trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a,traje:'arcabucero'};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
  {const MX=56;if(pts.length>MX){const q=[];for(let i=0;i<MX;i++)q.push(pts[Math.floor(i*pts.length/MX)]);pts.length=0;pts.push(...q)}}
  let k=0;for(const [x,z] of pts){let m=ar[k++];if(!m){const h=human({...trj,hair:pel12[k%6],h:.94+(k%5)*.015});arma(h);sc.add(h);DYN.push(h);m={h,a:null,l:0,w:0,ph:0,arc:1};c.mem.push(m)}
   m.a=null;m.fijo=1;m.h.position.set(x,groundY(x,z),z);m.h.rotation.y=Math.atan2(PINO12.x-x,PINO12.z-z);animate(m.h,0,0,false,0)}
  for(;k<ar.length;k++){ar[k].fijo=1;ar[k].a=null;ar[k].h.visible=false}c.arcs=null;
  // Fulgencio, que lleva cincuenta años disparando en la Subida, mira desde un lado; Salvador, el pirotécnico, en el mirador con su pupitre de disparo
  const mk=(id,o,x,z,r,lab)=>{const h=human(o);h.position.set(x,groundY(x,z),z);h.rotation.y=r;sc.add(h);DYN.push(h);COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});if(id)tag(h,id,lab,groundY(x,z)+1.55);return h};
- c.ful=mk('fulgencio12',{top:0x5a4a3a,bottom:0x3e3a33,hair:0xd8d4cc,cap:0x2a2a2e,h:.96},9.2,16.8,Math.atan2(PINO12.x-9.2,PINO12.z-16.8),'Hablar con el tío Fulgencio');
+ c.ful=mk('fulgencio12',{av:'Gardener_Male_01',top:0x5a4a3a,bottom:0x3e3a33,hair:0xd8d4cc,cap:0x2a2a2e,h:.96},9.2,16.8,Math.atan2(PINO12.x-9.2,PINO12.z-16.8),'Hablar con el tío Fulgencio');
  c.sal=mk('salvador12',{top:0x2b4a7a,bottom:0x2b2b30,hair:0x3a2a1e,cap:0xb3261e,h:1},1.4,31,Math.PI,'Hablar con Salvador, el pirotécnico');
  {const g=new THREE.Group(),m1=M({color:0x3a3a40,roughness:.6}),m2=M({color:0x1d1d22});const caja=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,.55),m1);caja.position.y=.92;caja.rotation.x=-.35;g.add(caja);
   for(const sx of[-.38,.38])for(const sz of[-.2,.2]){const p=new THREE.Mesh(new THREE.BoxGeometry(.05,.9,.05),m2);p.position.set(sx,.45,sz);g.add(p)}
@@ -3164,7 +3162,7 @@ const mPiedraBlanca=M({color:0xe8e6e0,roughness:.6}),mOscuro=M({color:0x1a1d24})
 
 const COL=[],SOLID=[],INT=[];
 function box(w,h,d,mat,x,y,z,col=true,id){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;sc.add(m);if(col){COL.push({x1:x-w/2,x2:x+w/2,z1:z-d/2,z2:z+d/2,id,y2:y+h});SOLID.push(m)}return m}
-function tag(obj,id,label,focusY){obj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3());if(focusY!=null)c.y=focusY;INT.push({obj,id,label,c})}
+function tag(obj,id,label,focusY){if(obj.userData&&obj.userData.o&&!obj.userData.nom)obj.userData.nom=id;obj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3());if(focusY!=null)c.y=focusY;INT.push({obj,id,label,c})}
 
 // ---- Alturas del suelo: escalinata y nave elevadas ----
 const FY=1.2;// suelo de la nave
@@ -3490,7 +3488,7 @@ const RY=x=>-(Math.max(37,x)-37)*.13,RA=Math.atan(.13);
  const pap=new THREE.Mesh(new THREE.CylinderGeometry(.25,.22,.8,12),M({color:0x2f6b3c,roughness:.6}));pap.position.set(43,RY(43)+.4,.1);sc.add(pap);
  // pinos de la ladera, por debajo del camino
  {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(2.4,10,7),M({color:0x2f4a26}),40),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.3,5,6),M({color:0x5a3d26}),40),o=new THREE.Object3D();
-  for(let i=0;i<40;i++){const x=34+Math.random()*22,z=3+Math.random()*14,y=RY(x)-3-(z-3)*.5;o.position.set(x,y,z);o.scale.set(1,.55,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y-3,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
+  for(let i=0;i<40;i++){const x=34+Math.random()*22,z=3+Math.random()*14,y=Math.min(RY(x)-3-(z-3)*.5,Math.max(-70,-(Math.hypot(x,z)-37)*1.207)-.15);o.position.set(x,y,z);o.scale.set(1,.55,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y-3,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
  // en la curva: aseos, fuente de piedra, banco y otro humilladero
  {const y=RY(56);const a=new THREE.Group();const c=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.5,1.8),mCal);c.position.y=1.25;a.add(c);
   const sh=new THREE.Shape();sh.moveTo(-1.5,0);sh.lineTo(1.5,0);sh.lineTo(0,.55);sh.lineTo(-1.5,0);const t=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:2.1,bevelEnabled:false}),mTeja);t.position.set(0,2.5,-1.05);a.add(t);
@@ -3528,7 +3526,7 @@ const HG=(x,z)=>{const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));
   cc.setRGB(.8,.75,.65);cc.lerp(new THREE.Color(r>0?0xc9a690:0xc2b29a),ro);if(Math.sin(x*3.1)*Math.cos(z*2.7)>.55&&ny>.6)cc.lerp(new THREE.Color(0x8b8a6c),.5);cc.convertSRGBToLinear();col.push(cc.r,cc.g,cc.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));m.receiveShadow=true;sc.add(m)}
 {const im=new THREE.InstancedMesh(new THREE.SphereGeometry(2,10,7),M({color:0x35552b}),36),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.24,3,6),M({color:0x5a3d26}),36),o=new THREE.Object3D();
- for(let i=0;i<36;i++){let x=-17+Math.random()*67,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HG(x,z)+.3;o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
+ for(let i=0;i<36;i++){let x=-17+Math.random()*67,z=-28-Math.random()*50;if(Math.abs(x+2)<10&&z<-36&&z>-52)x+=24;const y=HG(x,z)-.45;o.position.set(x,y+3.6,z);o.scale.set(1,.6,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set(x,y+1.5,z);o.scale.set(1,1,1);o.updateMatrix();tr.setMatrixAt(i,o.matrix)}sc.add(im,tr)}
 // matorral seco (esparto y romero) en la ladera que sube tras la cancela del yacimiento
 {const bm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.5,1),M({color:0x76714f,roughness:1}),70),o=new THREE.Object3D();
  for(let i=0;i<70;i++){const x=-21.5+Math.random()*20,z=-75-Math.random()*16,y=HG(x,z),sx=.6+Math.random()*.9;o.position.set(x,y+.1,z);o.scale.set(sx,sx*(.3+Math.random()*.2),sx*(.8+Math.random()*.4));o.rotation.y=Math.random()*6;o.updateMatrix();bm.setMatrixAt(i,o.matrix)}bm.castShadow=true;sc.add(bm)}
@@ -3672,7 +3670,8 @@ const luzNave=new THREE.PointLight(0xf2f0ff,1,20,2);luzNave.position.set(0,FY+6,
 for(let i=0;i<5;i++)for(const s of[-1,1]){const x=s*2.4,z=-8.6-i*1.95;box(3,.45,.45,mMadera,x,FY,z);box(3,.5,.07,mMadera,x,FY+.45,z+.22,false);box(3,.07,.12,mMadera,x,FY+.92,z+.22,false)}
 function vela(x,col,id){const g=new THREE.Group();const v=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.6,10),M({color:col}));v.position.y=.3;g.add(v);const fl=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color:0xff9a1a}));fl.position.y=.66;g.add(fl);g.position.set(x,PY+1.1,-22.2);sc.add(g);if(id)tag(g,id,'Mirar la vela roja');return g}
 vela(-1.4,0xf6f3ea);vela(-1.05,0xf6f3ea);vela(1.05,0xf6f3ea);vela(1.4,0xc8352b,'vela');
-const gota=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.03,10),M({color:0xc8352b,roughness:.4}));gota.position.set(1.3,PY+.03,-21.2);sc.add(gota);tag(gota,'cera','Recoger la gota roja');
+// la gota queda escondida en el rincón entre el altar y el retablo, tras las flores: solo la ve quien se acerca a examinar el camarín
+const gota=new THREE.Mesh(new THREE.CylinderGeometry(.065,.08,.025,10),M({color:0x9a2a22,roughness:.5}));gota.scale.z=.7;gota.position.set(1.98,PY+.02,-22.78);sc.add(gota);tag(gota,'cera','Recoger la gota roja');INT[INT.length-1].on=()=>S.f.urna||has('cera');
 
 // ---- PINO solitario en el centro de la explanada, en su alcorque de lajas ----
 const pino=new THREE.Group();{const mLaja=M({map:tex(128,32,(g,w,h)=>{g.fillStyle='#8e918a';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=6)for(let x=-(y*7%20);x<w;x+=10+Math.random()*16){g.fillStyle=`hsl(${70+Math.random()*40},${5+Math.random()*8}%,${55+Math.random()*20}%)`;g.fillRect(x,y,9+Math.random()*12,5)}},4,1),roughness:.9});
@@ -3798,11 +3797,21 @@ const HUM=(()=>{const C={},get=(k,f)=>C[k]||(C[k]=f());
 // Avatares de Microsoft Rocketbox (licencia MIT, github.com/microsoft/Microsoft-Rocketbox) que visten al esqueleto de human():
 // el esqueleto procedural sigue animándose igual (andar, hablar, sentarse, aplaudir) y cada fotograma se copia su postura a los huesos del avatar.
 const AVT=(()=>{
- const TEX={"Business_Female_02":["f015_body_color","f015_body_normal","f015_glasses_normal","f015_glasses_opacity_color","f015_head_color","f015_head_normal","f015_opacity_color"],"Business_Female_03":["f016_body_color","f016_body_normal","f016_head_color","f016_head_normal","f016_opacity_color"],"Business_Female_04":["f020_body_color","f020_body_normal","f020_head_color","f020_head_normal","f020_opacity_color"],"Business_Male_01":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Business_Male_03":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"],"Business_Male_04":["m015_body_color","m015_body_normal","m015_head_color","m015_head_normal"],"Female_Adult_04":["f004_body_color","f004_body_normal","f004_head_color","f004_head_normal","f004_opacity_color"],"Female_Adult_07":["f007_body_color","f007_body_normal","f007_head_color","f007_head_normal","f007_opacity_color"],"Female_Adult_09":["f009_body_color","f009_body_normal","f009_head_color","f009_head_normal","f009_opacity_color"],"Female_Adult_14":["f017_body_color","f017_body_normal","f017_head_color","f017_head_normal","f017_opacity_color"],"Gardener_Male_01":["m106_body_color","m106_body_normal","m106_head_color","m106_head_normal","m106_opacity_color"],"Male_Adult_02":["m003_body_color","m003_body_normal","m003_head_color","m003_head_normal","m003_opacity_color"],"Male_Adult_03":["m004_body_color","m004_body_normal","m004_head_color","m004_head_normal","m004_opacity_color"],"Male_Adult_05":["m009_body_color","m009_body_normal","m009_head_color","m009_head_normal","m009_opacity_color"],"Male_Adult_07":["m013_body_color","m013_body_normal","m013_head_color","m013_head_normal","m013_opacity_color"],"Male_Adult_13":["m010_body_color","m010_body_normal","m010_head_color","m010_head_normal"],"Male_Adult_14":["m012_body_color","m012_body_normal","m012_head_color","m012_head_normal"],"Male_Child_01":["cm001_body_color","cm001_body_normal","cm001_head_color","cm001_head_normal"]},BASE='av/';
+ const TEX={"Arcabucero":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Arcabucero2":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"],"Business_Female_02":["f015_body_color","f015_body_normal","f015_glasses_normal","f015_glasses_opacity_color","f015_head_color","f015_head_normal","f015_opacity_color"],"Business_Female_03":["f016_body_color","f016_body_normal","f016_head_color","f016_head_normal","f016_opacity_color"],"Business_Female_04":["f020_body_color","f020_body_normal","f020_head_color","f020_head_normal","f020_opacity_color"],"Business_Male_01":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Business_Male_03":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"],"Business_Male_04":["m015_body_color","m015_body_normal","m015_head_color","m015_head_normal"],"Female_Adult_04":["f004_body_color","f004_body_normal","f004_head_color","f004_head_normal","f004_opacity_color"],"Female_Adult_07":["f007_body_color","f007_body_normal","f007_head_color","f007_head_normal","f007_opacity_color"],"Female_Adult_09":["f009_body_color","f009_body_normal","f009_head_color","f009_head_normal","f009_opacity_color"],"Female_Adult_14":["f017_body_color","f017_body_normal","f017_head_color","f017_head_normal","f017_opacity_color"],"Female_Child_01":["cf001_body_color","cf001_body_normal","cf001_head_color","cf001_head_normal"],"Gardener_Male_01":["m106_body_color","m106_body_normal","m106_head_color","m106_head_normal","m106_opacity_color"],"Male_Adult_02":["m003_body_color","m003_body_normal","m003_head_color","m003_head_normal","m003_opacity_color"],"Male_Adult_03":["m004_body_color","m004_body_normal","m004_head_color","m004_head_normal","m004_opacity_color"],"Male_Adult_05":["m009_body_color","m009_body_normal","m009_head_color","m009_head_normal","m009_opacity_color"],"Male_Adult_07":["m013_body_color","m013_body_normal","m013_head_color","m013_head_normal","m013_opacity_color"],"Male_Adult_13":["m010_body_color","m010_body_normal","m010_head_color","m010_head_normal"],"Male_Adult_14":["m012_body_color","m012_body_normal","m012_head_color","m012_head_normal"],"Male_Child_01":["cm001_body_color","cm001_body_normal","cm001_head_color","cm001_head_normal"],"Paje_Nina":["cf001_body_color","cf001_body_normal","cf001_head_color","cf001_head_normal"],"Paje_Nino":["cm001_body_color","cm001_body_normal","cm001_head_color","cm001_head_normal"],"Arcabucero3":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Arcabucero4":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"],"Arcabucero5":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Arcabucero6":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"]},BASE='av/';
  const tpl={},pend={},vivos=[];let tl=null;
  const LIS={mj:['Male_Adult_02','Male_Adult_13','Male_Adult_05','Male_Adult_03'],mv:['Male_Adult_03','Male_Adult_14','Gardener_Male_01','Business_Male_04'],mf:['Business_Male_01','Business_Male_03','Business_Male_01','Business_Male_04'],
-  fj:['Female_Adult_07','Female_Adult_09','Female_Adult_04','Business_Female_03'],fv:['Business_Female_02','Female_Adult_14'],ff:['Business_Female_04','Business_Female_03','Business_Female_04'],n:['Male_Child_01']};
- function elige(o,h){if(o.av)return o.av;if((o.h||1)<.75)return LIS.n[0];const fem=!!(o.longHair||o.skirt),hc=new THREE.Color(o.hair==null?0x2b1d14:o.hair).getHSL({}),viejo=hc.l>.5&&hc.s<.25;
+  fj:['Female_Adult_07','Female_Adult_09','Female_Adult_04','Business_Female_03'],fv:['Business_Female_02','Female_Adult_14'],ff:['Business_Female_04','Business_Female_03','Business_Female_04'],n:['Male_Child_01'],nf:['Female_Child_01']};
+ const ARC=['Business_Male_01@Arcabucero','Business_Male_03@Arcabucero2','Business_Male_01@Arcabucero3','Business_Male_03@Arcabucero4','Business_Male_01@Arcabucero5','Business_Male_03@Arcabucero6'],POOL={m:['Business_Male_04','Gardener_Male_01','Male_Adult_14','Male_Adult_03','Male_Adult_13','Male_Adult_02','Male_Adult_05','Male_Adult_07','Business_Male_01','Business_Male_03'],f:['Business_Female_04','Female_Adult_09','Female_Adult_14','Business_Female_02','Female_Adult_07','Female_Adult_04','Business_Female_03']},NOMS={gines:'Business_Male_04',fulgencio:'Gardener_Male_01',pascual:'Business_Male_01@Arcabucero3'},USO={Business_Male_04:0,Gardener_Male_01:0,'Business_Male_01@Arcabucero3':0},ALIAS={paco11:'paco_senderista',elvira11b:'elvira'};let SEQ=0;const LOTE={t:0,s:new Set()};
+ // cada personaje con nombre tiene su propio cuerpo; quien reaparece en otro capítulo (matias12, encarna6…) conserva el suyo
+ function eligeNom(o,h,nom){if(!LOTE.t){LOTE.t=1;LOTE.s=new Set();setTimeout(()=>LOTE.t=0,0)}const m=eligeNom0(o,h,nom);LOTE.s.add(m);return m}
+ // primero un cuerpo que nadie use; si no queda, uno que no esté ya en este mismo capítulo (el menos reciente)
+ function eligeNom0(o,h,nom){const key=ALIAS[nom]||(/^[a-z]{3,}\d+$/.test(nom)?nom.replace(/\d+$/,''):nom);if(NOMS[key])return NOMS[key];let m=o.av;
+  const mejor=C=>C.find(x=>USO[x]==null)||C.filter(x=>!LOTE.s.has(x)).sort((a,b)=>USO[a]-USO[b])[0]||C.reduce((a,b)=>USO[a]<=USO[b]?a:b);
+  if(!m&&o.traje==='arcabucero'){m=mejor(ARC);NOMS[key]=m;USO[m]=++SEQ;return m}
+  if(!m){const fem=!!(o.longHair||o.skirt),L=elige(o,h),P=POOL[fem?'f':'m'];const lib=x=>USO[x]==null;
+   m=lib(L)?L:mejor(P.slice(h%P.length).concat(P.slice(0,h%P.length)))}
+  NOMS[key]=m;USO[m.split('@')[0]]=++SEQ;return m}
+ function elige(o,h){if(o.av)return o.av;if(o.traje==='arcabucero')return ARC[((h*2654435761)>>>0)%11%ARC.length];const fem=!!(o.longHair||o.skirt);if((o.h||1)<.75)return fem?LIS.nf[0]:LIS.n[0];const hc=new THREE.Color(o.hair==null?0x2b1d14:o.hair).getHSL({}),viejo=hc.l>.5&&hc.s<.25;
   const lt=new THREE.Color(o.top||0).getHSL({}).l,lb=new THREE.Color(o.bottom||0).getHSL({}).l,formal=(o.jacketOpen&&o.shirt!=null)||(lt<.13&&lb<.13);
   const L=fem?(formal?LIS.ff:viejo?LIS.fv:LIS.fj):(formal?(viejo?['Business_Male_04']:LIS.mf):viejo?LIS.mv:LIS.mj);return L[h%L.length]}
  const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),DOWN=new THREE.Vector3(0,-1,0);
@@ -3812,8 +3821,8 @@ const AVT=(()=>{
   const k=m.name,op=/opacity|glasses/.test(k);
   const r=new THREE.MeshStandardMaterial({name:k,skinning:true,roughness:op?.55:.78,metalness:0,map:ld(op&&!/glasses/.test(k)?k+'_color':/glasses/.test(k)?k+'_opacity_color':k+'_color',1),normalMap:ld(k+'_normal')});
   if(r.normalMap)r.normalScale.set(.7,-.7);if(op){r.alphaTest=.12;r.transparent=true;r.side=THREE.DoubleSide;if(/glasses/.test(k)){r.transparent=true;r.alphaTest=.05;r.metalness=.3;r.roughness=.25}}return r}
- function prepara(n,sc){const g=new THREE.Group();g.add(sc);let mesh=null;
-  sc.traverse(o=>{if(o.isSkinnedMesh){mesh=o;o.material=Array.isArray(o.material)?o.material.map(m=>mats(n,m)):mats(n,o.material);o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};o.frustumCulled=true}});
+ function prepara(key,sc){const n=key.split('@')[0],tx=key.split('@')[1]||n;const g=new THREE.Group();g.add(sc);let mesh=null;
+  sc.traverse(o=>{if(o.isSkinnedMesh){mesh=o;o.material=Array.isArray(o.material)?o.material.map(m=>mats(tx,m)):mats(tx,o.material);o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};o.frustumCulled=true}});
   const B=k=>sc.getObjectByName('Bip01_'+k)||sc.getObjectByName('Bip02_'+k);g.updateMatrixWorld(true);const alto=wp(B('Head')).y/.871;
   // la geometría está en el espacio de enlace (eje Z arriba): esfera de recorte a mano, en el espacio del modelo
   g.scale.setScalar(1.76/alto);g.updateMatrixWorld(true);sc.traverse(o=>{if(o.isSkinnedMesh){const mi=o.matrixWorld.clone().invert(),c=new THREE.Vector3(0,.88,0).applyMatrix4(mi),sx=new THREE.Vector3().setFromMatrixScale(o.matrixWorld).x;o.geometry.boundingSphere=new THREE.Sphere(c,1.15/sx)}});g.scale.setScalar(1);g.updateMatrixWorld(true);
@@ -3842,10 +3851,74 @@ const AVT=(()=>{
   const upR=V().copy(UP).applyQuaternion(rel(raiz.parent).invert());
   const jx=jaw?V().set(1,0,0).applyQuaternion(rel(jaw).invert()):null;
   const nom=o=>o?ruta(o):null;const ojo=B('LEye')&&B('REye')?wp(B('LEye')).add(wp(B('REye'))).multiplyScalar(.5):wp(B('Head')).add(new THREE.Vector3(0,.1*est/1.76,.09)),oj=ojo.y,ojz=ojo.z;
-  tpl[n]={g,MAP,q0,orden,pel,upR,jx,oj,ojz,raiz:ruta(raiz),jaw:nom(jaw),parte:orden.map(r=>{let o=g;for(const i of r)o=o.children[i];const m=MAP.find(x=>B(x[1])===o);return m?m[0]:null})}}
+  tpl[key]={g,MAP,q0,orden,pel,upR,jx,oj,ojz,raiz:ruta(raiz),jaw:nom(jaw),parte:orden.map(r=>{let o=g;for(const i of r)o=o.children[i];const m=MAP.find(x=>B(x[1])===o);return m?m[0]:null})}}
+
+ // ---- trajes de los pajes: complementos enganchados a los huesos del avatar ----
+ const _m={};const mt=(c,o={})=>_m[c+JSON.stringify(o)]||(_m[c+JSON.stringify(o)]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o)));
+ const ORO=()=>mt(0xd6b048,{metalness:.75,roughness:.32});
+ function complementos(I,tipo){const r=I.root,P=r.userData.P,av=I.av;
+  // esqueleto en reposo mientras se colocan las piezas
+  const sv=ORD.map(k=>P[k].quaternion.clone()),hy=P.hips.position.y;for(const k of ORD)P[k].quaternion.set(0,0,0,1);P.upL.rotation.z=-.08;P.upR.rotation.z=.08;P.foL.rotation.z=0;P.foR.rotation.z=0;P.hips.position.y=.94;
+  paso(I);r.updateMatrixWorld(true);
+  const bn=k=>av.getObjectByName('Bip01_'+k)||av.getObjectByName('Bip02_'+k),lp=b=>r.worldToLocal(b.getWorldPosition(new THREE.Vector3()));
+  const izq=lp(bn('L_UpperArm')).x>0?'L':'R',der=izq==='L'?'R':'L';// izquierda del personaje = +x
+  const ojo=lp(bn('LEye')).add(lp(bn('REye'))).multiplyScalar(.5),cue=lp(bn('Neck')),hr=(ojo.y-cue.y)*.6,cab=new THREE.Vector3(0,ojo.y+hr*.15,ojo.z-hr*.85);
+  const hom={L:lp(bn(izq+'_UpperArm')),R:lp(bn(der+'_UpperArm'))},sw=Math.abs(hom.L.x),mus=lp(bn(izq+'_Thigh')),rod=lp(bn(izq+'_Calf')),pel=lp(bn('Pelvis')),esp=lp(bn('Spine'));
+  const put=(m,b,x,y,z)=>{m.position.set(x,y,z);r.add(m);m.updateMatrixWorld(true);b.attach(m);m.traverse(k=>{if(k.isMesh){k.castShadow=true;k.raycast=()=>{}}});return m};
+  TRAJE[tipo]({bn,izq,der,ojo,hr,cab,hom,sw,mus,rod,pel,esp,put,mano:lp(bn(izq+'_Hand')),alto:ojo.y+hr,lp});
+  ORD.forEach((k,i)=>P[k].quaternion.copy(sv[i]));P.hips.position.y=hy;paso(I)}
+ const TRAJE={
+  // tirador de arcabuz: sombrero negro de fieltro con borlas, pajarita, banda celeste anudada y faldones del frac
+  arcabucero(c){const {bn,hr,cab,sw,mus,rod,pel,esp,put}=c,G=()=>new THREE.Group(),fe=mt(0x121214,{roughness:.95}),neg=mt(0x0e0e10,{roughness:.6,side:THREE.DoubleSide}),cel=mt(0x9cc4e4,{roughness:.45,side:THREE.DoubleSide});
+   const so=G();const cp=new THREE.Mesh(new THREE.CylinderGeometry(hr*.86,hr*.98,hr*.95,22),fe);cp.position.y=hr*.42;so.add(cp);const tp=new THREE.Mesh(new THREE.SphereGeometry(hr*.86,22,10,0,Math.PI*2,0,Math.PI/2),fe);tp.scale.y=.35;tp.position.y=hr*.89;so.add(tp);
+   for(const s of[-1,1]){const g=new THREE.CylinderGeometry(hr*1.62,hr*1.62,hr*.05,30,1,false,-Math.PI/2,Math.PI);g.scale(1,1,.42);const p=new THREE.Mesh(g,fe);p.rotation.x=-Math.PI/2+s*.5;p.position.z=s*hr*.55;so.add(p)}
+   for(const s of[-1,1]){const cu=new THREE.Mesh(new THREE.CylinderGeometry(hr*.012,hr*.012,hr*.38,4),neg);cu.position.set(s*hr*1.58,-hr*.12,0);so.add(cu);const bo=new THREE.Mesh(new THREE.SphereGeometry(hr*.1,8,6),fe);bo.scale.y=1.4;bo.position.set(s*hr*1.58,-hr*.36,0);so.add(bo)}
+   put(so,bn('Head'),cab.x,cab.y+hr*.45,cab.z);
+   const pj=G();for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(hr*.16,hr*.32,4),neg);t.rotation.z=s*Math.PI/2;t.position.x=s*hr*.15;pj.add(t)}const nu=new THREE.Mesh(new THREE.SphereGeometry(hr*.06,6,5),neg);pj.add(nu);
+   const cue=c.lp(bn('Neck'));put(pj,bn('Neck'),0,cue.y-hr*.12,cue.z+hr*.62);
+   const rw=Math.abs(mus.x)*2.08,cin=esp.y+sw*.02;
+   const ba=new THREE.Mesh(new THREE.CylinderGeometry(rw*1.2,rw*1.22,sw*.34,26,1,true),cel);ba.scale.z=.8;put(ba,bn('Spine'),0,cin,esp.z);
+   const ca=G();for(const [dx,l,r] of[[0,1,.12],[sw*.18,.8,-.1]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.24,sw*1.5*l),cel);pl.position.set(dx,-sw*.75*l,0);pl.rotation.z=r;ca.add(pl);const fl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.26,sw*.14),mt(0xe8f1fa,{side:THREE.DoubleSide}));fl.position.set(dx+Math.sin(-r)*sw*1.5*l,-sw*1.55*l,0);ca.add(fl)}
+   const nd=new THREE.Mesh(new THREE.SphereGeometry(sw*.13,8,6),cel);ca.add(nd);put(ca,bn('Pelvis'),rw*1.02,cin-sw*.05,esp.z+rw*.3);
+   const L=(cin-rod.y)*.92,fa=G();for(const s of[-1,1]){const g=new THREE.CylinderGeometry(rw*1.08,rw*1.16,L,8,1,true,s>0?Math.PI*1.04:Math.PI*.66,Math.PI*.3);g.translate(0,-L/2,0);g.scale(1,1,.82);const t=new THREE.Mesh(g,neg);fa.add(t)}
+   put(fa,bn('Pelvis'),0,cin+sw*.05,esp.z-sw*.03)},
+  // niño: bicornio negro con galón dorado y escarapela, charreteras doradas, fajín celeste y espadín
+  paje(c){const {bn,izq,hr,cab,hom,sw,pel,esp,put}=c,G=()=>new THREE.Group(),fe=mt(0x141418,{roughness:.85});
+   const bi=G();for(const s of[-1,1]){const g=new THREE.CylinderGeometry(hr*1.32,hr*1.32,hr*.06,30,1,false,-Math.PI/2,Math.PI);g.scale(1,1,.62);const p=new THREE.Mesh(g,fe);p.rotation.x=-Math.PI/2+s*.22;p.position.z=s*hr*.1;bi.add(p);
+    const tg=new THREE.TorusGeometry(hr*1.32,hr*.045,6,30,Math.PI);tg.scale(1,.62,1);const t=new THREE.Mesh(tg,ORO());t.rotation.x=s*.22;t.position.z=s*(hr*.1+hr*.04);bi.add(t)}
+   const co=new THREE.Mesh(new THREE.SphereGeometry(hr*.86,18,10,0,Math.PI*2,0,Math.PI/2),fe);co.scale.set(1,.5,1.05);bi.add(co);
+   const es=new THREE.Mesh(new THREE.CylinderGeometry(hr*.2,hr*.2,hr*.04,16),mt(0x2f5f9a));es.rotation.x=Math.PI/2;es.position.set(hr*.55,hr*.45,hr*.17);bi.add(es);
+   const es2=new THREE.Mesh(new THREE.TorusGeometry(hr*.2,hr*.05,6,16),mt(0xf2f2f2));es2.position.copy(es.position);es2.position.z+=hr*.01;bi.add(es2);
+   put(bi,bn('Head'),cab.x,cab.y+hr*.55,cab.z);
+   for(const [s,h] of[[1,hom.L],[-1,hom.R]]){const e=G();const d=new THREE.Mesh(new THREE.CylinderGeometry(sw*.27,sw*.27,sw*.07,16),ORO());e.add(d);const f=new THREE.Mesh(new THREE.CylinderGeometry(sw*.27,sw*.31,sw*.2,16,1,true),mt(0xcfa43c,{metalness:.6,roughness:.45,side:THREE.DoubleSide}));f.position.y=-sw*.12;e.add(f);
+    e.rotation.z=-s*.25;put(e,bn((s>0?izq:c.der)+'_Clavicle'),h.x+s*sw*.08,h.y+sw*.2,h.z)}
+   const fj=new THREE.Mesh(new THREE.TorusGeometry(Math.abs(c.mus.x)*2.05,sw*.09,8,28),mt(0x9cc4e4,{roughness:.45}));fj.rotation.x=Math.PI/2;fj.scale.set(1,.78,1);put(fj,bn('Spine'),0,esp.y+sw*.05,esp.z);
+   const ev=G();const vai=new THREE.Mesh(new THREE.CylinderGeometry(sw*.035,sw*.025,sw*2.6,8),mt(0x1b1b1f,{roughness:.4}));ev.add(vai);const pu=new THREE.Mesh(new THREE.BoxGeometry(sw*.06,sw*.32,sw*.06),ORO());pu.position.y=sw*1.42;ev.add(pu);
+   const gu=new THREE.Mesh(new THREE.TorusGeometry(sw*.12,sw*.02,5,12,Math.PI),ORO());gu.position.y=sw*1.28;gu.rotation.z=Math.PI;ev.add(gu);ev.rotation.set(-.35,0,.12);
+   put(ev,bn('Pelvis'),Math.abs(c.mus.x)*2.1,pel.y-sw*.35,pel.z-sw*.2)},
+  // niña: vestido de vuelo con volantes, mangas abullonadas, tocado de plumas blancas y vara de cintas con el corazón
+  paja(c){const {bn,izq,der,hr,cab,hom,sw,mus,rod,pel,esp,put}=c,G=()=>new THREE.Group();
+   const rw=Math.abs(mus.x)*2.15,top=esp.y+sw*.12,bajo=rod.y-(mus.y-rod.y)*.12,L=top-bajo,ros=mt(0xefbec5,{roughness:.75,side:THREE.DoubleSide}),bla=mt(0xfbeef0,{roughness:.8,side:THREE.DoubleSide});
+   const lat=(pts,m)=>{const g=new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),30);g.scale(1,1,.86);return new THREE.Mesh(g,m)};
+   const fa=G();fa.add(lat([[rw*.9,0],[rw*1.05,-L*.12],[rw*1.35,-L*.4],[rw*1.7,-L*.75],[rw*1.95,-L]],ros));
+   for(const [y,k,m] of[[-L*.5,1.42,bla],[-L*.92,1.86,bla],[-L*.98,1.95,ros]]){fa.add(lat([[rw*k,y+L*.02],[rw*(k+.12),y-L*.1]],m))}
+   put(fa,bn('Pelvis'),0,top,pel.z);
+   for(const [s,h] of[[1,hom.L],[-1,hom.R]]){const m=new THREE.Mesh(new THREE.SphereGeometry(sw*.36,14,10),ros);m.scale.set(1,1.15,1);put(m,bn((s>0?izq:der)+'_UpperArm'),h.x+s*sw*.12,h.y-sw*.22,h.z)}
+   const to=G();const go=new THREE.Mesh(new THREE.SphereGeometry(hr*1.12,20,12,0,Math.PI*2,0,Math.PI*.52),mt(0xf3c9cf,{roughness:.8,side:THREE.DoubleSide}));go.rotation.x=-1.05;to.add(go);
+   const pl=new THREE.Mesh(new THREE.TorusGeometry(hr*1.02,hr*.2,8,26,Math.PI*1.3),mt(0xffffff,{roughness:.95}));pl.rotation.set(-1.05+Math.PI/2,0,-Math.PI*.15);pl.position.set(0,hr*.1,hr*.05);to.add(pl);
+   const la=new THREE.Mesh(new THREE.SphereGeometry(hr*.22,10,8),mt(0xe792a4));la.scale.set(1.6,.8,.7);la.position.set(hr*.75,hr*.55,-hr*.1);to.add(la);
+   put(to,bn('Head'),cab.x,cab.y+hr*.05,cab.z-hr*.05);
+   const hd=bn(izq+'_Hand'),mp=c.mano,va=G(),lv=c.alto*.95,tx=document.createElement('canvas');tx.width=16;tx.height=256;const x2=tx.getContext('2d');for(let i=0;i<16;i++){x2.fillStyle=i%2?'#f6a9bd':'#ffffff';x2.fillRect(0,i*16,16,16)}
+   const tt=new THREE.CanvasTexture(tx);tt.wrapT=THREE.RepeatWrapping;tt.repeat.set(1,5);tt.encoding=THREE.sRGBEncoding;
+   const pa=new THREE.Mesh(new THREE.CylinderGeometry(sw*.045,sw*.045,lv,8),new THREE.MeshStandardMaterial({map:tt,roughness:.6}));pa.position.y=lv/2;va.add(pa);
+   const bo=new THREE.Mesh(new THREE.SphereGeometry(sw*.42,16,12),mt(0xf2b7c6,{roughness:.6}));bo.scale.set(1,1.2,1);bo.position.y=lv+sw*.3;va.add(bo);
+   const cz=new THREE.Mesh(new THREE.SphereGeometry(sw*.16,10,8),mt(0xd9576e));cz.scale.set(1.2,1,.5);cz.position.set(0,lv+sw*.3,sw*.38);va.add(cz);
+   for(const [a,col] of[[0,0xbfd8f2],[2.1,0xf4a6bd],[4.2,0xffffff]]){const ci=new THREE.Mesh(new THREE.PlaneGeometry(sw*.14,lv*.4),mt(col,{side:THREE.DoubleSide}));ci.position.set(Math.cos(a)*sw*.1,lv*.78,Math.sin(a)*sw*.1);ci.rotation.y=a;va.add(ci)}
+   put(va,hd,mp.x+sw*.03,.02,mp.z+sw*.08)}
+ };
  function carga(n){if(tpl[n])return Promise.resolve();if(pend[n])return pend[n];
   if(!tl){tl=new THREE.TextureLoader()}
-  return pend[n]=new Promise(res=>{try{new THREE.GLTFLoader().load(BASE+n+'.json',gl=>{try{prepara(n,gl.scene)}catch(e){console.warn('avatar',n,e)}res()},null,()=>res())}catch(e){res()}})}
+  return pend[n]=new Promise(res=>{try{new THREE.GLTFLoader().load(BASE+n.split('@')[0]+'.json',gl=>{try{prepara(n,gl.scene)}catch(e){console.warn('avatar',n,e)}res()},null,()=>res())}catch(e){res()}})}
  // reposo del esqueleto procedural (relativo a la raíz): brazos con 0,08 rad de apertura, lo demás sin girar
  const D0={upL:Q().setFromAxisAngle(new THREE.Vector3(0,0,1),-.08),upR:Q().setFromAxisAngle(new THREE.Vector3(0,0,1),.08)};D0.foL=D0.upL.clone();D0.foR=D0.upR.clone();
  const D0i={};for(const k of['hips','torso','thL','shL','thR','shR','neck','head','upL','foL','upR','foR'])D0i[k]=(D0[k]||Q()).clone().invert();
@@ -3862,8 +3935,8 @@ const AVT=(()=>{
   const nodos=T.orden.map(ve),idx=new Map(nodos.map((x,i)=>[x,i])),par=nodos.map(x=>idx.has(x.parent)?idx.get(x.parent):-1);
   const parte=T.parte;
   const jaw=T.jaw?ve(T.jaw):null,raiz=ve(T.raiz);
-  const I={root,av,nodos,par,parte,rq:nodos.map(()=>Q()),rest:nodos.map(x=>x.quaternion.clone()),jaw,jr:jaw?jaw.quaternion.clone():null,raiz,r0:raiz.position.clone(),T,dq:{},tmp:Q(),tmp2:Q(),k:0};
-  for(const k of ORD)I.dq[k]=Q();root.userData.av=I;vivos.push(I);paso(I)}
+  const I={n,root,av,nodos,par,parte,rq:nodos.map(()=>Q()),rest:nodos.map(x=>x.quaternion.clone()),jaw,jr:jaw?jaw.quaternion.clone():null,raiz,r0:raiz.position.clone(),T,dq:{},tmp:Q(),tmp2:Q(),k:0};
+  for(const k of ORD)I.dq[k]=Q();root.userData.av=I;vivos.push(I);paso(I);if(o.traje&&TRAJE[o.traje])try{complementos(I,o.traje)}catch(e){console.warn('traje',e)}}
  function paso(I){const P=I.root.userData.P;if(!P)return;const dq=I.dq;
   for(const k of ORD){const p=CH[k];dq[k].copy(p?dq[p]:new THREE.Quaternion()).multiply(P[k].quaternion)}
   // delta = actual · reposo⁻¹
@@ -3879,9 +3952,10 @@ const AVT=(()=>{
  function tick(cam){for(let i=0;i<vivos.length;i++){const I=vivos[i];if(!I.root.parent||!visible(I.root))continue;
   I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;paso(I)}}
  function envuelve(root,o){root.userData.o=o;root.traverse(k=>{if(k.isMesh)k.userData.proc=1});
-  if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return root;const h=((o.top||0)*7+(o.hair||0)*13+(o.bottom||0)*3)>>>0,n=elige(o,h);
-  if(tpl[n])viste(root,n);else carga(n).then(()=>viste(root,n));return root}
- return {envuelve,tick,carga,tpl}})();
+  if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return root;const h=((o.top||0)*7+(o.hair||0)*13+(o.bottom||0)*3)>>>0;
+  // se decide un instante después, cuando tag() ya ha dado nombre al personaje
+  Promise.resolve().then(()=>{const nom=root.userData.nom,n=nom&&(!o.traje||o.traje==='arcabucero')&&(o.h||1)>=.75?eligeNom(o,h,nom):elige(o,h);if(tpl[n])viste(root,n);else carga(n).then(()=>viste(root,n))});return root}
+ return {envuelve,tick,carga,tpl,NOMS}})();
 const human=o=>AVT.envuelve(HUM.human(o),o);
 
 function animate(hm,t,walk,talking,ph){const P=hm.userData.P,a=Math.sin(ph)*.55*walk;
@@ -5012,6 +5086,9 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  g.computeVertexNormals();
  const mT=M({map:tex(256,256,(c,w,h)=>{noise(c,w,h,'#a8916c',.2,7000);for(let i=0;i<70;i++){c.fillStyle=`rgba(${Math.random()<.5?'225,214,190':'70,92,52'},.35)`;c.beginPath();c.ellipse(Math.random()*w,Math.random()*h,4+Math.random()*16,3+Math.random()*8,0,0,7);c.fill()}},26,40),roughness:1});
  const ter=new THREE.Mesh(g,mT);ter.receiveShadow=true;sc.add(ter);
+ // altura real de la malla del terreno (interpolada en la rejilla), para asentar árboles y casas sobre lo que se ve
+ const NXg=Math.round((X1-X0)/st),NZg=Math.round((Z1-Z0)/st),terH=(x,z)=>{const u=Math.min(NXg-1e-6,Math.max(0,(x-X0)/(X1-X0)*NXg)),v=Math.min(NZg-1e-6,Math.max(0,(z-Z0)/(Z1-Z0)*NZg)),i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j,Y=(a,b)=>p.getY(b*(NXg+1)+a);
+  return fu+fv<1?Y(i,j)+(Y(i+1,j)-Y(i,j))*fu+(Y(i,j+1)-Y(i,j))*fv:Y(i+1,j+1)+(Y(i,j+1)-Y(i+1,j+1))*(1-fu)+(Y(i+1,j)-Y(i+1,j+1))*(1-fv)};
  // franjas a lo largo de la carretera: fn(i) devuelve [desplazamiento1,altura1,desplazamiento2,altura2] o null
  const rib=(fn,mat,vS=.25,i0=0,i1=R.N)=>{const pos=[],uv=[],idx=[];let prev=false,n=0;
   let ps=0;for(let i=i0;i<=i1;i++){const q=fn(i);if(!q){prev=false;continue}const sg=Math.sign(q[0]+q[2]);if(sg!==ps)prev=false;ps=sg;const c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);
@@ -5065,8 +5142,12 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  const tejaR=mTeja;
  const casa=(i,side,o={})=>{const H=o.H||6.6,dep=o.d||8,w=o.w||9,k=o.k??Math.floor(Math.random()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]});
   const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(dep,H,w),side>0?[pl,fm,pl,pl,pl,pl]:[fm,pl,pl,pl,pl,pl]);b.position.y=H/2;b.castShadow=true;g.add(b);
+  
   if(o.teja){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
-  const off=side*((o.at||4.8)+dep/2),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);if(Math.hypot(R.x[i]+c*off-R.plaza.x,R.z[i]-s*off-R.plaza.z)<21)return;if(Math.hypot(R.x[i]+c*off-R.E.x,R.z[i]-s*off-R.E.z)<R.E.r+7)return;{const cx=R.x[i]+c*off,cz=R.z[i]-s*off;for(const a of [-.5,0,.5])for(const b of [-.5,0,.5]){const q=R.q(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b);if(q&&q.d<4.6)return}}g.position.set(R.x[i]+c*off,R.y[i]+(o.dy||0),R.z[i]-s*off);g.rotation.y=R.h[i];sc.add(g)};
+  const off=side*((o.at||4.8)+dep/2),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);if(Math.hypot(R.x[i]+c*off-R.plaza.x,R.z[i]-s*off-R.plaza.z)<21)return;if(Math.hypot(R.x[i]+c*off-R.E.x,R.z[i]-s*off-R.E.z)<R.E.r+7)return;{const cx=R.x[i]+c*off,cz=R.z[i]-s*off;for(const a of [-.5,0,.5])for(const b of [-.5,0,.5]){const q=R.q(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b);if(q&&q.d<4.6)return}}{// zócalo hasta el terreno: si debajo hay un desnivel de más de 8 m, la casa de relleno no se pone
+   const cx=R.x[i]+c*off,cz=R.z[i]-s*off,y0=R.y[i]+(o.dy||0);let gm=1e9;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])gm=Math.min(gm,terH(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b));const caida=y0-gm;if(caida>8)return;
+   if(caida>-.5){const hz=caida+1.2,zo=new THREE.Mesh(new THREE.BoxGeometry(dep-.02,hz,w-.02),M({color:new THREE.Color(cols[k]).multiplyScalar(.82),roughness:.95}));zo.position.y=-hz/2;g.add(zo)}}
+  g.position.set(R.x[i]+c*off,R.y[i]+(o.dy||0),R.z[i]-s*off);g.rotation.y=R.h[i];g.userData.casa=[dep,w];sc.add(g)};
  // casas blancas en lo alto del muro del Camino del Castillo y casas del Paseo Barco de Ávila
  for(let i=iA+12;i<iBand;i+=24)if(Math.random()<.6)casa(i,U(i),{at:6.5,dy:2.7,k:2,teja:Math.random()<.5});
  for(let i=iBand+18;i<iSC;i+=5)if(Math.random()<.55)casa(i,U(i),{at:4.8,dy:-.3,teja:Math.random()<.4,w:9.4});
@@ -5078,7 +5159,7 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  // pinos de la ladera, lejos de la calzada
  {const n=420,cr=new THREE.InstancedMesh(new THREE.SphereGeometry(2.6,9,6),M({color:0x34502a}),n),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.3,5,6),M({color:0x5a3d26}),n),o=new THREE.Object3D();let k=0;
   for(let t=0;t<6000&&k<n;t++){const x=X0+8+Math.random()*(X1-X0-16),z=Z0+8+Math.random()*(Z1-Z0-16),q=RT.q(x,z);if(q&&q.d<8||Math.hypot(x-R.E.x,z-R.E.z)<R.E.r+4)continue;let dm=1e9;for(const i of sub)dm=Math.min(dm,(x-R.x[i])**2+(z-R.z[i])**2);if(dm>45*45||(R.x[R.N]-x)**2+(R.z[R.N]-z)**2<50*50)continue;
-   const y=hNat(x,z,null)+(coneH(x,z)-hNat(x,z,null))*Math.min(1,Math.max(0,(Math.sqrt(dm)-40)/50))**2,sz=.8+Math.random()*.6;o.position.set(x,y+4.5*sz,z);o.scale.set(sz,sz*.6,sz);o.updateMatrix();cr.setMatrixAt(k,o.matrix);o.position.set(x,y+2.3*sz,z);o.scale.set(sz,sz,sz);o.updateMatrix();tr.setMatrixAt(k,o.matrix);k++}
+   const y=terH(x,z)-.15,sz=.8+Math.random()*.6;o.position.set(x,y+4.5*sz,z);o.scale.set(sz,sz*.6,sz);o.updateMatrix();cr.setMatrixAt(k,o.matrix);o.position.set(x,y+2.3*sz,z);o.scale.set(sz,sz,sz);o.updateMatrix();tr.setMatrixAt(k,o.matrix);k++}
   cr.count=tr.count=k;cr.castShadow=true;sc.add(cr,tr)}
  // Paso de la Bandera: explanada asfaltada en la curva de 180º; el borde de fuera es un mirador con barandilla sobre murete y farolas
  {const E=R.E;R.band=E;const g=new THREE.RingGeometry(.01,E.r,72,14);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k)+E.x,z=p.getZ(k)+E.z;p.setXYZ(k,x,E.h(x,z)+.005,z)}g.computeVertexNormals();
@@ -5601,10 +5682,10 @@ function drive(dt){const D=DRV;if(D.dead){ENGS.f=0;ENGS.brk=0;return}let f=0,st=
 
 const NPC={
  encarna:human({top:0x1b1b22,bottom:0x1b1b22,skirt:0x1b1b22,hair:0x5a4636,longHair:true,shoe:0x111111,h:.95}),
- gines:human({top:0x5c5a54,bottom:0x3a3a40,hair:0x8f8a84,glasses:true,shirt:0xe0e0e0,jacketOpen:true}),
- fulgencio:human({top:0x5a4a3a,bottom:0x3e3a33,hair:0xd8d4cc,cap:0x2a2a2e,h:.96}),
+ gines:human({av:'Business_Male_04',top:0x5c5a54,bottom:0x3a3a40,hair:0x8f8a84,glasses:true,shirt:0xe0e0e0,jacketOpen:true}),
+ fulgencio:human({av:'Gardener_Male_01',top:0x5a4a3a,bottom:0x3e3a33,hair:0xd8d4cc,cap:0x2a2a2e,h:.96}),
  rosa:human({top:0x2f5aa8,bottom:0x23252b,hair:0x3a2618,longHair:true,h:.96}),
- pascual:human({top:0x1c1c22,bottom:0x1c1c22,hair:0xbdb7ad,cap:0x111111,h:.98}),
+ pascual:human({traje:'arcabucero',top:0x111114,bottom:0x111114,shirt:0xf4f4f4,hair:0xbdb7ad,h:.98}),
  paco:human({top:0x5d4a35,bottom:0x2e3a4c,hair:0x6d6a66,glasses:true,h:.97}),
  tomas:human({top:0x3d4a57,bottom:0x2b2b2b,hair:0xe2ded6,cap:0x3b3b3b,h:.95}),
  v1:human({top:0x8a3b4a,bottom:0x2b2b33,skirt:0x2b2b33,hair:0x9a9590,longHair:true,h:.93}),
@@ -5616,14 +5697,14 @@ const NPCSET=new Set(Object.values(NPC));for(const k in NPC){const [x,z,r]=NPOS[
 // personajes del capítulo 3: la Compañía en la Plaza Mayor, el camarero del Bar El Arcabuz y el platero
 let C3ON=false;
 function spawn3(){if(C3ON)return;C3ON=true;
- const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a};
+ const trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a,traje:'arcabucero'};
  const D3={capitan:[3.3,-.4,0,{...trj,hair:0x8a8580,h:.98},'Hablar con el Capitán de la Compañía'],alferez:[9.2,-3.2,Math.PI*.9,{...trj,hair:0x3a2a1e},'Hablar con el Alférez'],
   t_ramon:[0,-3,Math.PI,{...trj,hair:0x2a2018},'Hablar con Ramón, tirador'],t_lucia:[2.2,-3,Math.PI,{...trj,hair:0x5a3a22,h:.99},'Hablar con Luis, tirador'],
   t_julian:[4.4,-3,Math.PI,{...trj,hair:0x1e1a16,h:1.01},'Hablar con Julián, tirador'],t_maribel:[6.6,-3,Math.PI,{...trj,hair:0x2b1d14,h:.97},'Hablar con Manuel, tirador'],
   bar:[-7.25,28.4,-Math.PI/2,{top:0xf2f2f2,bottom:0x23252b,hair:0x3a3a3a,h:.97},'Hablar con Vicente, el camarero'],lorenzo:[-7.25,44.5,-Math.PI/2,{top:0x4a4f5a,bottom:0x2b2b2f,hair:0xcfcac2,glasses:true,h:.94},'Hablar con Lorenzo, el platero']};
- const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4});
+ const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7});
  for(const k in D3){const [lx,z,r,o,lab]=D3[k];const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;
-  if(k.startsWith('t_')){const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.BoxGeometry(.07,.12,.55),mArc);cu.position.z=-.2;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.05,8),mCan);ca.rotation.x=Math.PI/2;ca.position.z=.55;g.add(ca);
+  if(k.startsWith('t_')){const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);
    const zurdo=k==='t_lucia'||k==='t_julian';g.position.set(zurdo?-.24:.24,1.5,0);g.rotation.x=-1.05;h.add(g);
    const me=new THREE.Mesh(new THREE.TorusGeometry(.07,.018,6,12),M({color:0xd9c9a0}));me.position.set(zurdo?-.27:.27,.95,0);me.rotation.y=Math.PI/2;h.add(me)}
   if(k==='capitan'){const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);const pm=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M({color:0xd4af37,metalness:.7}));pm.position.set(.32,1.22,-.1);h.add(pm)}
