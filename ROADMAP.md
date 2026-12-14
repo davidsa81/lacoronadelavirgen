@@ -383,3 +383,8 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Nueva página `estadisticas/` con acceso por correo y contraseña (Supabase Auth). Muestra los indicadores, los jugadores nuevos por día, hasta qué capítulo llegan, el libro de honor y las últimas partidas. Los finalistas se pueden descargar en CSV.
 - `supabase.sql` crea las tablas y los permisos. Los jugadores solo escriben a través de dos funciones (`guardar_partida` y `firmar_final`, una sola vez y sin poder modificarla). Solo los usuarios de la tabla `admins` pueden leer.
 - El juego envía las estadísticas anónimas y la firma a Supabase en cuanto `SUPA` tiene la URL y la clave pública. Los siete toques en la corona abren la página de estadísticas.
+
+## Presentación inicial y personajes más realistas
+- Al empezar la partida (tras la intro) aparece una presentación de 4 pantallas: la historia (la corona desaparecida el día del Beneplácito), el protagonista Álex (con ilustración propia), la misión (12 capítulos, una foto por capítulo, álbum completo para terminar) y el arranque del Capítulo 1. Se puede saltar, y se maneja con flechas, Intro o Esc. El botón «Ver intro» también la muestra.
+- Personajes rehechos con anatomía más real sobre el mismo esqueleto de animación: cabeza modelada (mandíbula, pómulos, cuencas, sombreado de mejillas), ojos con iris y párpado, nariz, labios y orejas, pelo con nacimiento irregular, torso con trapecios, brazos y piernas sin articulaciones de muñeco, manos con dedos, ropa con textura de tela.
+- La multitud lejana (figuras instanciadas) no cambia, para no perder rendimiento.
