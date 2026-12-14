@@ -1001,10 +1001,10 @@ function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.vi
  // la Compañía: arcabuceros delante (solo los hombres disparan), el Capitán con su bastón y, detrás, el Alférez (Mayordomo de la Bandera)
  const pel=[0x2a2018,0x3a2a1e,0x1e1a16,0x5a4a3a,0x8a8580,0x2b1d14];
  // escuadras de arcabuceros formadas delante de la Virgen: cada una con su cabo al frente y sus tiradores en dos filas
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
  const mBanda=M({color:0xb3261e,roughness:.7});let nT=0;
  for(let e=0;e<3;e++){const a0=6.6+e*6.4;
-  {const h=mk({...trj,hair:pel[(e+3)%6],h:1},0,0);const bd=new THREE.Mesh(new THREE.BoxGeometry(.46,.09,.36),mBanda);bd.position.set(0,.36,0);bd.rotation.z=.75;h.userData.P.torso.add(bd);arma(h);add(h,a0+4.7,0,{arc:1})}
+  {const h=mk({...trj,hair:pel[(e+3)%6],h:1},0,0);arma(h);add(h,a0+4.7,0,{arc:1})}
   for(let r=0;r<4;r++)for(const l of[-.8,.8]){const h=mk({...trj,hair:pel[(nT++)%6],h:.95+((nT*7)%5)*.015},0,0);arma(h);add(h,a0+r*1.15,l,{arc:1})}}
  {const h=mk({...trj,hair:0x8a8580,h:.98},0,0);const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);c.cap=add(h,4.2,-.85)}
  // el Mayordomo de la Bandera (frac y banda celeste) con la bandera blanca bordada, y dos pajes: niño de casaca azul y bicornio, niña de blanco y rosa con su vara
@@ -1065,8 +1065,7 @@ function figura(top,bot,falda,pelo,brazo,gorra){const g=new THREE.Group(),mb=c=>
  if(falda)add(new THREE.CylinderGeometry(.18,.3,.6,7),bot,0,.72,0);
  const t=add(new THREE.CylinderGeometry(.21,.17,.62,7),top,0,1.18,0);t.scale.z=.72;
  const hm=add(new THREE.SphereGeometry(.21,7,3,0,Math.PI*2,0,Math.PI/2),top,0,1.48,0);hm.scale.set(1,.4,.72);
- for(const sd of[-1,1]){if(brazo&&sd>0){add(new THREE.BoxGeometry(.1,.62,.11),top,.27,1.73,0,-.25);add(new THREE.SphereGeometry(.05,5,4),piel,.35,2.04,0)}
-  else{add(new THREE.BoxGeometry(.1,.62,.11),top,sd*.25,1.17,0,sd*.06);add(new THREE.SphereGeometry(.05,5,4),piel,sd*.27,.84,0)}}
+ for(const sd of[-1,1]){add(new THREE.BoxGeometry(.1,.62,.11),top,sd*.25,1.17,0,sd*.06);add(new THREE.SphereGeometry(.05,5,4),piel,sd*.27,.84,0)}// siempre con los brazos bajados (nada de brazos en alto)
  add(new THREE.CylinderGeometry(.05,.06,.1,6),piel,0,1.55,0);const hd=add(new THREE.SphereGeometry(.115,8,6),piel,0,1.69,0);hd.scale.y=1.1;
  const pe=add(new THREE.SphereGeometry(.124,8,4,0,Math.PI*2,0,Math.PI/2),pelo,0,1.72,-.015);pe.rotation.x=-.45;
  if(falda&&!gorra){const mo=add(new THREE.CylinderGeometry(.11,.13,.22,7),pelo,0,1.6,-.03)}
@@ -1101,7 +1100,7 @@ function gente5(ropa,pel,m6){// al cargar una partida, el público se crea antes
 // humo de las salvas
 const PUFG=new THREE.SphereGeometry(.35,8,6);
 function puff5(x,y,z){const m=new THREE.Mesh(PUFG,new THREE.MeshLambertMaterial({color:0xf2f0ea,transparent:true,opacity:.75,depthWrite:false}));m.position.set(x,y,z);(x>400?CG:sc).add(m);C5.puffs.push({m,t:0})}
-function salva5(n){const c=C5;let k=0;const ar=c.mem.filter(m=>m.arc);const go=()=>{for(const m of ar){const h=m.h,r=h.rotation.y;setTimeout(()=>{puff5(h.position.x+Math.sin(r)*1+.24*Math.cos(r),h.position.y+1.95,h.position.z+Math.cos(r)*1-.24*Math.sin(r));shot(.35+Math.random()*.25)},Math.random()*700)}if(++k<n)setTimeout(go,1300)};go()}
+function salva5(n){const c=C5;let k=0;const ar=c.mem.filter(m=>m.arc);const go=()=>{for(const m of ar){const h=m.h,r=h.rotation.y;setTimeout(()=>{puff5(h.position.x+Math.sin(r)*.2-.2*Math.cos(r),h.position.y+1.72,h.position.z+Math.cos(r)*.2+.2*Math.sin(r));shot(.35+Math.random()*.25)},Math.random()*700)}if(++k<n)setTimeout(go,1300)};go()}
 function tick5(dt,t){const c=C5;if(!c)return;fw6(dt);
  const goal=ST5[c.tgt];let mv=0;
  if(c.s<goal-.01){const ap=p5(c.s),dp=Math.hypot(CX+ap.x-P.x,ap.z-P.z),sp=P.x>400&&dp>40?(c.m6?3.6:2.6):(c.m6?1.45:1.15);c.s=Math.min(goal,c.s+sp*dt);mv=1}
@@ -1114,7 +1113,7 @@ function tick5(dt,t){const c=C5;if(!c)return;fw6(dt);
  {const PU=self.PUERTA5;if(PU){const w=1;PU.a+=(w-PU.a)*Math.min(1,dt*1.1);if(Math.abs(w-PU.a)<.002)PU.a=w;PU.it.visible=false;for(const h of PU.hojas)h.piv.rotation.y=-h.s*1.65*PU.a}}
  // las escuadras van disparando durante toda la Bajada
  if((c.m12?c.tiros&&!c.castle:!(c.m6?S.f.fin6:S.f.fin5)&&!c.fuegos)&&P.x>400&&!DRV.on){c.tS=(c.tS||0)-dt;if(c.tS<0){c.tS=(.15+Math.random()*.55)*(c.juego&&!c.fin?.22:1);const ar=c.arcs||(c.arcs=c.mem.filter(m=>m.arc)),m=ar[(Math.random()*ar.length)|0],h=m.h,r=h.rotation.y,dd=Math.hypot(P.x-h.position.x,P.z-h.position.z);
-  if(dd<160){puff5(h.position.x+Math.sin(r)*1+.24*Math.cos(r),h.position.y+1.95,h.position.z+Math.cos(r)*1-.24*Math.sin(r));shot(Math.max(.04,.5*(1-dd/120))*(.8+Math.random()*.4))}}}
+  if(dd<160){puff5(h.position.x+Math.sin(r)*.2-.2*Math.cos(r),h.position.y+1.72,h.position.z+Math.cos(r)*.2+.2*Math.sin(r));shot(Math.max(.04,.5*(1-dd/120))*(.8+Math.random()*.4))}}}
  if(c.m6){const j=c.s>c.j0;if(j&&!c.juego){c.juego=1;renderHUD();toast('¡Arcas Cerradas! En la calle San Francisco empieza el juego de la bandera ante la Virgen.');talk([['narr','En la calle San Francisco, entre las Arcas Cerradas de los arcabuceros, que disparan sin parar, el Alférez se vuelve hacia la Virgen y juega la bandera, acompañado del Capitán, mientras la Purísima sube hacia el atrio de su Basílica.']])}}
  for(const m of c.mem){if(m.fijo)continue;m.w+=((mv?1:0)-m.w)*Math.min(1,dt*4);m.ph+=dt*5.5*m.w;
   if(c.juego&&(m===c.ban||m===c.paje1||m===c.paje2||m===c.cap)){juego6(c,m,dt,t,mv);continue}
@@ -1320,8 +1319,8 @@ function juego6(c,m,dt,t,mv){const h=m.h,P2=h.userData.P;let x,z,ry;
  const dx=x-h.position.x,dz=z-h.position.z,dd=Math.hypot(dx,dz);h.position.x+=dx*Math.min(1,dt*3);h.position.z+=dz*Math.min(1,dt*3);h.position.y=groundY(h.position.x,h.position.z);
  h.rotation.y=angLerp(h.rotation.y,ry,dt*5);animate(h,t,Math.min(1,dd*1.5+(mv?.6:0)),false,t*6);
  if(m===c.ban){const w=t*2.5;P2.upR.rotation.x=-2.4;P2.upL.rotation.x=-2.2;c.ban.fg.position.set(.05,1.8,.15);c.ban.fg.rotation.set(Math.sin(w)*1.3,Math.sin(w*.5)*.4,Math.PI/2+Math.cos(w)*1.2)}
- if(m===c.cap&&!c.fin5x){c.tc=(c.tc||1)-dt;if(c.tc<0){c.tc=1.4+Math.random()*1.4;const r=h.rotation.y,d2=Math.hypot(P.x-h.position.x,P.z-h.position.z);P2.upR.rotation.x=-1.4;
-  puff5(h.position.x+Math.sin(r)*.9,h.position.y+1.7,h.position.z+Math.cos(r)*.9);if(d2<120)shot(Math.max(.05,.7*(1-d2/110)))}}}
+ if(m===c.cap&&!c.fin5x){c.tc=(c.tc||1)-dt;if(c.tc<0){c.tc=1.4+Math.random()*1.4;const r=h.rotation.y,d2=Math.hypot(P.x-h.position.x,P.z-h.position.z);P2.upR.rotation.x=-.2;
+  puff5(h.position.x+Math.sin(r)*.2-.2*Math.cos(r),h.position.y+1.72,h.position.z+Math.cos(r)*.2+.2*Math.sin(r));if(d2<120)shot(Math.max(.05,.7*(1-d2/110)))}}}
 // LOS CASTILLICOS: fuegos artificiales en la Placeta de San Cayetano
 const FW={b:[],ups:[],fu:null,luz:null};
 // chispa redonda con brillo, para que los puntos no se vean cuadrados
@@ -2554,7 +2553,7 @@ function sub12(c,mv,pa,dt,t){
    talk([['narr','Arcas cerradas: los arcabuceros rodean la explanada y el Santuario y no dejan de disparar. La Virgen empieza a dar tres vueltas al pino, y el Alférez, de cara a ella, juega la bandera a cada paso.']]);toast('¡Arcas cerradas! La Virgen empieza a rodear el pino.')}}}
  if(c.vueltas&&!c.dentro){const v=Math.min(3,Math.floor((c.s-c.v0)/c.vL)+1);if(c.s>c.v0&&v!==c.vn&&c.s<c.v0+3*c.vL){c.vn=v;toast(['','Primera vuelta al pino','Segunda vuelta al pino','¡Tercera y última vuelta!'][v])}
   c.tS=(c.tS||0)-dt;if(c.tS<0){c.tS=.05+Math.random()*.2;const ar=c.arcs||(c.arcs=c.mem.filter(m=>m.arc)),m=ar[(Math.random()*ar.length)|0],h=m.h,r=h.rotation.y,dd=Math.hypot(P.x-h.position.x,P.z-h.position.z);
-   P2a(h);puff5(h.position.x+Math.sin(r)*1+.24*Math.cos(r),h.position.y+1.95,h.position.z+Math.cos(r)*1-.24*Math.sin(r));shot(Math.max(.05,.55*(1-dd/90))*(.75+Math.random()*.4))}
+   P2a(h);puff5(h.position.x+Math.sin(r)*.2-.2*Math.cos(r),h.position.y+1.72,h.position.z+Math.cos(r)*.2+.2*Math.sin(r));shot(Math.max(.05,.55*(1-dd/90))*(.75+Math.random()*.4))}
   if(c.s>=c.dS)entrada12(c)}
  if(c.dentro&&!c.oculta&&c.s>=ST5[1]-.05){c.oculta=1;c.andas.visible=false;for(const m of c.mem)if(m.a===null&&!m.fijo)m.h.visible=false;
   setTimeout(()=>{if(C5!==c)return;if(S.f.ok12)fuegos12();else{toast('Salvador espera en el mirador el orden de las carcasas para empezar los fuegos.');renderHUD()}},5000)}
@@ -2562,8 +2561,8 @@ function sub12(c,mv,pa,dt,t){
  if(c.dentro&&c.enc&&!c.final){const e=c.enc;if(e.a!==null){e.a=null;e.h.visible=true;e.h.position.set(-7.6,groundY(-7.6,31.4),31.4)}e.h.rotation.y=Math.PI*.15;if(e.it){e.it.c.x=-7.6;e.it.c.z=31.4;e.it.c.y=groundY(-7.6,31.4)+1.55}}
  if(c.remate&&!c.finT){c.rT=(c.rT||0)-dt;if(c.rT<0){c.rT=1.1+Math.random()*1.2;lanza12(-28+Math.random()*44,70+Math.random()*20,0,null)}}
  if(c.final)cine12(c,dt,t)}
-// el arcabucero apunta al aire al disparar
-function P2a(h){const q=h.userData.P;if(q){q.upR.rotation.x=-1.25;q.upL.rotation.x=-1.05}}
+// el arcabucero dispara con el arcabuz en vertical, cogido con la mano
+function P2a(h){const q=h.userData.P;if(q){q.upR.rotation.x=-.2}}
 // ya en el Santuario, se puede bajar andando al pueblo a por las tarjetas que falten y volver a subir
 const falta12=()=>['tarj12_m','tarj12_r','tarj12_p'].some(t=>!has(t));
 function bajar12(){closeDlg();fadeMsg('Bajas andando por el Paseo Barco de Ávila hasta el pueblo…<br><small>La Virgen te espera en la explanada</small>',()=>{Object.assign(P,{x:CX-50,z:-3,face:Math.PI/2,yaw:-Math.PI/2,pitch:-.05});ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;syncDyn();S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save();renderHUD()},2200)}
@@ -2589,7 +2588,7 @@ function castillo12(c){if(!FW.luz){FW.luz=new THREE.PointLight(0xffffff,0,160,1.
  for(let z=-3.2;z>-30;z-=2.2)for(const x of[-9.3,9.3])if(ok(x,z))pts.push([x,z]);for(let x=-8;x<=8;x+=2.2)if(ok(x,-27.5))pts.push([x,-27.5]);
  for(let x=-13;x<=13;x+=2.1)if(Math.abs(x)>3.2&&ok(x,-3))pts.push([x,-3]);
  const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7}),trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a,traje:'arcabucero'};
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.position.set(.24,1.5,0);g.rotation.x=-1.05;h.add(g)};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
  {const MX=56;if(pts.length>MX){const q=[];for(let i=0;i<MX;i++)q.push(pts[Math.floor(i*pts.length/MX)]);pts.length=0;pts.push(...q)}}
  let k=0;for(const [x,z] of pts){let m=ar[k++];if(!m){const h=human({...trj,hair:pel12[k%6],h:.94+(k%5)*.015});arma(h);sc.add(h);DYN.push(h);m={h,a:null,l:0,w:0,ph:0,arc:1};c.mem.push(m)}
   m.a=null;m.fijo=1;m.h.position.set(x,groundY(x,z),z);m.h.rotation.y=Math.atan2(PINO12.x-x,PINO12.z-z);animate(m.h,0,0,false,0)}
@@ -3822,6 +3821,12 @@ const AVT=(()=>{
   const r=new THREE.MeshStandardMaterial({name:k,skinning:true,roughness:op?.55:.78,metalness:0,map:ld(op&&!/glasses/.test(k)?k+'_color':/glasses/.test(k)?k+'_opacity_color':k+'_color',1),normalMap:ld(k+'_normal')});
   if(r.normalMap)r.normalScale.set(.7,-.7);if(op){r.alphaTest=.12;r.transparent=true;r.side=THREE.DoubleSide;if(/glasses/.test(k)){r.transparent=true;r.alphaTest=.05;r.metalness=.3;r.roughness=.25}}return r}
  function prepara(key,sc){const n=key.split('@')[0],tx=key.split('@')[1]||n;const g=new THREE.Group();g.add(sc);let mesh=null;
+  // los tiradores llevan pajarita, no corbata: los vértices de la corbata (zona de la textura del cuerpo donde está pintada) se juntan en un punto
+  if(/^Arcabucero/.test(tx))sc.traverse(o=>{if(!o.isSkinnedMesh)return;const G=o.geometry,uv=G.attributes.uv,P=G.attributes.position,si=G.attributes.skinIndex,sw=G.attributes.skinWeight,ix=G.index,ms=Array.isArray(o.material)?o.material:[o.material];
+   const gr=G.groups.length?G.groups:[{start:0,count:ix?ix.count:P.count,materialIndex:0}],sel=new Set();
+   for(const g of gr){if(!/body/i.test(ms[g.materialIndex].name||''))continue;for(let k=g.start;k<g.start+g.count;k++){const v=ix?ix.getX(k):k,u=uv.getX(v),w=uv.getY(v),x=P.getX(v),y=P.getY(v),z=P.getZ(v);if(u>.32&&u<.68&&w>.008&&w<.305&&Math.abs(x)<7.5&&z>114&&z<160&&y<-2)sel.add(v)}}
+   if(!sel.size)return;// la corbata se queda como pechera blanca (debajo no hay camisa): el tirador lleva pajarita
+   for(const v of sel)uv.setXY(v,.515,.5);uv.needsUpdate=true;window.__corb=(window.__corb||0)+sel.size});
   sc.traverse(o=>{if(o.isSkinnedMesh){mesh=o;o.material=Array.isArray(o.material)?o.material.map(m=>mats(tx,m)):mats(tx,o.material);o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};o.frustumCulled=true}});
   const B=k=>sc.getObjectByName('Bip01_'+k)||sc.getObjectByName('Bip02_'+k);g.updateMatrixWorld(true);const alto=wp(B('Head')).y/.871;
   // la geometría está en el espacio de enlace (eje Z arriba): esfera de recorte a mano, en el espacio del modelo
@@ -3872,10 +3877,11 @@ const AVT=(()=>{
   arcabucero(c){const {bn,hr,cab,sw,mus,rod,pel,esp,put}=c,G=()=>new THREE.Group(),fe=mt(0x121214,{roughness:.95}),neg=mt(0x0e0e10,{roughness:.6,side:THREE.DoubleSide}),cel=mt(0x9cc4e4,{roughness:.45,side:THREE.DoubleSide});
    const so=G();const cp=new THREE.Mesh(new THREE.CylinderGeometry(hr*.86,hr*.98,hr*.95,22),fe);cp.position.y=hr*.42;so.add(cp);const tp=new THREE.Mesh(new THREE.SphereGeometry(hr*.86,22,10,0,Math.PI*2,0,Math.PI/2),fe);tp.scale.y=.35;tp.position.y=hr*.89;so.add(tp);
    for(const s of[-1,1]){const g=new THREE.CylinderGeometry(hr*1.62,hr*1.62,hr*.05,30,1,false,-Math.PI/2,Math.PI);g.scale(1,1,.42);const p=new THREE.Mesh(g,fe);p.rotation.x=-Math.PI/2+s*.5;p.position.z=s*hr*.55;so.add(p)}
-   for(const s of[-1,1]){const cu=new THREE.Mesh(new THREE.CylinderGeometry(hr*.012,hr*.012,hr*.38,4),neg);cu.position.set(s*hr*1.58,-hr*.12,0);so.add(cu);const bo=new THREE.Mesh(new THREE.SphereGeometry(hr*.1,8,6),fe);bo.scale.y=1.4;bo.position.set(s*hr*1.58,-hr*.36,0);so.add(bo)}
+   for(const s of[-1,1]){const cu=new THREE.Mesh(new THREE.CylinderGeometry(hr*.01,hr*.01,hr*.2,4),neg);cu.position.set(s*hr*1.62,hr*.02,0);so.add(cu);const bo=new THREE.Mesh(new THREE.SphereGeometry(hr*.075,8,6),fe);bo.scale.y=1.4;bo.position.set(s*hr*1.62,-hr*.1,0);so.add(bo)}
+   so.rotation.y=Math.PI/2;// puntas y borlas hacia delante y hacia atrás, como se lleva en Yecla
    put(so,bn('Head'),cab.x,cab.y+hr*.45,cab.z);
-   const pj=G();for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(hr*.16,hr*.32,4),neg);t.rotation.z=s*Math.PI/2;t.position.x=s*hr*.15;pj.add(t)}const nu=new THREE.Mesh(new THREE.SphereGeometry(hr*.06,6,5),neg);pj.add(nu);
-   const cue=c.lp(bn('Neck'));put(pj,bn('Neck'),0,cue.y-hr*.12,cue.z+hr*.62);
+   const pj=G();for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(hr*.2,hr*.4,4),neg);t.rotation.z=s*Math.PI/2;t.position.x=s*hr*.19;pj.add(t)}const nu=new THREE.Mesh(new THREE.SphereGeometry(hr*.085,6,5),neg);pj.add(nu);
+   const cue=c.lp(bn('Neck'));put(pj,bn('Neck'),0,cue.y,cue.z+hr);
    const rw=Math.abs(mus.x)*2.08,cin=esp.y+sw*.02;
    const ba=new THREE.Mesh(new THREE.CylinderGeometry(rw*1.2,rw*1.22,sw*.34,26,1,true),cel);ba.scale.z=.8;put(ba,bn('Spine'),0,cin,esp.z);
    const ca=G();for(const [dx,l,r] of[[0,1,.12],[sw*.18,.8,-.1]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.24,sw*1.5*l),cel);pl.position.set(dx,-sw*.75*l,0);pl.rotation.z=r;ca.add(pl);const fl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.26,sw*.14),mt(0xe8f1fa,{side:THREE.DoubleSide}));fl.position.set(dx+Math.sin(-r)*sw*1.5*l,-sw*1.55*l,0);ca.add(fl)}
@@ -3957,6 +3963,14 @@ const AVT=(()=>{
   Promise.resolve().then(()=>{const nom=root.userData.nom,n=nom&&(!o.traje||o.traje==='arcabucero')&&(o.h||1)>=.75?eligeNom(o,h,nom):elige(o,h);if(tpl[n])viste(root,n);else carga(n).then(()=>viste(root,n))});return root}
  return {envuelve,tick,carga,tpl,NOMS}})();
 const human=o=>AVT.envuelve(HUM.human(o),o);
+// Número de luces siempre fijo: en three.js, si cambia (una farola que se enciende, los faros del coche al subir, un grupo con luces que se oculta por distancia)
+// se recompilan TODOS los materiales, y en algunos ordenadores eso congela el juego decenas de segundos. Las luces que tocaría ocultar se
+// pintan aparcadas en un grupo siempre visible y con intensidad 0.
+const APARC_LUZ=new THREE.Group();let LUCES=[],LUCES_T=0;const APL=[];
+function pintaEscena(){conLuces(()=>R.render(sc,cam))}
+function conLuces(fn){const now=performance.now();if(now-LUCES_T>4000){LUCES_T=now;LUCES=[];sc.traverse(o=>{if(o.isLight&&!o.isAmbientLight)LUCES.push(o)});if(APARC_LUZ.parent!==sc)sc.add(APARC_LUZ)}
+ APL.length=0;for(const l of LUCES){if(!l.parent)continue;let v=l.visible;for(let q=l.parent;q&&v;q=q.parent)v=q.visible;if(!v){APL.push(l,l.parent,l.visible,l.intensity);const par=l.parent;APARC_LUZ.children.push(l);l.parent=APARC_LUZ;par.children.splice(par.children.indexOf(l),1);l.visible=true;l.intensity=0}}
+ try{fn()}finally{for(let k=0;k<APL.length;k+=4){const l=APL[k],par=APL[k+1];APARC_LUZ.children.splice(APARC_LUZ.children.indexOf(l),1);par.children.push(l);l.parent=par;l.visible=APL[k+2];l.intensity=APL[k+3]}}}
 
 function animate(hm,t,walk,talking,ph){const P=hm.userData.P,a=Math.sin(ph)*.55*walk;
  P.thL.rotation.x=a;P.thR.rotation.x=-a;P.shL.rotation.x=Math.max(0,-Math.sin(ph))*.8*walk;P.shR.rotation.x=Math.max(0,Math.sin(ph))*.8*walk;
@@ -5153,6 +5167,17 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  for(let i=iBand+18;i<iSC;i+=5)if(Math.random()<.55)casa(i,U(i),{at:4.8,dy:-.3,teja:Math.random()<.4,w:9.4});
  // C. Santo Cristo, C. Isabel la Católica y la Plaza de la Asunción: casas a los dos lados
  for(let i=iSC+3;i<R.N-4;i+=5){casa(i,U(i),{at:4.8,dy:-.3,H:Math.random()<.4?9.6:6.6,teja:Math.random()<.3,w:9.4});if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Math.random()<.3?9.6:6.6,w:9.4})}
+ // barrio bajo el Paso de la Bandera: casas escalonadas ladera abajo, con la fachada vuelta al mirador, para que la curva asome a tejados y no al vacío
+ {const E=R.E,eh=E.h(E.x,E.z),hechas=[];let tries=0;
+  while(hechas.length<46&&tries++<2500){const a=Math.random()*Math.PI*2,d=E.r+10+Math.random()*75,x=E.x+Math.sin(a)*d,z=E.z+Math.cos(a)*d;
+   if(x<X0+6||x>X1-6||z<Z0+6||z>Z1-6)continue;const y=terH(x,z);if(y>eh-5||y<-68)continue;
+   const q=R.q(x,z);if(q&&q.d<13)continue;if(hechas.some(h=>(h[0]-x)**2+(h[1]-z)**2<11*11))continue;
+   const dep=6.5+Math.random()*3,w=7+Math.random()*3,H=Math.random()<.35?9.6:6.6,k=Math.floor(Math.random()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]}),ry=Math.atan2(E.x-x,E.z-z);
+   let gm=1e9,gM=-1e9;for(const u of[-.5,.5])for(const v of[-.5,.5]){const cx=x+Math.cos(ry)*dep*u+Math.sin(ry)*w*v,cz=z-Math.sin(ry)*dep*u+Math.cos(ry)*w*v,g=terH(cx,cz);gm=Math.min(gm,g);gM=Math.max(gM,g)}
+   const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(dep,H,w),[pl,pl,pl,pl,fm,pl]);b.position.y=H/2;b.castShadow=true;g.add(b);
+   const hz=gM-gm+1.2,zo=new THREE.Mesh(new THREE.BoxGeometry(dep-.02,hz,w-.02),M({color:new THREE.Color(cols[k]).multiplyScalar(.82),roughness:.95}));zo.position.y=-hz/2;g.add(zo);
+   if(Math.random()<.7){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
+   g.position.set(x,gM-.1,z);g.rotation.y=ry;g.userData.casa=[dep,w];sc.add(g);hechas.push([x,z])}}
  // cipreses de la calle Isabel la Católica, junto a la barandilla
  {const ids=[];for(let i=iIg-28;i<iIg+18;i+=3)ids.push(i);const cy=new THREE.InstancedMesh(new THREE.ConeGeometry(.9,7.5,8),M({color:0x2c4a24}),ids.length),o=new THREE.Object3D();
   ids.forEach((i,k)=>{const off=-5.2*U(i),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);o.position.set(R.x[i]+c*off,R.y[i]+3.4,R.z[i]-s*off);o.updateMatrix();cy.setMatrixAt(k,o.matrix)});sc.add(cy)}
@@ -5581,7 +5606,7 @@ function fotoVis(){for(const s of SFOTO){const ok=fotoLista(s.f);s.g.visible=ok;
 function fotoCapturar(f){const e=f.e?new THREE.Vector3(...f.e):new THREE.Vector3(f.s[0],(f.sy!=null?f.sy:groundY(f.s[0],f.s[1]))+1.62,f.s[1]),t=new THREE.Vector3(f.v[0],f.abs?f.v[1]:groundY(f.v[0],f.v[2])+f.v[1],f.v[2]);if(f.s[0]>400){e.add(JT.TV);t.add(JT.TV)}
  const p0=cam.position.clone(),q0=cam.quaternion.clone(),fov0=cam.fov,av=ALEX.visible,cv0=CAR.visible,mv=mark.visible;const sv=SFOTO.map(s=>s.g.visible);
  const cg0=CG.visible;if(f.cg)CG.visible=true;ALEX.visible=false;mark.visible=false;SFOTO.forEach(s=>s.g.visible=false);if(f.coche)CAR.visible=false;
- const W=R.domElement.width,H=R.domElement.height,cw=Math.min(W,H*16/9),hf=(f.fov||66)*Math.PI/180;cam.fov=2*Math.atan(Math.tan(hf/2)*H/cw)*180/Math.PI;const sk0=SKY.position.clone();cam.position.copy(e);cam.lookAt(t);cam.updateProjectionMatrix();SKY.position.copy(e);R.render(sc,cam);SKY.position.copy(sk0);
+ const W=R.domElement.width,H=R.domElement.height,cw=Math.min(W,H*16/9),hf=(f.fov||66)*Math.PI/180;cam.fov=2*Math.atan(Math.tan(hf/2)*H/cw)*180/Math.PI;const sk0=SKY.position.clone();cam.position.copy(e);cam.lookAt(t);cam.updateProjectionMatrix();SKY.position.copy(e);pintaEscena();SKY.position.copy(sk0);
  const c=document.createElement('canvas');c.width=640;c.height=360;const ch=cw*9/16;c.getContext('2d').drawImage(R.domElement,(W-cw)/2,(H-ch)/2,cw,ch,0,0,640,360);let url='';try{url=c.toDataURL('image/jpeg',.74)}catch(x){}
  cam.position.copy(p0);cam.quaternion.copy(q0);cam.fov=fov0;cam.updateProjectionMatrix();CG.visible=cg0;ALEX.visible=av;CAR.visible=cv0;mark.visible=mv;SFOTO.forEach((s,i)=>s.g.visible=sv[i]);return url}
 function obturador(){const a=ac();if(!a)return;for(const [d,f] of[[0,2400],[.09,1500]]){const s=a.createBufferSource();s.buffer=noiseBuf(a,.06);const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;const g=a.createGain(),T=a.currentTime+d;g.gain.setValueAtTime(.5,T);g.gain.exponentialRampToValueAtTime(.001,T+.06);s.connect(bp).connect(g).connect(a.destination);s.start(T)}}
@@ -5705,7 +5730,7 @@ function spawn3(){if(C3ON)return;C3ON=true;
  const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7});
  for(const k in D3){const [lx,z,r,o,lab]=D3[k];const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;
   if(k.startsWith('t_')){const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);
-   const zurdo=k==='t_lucia'||k==='t_julian';g.position.set(zurdo?-.24:.24,1.5,0);g.rotation.x=-1.05;h.add(g);
+   const zurdo=k==='t_lucia'||k==='t_julian';g.scale.setScalar(.82);g.position.set(zurdo?.2:-.2,.84,.06);g.rotation.x=-1.5;h.add(g);
    const me=new THREE.Mesh(new THREE.TorusGeometry(.07,.018,6,12),M({color:0xd9c9a0}));me.position.set(zurdo?-.27:.27,.95,0);me.rotation.y=Math.PI/2;h.add(me)}
   if(k==='capitan'){const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);const pm=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M({color:0xd4af37,metalness:.7}));pm.position.set(.32,1.22,-.1);h.add(pm)}
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
@@ -5813,7 +5838,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}pintaEscena();requestAnimationFrame(loop)}
 let SHF=0;
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
@@ -6194,7 +6219,7 @@ renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
  // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
  if(dir&&S.t<=base.t){try{CARGA.listo()}catch(e){}INTRO.play(TRAS_INTRO(()=>{try{__st0()}catch(e){console.warn(e)}try{ac();if(AMB.on)AMB.start()}catch(e){}}));dir=false}
  if(dir){try{__st0()}catch(e){console.warn(e)}const des=()=>{removeEventListener('pointerdown',des,true);removeEventListener('keydown',des,true);try{ac();if(AMB.on)AMB.start()}catch(e){}};addEventListener('pointerdown',des,true);addEventListener('keydown',des,true)}}
-requestAnimationFrame(()=>{try{R.compile(sc,cam)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
+requestAnimationFrame(()=>{try{conLuces(()=>R.compile(sc,cam))}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
 }
 </script>
 </body>

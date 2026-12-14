@@ -403,3 +403,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Cada personaje con nombre tiene su propio cuerpo, y quien reaparece en otro capítulo conserva el suyo (Ginés y el tío Fulgencio ya no se parecen).
 - La gota de cera roja del Santuario queda escondida entre el altar y el retablo, y solo se recoge después de examinar la urna.
 - Árboles y casas de la bajada del Santuario asentados sobre el terreno: los pinos toman la altura real de la ladera y las casas llevan zócalo hasta el suelo.
+
+### Tiradores, público y bajada (diciembre)
+- Tiradores: pajarita negra (sin corbata: la corbata del modelo se pinta como pechera blanca), banda celeste, gorro con las puntas hacia delante y hacia atrás; el cabo ya no lleva banda roja.
+- El arcabuz se lleva en vertical, cogido con la mano derecha (antes iba al hombro); al disparar el humo sale por la boca del cañón y no se levantan los brazos.
+- Público low-poly: siempre con los brazos bajados.
+- Casas bajo el mirador del Paso de la Bandera y zócalos adaptativos para que no floten casas ni árboles en la bajada del Santuario.
+- Luces: el número de luces se mantiene estable durante el render para evitar recompilaciones (parón en el capítulo 5).
