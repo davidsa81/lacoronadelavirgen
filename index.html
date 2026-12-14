@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Corona de la Virgen</title>
+<meta name="claude:search" content="Juego de misterio en 3D ambientado en las Fiestas de la Virgen de Yecla. El jugador recorre el Santuario del Castillo y las calles del pueblo, habla con vecinos, examina pistas y hace fotos para descubrir qué ha pasado con la corona. Escape room de investigación en doce capítulos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -309,6 +310,7 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 <div id="fade" style="position:fixed;inset:0;background:#0b1020;color:#f3ead6;display:none;align-items:center;justify-content:center;text-align:center;padding:40px;font:italic 24px Georgia,serif;opacity:0;transition:opacity .6s;z-index:60"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 {
 // recargar la página mostrando antes la pantalla de carga, con el capítulo que se va a jugar
@@ -985,8 +987,8 @@ function startCh5(){fadeMsg('7 de diciembre · 11:00 · La Virgen, ante la Igles
 function ch5Prompt(){modal(`<div class="kick">Nuevo capítulo</div><h2>Capítulo 5 - La Bajada</h2><p>La Virgen ya baja del Castillo con su corona y su manto. Encarna te pide que la acompañes por las calles de Yecla, desde la Iglesia Vieja hasta la Basílica de la Purísima.</p><div class="row"><button class="btn pri" id="go5">Empezar el capítulo 5</button><button class="btn" data-x>Ahora no</button></div>`);$('#go5').onclick=()=>{closeModal();startCh5()}}
 // pañuelo de cabeza y bastón para las abuelas
 function abuela(top,panuelo,baston,h){const m=human({top,bottom:0x2b2b30,skirt:0x2b2b30,hair:0xd8d4cc,glasses:true,h:h||.9});const P2=m.userData.P;
- const pa=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10,0,Math.PI*2,0,Math.PI*.6),M({color:panuelo,roughness:.8}));pa.position.set(0,.015,-.01);pa.rotation.x=-.3;P2.head.add(pa);
- const nu=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M({color:panuelo}));nu.position.set(0,-.1,.07);P2.head.add(nu);
+ const pa=new THREE.Mesh(new THREE.SphereGeometry(.112,16,10,0,Math.PI*2,0,Math.PI*.56),M({color:panuelo,roughness:.85,side:THREE.DoubleSide}));pa.position.set(0,.022,-.012);pa.rotation.x=-.62;pa.scale.set(.92,1.05,1.08);P2.head.add(pa);
+ const nu=new THREE.Mesh(new THREE.SphereGeometry(.026,8,6),M({color:panuelo}));nu.position.set(0,-.125,.035);P2.head.add(nu);
  if(baston){const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.95,6),M({color:0x5a3a22,roughness:.6}));b.position.set(.3,.47,.14);b.rotation.z=-.08;m.add(b);const k=new THREE.Mesh(new THREE.TorusGeometry(.06,.016,6,10,Math.PI),M({color:0x5a3a22}));k.position.set(.3,.95,.2);k.rotation.y=Math.PI/2;m.add(k)}
  return m}
 function hideEnc(){const e=NPC.encarna;if(!e.visible)return;e.visible=false;const k=INT.findIndex(t=>t.obj===e);if(k>=0)INT.splice(k,1);const i=COL.findIndex(c=>Math.abs((c.x1+c.x2)/2-e.position.x)<.05&&Math.abs((c.z1+c.z2)/2-e.position.z)<.05);if(i>=0)COL.splice(i,1)}
@@ -3792,7 +3794,96 @@ const HUM=(()=>{const C={},get=(k,f)=>C[k]||(C[k]=f());
    P[s<0?'upL':'upR']=up;P[s<0?'foL':'foR']=fo}
   root.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});root.scale.setScalar(o.h||1);root.userData.P=P;return root}
  return {human}})();
-const human=HUM.human;
+// ================= PERSONAS REALES =================
+// Avatares de Microsoft Rocketbox (licencia MIT, github.com/microsoft/Microsoft-Rocketbox) que visten al esqueleto de human():
+// el esqueleto procedural sigue animándose igual (andar, hablar, sentarse, aplaudir) y cada fotograma se copia su postura a los huesos del avatar.
+const AVT=(()=>{
+ const TEX={"Business_Female_02":["f015_body_color","f015_body_normal","f015_glasses_normal","f015_glasses_opacity_color","f015_head_color","f015_head_normal","f015_opacity_color"],"Business_Female_03":["f016_body_color","f016_body_normal","f016_head_color","f016_head_normal","f016_opacity_color"],"Business_Female_04":["f020_body_color","f020_body_normal","f020_head_color","f020_head_normal","f020_opacity_color"],"Business_Male_01":["m005_body_color","m005_body_normal","m005_head_color","m005_head_normal","m005_opacity_color"],"Business_Male_03":["m020_body_color","m020_body_normal","m020_head_color","m020_head_normal","m020_opacity_color"],"Business_Male_04":["m015_body_color","m015_body_normal","m015_head_color","m015_head_normal"],"Female_Adult_04":["f004_body_color","f004_body_normal","f004_head_color","f004_head_normal","f004_opacity_color"],"Female_Adult_07":["f007_body_color","f007_body_normal","f007_head_color","f007_head_normal","f007_opacity_color"],"Female_Adult_09":["f009_body_color","f009_body_normal","f009_head_color","f009_head_normal","f009_opacity_color"],"Female_Adult_14":["f017_body_color","f017_body_normal","f017_head_color","f017_head_normal","f017_opacity_color"],"Gardener_Male_01":["m106_body_color","m106_body_normal","m106_head_color","m106_head_normal","m106_opacity_color"],"Male_Adult_02":["m003_body_color","m003_body_normal","m003_head_color","m003_head_normal","m003_opacity_color"],"Male_Adult_03":["m004_body_color","m004_body_normal","m004_head_color","m004_head_normal","m004_opacity_color"],"Male_Adult_05":["m009_body_color","m009_body_normal","m009_head_color","m009_head_normal","m009_opacity_color"],"Male_Adult_07":["m013_body_color","m013_body_normal","m013_head_color","m013_head_normal","m013_opacity_color"],"Male_Adult_13":["m010_body_color","m010_body_normal","m010_head_color","m010_head_normal"],"Male_Adult_14":["m012_body_color","m012_body_normal","m012_head_color","m012_head_normal"],"Male_Child_01":["cm001_body_color","cm001_body_normal","cm001_head_color","cm001_head_normal"]},BASE='av/';
+ const tpl={},pend={},vivos=[];let tl=null;
+ const LIS={mj:['Male_Adult_02','Male_Adult_13','Male_Adult_05','Male_Adult_03'],mv:['Male_Adult_03','Male_Adult_14','Gardener_Male_01','Business_Male_04'],mf:['Business_Male_01','Business_Male_03','Business_Male_01','Business_Male_04'],
+  fj:['Female_Adult_07','Female_Adult_09','Female_Adult_04','Business_Female_03'],fv:['Business_Female_02','Female_Adult_14'],ff:['Business_Female_04','Business_Female_03','Business_Female_04'],n:['Male_Child_01']};
+ function elige(o,h){if(o.av)return o.av;if((o.h||1)<.75)return LIS.n[0];const fem=!!(o.longHair||o.skirt),hc=new THREE.Color(o.hair==null?0x2b1d14:o.hair).getHSL({}),viejo=hc.l>.5&&hc.s<.25;
+  const lt=new THREE.Color(o.top||0).getHSL({}).l,lb=new THREE.Color(o.bottom||0).getHSL({}).l,formal=(o.jacketOpen&&o.shirt!=null)||(lt<.13&&lb<.13);
+  const L=fem?(formal?LIS.ff:viejo?LIS.fv:LIS.fj):(formal?(viejo?['Business_Male_04']:LIS.mf):viejo?LIS.mv:LIS.mj);return L[h%L.length]}
+ const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),DOWN=new THREE.Vector3(0,-1,0);
+ const wq=o=>o.getWorldQuaternion(Q()),wp=o=>o.getWorldPosition(V());
+ // materiales: color, relieve y, para pelo y pestañas, transparencia recortada
+ function mats(n,m){const t=TEX[n]||[],ld=(f,s)=>{if(!t.includes(f))return null;const x=tl.load(BASE+n+'/'+f+'.webp');if(s)x.encoding=THREE.sRGBEncoding;x.anisotropy=4;return x};
+  const k=m.name,op=/opacity|glasses/.test(k);
+  const r=new THREE.MeshStandardMaterial({name:k,skinning:true,roughness:op?.55:.78,metalness:0,map:ld(op&&!/glasses/.test(k)?k+'_color':/glasses/.test(k)?k+'_opacity_color':k+'_color',1),normalMap:ld(k+'_normal')});
+  if(r.normalMap)r.normalScale.set(.7,-.7);if(op){r.alphaTest=.12;r.transparent=true;r.side=THREE.DoubleSide;if(/glasses/.test(k)){r.transparent=true;r.alphaTest=.05;r.metalness=.3;r.roughness=.25}}return r}
+ function prepara(n,sc){const g=new THREE.Group();g.add(sc);let mesh=null;
+  sc.traverse(o=>{if(o.isSkinnedMesh){mesh=o;o.material=Array.isArray(o.material)?o.material.map(m=>mats(n,m)):mats(n,o.material);o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};o.frustumCulled=true}});
+  const B=k=>sc.getObjectByName('Bip01_'+k)||sc.getObjectByName('Bip02_'+k);g.updateMatrixWorld(true);const alto=wp(B('Head')).y/.871;
+  // la geometría está en el espacio de enlace (eje Z arriba): esfera de recorte a mano, en el espacio del modelo
+  g.scale.setScalar(1.76/alto);g.updateMatrixWorld(true);sc.traverse(o=>{if(o.isSkinnedMesh){const mi=o.matrixWorld.clone().invert(),c=new THREE.Vector3(0,.88,0).applyMatrix4(mi),sx=new THREE.Vector3().setFromMatrixScale(o.matrixWorld).x;o.geometry.boundingSphere=new THREE.Sphere(c,1.15/sx)}});g.scale.setScalar(1);g.updateMatrixWorld(true);
+  // de frente hacia +z, como el esqueleto del juego
+  g.updateMatrixWorld(true);const pie=wp(B('L_Toe0')).sub(wp(B('L_Foot')));g.rotation.y=-Math.atan2(pie.x,pie.z);
+  // estatura natural del modelo (los niños, a 1,76 m, porque el juego ya los escala con h)
+  const nino=/Child/.test(n),est=nino?1.76:Math.min(1.86,Math.max(1.6,alto*.0098));g.scale.setScalar(est/alto);g.updateMatrixWorld(true);
+  // lado del esqueleto (thL/upL quedan en x<0)
+  const lado=wp(B('L_Thigh')).x<0?{L:'L',R:'R'}:{L:'R',R:'L'};
+  // postura de reposo: brazos caídos y piernas rectas, como el esqueleto procedural
+  const alinea=(b,hijo,dir)=>{g.updateMatrixWorld(true);const d=wp(hijo).sub(wp(b)).normalize();const q=Q().setFromUnitVectors(d,dir.clone().normalize());
+   const w=q.multiply(wq(b)),pw=wq(b.parent);b.quaternion.copy(pw.invert().multiply(w));g.updateMatrixWorld(true)};
+  for(const s of['L','R']){const sg=s==='L'?-1:1,dz=new THREE.Vector3(Math.sin(sg*.13),-Math.cos(sg*.13),0),sd=lado[s];
+   alinea(B(sd+'_UpperArm'),B(sd+'_Forearm'),dz);alinea(B(sd+'_Forearm'),B(sd+'_Hand'),dz);alinea(B(sd+'_Thigh'),B(sd+'_Calf'),DOWN);alinea(B(sd+'_Calf'),B(sd+'_Foot'),DOWN);
+   // dedos algo recogidos, como una mano relajada
+   for(const f of['1','2','3','4'])for(const j of['','1','2']){const b=B(sd+'_Finger'+f+j);if(b){g.updateMatrixWorld(true);const ax=V().set(0,0,1).applyQuaternion(Q().copy(wq(b)).invert());b.quaternion.multiply(Q().setFromAxisAngle(ax,-sg*(.2+(j?.15:0))))}}}
+  g.updateMatrixWorld(true);
+  const MAP=[['hips','Pelvis'],['torso','Spine'],['thL',lado.L+'_Thigh'],['shL',lado.L+'_Calf'],['thR',lado.R+'_Thigh'],['shR',lado.R+'_Calf'],['neck','Neck'],['head','Head'],['upL',lado.L+'_UpperArm'],['foL',lado.L+'_Forearm'],['upR',lado.R+'_UpperArm'],['foR',lado.R+'_Forearm']];
+  const gi=Q().copy(g.quaternion);// relativo a la raíz del personaje = relativo al grupo padre de g
+  const rel=o=>{const q=wq(o);return q};// g está en la raíz de la escena: mundo = relativo a la raíz
+  const q0={};for(const [p,b] of MAP)q0[p]=rel(B(b));
+  // nodos a recorrer de padre a hijo: los huesos mapeados, sus antepasados y la mandíbula
+  const set=new Set();const sube=o=>{while(o&&o!==g){set.add(o);o=o.parent}};for(const [,b] of MAP)sube(B(b));const jaw=B('MJaw');if(jaw)sube(jaw);const raiz=B('Pelvis').parent;sube(raiz);
+  const orden=[];const ruta=o=>{const r=[];while(o!==g){r.unshift(o.parent.children.indexOf(o));o=o.parent}return r};const rec=o=>{if(set.has(o))orden.push(ruta(o));for(const c of o.children)rec(c)};rec(sc);
+  const pel=wp(B('Pelvis')).y/g.scale.x;// altura de la cadera en unidades del modelo
+  const upR=V().copy(UP).applyQuaternion(rel(raiz.parent).invert());
+  const jx=jaw?V().set(1,0,0).applyQuaternion(rel(jaw).invert()):null;
+  const nom=o=>o?ruta(o):null;const ojo=B('LEye')&&B('REye')?wp(B('LEye')).add(wp(B('REye'))).multiplyScalar(.5):wp(B('Head')).add(new THREE.Vector3(0,.1*est/1.76,.09)),oj=ojo.y,ojz=ojo.z;
+  tpl[n]={g,MAP,q0,orden,pel,upR,jx,oj,ojz,raiz:ruta(raiz),jaw:nom(jaw),parte:orden.map(r=>{let o=g;for(const i of r)o=o.children[i];const m=MAP.find(x=>B(x[1])===o);return m?m[0]:null})}}
+ function carga(n){if(tpl[n])return Promise.resolve();if(pend[n])return pend[n];
+  if(!tl){tl=new THREE.TextureLoader()}
+  return pend[n]=new Promise(res=>{try{new THREE.GLTFLoader().load(BASE+n+'.json',gl=>{try{prepara(n,gl.scene)}catch(e){console.warn('avatar',n,e)}res()},null,()=>res())}catch(e){res()}})}
+ // reposo del esqueleto procedural (relativo a la raíz): brazos con 0,08 rad de apertura, lo demás sin girar
+ const D0={upL:Q().setFromAxisAngle(new THREE.Vector3(0,0,1),-.08),upR:Q().setFromAxisAngle(new THREE.Vector3(0,0,1),.08)};D0.foL=D0.upL.clone();D0.foR=D0.upR.clone();
+ const D0i={};for(const k of['hips','torso','thL','shL','thR','shR','neck','head','upL','foL','upR','foR'])D0i[k]=(D0[k]||Q()).clone().invert();
+ const CH={hips:null,torso:'hips',thL:'hips',shL:'thL',thR:'hips',shR:'thR',neck:'torso',head:'neck',upL:'torso',foL:'upL',upR:'torso',foR:'upR'},ORD=['hips','torso','thL','shL','thR','shR','neck','head','upL','foL','upR','foR'];
+ function viste(root,n){const T=tpl[n];if(!T||root.userData.av)return;const o=root.userData.o||{};
+  const av=THREE.SkeletonUtils.clone(T.g);const est=o.skin!=null;
+  if(est){const m=new THREE.MeshStandardMaterial({color:o.top||0x8a6a3a,metalness:.55,roughness:.45,skinning:true});av.traverse(k=>{if(k.isSkinnedMesh)k.material=Array.isArray(k.material)?k.material.map(()=>m):m})}
+  else{let lz=null;root.traverse(k=>{if(k.isMesh&&k.userData.proc&&k.material&&k.material.emissiveIntensity>=.4&&k.material.emissive&&k.material.emissive.getHex())lz=k.material.emissiveIntensity});
+   if(lz)av.traverse(k=>{if(k.isSkinnedMesh){const f=m=>{const c=m.clone();c.emissive=new THREE.Color(0xffffff);c.emissiveMap=m.map;c.emissiveIntensity=lz*.75;return c};k.material=Array.isArray(k.material)?k.material.map(f):f(k.material)}})}
+  root.add(av);root.traverse(k=>{if(k.isMesh&&k.userData.proc)k.visible=false});
+  // la cabeza del esqueleto, a la altura de la del avatar: lo que se cuelga de ella (pañuelos, sombreros) queda en su sitio
+  {const P=root.userData.P;if(P&&P.neck){P.neck.position.y=.64+(T.oj+.005-1.73);P.neck.position.z=T.ojz-.085}}
+  const ve=r=>{let o=av;for(const i of r)o=o.children[i];return o};
+  const nodos=T.orden.map(ve),idx=new Map(nodos.map((x,i)=>[x,i])),par=nodos.map(x=>idx.has(x.parent)?idx.get(x.parent):-1);
+  const parte=T.parte;
+  const jaw=T.jaw?ve(T.jaw):null,raiz=ve(T.raiz);
+  const I={root,av,nodos,par,parte,rq:nodos.map(()=>Q()),rest:nodos.map(x=>x.quaternion.clone()),jaw,jr:jaw?jaw.quaternion.clone():null,raiz,r0:raiz.position.clone(),T,dq:{},tmp:Q(),tmp2:Q(),k:0};
+  for(const k of ORD)I.dq[k]=Q();root.userData.av=I;vivos.push(I);paso(I)}
+ function paso(I){const P=I.root.userData.P;if(!P)return;const dq=I.dq;
+  for(const k of ORD){const p=CH[k];dq[k].copy(p?dq[p]:new THREE.Quaternion()).multiply(P[k].quaternion)}
+  // delta = actual · reposo⁻¹
+  const T=I.T;
+  for(let i=0;i<I.nodos.length;i++){const n=I.nodos[i],pi=I.par[i],pq=pi<0?I.av.quaternion:I.rq[pi],pt=I.parte[i];
+   if(pt){const tgt=I.rq[i].copy(dq[pt]).multiply(D0i[pt]).multiply(T.q0[pt]);n.quaternion.copy(I.tmp.copy(pq).invert().multiply(tgt))}
+   else{if(n===I.jaw&&P.mouth){const a=Math.min(.2,Math.max(0,(P.mouth.scale.y-1)*.075));n.quaternion.copy(I.jr).multiply(I.tmp2.setFromAxisAngle(T.jx,a))}
+    I.rq[i].copy(pq).multiply(n.quaternion)}}
+  // la cadera sube y baja (sentarse, andar)
+  const dy=P.hips.position.y-.94;I.raiz.position.copy(I.r0).addScaledVector(T.upR,dy*T.pel/.94)}
+ const _v=new THREE.Vector3();
+ function visible(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+ function tick(cam){for(let i=0;i<vivos.length;i++){const I=vivos[i];if(!I.root.parent||!visible(I.root))continue;
+  I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;paso(I)}}
+ function envuelve(root,o){root.userData.o=o;root.traverse(k=>{if(k.isMesh)k.userData.proc=1});
+  if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return root;const h=((o.top||0)*7+(o.hair||0)*13+(o.bottom||0)*3)>>>0,n=elige(o,h);
+  if(tpl[n])viste(root,n);else carga(n).then(()=>viste(root,n));return root}
+ return {envuelve,tick,carga,tpl}})();
+const human=o=>AVT.envuelve(HUM.human(o),o);
+
 function animate(hm,t,walk,talking,ph){const P=hm.userData.P,a=Math.sin(ph)*.55*walk;
  P.thL.rotation.x=a;P.thR.rotation.x=-a;P.shL.rotation.x=Math.max(0,-Math.sin(ph))*.8*walk;P.shR.rotation.x=Math.max(0,Math.sin(ph))*.8*walk;
  P.upL.rotation.x=-a*.8;P.upR.rotation.x=a*.8;P.foL.rotation.x=-.15-.3*walk;P.foR.rotation.x=-.15-.3*walk;
@@ -3815,7 +3906,7 @@ const FACED=new Set(),DLG={t:0,len:0};
 // habla el personaje del diálogo: mientras suena su voz o, con las voces apagadas, el tiempo que se tarda en leer la frase
 function npcSpeaks(t){return (VO.who&&VO.who!=='alex'&&VO.who!=='narr')||(!VO.who&&!VO.on&&performance.now()/1000-DLG.t<DLG.len*.055+.6)}
 
-const ALEX=human({top:0x1f2733,bottom:0x2f3f5c,shirt:0xd9d4c8,jacketOpen:true,hair:0x3b2a1e,h:1.02});sc.add(ALEX);
+const ALEX=human({av:'Male_Adult_07',top:0x1f2733,bottom:0x2f3f5c,shirt:0xd9d4c8,jacketOpen:true,hair:0x3b2a1e,h:1.02});sc.add(ALEX);
 // ================= CAPÍTULO 2 · CENTRO DE YECLA (fotos «centro» y «calles»: Plaza Mayor, Ayuntamiento, Torre del Reloj, Oficina de Turismo, calle Corredera, calle del Concejal Sebastián Pérez e Iglesia Vieja) =================
 // El centro está en la misma escena, lejos del cerro (x = CX + coordenada local); se llega en coche.
 const _c0=sc.children.length;// a partir de aquí, la escena del centro
@@ -5641,7 +5732,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;R.render(sc,cam);requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}R.render(sc,cam);requestAnimationFrame(loop)}
 let SHF=0;
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();

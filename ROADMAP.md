@@ -388,3 +388,10 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Al empezar la partida (tras la intro) aparece una presentación de 4 pantallas: la historia (la corona desaparecida el día del Beneplácito), el protagonista Álex (con ilustración propia), la misión (12 capítulos, una foto por capítulo, álbum completo para terminar) y el arranque del Capítulo 1. Se puede saltar, y se maneja con flechas, Intro o Esc. El botón «Ver intro» también la muestra.
 - Personajes rehechos con anatomía más real sobre el mismo esqueleto de animación: cabeza modelada (mandíbula, pómulos, cuencas, sombreado de mejillas), ojos con iris y párpado, nariz, labios y orejas, pelo con nacimiento irregular, torso con trapecios, brazos y piernas sin articulaciones de muñeco, manos con dedos, ropa con textura de tela.
 - La multitud lejana (figuras instanciadas) no cambia, para no perder rendimiento.
+
+## Personajes realistas
+- Todos los personajes (Álex, vecinos, camareras, mayordomos, arcabuceros, costaleros, fieles, peatones) llevan ahora modelos 3D de personas reales: 18 avatares de Microsoft Rocketbox (licencia MIT, ver `av/LICENSE.txt`), con texturas de piel, ropa y pelo.
+- Se eligen solos según el personaje: hombre o mujer, edad (pelo canoso), traje oscuro (mayordomos, arcabuceros, camareras) o ropa de calle, y niño para el pajecillo. Álex lleva siempre el mismo (americana oscura y vaqueros, como en su ilustración).
+- El esqueleto antiguo sigue moviéndolos (invisible): andar, hablar (abren la mandíbula), sentarse, arrodillarse, aplaudir. Cada fotograma se copia su postura a los huesos del avatar (0,15 ms con 74 personajes).
+- Las estatuas usan el mismo modelo con material de bronce o piedra. Lo que se cuelga de la cabeza (pañuelos, bicornio) se ajusta a la cabeza real.
+- Formato: glTF en JSON (`av/*.json`) y texturas WebP (`av/<modelo>/`), unos 13 MB en total; se cargan en segundo plano y, si fallan, se queda la figura anterior.
