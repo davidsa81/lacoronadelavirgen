@@ -5517,12 +5517,19 @@ const LUZ=(()=>{const KF=[
  const mix=(k,a,b,t)=>ca.setHex(a[k]).lerp(cb.setHex(b[k]),t);
  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const L=new THREE.Vector3(-.4,.7,.55).normalize(),SD=new THREE.Vector3();
- const lamps=[],wins=[],pos=[],PL=[],colas=[];let CL=null;let cur=null,on=0,pT=0,ready=false;
+ const lamps=[],wins=[],pos=[],PL=[],colas=[],GLOW=[];let CL=null;let cur=null,on=0,pT=0,ready=false;
  for(let i=0;i<(TOUCH?2:4);i++){const l=new THREE.PointLight(0xffc27a,0,16,2);l.visible=false;sc.add(l);PL.push(l)}
  function init(){const warm=[0xffd890,0xffe2a0,0xfff0c0,0xfff4dd];const seen=new Set();
   sc.traverse(o=>{const m=o.material;if(!o.isMesh||!m||!m.emissive||Array.isArray(m))return;if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&!seen.has(m)){seen.add(m);m.userData.e0=m.emissiveIntensity;lamps.push(m)}
    if(warm.includes(m.emissive.getHex())&&m.emissiveIntensity<=.4&&o.geometry&&o.geometry.type==='CylinderGeometry'){const v=new THREE.Vector3();o.getWorldPosition(v);pos.push(v)}
    if(m.userData.win)wins.push(m)});
+  // de noche todas las farolas alumbran: un charco de luz en el suelo y un halo en cada farol (las pocas luces reales solo se suman a las más cercanas)
+  {const cv=document.createElement('canvas');cv.width=cv.height=64;const g2=cv.getContext('2d'),gr=g2.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g2.fillStyle=gr;g2.fillRect(0,0,64,64);const tx=new THREE.CanvasTexture(cv);
+   const P2=[],Hp=[],TV=JT.TV;for(const v of pos){if(P2.some(q=>Math.abs(q[0]-v.x)<1.5&&Math.abs(q[2]-v.z)<1.5))continue;let y=groundY(v.x,v.z),h=v.y-y;if(!(h>1.8&&h<9)){y=groundY(v.x-TV.x,v.z-TV.z)+TV.y;h=v.y-y}/* las del centro van desplazadas con su grupo */if(!(h>1.8&&h<9))continue;P2.push([v.x,y,v.z,h]);Hp.push(v.x,v.y-.05,v.z)}
+   if(P2.length){const ge=new THREE.PlaneGeometry(1,1);ge.rotateX(-Math.PI/2);const mp=new THREE.MeshBasicMaterial({map:tx,color:0xffb866,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+    const im=new THREE.InstancedMesh(ge,mp,P2.length),o=new THREE.Object3D();P2.forEach(([x,y,z,h],k)=>{o.position.set(x,y+.38,z)/* por encima del bordillo de la acera */;o.scale.setScalar(Math.min(13,4+h*2.2));o.updateMatrix();im.setMatrixAt(k,o.matrix)});im.frustumCulled=false;im.renderOrder=2;im.visible=false;sc.add(im);
+    const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(Hp,3));const hm=new THREE.PointsMaterial({map:tx,color:0xffd9a0,size:1.5,sizeAttenuation:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+    const ha=new THREE.Points(hg,hm);ha.frustumCulled=false;ha.visible=false;sc.add(ha);GLOW.push(im,ha)}}
   // los faros de los coches también se encienden
   for(const c of TRAF.cars)c.m.traverse(o=>{if(o.isMesh&&o.material.emissive&&o.material.emissive.getHex()===0xfff0c0&&!seen.has(o.material)){seen.add(o.material);o.material.userData.e0=o.material.emissiveIntensity;lamps.push(o.material)}});
   for(const c of TRAF.cars)for(const m of c.m.userData.cola||[])colas.push(m);
@@ -5544,7 +5551,7 @@ const LUZ=(()=>{const KF=[
   if(e>-3){const el=Math.max(e,5)*Math.PI/180;L.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))}else{const el=40*Math.PI/180;L.set(-Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el))}
   // farolas, ventanas y faros
   on=1-ss(-1,7,e);if(!ready)return;try{ARCOS.tick(on)}catch(x){}
-  for(const m of lamps)m.emissiveIntensity=m.userData.e0+on*2.4;for(const m of wins)m.emissiveIntensity=on*.95;
+  for(const m of lamps)m.emissiveIntensity=m.userData.e0+on*2.4;for(const g of GLOW){g.visible=on>.02;g.material.opacity=on*(g.isPoints?.85:.42)}for(const m of wins)m.emissiveIntensity=on*.95;
   pT-=dt;if(pT<=0){pT=.5;const p=new THREE.Vector3(wx,wy,wz);const near=on>.02?pos.map(v=>[v.distanceToSquared(p),v]).sort((x,y)=>x[0]-y[0]).slice(0,PL.length):[];
    PL.forEach((l,k)=>{const n=near[k];if(n&&n[0]<45*45){l.position.copy(n[1]);l.position.y-=.3;l.userData.k=1}else l.userData.k=0})}
   // cambiar cuántas luces hay visibles obliga a recompilar todos los shaders (tirones): solo se hace al anochecer y al amanecer; entre medias, cada farola se apaga con su intensidad

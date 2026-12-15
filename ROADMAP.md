@@ -411,3 +411,4 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Público low-poly: siempre con los brazos bajados.
 - Casas bajo el mirador del Paso de la Bandera y zócalos adaptativos para que no floten casas ni árboles en la bajada del Santuario.
 - Luces: el número de luces se mantiene estable durante el render para evitar recompilaciones (parón en el capítulo 5).
+- Farolas: de noche todas están encendidas a la vez (charco de luz en el suelo y halo en el farol), en el castillo y en el centro; las pocas luces reales solo se suman a las más cercanas.
