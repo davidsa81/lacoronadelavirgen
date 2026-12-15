@@ -3875,11 +3875,13 @@ const AVT=(()=>{
  const TRAJE={
   // tirador de arcabuz: sombrero negro de fieltro con borlas, pajarita, banda celeste anudada y faldones del frac
   arcabucero(c){const {bn,hr,cab,sw,mus,rod,pel,esp,put}=c,G=()=>new THREE.Group(),fe=mt(0x121214,{roughness:.95}),neg=mt(0x0e0e10,{roughness:.6,side:THREE.DoubleSide}),cel=mt(0x9cc4e4,{roughness:.45,side:THREE.DoubleSide});
-   const so=G();const cp=new THREE.Mesh(new THREE.CylinderGeometry(hr*.86,hr*.98,hr*.95,22),fe);cp.position.y=hr*.42;so.add(cp);const tp=new THREE.Mesh(new THREE.SphereGeometry(hr*.86,22,10,0,Math.PI*2,0,Math.PI/2),fe);tp.scale.y=.35;tp.position.y=hr*.89;so.add(tp);
-   for(const s of[-1,1]){const g=new THREE.CylinderGeometry(hr*1.62,hr*1.62,hr*.05,30,1,false,-Math.PI/2,Math.PI);g.scale(1,1,.42);const p=new THREE.Mesh(g,fe);p.rotation.x=-Math.PI/2+s*.5;p.position.z=s*hr*.55;so.add(p)}
-   for(const s of[-1,1]){const cu=new THREE.Mesh(new THREE.CylinderGeometry(hr*.01,hr*.01,hr*.2,4),neg);cu.position.set(s*hr*1.62,hr*.02,0);so.add(cu);const bo=new THREE.Mesh(new THREE.SphereGeometry(hr*.075,8,6),fe);bo.scale.y=1.4;bo.position.set(s*hr*1.62,-hr*.1,0);so.add(bo)}
-   so.rotation.y=Math.PI/2;// puntas y borlas hacia delante y hacia atrás, como se lleva en Yecla
-   put(so,bn('Head'),cab.x,cab.y+hr*.45,cab.z);
+   // bicornio de terciopelo negro: copa alta y ala recta y plana, alargada hacia delante y hacia atrás y acabada en corte recto (sin vueltas a los lados), con borlas en las esquinas y cordón en el costado
+   const so=G();const cp=new THREE.Mesh(new THREE.CylinderGeometry(hr*.86,hr*1.06,hr*.9,24),fe);cp.scale.set(.92,1,1.12);cp.position.y=hr*.43;so.add(cp);const tp=new THREE.Mesh(new THREE.SphereGeometry(hr*.86,24,8,0,Math.PI*2,0,Math.PI/2),fe);tp.scale.set(.92,.5,1.12);tp.position.y=hr*.87;so.add(tp);
+   const La=hr*2.05,An=hr*1.18,sh=new THREE.Shape();const Ex=hr*.42;sh.moveTo(-Ex,-La);sh.lineTo(Ex,-La);sh.quadraticCurveTo(An*1.1,-La*.3,An,0);sh.quadraticCurveTo(An*1.1,La*.3,Ex,La);sh.lineTo(-Ex,La);sh.quadraticCurveTo(-An*1.1,La*.3,-An,0);sh.quadraticCurveTo(-An*1.1,-La*.3,-Ex,-La);
+   const ag=new THREE.ExtrudeGeometry(sh,{depth:hr*.05,bevelEnabled:false,curveSegments:14});ag.rotateX(Math.PI/2);const ap=ag.attributes.position;for(let k=0;k<ap.count;k++){const z=ap.getZ(k)/La;ap.setY(k,ap.getY(k)-hr*.12*z*z)}ag.computeVertexNormals();const al=new THREE.Mesh(ag,fe);al.position.y=hr*.08;so.add(al);
+   for(const s of[-1,1])for(const sx of[-1,1]){const x=sx*Ex*.85,cu=new THREE.Mesh(new THREE.CylinderGeometry(hr*.012,hr*.012,hr*.14,4),neg);cu.position.set(x,-hr*.1,s*La*.98);so.add(cu);const bo=new THREE.Mesh(new THREE.SphereGeometry(hr*.07,8,6),fe);bo.position.set(x,-hr*.2,s*La*.98);so.add(bo)}
+   for(const sx of[-1,1]){for(const k of[0,1]){const t=new THREE.Mesh(new THREE.TorusGeometry(hr*.32,hr*.035,5,18),neg);t.scale.set(1,.42,1);t.rotation.set(0,Math.PI/2,-.5);t.position.set(sx*hr*.88,hr*.55+k*hr*.09,-hr*.05+k*hr*.12);so.add(t)}const ro=new THREE.Mesh(new THREE.CylinderGeometry(hr*.13,hr*.13,hr*.04,10),neg);ro.rotation.z=Math.PI/2;ro.position.set(sx*hr*.89,hr*.62,hr*.02);so.add(ro)}
+   put(so,bn('Head'),cab.x,cab.y+hr*.4,cab.z+hr*.06);
    const pj=G();for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(hr*.2,hr*.4,4),neg);t.rotation.z=s*Math.PI/2;t.position.x=s*hr*.19;pj.add(t)}const nu=new THREE.Mesh(new THREE.SphereGeometry(hr*.085,6,5),neg);pj.add(nu);
    const cue=c.lp(bn('Neck'));put(pj,bn('Neck'),0,cue.y,cue.z+hr);
    const rw=Math.abs(mus.x)*2.08,cin=esp.y+sw*.02;
