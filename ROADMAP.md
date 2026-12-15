@@ -405,7 +405,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Árboles y casas de la bajada del Santuario asentados sobre el terreno: los pinos toman la altura real de la ladera y las casas llevan zócalo hasta el suelo.
 
 ### Tiradores, público y bajada (diciembre)
-- Bicornio de los tiradores: copa redondeada y ala recta y plana, alargada hacia delante y hacia atrás y acabada en corte recto, con borlas en las esquinas y cordón en el costado.
+- Bicornio de los tiradores: copa cuadrada y plana por arriba, sin pelo asomando (se quitan los mechones que quedan bajo la copa), tres bolitas en cada extremo y ala recta y plana, alargada hacia delante y hacia atrás y acabada en corte recto, con cordón en el costado.
 - Tiradores: pajarita negra (sin corbata: la corbata del modelo se pinta como pechera blanca), banda celeste, gorro con las puntas hacia delante y hacia atrás; el cabo ya no lleva banda roja.
 - El arcabuz se lleva en vertical, cogido con la mano derecha (antes iba al hombro); al disparar el humo sale por la boca del cañón y no se levantan los brazos.
 - Público low-poly: siempre con los brazos bajados.
