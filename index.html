@@ -3890,10 +3890,11 @@ const AVT=(()=>{
    const pj=G();for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.ConeGeometry(hr*.2,hr*.4,4),neg);t.rotation.z=s*Math.PI/2;t.position.x=s*hr*.19;pj.add(t)}const nu=new THREE.Mesh(new THREE.SphereGeometry(hr*.085,6,5),neg);pj.add(nu);
    const cue=c.lp(bn('Neck'));put(pj,bn('Neck'),0,cue.y,cue.z+hr);
    const rw=Math.abs(mus.x)*2.08,cin=esp.y+sw*.02;
-   const ba=new THREE.Mesh(new THREE.CylinderGeometry(rw*1.2,rw*1.22,sw*.34,26,1,true),cel);ba.scale.z=.8;put(ba,bn('Spine'),0,cin,esp.z);
+   const ba=new THREE.Mesh(new THREE.CylinderGeometry(rw*1.2,rw*1.22,sw*.34,22,1,true,-2.12,4.24),cel);// la banda solo se ve por delante y los costados: por detrás la tapan los faldones del frac
+   ba.scale.z=.8;put(ba,bn('Spine'),0,cin,esp.z);
    const ca=G();for(const [dx,l,r] of[[0,1,.12],[sw*.18,.8,-.1]]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.24,sw*1.5*l),cel);pl.position.set(dx,-sw*.75*l,0);pl.rotation.z=r;ca.add(pl);const fl=new THREE.Mesh(new THREE.PlaneGeometry(sw*.26,sw*.14),mt(0xe8f1fa,{side:THREE.DoubleSide}));fl.position.set(dx+Math.sin(-r)*sw*1.5*l,-sw*1.55*l,0);ca.add(fl)}
    const nd=new THREE.Mesh(new THREE.SphereGeometry(sw*.13,8,6),cel);ca.add(nd);put(ca,bn('Pelvis'),rw*1.02,cin-sw*.05,esp.z+rw*.3);
-   const L=(cin-rod.y)*.92,fa=G();for(const s of[-1,1]){const g=new THREE.CylinderGeometry(rw*1.08,rw*1.16,L,8,1,true,s>0?Math.PI*1.04:Math.PI*.66,Math.PI*.3);g.translate(0,-L/2,0);g.scale(1,1,.82);const t=new THREE.Mesh(g,neg);fa.add(t)}
+   const L=(cin-rod.y)*1.0,fa=G(),paño=mt(0x030304,{roughness:.95,side:THREE.DoubleSide});for(const s of[-1,1]){const g=new THREE.CylinderGeometry(rw*1.1,rw*1.2,L,10,1,true,s>0?Math.PI*1.015:Math.PI*.6,Math.PI*.385);g.translate(0,-L/2,0);g.scale(1,1,.85);const t=new THREE.Mesh(g,paño);fa.add(t)}// faldones del frac hasta las rodillas
    put(fa,bn('Pelvis'),0,cin+sw*.05,esp.z-sw*.03)},
   // niño: bicornio negro con galón dorado y escarapela, charreteras doradas, fajín celeste y espadín
   paje(c){const {bn,izq,hr,cab,hom,sw,pel,esp,put}=c,G=()=>new THREE.Group(),fe=mt(0x141418,{roughness:.85});
