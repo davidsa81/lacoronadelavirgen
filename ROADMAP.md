@@ -4,7 +4,7 @@ Estado del juego y lo que queda por hacer.
 
 ## Hecho
 
-### Historia (7 capítulos)
+### Historia (12 capítulos, el juego completo)
 
 | Capítulo | Día | Resumen |
 |---|---|---|
@@ -16,6 +16,10 @@ Estado del juego y lo que queda por hacer.
 | 6 · La medalla del Mayordomo | 8 de diciembre, por la tarde | Día de la Purísima. Joaquín, que fue Mayordomo de la Bandera hace cincuenta años, no encuentra la medalla que lleva prendida en la banda. Pistas en el atrio, la sacristía, la terraza del quiosco y la Plaza de España: ayer se cambiaron las bandas sin darse cuenta. Después, la procesión de las 18:00: sale del atrio por la calle España y la calle San Francisco, baja la calle San Antonio hasta la Placeta de San Cayetano, llena de gente, donde a las 20:00 se disparan los Castillicos, y vuelve por la calle San José. La Virgen se para en la esquina de San José con la calle de la Rambla y los Castillicos se disparan desde la prolongación de San José, vallada y sin público. Poco público por el recorrido y mucho en los Castillicos y en la subida de San Francisco, donde se hacen las Arcas Cerradas mientras el Alférez juega la bandera ante la Virgen con el Capitán disparando, hasta que la Virgen entra en la Basílica por el atrio, con las puertas abiertas. |
 | 7 · El Museo Arqueológico | 9 de diciembre, por la mañana | Se empieza en la Plaza Mayor y se va andando, siguiendo el mapa, hasta la Casa de Cultura de la calle España, frente a la Placeta Ortega. Allí, las cartelas de la vitrina nueva «Yecla a través del tiempo» se han caído. Con Carmen (directora), Amparo (guía), Nuria (becaria), Rafa (conserje) y las vitrinas de la sala hay que ordenar seis piezas, del sílex a la moneda de Felipe IV, y poner a cada una su cartela: Prehistoria, Edad del Bronce, íberos, Roma (villa de Los Torrejones), Hisn Yakka y siglo XVII. En la sala, la pieza estrella: el busto del emperador Adriano, y una gradería con las vasijas de Hisn Yakka. El puzle de la mesa muestra un dibujo de cada pieza con su nombre, y las cartelas son de texto. |
 | 8 · La bodega | 10 de diciembre, a las 11:00 | Empieza junto al coche, aparcado en la calle del Concejal Sebastián Pérez. Se conduce hasta el final de la calle, se sale por la ronda y se sigue una carretera entre viñas hasta la Bodega La Tinaja (inventada), a las afueras. Allí se aparca en el patio. La nave tiene depósitos grandes de acero inoxidable con pasarela y una sala de barricas de roble tumbadas en tres alturas; en el patio hay tinajas viejas de barro. Con la humedad se han despegado las etiquetas de cinco botellas de la colección de añadas, y hay que identificar el Reserva 2016, el regalo para el Mayordomo de este año. Pistas: Marisa (dueña: cápsula dorada del Crianza 2021 de las fiestas), el abuelo Bautista (cuaderno: lacre rojo del Gran Reserva 2012, piedrecita de granizo de 2019), Elena (enóloga: tipos de crianza; el Joven 2024 acaba de llegar) y Toni (mozo: cuanto más polvo, más años). Puzle: poner a cada botella dibujada su etiqueta. Tarjeta nueva: el vino de Yecla (D.O. desde 1975, Monastrell, Fiesta de la Vendimia). La carretera tiene tráfico, un cruce con semáforos (calle lateral hacia el Polígono y el Camino de Jumilla) y la Rotonda del Vendimiador, con su monumento y cuatro salidas. Si te saltas un semáforo en rojo, un coche de la Policía Local te persigue con la sirena; al parar, el agente Navarro te pone una multa de 200 €, que se queda en advertencia si aciertas una pregunta sobre Yecla. Las preguntas salen de las tarjetas de la fiesta que has recogido, y se pueden consultar. Si fallas, la multa se paga con una vida. |
+| 9 · El pequeño filósofo | 11 de diciembre, de 16:00 a 18:00 | En el Parque de la Constitución hay que rehacer la «ruta azoriniana» de Inés antes de la lectura ante el busto de Azorín: testimonios que no cuadran, fichas mezcladas, clave en el pedestal y cronología. |
+| 10 · La fábrica de muebles | 12 de diciembre | En la nave de Muebles Lorente, cinco cajas iguales han perdido la etiqueta: hay que saber qué pieza va en cada una por su madera antes de que salga el camión. |
+| 11 · El Monte Arabí | 13 de diciembre | Se conduce hasta el Monte Arabí y se sigue la ruta: Piedra del Corazón, el Dinosaurio, la Cueva Horadada y los Abrigos del Mediodía, con sus pinturas rupestres. |
+| 12 · La Subida | 14 de diciembre, de la tarde a la noche | La Virgen vuelve de la Basílica al Santuario. Misión final: los fuegos de Joaquín. Para terminar el juego hacen falta todas las fotos del álbum. |
 
 Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulos** se ven los capítulos hechos y los que faltan: los terminados se pueden volver a jugar y los demás están bloqueados. Cada fallo resta una vida, y sin vidas se reinicia la misión.
 
@@ -71,20 +75,79 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 ## Pendiente
 
-### Mejoras ya pedidas
+### Falta en el juego
+
+- **Fotos de los capítulos 11 y 12:** el álbum tiene fotos hasta el capítulo 10. Faltan la del Monte Arabí y la de la Subida, cada una con su señal y su encuadre en su capítulo.
+
+### Necesita datos del usuario
+
+- **Supabase:** la *Project URL* y la clave pública *anon* del proyecto (nunca la clave *service_role*).
+- **Árboles flotantes junto a Hisn Yakka:** no se reproduce en la versión actual; si vuelve a pasar, una captura del sitio exacto.
+- **Textos de la escultura de Azorín** del parque: con una foto de cerca se resumen en el juego.
+- **Más recorridos reales de las fiestas**, con fotos o planos de referencia como en la Bajada.
+- **Voces naturales con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
+
+### Mejoras ya pedidas, sin plazo
 
 - **Mejores modelos de coche** (aplazado): carrocerías con más detalle, ruedas y luces.
 - **Mejores gráficos en general:** texturas de fachadas y suelos, y personajes con más detalle.
+- La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
+- Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
+- Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
 
-### Ideas para siguientes capítulos (por confirmar)
+## Calidad y detalles (hecho)
 
-- **Capítulos que faltan, hasta la Subida del domingo siguiente:**
-  - 9 · El pequeño filósofo: Azorín en el Parque de la Constitución (diseño detallado abajo).
-  - 10 · Una fábrica de muebles: la industria del mueble. Puzle: encontrar un mueble con cajón secreto.
-  - 11 · Monte Arabí: las pinturas rupestres. Puzle: descifrar símbolos.
-  - 12 · La Subida: la Virgen vuelve de la Basílica al Santuario del Castillo.
+- **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal). Las vidas se ven solo como corazones, abajo en el centro, fuera del panel; la fecha es más pequeña y en el móvil el mapa es más pequeño para que el joystick quede más a la izquierda.
+- **Interactuar en el móvil:** andando se usa el botón redondo «Usar» (el aviso muestra «Usar · Hablar con…»); se probó a tocar el propio aviso, pero a veces el mismo toque pulsaba la respuesta siguiente del diálogo y se descartó. Conduciendo, cuando el coche está parado en un sitio para aparcar, el aviso «Toca aquí para aparcar y bajarte» sí se toca. El minimapa sigue abajo a la izquierda y el joystick va encima, pegado al borde izquierdo.
+- **Aparcar en el Santuario:** al subir en coche, la explanada del Santuario se detecta en toda su superficie (desde la entrada por la carretera), el aviso del coche dice «E / Toca aquí para aparcar en la explanada del Santuario» y en el móvil se aparca tocándolo (antes no había forma de aparcar allí en el móvil).
+- **Luces de los coches de noche:** el coche del jugador enciende faros y pilotos al anochecer (con un foco que alumbra la calzada y un resplandor rojo detrás; los pilotos se avivan al frenar). Los coches del tráfico también encienden los pilotos traseros.
+- **Álbum de fotos:** una foto de recuerdo por capítulo, en lugares marcados con un dibujo en el suelo (círculo azul con una cámara y la palabra FOTO, rodeado de un aro dorado que late), justo donde hay que ponerse. Sin avisos de texto. Al pisar el círculo aparece el botón «📷 Hacer foto»: en el ordenador se hace con la **tecla F** y en el móvil con ese botón, separado de «Usar» para no interferir con otras acciones. Sin pistas: ni en el minimapa ni en el álbum; el jugador tiene que encontrar los iconos. Hacer la foto no para el juego ni muestra avisos. El álbum se abre con la **tecla L** o con su botón.
+  - **Libro de fotos:** hay que recogerlo en el Ayuntamiento (Carmen, la conserje, lo da al pulsar en la fachada); se puede recoger más tarde. Sin él no se pueden hacer fotos y el botón «📷 Álbum» no aparece; mientras falta, el objetivo recuerda dónde recogerlo. Se guarda aparte de la partida, como el álbum.
+  - **Cada foto solo en su capítulo** (la del mirador, del capítulo 1, también al llegar al centro). En el álbum, cada foto que falta tiene el botón **«Ir al capítulo N»**: si es el capítulo en curso, sigues por donde vas; si está completado o disponible, se empieza ese capítulo desde el principio (como «Capítulos»). Ya no hay vuelta automática a la partida anterior: la foto se hace y se sigue jugando; para cambiar de capítulo se usa el botón correspondiente. Repetir un capítulo ya no muestra la pantalla de inicio dos veces.
+  - **Para terminar el juego hacen falta todas las fotos:** el final del capítulo 12 lo comprueba con `albumCompleto()` y, si falta alguna, dice cuáles.
+  Al hacer la foto: la cámara del juego se coloca en un encuadre preparado, se captura la escena de verdad (sin el personaje), con visor, sonido de obturador, flash y una foto tipo polaroid que se revela y vuela al botón «📷 Álbum». El álbum (botón junto al maletín, tecla F) muestra las fotos hechas con fecha y hora, y los huecos que faltan (sin pista); se guarda aparte de la partida, así que no se pierde con «Nueva partida».
+  1. Yecla desde el mirador del Paso de la Bandera: se para el coche en la explanada, se pulsa E para bajar y se anda hasta el icono, junto a la barandilla que mira al pueblo, al lado de las rocas (se han quitado los árboles de la ladera que tapaban la vista). Con E junto al coche se vuelve a subir.
+  2. El Arcabucero, junto a la Torre del Reloj.
+  3. La Plaza Mayor y el Ayuntamiento.
+  4. El Santuario del Castillo.
+  5. La Iglesia Vieja.
+  6. La Basílica de la Purísima.
+  7. El busto de Adriano, en el Museo Arqueológico (solo durante el capítulo 7).
+  8. La sala de barricas de la Bodega La Tinaja (desde el capítulo 8).
+  9. El busto de Azorín, en el Parque de la Constitución.
+  10. El taller de ebanistería de Muebles Lorente.
+  11–12. Por hacer: Monte Arabí y la Subida (ver «Pendiente»).
+  - Las señales del centro del pueblo van dentro del grupo desplazado del centro (antes quedaban fuera de sitio y no se veían). Las señales pendientes salen en el minimapa como un cuadrado azul con una cámara.
+- **Sin respuestas pulsadas sin querer:** en el móvil, durante el primer medio segundo después de abrirse un diálogo o una ventana, sus botones aparecen atenuados y no responden a un toque que empezó antes o justo al abrirse (por ejemplo, el mismo toque de «Usar»). En el ordenador no cambia nada.
+- **Diálogos en pantallas bajas:** con el móvil en horizontal, las respuestas se muestran en dos columnas con letra más compacta, y el cuadro se puede desplazar si aun así no cabe.
+- **Conducir en el móvil:** al subir al coche, el joystick se cambia por mandos propios: ◀ ▶ encima del minimapa, pegados al borde izquierdo, para girar, y ▼ Freno y ▲ Gas a la derecha. El volante gira de forma progresiva y menos a alta velocidad. Al soltarlo, el coche se endereza solo con la calle (en el casco urbano y la carretera de la bodega, con las calles rectas; en el camino del Castillo, siguiendo la curva). Los golpes hacen menos daño (60 %). La barra de velocidad va arriba a la derecha, y en vertical se ocultan el maletín y se suben los corazones para no tapar los mandos.
+- **Pantalla completa:** botón «⛶ Pantalla completa» en el menú (en el móvil intenta además girar a horizontal). Si el navegador no lo permite, avisa de que se abra el juego en una pestaña propia.
+- **Final del capítulo 1:** ya no hay salto directo al coche; se va andando hasta él y se sube pulsando E.
 
-#### Capítulo 9 · El pequeño filósofo (hecho)
+## Reglas del proyecto
+
+- Ambientación fiel a las Fiestas de la Virgen de Yecla.
+- Sin violencia y sin robos.
+- Sin obras.
+- Solo los hombres disparan los arcabuces.
+- Sonido ambiente sin música y sin viento.
+- Cada capítulo debe ser más difícil de resolver que el anterior.
+- El Mayordomo del Bastón (Capitán) y el de la Bandera (Alférez) cambian cada año.
+
+## Libertad con el coche y Policía Local (diciembre 2026)
+- **Bajar y subir del coche cuando quieras en el pueblo:** parado, con E, Álex se baja donde esté el coche (si hay acera al lado) y el coche queda allí; con E junto a él se vuelve a subir y se sigue desde ese punto. La subida y la bajada del Castillo y la carretera a la bodega se hacen siempre en coche (solo se puede bajar en el mirador del Paso de la Bandera, para la foto).
+- **Coche mal aparcado:** si se deja el coche fuera de un hueco de aparcamiento (en mitad de la calzada), a los 25–45 s llega la Policía Local con la sirena. El agente Navarro ofrece cambiar la multa de 200 € por una pregunta sobre Yecla; si se falla, se paga con una vida (igual que al saltarse el semáforo en rojo del capítulo 8).
+- **Preguntas de la Policía Local variadas:** 38 preguntas, todas con la respuesta en alguna tarjeta de la fiesta. Se priorizan las de las tarjetas que tiene el jugador (si tiene al menos 4) y no se repiten hasta agotarlas (historial `S.preg`).
+- **Capítulo 8 en coche por el pueblo, sin saltos:** la **Corredera es de sentido único hacia el norte**. Ruta: calle del Concejal Sebastián Pérez hacia el este → a la izquierda por la Corredera hacia el norte → al acabar las casas, rampa y cruce en T con la **ronda** (cartel «Ronda · Bodega La Tinaja →»). La ronda (`RONDA`) está hecha con curvas suaves (splines), no con tramos rectos: **rotonda 1** (con un olivo, al norte del pueblo; sale una carretera hacia el norte) → curvas hacia el sureste → **rotonda 2** (con una gran tinaja de barro, al este del Parque; sale una carretera hacia el este) → curvas hacia el suroeste → carretera del norte de la bodega → rotonda del Vendimiador → patio. Las rotondas se recorren en sentido antihorario. **Tráfico en los dos sentidos** (`recta` sigue desde la Corredera por la ronda, `r2`, `r3`, `r4`, y las rutas `b8` de la bodega enlazan con la rotonda 2); los coches que llegan al final de su recorrido desaparecen en lugar de quedarse parados taponando la calle. El rombo sigue la ronda. Fuera del capítulo 8 el coche ya no conserva el modo de esta ruta.
+
+## Portada nueva y señales hacia la bodega
+- Portada rehecha con el estilo del vídeo de introducción: fotogramas del vídeo de fondo (plaza, la Purísima, Basílica, Ayuntamiento) que se funden con un zoom lento, chispas doradas, corona dorada, título con degradado y lema «Escucha. Observa. Une las pistas.».
+- La portada muestra el capítulo real en que va la partida (antes decía siempre «Capítulo 2»), con una barra de 12 capítulos, las fotos del álbum y las tarjetas de la fiesta.
+- Botón «Capítulos» en la portada, «Cómo se juega» plegable con las teclas y diseño adaptado al móvil.
+- Señales de dirección (panel azul y destino turístico en marrón) en el camino a la Bodega La Tinaja desde la salida del pueblo (en la calle del Concejal no hay señal: el jugador debe averiguar que se sale por la Corredera): salida por la Corredera a la ronda, esquemas de la rotonda del olivo, de la rotonda de la tinaja y de la del Vendimiador, confirmación por la ronda y cartel en la puerta del patio. El cartel antiguo de la salida, que estaba de espaldas, se ha sustituido.
+- Capítulo 8: dentro del pueblo no hay rombo ni ruta marcada. El objetivo solo dice que la bodega está pasada la ronda y que hay que fijarse en el sentido de las calles; el rombo aparece al salir a la ronda.
+
+## Capítulo 9 · El pequeño filósofo (11 de diciembre)
 
 **Día y hora:** 11 de diciembre, de 16:00 a 18:00 (anochece durante el capítulo). A las 18:00 hay una lectura homenaje ante el busto de Azorín.
 
@@ -127,65 +190,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 **Foto del álbum:** el busto de Azorín, de frente y con el escudo del pedestal. Señal azul de foto en el camino de albero.
 
 **Final:** a las 18:00, con el parque iluminado, los alumnos leen ante el busto. Tarjeta nueva: «Azorín y Yecla».
-
-**Por confirmar con el usuario:**
-- Qué textos de Azorín lleva la escultura (se pueden leer en una foto de cerca); en el juego irían resumidos.
-- Más recorridos reales de las fiestas, con fotos o planos de referencia como en la Bajada.
-- **Voces naturales para todos los personajes con ElevenLabs** (pendiente de créditos: hacen falta unos 15.000-20.000 caracteres; el plan gratuito da 10.000 al mes). Mientras tanto se usa la voz del navegador, y las mujeres nunca reciben voz de hombre.
-
-### Calidad
-
-- La geografía de la Bajada es una versión estilizada hecha a partir de fotos y planos: se pueden afinar distancias, fachadas y alturas con más fotos.
-- **Versión móvil:** en pantallas pequeñas, el panel del objetivo se pliega a una línea, con una flecha para desplegarlo (parpadea cuando cambia el objetivo), y los botones de arriba a la derecha se agrupan en «☰ Menú» (dos columnas en horizontal). Las vidas se ven solo como corazones, abajo en el centro, fuera del panel; la fecha es más pequeña y en el móvil el mapa es más pequeño para que el joystick quede más a la izquierda.
-- **Interactuar en el móvil:** andando se usa el botón redondo «Usar» (el aviso muestra «Usar · Hablar con…»); se probó a tocar el propio aviso, pero a veces el mismo toque pulsaba la respuesta siguiente del diálogo y se descartó. Conduciendo, cuando el coche está parado en un sitio para aparcar, el aviso «Toca aquí para aparcar y bajarte» sí se toca. El minimapa sigue abajo a la izquierda y el joystick va encima, pegado al borde izquierdo.
-- **Aparcar en el Santuario:** al subir en coche, la explanada del Santuario se detecta en toda su superficie (desde la entrada por la carretera), el aviso del coche dice «E / Toca aquí para aparcar en la explanada del Santuario» y en el móvil se aparca tocándolo (antes no había forma de aparcar allí en el móvil).
-- **Luces de los coches de noche:** el coche del jugador enciende faros y pilotos al anochecer (con un foco que alumbra la calzada y un resplandor rojo detrás; los pilotos se avivan al frenar). Los coches del tráfico también encienden los pilotos traseros.
-- **Álbum de fotos:** una foto de recuerdo por capítulo, en lugares marcados con un dibujo en el suelo (círculo azul con una cámara y la palabra FOTO, rodeado de un aro dorado que late), justo donde hay que ponerse. Sin avisos de texto. Al pisar el círculo aparece el botón «📷 Hacer foto»: en el ordenador se hace con la **tecla F** y en el móvil con ese botón, separado de «Usar» para no interferir con otras acciones. Sin pistas: ni en el minimapa ni en el álbum; el jugador tiene que encontrar los iconos. Hacer la foto no para el juego ni muestra avisos. El álbum se abre con la **tecla L** o con su botón.
-  - **Libro de fotos:** hay que recogerlo en el Ayuntamiento (Carmen, la conserje, lo da al pulsar en la fachada); se puede recoger más tarde. Sin él no se pueden hacer fotos y el botón «📷 Álbum» no aparece; mientras falta, el objetivo recuerda dónde recogerlo. Se guarda aparte de la partida, como el álbum.
-  - **Cada foto solo en su capítulo** (la del mirador, del capítulo 1, también al llegar al centro). En el álbum, cada foto que falta tiene el botón **«Ir al capítulo N»**: si es el capítulo en curso, sigues por donde vas; si está completado o disponible, se empieza ese capítulo desde el principio (como «Capítulos»). Ya no hay vuelta automática a la partida anterior: la foto se hace y se sigue jugando; para cambiar de capítulo se usa el botón correspondiente. Repetir un capítulo ya no muestra la pantalla de inicio dos veces.
-  - **Para terminar el juego hacen falta todas las fotos:** `albumCompleto()` está preparado; al hacer el capítulo 12 (la Subida), el final debe comprobarlo.
-  Al hacer la foto: la cámara del juego se coloca en un encuadre preparado, se captura la escena de verdad (sin el personaje), con visor, sonido de obturador, flash y una foto tipo polaroid que se revela y vuela al botón «📷 Álbum». El álbum (botón junto al maletín, tecla F) muestra las fotos hechas con fecha y hora, y los huecos que faltan (sin pista); se guarda aparte de la partida, así que no se pierde con «Nueva partida».
-  1. Yecla desde el mirador del Paso de la Bandera: se para el coche en la explanada, se pulsa E para bajar y se anda hasta el icono, junto a la barandilla que mira al pueblo, al lado de las rocas (se han quitado los árboles de la ladera que tapaban la vista). Con E junto al coche se vuelve a subir.
-  2. El Arcabucero, junto a la Torre del Reloj.
-  3. La Plaza Mayor y el Ayuntamiento.
-  4. El Santuario del Castillo.
-  5. La Iglesia Vieja.
-  6. La Basílica de la Purísima.
-  7. El busto de Adriano, en el Museo Arqueológico (solo durante el capítulo 7).
-  8. La sala de barricas de la Bodega La Tinaja (desde el capítulo 8).
-  9. El busto de Azorín, en el Parque de la Constitución.
-  10–12. Huecos «Próximamente» para la fábrica de muebles, el Monte Arabí y la Subida: al hacer esos capítulos hay que añadir su señal y su encuadre en `FOTOS`.
-  - Las señales del centro del pueblo van dentro del grupo desplazado del centro (antes quedaban fuera de sitio y no se veían). Las señales pendientes salen en el minimapa como un cuadrado azul con una cámara.
-- **Sin respuestas pulsadas sin querer:** en el móvil, durante el primer medio segundo después de abrirse un diálogo o una ventana, sus botones aparecen atenuados y no responden a un toque que empezó antes o justo al abrirse (por ejemplo, el mismo toque de «Usar»). En el ordenador no cambia nada.
-- **Diálogos en pantallas bajas:** con el móvil en horizontal, las respuestas se muestran en dos columnas con letra más compacta, y el cuadro se puede desplazar si aun así no cabe.
-- **Conducir en el móvil:** al subir al coche, el joystick se cambia por mandos propios: ◀ ▶ encima del minimapa, pegados al borde izquierdo, para girar, y ▼ Freno y ▲ Gas a la derecha. El volante gira de forma progresiva y menos a alta velocidad. Al soltarlo, el coche se endereza solo con la calle (en el casco urbano y la carretera de la bodega, con las calles rectas; en el camino del Castillo, siguiendo la curva). Los golpes hacen menos daño (60 %). La barra de velocidad va arriba a la derecha, y en vertical se ocultan el maletín y se suben los corazones para no tapar los mandos.
-- **Pantalla completa:** botón «⛶ Pantalla completa» en el menú (en el móvil intenta además girar a horizontal). Si el navegador no lo permite, avisa de que se abra el juego en una pestaña propia.
-- **Final del capítulo 1:** ya no hay salto directo al coche; se va andando hasta él y se sube pulsando E.
-- Revisar el rendimiento en móviles de gama baja (opción «Gráficos»).
-- Pruebas automáticas de recorrido para cada capítulo (hoy se hacen con Playwright fuera del repositorio).
-
-## Reglas del proyecto
-
-- Ambientación fiel a las Fiestas de la Virgen de Yecla.
-- Sin violencia y sin robos.
-- Sin obras.
-- Solo los hombres disparan los arcabuces.
-- Sonido ambiente sin música y sin viento.
-- Cada capítulo debe ser más difícil de resolver que el anterior.
-- El Mayordomo del Bastón (Capitán) y el de la Bandera (Alférez) cambian cada año.
-
-## Libertad con el coche y Policía Local (diciembre 2026)
-- **Bajar y subir del coche cuando quieras en el pueblo:** parado, con E, Álex se baja donde esté el coche (si hay acera al lado) y el coche queda allí; con E junto a él se vuelve a subir y se sigue desde ese punto. La subida y la bajada del Castillo y la carretera a la bodega se hacen siempre en coche (solo se puede bajar en el mirador del Paso de la Bandera, para la foto).
-- **Coche mal aparcado:** si se deja el coche fuera de un hueco de aparcamiento (en mitad de la calzada), a los 25–45 s llega la Policía Local con la sirena. El agente Navarro ofrece cambiar la multa de 200 € por una pregunta sobre Yecla; si se falla, se paga con una vida (igual que al saltarse el semáforo en rojo del capítulo 8).
-- **Preguntas de la Policía Local variadas:** 38 preguntas, todas con la respuesta en alguna tarjeta de la fiesta. Se priorizan las de las tarjetas que tiene el jugador (si tiene al menos 4) y no se repiten hasta agotarlas (historial `S.preg`).
-- **Capítulo 8 en coche por el pueblo, sin saltos:** la **Corredera es de sentido único hacia el norte**. Ruta: calle del Concejal Sebastián Pérez hacia el este → a la izquierda por la Corredera hacia el norte → al acabar las casas, rampa y cruce en T con la **ronda** (cartel «Ronda · Bodega La Tinaja →»). La ronda (`RONDA`) está hecha con curvas suaves (splines), no con tramos rectos: **rotonda 1** (con un olivo, al norte del pueblo; sale una carretera hacia el norte) → curvas hacia el sureste → **rotonda 2** (con una gran tinaja de barro, al este del Parque; sale una carretera hacia el este) → curvas hacia el suroeste → carretera del norte de la bodega → rotonda del Vendimiador → patio. Las rotondas se recorren en sentido antihorario. **Tráfico en los dos sentidos** (`recta` sigue desde la Corredera por la ronda, `r2`, `r3`, `r4`, y las rutas `b8` de la bodega enlazan con la rotonda 2); los coches que llegan al final de su recorrido desaparecen en lugar de quedarse parados taponando la calle. El rombo sigue la ronda. Fuera del capítulo 8 el coche ya no conserva el modo de esta ruta.
-
-## Portada nueva y señales hacia la bodega
-- Portada rehecha con el estilo del vídeo de introducción: fotogramas del vídeo de fondo (plaza, la Purísima, Basílica, Ayuntamiento) que se funden con un zoom lento, chispas doradas, corona dorada, título con degradado y lema «Escucha. Observa. Une las pistas.».
-- La portada muestra el capítulo real en que va la partida (antes decía siempre «Capítulo 2»), con una barra de 12 capítulos, las fotos del álbum y las tarjetas de la fiesta.
-- Botón «Capítulos» en la portada, «Cómo se juega» plegable con las teclas y diseño adaptado al móvil.
-- Señales de dirección (panel azul y destino turístico en marrón) en el camino a la Bodega La Tinaja desde la salida del pueblo (en la calle del Concejal no hay señal: el jugador debe averiguar que se sale por la Corredera): salida por la Corredera a la ronda, esquemas de la rotonda del olivo, de la rotonda de la tinaja y de la del Vendimiador, confirmación por la ronda y cartel en la puerta del patio. El cartel antiguo de la salida, que estaba de espaldas, se ha sustituido.
-- Capítulo 8: dentro del pueblo no hay rombo ni ruta marcada. El objetivo solo dice que la bodega está pasada la ronda y que hay que fijarse en el sentido de las calles; el rombo aparece al salir a la ronda.
 
 ## Capítulo 10 · La fábrica de muebles (12 de diciembre)
 - Polígono industrial junto a la salida «Ronda Este»: nave de Muebles Lorente (fachada con rótulo, muelle de carga, taller de ebanistería, zona de barnizado, exposición y oficina acristalada), camión de reparto, aparcamiento y naves vecinas.
