@@ -81,7 +81,6 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 
 ### Necesita datos del usuario
 
-- **Supabase:** la *Project URL* y la clave pública *anon* del proyecto (nunca la clave *service_role*).
 - **Árboles flotantes junto a Hisn Yakka:** no se reproduce en la versión actual; si vuelve a pasar, una captura del sitio exacto.
 - **Textos de la escultura de Azorín** del parque: con una foto de cerca se resumen en el juego.
 - **Más recorridos reales de las fiestas**, con fotos o planos de referencia como en la Bajada.
@@ -387,6 +386,7 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Nueva página `estadisticas/` con acceso por correo y contraseña (Supabase Auth). Muestra los indicadores, los jugadores nuevos por día, hasta qué capítulo llegan, el libro de honor y las últimas partidas. Los finalistas se pueden descargar en CSV.
 - `supabase.sql` crea las tablas y los permisos. Los jugadores solo escriben a través de dos funciones (`guardar_partida` y `firmar_final`, una sola vez y sin poder modificarla). Solo los usuarios de la tabla `admins` pueden leer.
 - El juego envía las estadísticas anónimas y la firma a Supabase en cuanto `SUPA` tiene la URL y la clave pública. Los siete toques en la corona abren la página de estadísticas.
+- Conectado al proyecto de Supabase (clave publicable `sb_publishable_…`, que va sin cabecera `Authorization`). Probado: el guardado responde 204 y la lectura anónima devuelve vacío.
 
 ## Presentación inicial y personajes más realistas
 - Al empezar la partida (tras la intro) aparece una presentación de 4 pantallas: la historia (la corona desaparecida el día del Beneplácito), el protagonista Álex (con ilustración propia), la misión (12 capítulos, una foto por capítulo, álbum completo para terminar) y el arranque del Capítulo 1. Se puede saltar, y se maneja con flechas, Intro o Esc. El botón «Ver intro» también la muestra.

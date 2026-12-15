@@ -6028,7 +6028,7 @@ const INTRO={play(cb){const o=$('#vid'),v=$('#vidv');let hecho=false;o.style.dis
 // Solo el autor del juego puede leer los registros de los demás (reglas de la base de datos); la pantalla de estadísticas
 // se abre con siete toques seguidos sobre la corona de la portada, o con la dirección terminada en #estadisticas.
 // estadísticas en Supabase: URL del proyecto y clave pública (anon). Vacío = solo se guardan en Claude o en el dispositivo
-const SUPA={url:'',key:''},PANEL_URL='https://davidsa81.github.io/lacoronadelavirgen/estadisticas/';
+const SUPA={url:'https://dknkfznjcfoarejaskyo.supabase.co',key:'sb_publishable_hiZv02nzVUYVk4pTU8CPKw_hGCDM7Mr'},PANEL_URL='https://davidsa81.github.io/lacoronadelavirgen/estadisticas/';
 const EST=(()=>{let e={};try{e=JSON.parse(localStorage.getItem('corona1-est')||'{}')}catch(x){}
  const ahora=()=>new Date().toISOString();
  if(!e.inicio)e.inicio=ahora();if(!e.id)e.id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)});e.cap=e.cap||{};e.seg=e.seg||0;e.segCap=e.segCap||0;e.sesiones=(e.sesiones||0)+1;e.disp=TOUCH?'móvil':'ordenador';
@@ -6039,7 +6039,7 @@ const EST=(()=>{let e={};try{e=JSON.parse(localStorage.getItem('corona1-est')||'
  const fecha=iso=>{try{return new Date(iso).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(x){return iso||''}};
  const conecta=(async()=>{try{if(!window.claude||!claude.use)return false;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)return false;uid=await u.id();if(!uid)return false;db=d;EST.u=u;return true}catch(x){return false}})();
  const datos=()=>({...e,ultima:ahora(),capMax:capHechos(),fotos:FOTOS.filter(f=>!f.prox&&ALB[f.k]).length,tarjetas:S.cards.length,vidasExtra:['vx1','vx2','vx3'].filter(k=>S.f[k]).length,terminado:!!S.f.fin12});
- const rpc=async(fn,args)=>{if(!SUPA.url||!SUPA.key)throw new Error('sin Supabase');const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'},body:JSON.stringify(args),keepalive:true});if(!r.ok)throw new Error('Supabase '+r.status);const t=await r.text();return t?JSON.parse(t):null};
+ const rpc=async(fn,args)=>{if(!SUPA.url||!SUPA.key)throw new Error('sin Supabase');const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,...(/^sb_/.test(SUPA.key)?{}:{Authorization:'Bearer '+SUPA.key}),'Content-Type':'application/json'},body:JSON.stringify(args),keepalive:true});if(!r.ok)throw new Error('Supabase '+r.status);const t=await r.text();return t?JSON.parse(t):null};
  const sube=async()=>{if(!sucio)return;sucio=false;let fallo=false;
   if(SUPA.url){try{await rpc('guardar_partida',{p_id:e.id,p_datos:datos()})}catch(x){fallo=true}}
   if(await conecta){try{await db.doc('jugadores/'+uid).set(datos())}catch(x){fallo=true}}
