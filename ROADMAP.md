@@ -416,3 +416,11 @@ Cada capítulo termina con un tablero de deducción. Desde el botón **Capítulo
 - Casas bajo el mirador del Paso de la Bandera y zócalos adaptativos para que no floten casas ni árboles en la bajada del Santuario.
 - Luces: el número de luces se mantiene estable durante el render para evitar recompilaciones (parón en el capítulo 5).
 - Farolas: de noche todas están encendidas a la vez (charco de luz en el suelo y halo en el farol), en el castillo y en el centro; las pocas luces reales solo se suman a las más cercanas.
+
+## Personajes de dibujo animado (diciembre)
+- Las personas del juego dejan de ser realistas: nuevo módulo `TOON` sobre el mismo esqueleto de animación (andan, hablan, se sientan y gesticulan igual). Cabeza grande, ojos grandes con brillo, cejas marcadas, nariz pequeña, mofletes, pelo por mechones con nacimiento del pelo, barba y bigote, gafas, ropa de colores lisos con estampados (rayas, cuadros) y zapatillas.
+- Diseños de la lámina del usuario: Álex (protagonista) y, por edad y papel, Lucía → Rocío, María → Remedios, Diego → Vicente, Sofía → Nuria, Manuel → Joaquín, Javier → Julio, Ana → Inés, Pablo → Dani (con sudadera roja, porque su abuela lo busca por el «jersey rojo»), Carmen → Carmen, la directora del museo (sin cesta). Valentina, para las niñas sin nombre. El resto de vecinos usa el mismo estilo con sus colores de siempre.
+- Tiradores en el mismo estilo, con su traje: bicornio de copa cuadrada y ala recta con tres bolitas en cada extremo, frac negro con faldones hasta las rodillas, chaleco, camisa blanca, pajarita negra, banda celeste solo por delante y los costados con su caída de flecos, medalla, guantes negros y algunos con gafas de sol; el arcabuz, en vertical en la mano derecha. Pajes y pajas, con sus trajes.
+- Las piezas de cada personaje se juntan por hueso y material: las llamadas de dibujo quedan como antes (unas 1.380 en la Plaza Mayor llena de tiradores).
+- Las estatuas (bronce, piedra) siguen con su modelo.
+- La ilustración de Álex de la presentación es ahora la de la lámina.
