@@ -4287,7 +4287,7 @@ const TRP=(()=>{
    for(let f=0;f<n;f++){for(let j=0;j<N;j++){if(!B[j])continue;t.fromArray(C.q,(f*N+j)*4);Wt[j].copy(t).multiply(Di[j]).multiply(W0[j]);if(cor[j])Wt[j].premultiply(cor[j]);
      l.copy(par[j]>=0?Wt[par[j]]:pw[j]).invert().multiply(Wt[j]);const a=vals[j];
      if(f){const o=(f-1)*4;if(a[o]*l.x+a[o+1]*l.y+a[o+2]*l.z+a[o+3]*l.w<0){l.x=-l.x;l.y=-l.y;l.z=-l.z;l.w=-l.w}}l.toArray(a,f*4)}
-    v.fromArray(C.p,f*3).sub(S.hip0).multiplyScalar(k).add(hp0).applyMatrix4(pinv).toArray(pos,f*3)}
+    v.fromArray(C.p,f*3).sub(S.hip0).multiplyScalar(k).add(hp0);v.x=hp0.x;v.z=hp0.z;v.applyMatrix4(pinv).toArray(pos,f*3)}// la cadera no avanza ni se desvía: el juego mueve al personaje; solo sube y baja con el paso
    if(c==='idle')I0=vals.map(a=>a.slice(0,4));
    // hablar y escuchar, sin teatro: las piernas y la cadera siguen en reposo; al hablar gesticulan brazos, manos y cabeza y el tronco
    // acompaña un poco; al escuchar solo asiente con la cabeza
