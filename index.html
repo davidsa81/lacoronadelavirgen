@@ -6355,7 +6355,11 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
   else{const cq=RT.q(want.x,want.z);if(cq){if(Math.abs(cq.off)>2.8){const k=cq.off-Math.sign(cq.off)*2.8;want.x-=Math.cos(cq.h)*k;want.z+=Math.sin(cq.h)*k}want.y=Math.max(want.y,cq.y+2.6)}}}
   if(DRV.x>400){const o=new THREE.Vector3(DRV.x,DRV.y+1.8,DRV.z),dv=want.clone().sub(o),L=dv.length();dv.normalize();rc.set(o.clone().add(JT.TV),dv);rc.far=L;const hh=rc.intersectObjects(SOLID,false);if(hh.length)want.copy(o).addScaledVector(dv,Math.max(1.5,hh[0].distance-.4))}
   if(!camInit){camPos.copy(want);camInit=true}camPos.lerp(want,Math.min(1,dt*3.5));cam.position.copy(camPos);camLook.set(DRV.x+fw.x*6,DRV.y+1.1,DRV.z+fw.z*6);cam.lookAt(camLook);ALEX.visible=false}
- else if(fp.on&&fp.target){const fx=fp.target.c;camPos.lerp(eye,Math.min(1,dt*6));tmpV.copy(fx);camLook.lerp(tmpV,Math.min(1,dt*6));cam.position.copy(camPos);cam.lookAt(camLook);ALEX.visible=camPos.distanceTo(eye)>.5}
+ else if(fp.on&&fp.target){const fx=fp.target.c;camPos.lerp(eye,Math.min(1,dt*6));tmpV.copy(fx);
+  // si hablamos con una persona: se mira a su cabeza de verdad (los modelos de Tripo tienen otras medidas), algo por debajo, para que la cara
+  // quede en la mitad de arriba de la pantalla y no la tape el cuadro del diálogo
+  {let h=fp.target.obj;while(h&&!(h.userData&&h.userData.P))h=h.parent;if(h){const I=h.userData.trp,hb=I&&I.av&&I.av.getObjectByName('mixamorigHead');
+   (hb||h.userData.P.head).getWorldPosition(tmpV);if(hb)tmpV.y+=.07;ALEX.parent.worldToLocal(tmpV);const d=tmpV.distanceTo(camPos);tmpV.y-=Math.max(.18,d*.24)}}camLook.lerp(tmpV,Math.min(1,dt*6));cam.position.copy(camPos);cam.lookAt(camLook);ALEX.visible=camPos.distanceTo(eye)>.5}
  else{const pv=tmpV.set(ALEX.position.x,ALEX.position.y+1.55,ALEX.position.z);const cp=Math.cos(P.pitch),dir=new THREE.Vector3(Math.sin(P.yaw)*cp,-Math.sin(P.pitch),Math.cos(P.yaw)*cp);const right=new THREE.Vector3(Math.cos(P.yaw),0,-Math.sin(P.yaw));
   const origin=pv.clone().addScaledVector(right,.45);let dist=3.4;rc.set(P.x>400?origin.clone().add(JT.TV):origin,dir);rc.far=dist;const h=rc.intersectObjects(SOLID,false);if(h.length)dist=Math.max(.6,h[0].distance-.25);
   const want=origin.clone().addScaledVector(dir,dist);if(!camInit){camPos.copy(want);camInit=true}camPos.lerp(want,Math.min(1,dt*10));cam.position.copy(camPos);
