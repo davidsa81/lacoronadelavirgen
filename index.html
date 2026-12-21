@@ -4253,7 +4253,7 @@ const TOON=(()=>{
 // y trasladadas a cada personaje en el espacio del mundo: cada hueso gira lo mismo que el de Alex respecto a su reposo.
 // Si el juego fuerza una postura (sentarse, aplaudir, una escena), el modelo copia el esqueleto procedural, como AVT.
 const TRP=(()=>{
- const ALTO={alex:1.78,tirador:1.75,tirador2:1.74,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.72,transportista:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
+ const ALTO={alex:1.78,tirador:1.75,tirador2:1.74,tirador3:1.72,tirador4:1.76,tirador5:1.68,tirador6:1.8,tirador7:1.83,tirador8:1.66,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.72,transportista:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
   matias:1.77,anselmo:1.71,pilar:1.6,salvador:1.74,encarna:1.62,gines:1.72,amparo:1.63,rafa:1.76,andres:1.73,ramiro:1.71,blas:1.75,eusebio:1.7,
   marisa:1.65,bautista:1.68,elena:1.64,toni:1.78,lola:1.62,lorenzo:1.77,paco:1.74,tomas:1.79,rosa:1.65,ruben:1.76,pedro:1.75,senderista:1.8,elvira:1.67,
   consuelo:1.58,pura:1.6,vecina:1.63,vecino:1.75};
@@ -4485,7 +4485,7 @@ const TRP=(()=>{
  function tick(cam,dt){dt=Math.min(.1,dt||.016);for(let i=0;i<vivos.length;i++){const I=vivos[i];I.acc+=dt;if(!I.root.parent||!visible(I.root))continue;
   I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;if(d<=3600)I.k++;paso(I,I.acc);I.acc=0}}
  // los tiradores no son todos el mismo: cada uno que se crea toma la siguiente cara; el traje es el mismo para todos
- const TIRV=['tirador','tirador2'];let tirN=0;// se irán añadiendo variantes (mismo traje, otra persona)
+ const TIRV=['tirador','tirador2','tirador3','tirador4','tirador5','tirador6','tirador7','tirador8'];let tirN=0;// se irán añadiendo variantes (mismo traje, otra persona)
  function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero'){if(root.userData.nom==='pascual')return'tirador';return root.userData.tirv||(root.userData.tirv=TIRV[tirN++%TIRV.length])}if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n]||MOD[n.replace(/\d+$/,'')]||null}
  function envuelve(root,o){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||/[?&]toon\b/.test(location.search))return root;
   // se decide un instante después, cuando tag() ya ha dado nombre al personaje (y TOON lo ha vestido con su diseño)
