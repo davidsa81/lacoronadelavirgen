@@ -5836,15 +5836,20 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
   
   if(o.teja){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
   const off=side*((o.at||4.8)+dep/2),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);if(Math.hypot(R.x[i]+c*off-R.plaza.x,R.z[i]-s*off-R.plaza.z)<21)return;if(Math.hypot(R.x[i]+c*off-R.E.x,R.z[i]-s*off-R.E.z)<R.E.r+7)return;{const cx=R.x[i]+c*off,cz=R.z[i]-s*off;for(const a of [-.5,0,.5])for(const b of [-.5,0,.5]){const q=R.q(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b);if(q&&q.d<4.6)return}}{// zócalo hasta el terreno: si debajo hay un desnivel de más de 8 m, la casa de relleno no se pone
-   const cx=R.x[i]+c*off,cz=R.z[i]-s*off,y0=R.y[i]+(o.dy||0);let gm=1e9;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])gm=Math.min(gm,terH(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b));const caida=y0-gm;if(caida>8)return;
+   const cx=R.x[i]+c*off,cz=R.z[i]-s*off,y0=R.y[i]+(o.dy||0);let gm=1e9;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])gm=Math.min(gm,terH(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b));const caida=y0-gm;if(caida>(o.caida||8))return;
    if(caida>-.5){const hz=caida+1.2,zo=new THREE.Mesh(new THREE.BoxGeometry(dep-.02,hz,w-.02),M({color:new THREE.Color(cols[k]).multiplyScalar(.82),roughness:.95}));zo.position.y=-hz/2;g.add(zo)}}
+  {const cx=R.x[i]+c*off,cz=R.z[i]-s*off;R.casas=R.casas||[];if(o.hueco&&R.casas.some(q=>(q[0]-cx)**2+(q[1]-cz)**2<o.hueco**2))return;R.casas.push([cx,cz])}
   g.position.set(R.x[i]+c*off,R.y[i]+(o.dy||0),R.z[i]-s*off);g.rotation.y=R.h[i];g.userData.casa=[dep,w];sc.add(g)};
  // casas blancas en lo alto del muro del Camino del Castillo y casas del Paseo Barco de Ávila
  for(let i=iA+12;i<iBand;i+=24)if(Math.random()<.6)casa(i,U(i),{at:6.5,dy:2.7,k:2,teja:Math.random()<.5});
  for(let i=iBand+18;i<iSC;i+=5)if(Math.random()<.55)casa(i,U(i),{at:4.8,dy:-.3,teja:Math.random()<.4,w:9.4});
  // C. Santo Cristo, C. Isabel la Católica y la Plaza de la Asunción: casas a los dos lados
- for(let i=iSC+3;i<R.N-4;i+=5){casa(i,U(i),{at:4.8,dy:-.3,H:Math.random()<.4?9.6:6.6,teja:Math.random()<.3,w:9.4});if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Math.random()<.3?9.6:6.6,w:9.4})}
- // barrio bajo el Paso de la Bandera: casas escalonadas ladera abajo, con la fachada vuelta al mirador, para que la curva asome a tejados y no al vacío
+ for(let i=iSC+3;i<R.N-4;i+=5){casa(i,U(i),{at:4.8,dy:-.3,H:Math.random()<.4?9.6:6.6,teja:Math.random()<.3,w:9.4,caida:22});// junto a la acera aunque la ladera caiga mucho: el zócalo baja hasta el suelo
+if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Math.random()<.3?9.6:6.6,w:9.4})}
+ // última curva cerrada: fila de casas estrechas en el borde de fuera, pegadas a la acera, para que la curva no parezca colgada sobre el llano
+ {const ip=R.near(803,470),cx=(R.x[ip-15]+R.x[ip+15])/2,cz=(R.z[ip-15]+R.z[ip+15])/2;
+  for(let i=ip-16;i<=ip+18;i+=2){const sd=Math.sign(Math.cos(R.h[i])*(R.x[i]-cx)-Math.sin(R.h[i])*(R.z[i]-cz))||1;casa(i,sd,{at:4.8,dy:-.3,w:6.4,d:7.5,H:Math.random()<.4?9.6:6.6,teja:Math.random()<.5,caida:22,hueco:6.2})}}
+// barrio bajo el Paso de la Bandera: casas escalonadas ladera abajo, con la fachada vuelta al mirador, para que la curva asome a tejados y no al vacío
  {const E=R.E,eh=E.h(E.x,E.z),hechas=[];let tries=0;
   while(hechas.length<46&&tries++<2500){const a=Math.random()*Math.PI*2,d=E.r+10+Math.random()*75,x=E.x+Math.sin(a)*d,z=E.z+Math.cos(a)*d;
    if(x<X0+6||x>X1-6||z<Z0+6||z>Z1-6)continue;const y=terH(x,z);if(y>eh-5||y<-68)continue;
@@ -5860,7 +5865,7 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
   const cerca=[],lejos=[];
   for(let gx=X0-30;gx<=312;gx+=13)for(let gz=Z1+8;gz<=Z1+200;gz+=13){if((Math.round((gx-X0)/13))%4===3||(Math.round((gz-Z1)/13))%3===2)continue;// calles entre manzanas
    const x=gx+(rnd()-.5)*2.5,z=gz+(rnd()-.5)*2.5;if(!libre(x,z)||rnd()<.12)continue;const d=Math.hypot(x-hx,z-hz);(d<120?cerca:lejos).push([x,z,d])}
-  for(const [x,z] of cerca){const dep=8+rnd()*3,w=8+rnd()*3,H=rnd()<.35?9.6:6.6,k=Math.floor(rnd()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]}),ry=Math.atan2(hx-x,hz-z);
+  for(const [x,z] of cerca){{const q=R.q(x,z);if(q&&q.d<20)continue}const dep=8+rnd()*3,w=8+rnd()*3,H=rnd()<.35?9.6:6.6,k=Math.floor(rnd()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]}),ry=Math.atan2(hx-x,hz-z);
    const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(dep,H,w),[pl,pl,pl,pl,fm,pl]);b.position.y=H/2;g.add(b);
    if(rnd()<.75){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
    g.position.set(x,-70,z);g.rotation.y=Math.round(ry/(Math.PI/2))*(Math.PI/2);sc.add(g)}
