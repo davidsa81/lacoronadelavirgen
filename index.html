@@ -1041,6 +1041,8 @@ function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.vi
  for(let i=0;i<7;i++){const r=ropa[i];add(mk({top:r[0],bottom:r[1],skirt:i%3===1?r[1]:null,longHair:i%3===1,hair:pel[i%6],h:.92+(i%4)*.025},0,0),-5.6-Math.floor(i/2)*1.4,(i%2?.7:-.7)+(i===6?0:0))}
  // gente esperando en la plaza del Ayuntamiento, en la calle peatonal y ante la Basílica
  if(!m6)for(const [i,[lx,z,r]] of [[-4,-5.5,.6],[12.5,-5.8,-.6],[14,1.5,-1.6],[-4.5,9,2.4],[36,10.8,0],[58,15.4,Math.PI],[83.5,20,-Math.PI/2],[83.6,2,-.6],[90,12.8,Math.PI*.9],[96,11.5,Math.PI],[113,11.6,Math.PI],[117,13,-2.6],[100,2,0],[108,1,.3]].entries()){const q=ropa[i%ropa.length];mk({top:q[0],bottom:q[1],skirt:i%2?q[1]:null,longHair:i%2===1,hair:pel[i%6],h:.9+(i%4)*.03},lx,z,r)}
+ // huecos de Dani, Remedios, Consuelo y Pura: se reservan antes de repartir al público, para que nadie quede dentro de ellos
+ if(!m12&&!m6)for(const [lx,z] of [[-53.5,12],[-15.5,12.2],[-15.5,19.3],[12,-4]]){const x=CX+lx;COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35})}
  gente5(ropa,pel,m6);if(m12){spawn12b(c);syncDyn();try{tick5(0,0)}catch(e){setTimeout(()=>tick5(0,0),0)};return}if(m6){c.j0=L5[12]-1;spawnFin6();syncDyn();try{tick5(0,0)}catch(e){setTimeout(()=>tick5(0,0),0)};return}
  // Dani, perdido en la esquina de la calle de la Iglesia; su abuela Remedios y dos señoras más junto a la Torre del Reloj y en la plaza
  c.dani=mk({top:0xd23b3b,bottom:0x2b3a5a,hair:0x3a2a1e,h:.62},-53.5,12,Math.PI);tag(c.dani,'dani','Hablar con el niño',1.1);c.daniIt=INT[INT.length-1];
@@ -4252,11 +4254,16 @@ const TOON=(()=>{
 // Si el juego fuerza una postura (sentarse, aplaudir, una escena), el modelo copia el esqueleto procedural, como AVT.
 const TRP=(()=>{
  const ALTO={alex:1.78,tirador:1.75,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.72,transportista:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
-  matias:1.77,anselmo:1.71,pilar:1.6,salvador:1.74};
+  matias:1.77,anselmo:1.71,pilar:1.6,salvador:1.74,encarna:1.62,gines:1.72,amparo:1.63,rafa:1.76,andres:1.73,ramiro:1.71,blas:1.75,eusebio:1.7,
+  marisa:1.65,bautista:1.68,elena:1.64,toni:1.78,lola:1.62,lorenzo:1.77,paco:1.74,tomas:1.79,rosa:1.65,ruben:1.76,pedro:1.75,senderista:1.8,elvira:1.67,
+  consuelo:1.58,pura:1.6,vecina:1.63,vecino:1.75};
  const BASE='modelos/',CL=['idle','walk','talk','listen'],FPS=30,TAU=Math.PI*2;
  // personaje del juego (nombre de tag() sin el número del capítulo) → modelo
  const MOD={alex:'alex',rocio:'rocio',remedios:'remedios',nuria:'nuria',joaquin:'joaquin',ines:'ines',dani:'dani',carmen:'carmen',rosario:'rosario',fulgencio:'fulgencio',
-  matias:'matias',anselmo:'anselmo',pilar:'pilar',salvador:'salvador',bar:'vicente',vicente:'transportista',julio:'julio'};
+  matias:'matias',anselmo:'anselmo',pilar:'pilar',salvador:'salvador',bar:'vicente',vicente:'transportista',julio:'julio',
+  encarna:'encarna',gines:'gines',amparo:'amparo',rafa:'rafa',andres:'andres',ramiro:'ramiro',blas:'blas',eusebio:'eusebio',marisa:'marisa',bautista:'bautista',
+  elena:'elena',toni:'toni',lola:'lola',lorenzo:'lorenzo',paco:'paco',tomas:'tomas',rosa:'rosa',ruben:'ruben',pedro:'pedro',elvira:'elvira',consuelo:'consuelo',pura:'pura',
+  paco11:'senderista',v1:'vecina',v2:'vecino'};// con el número: el nombre completo manda (Paco el senderista no es Paco el de la ferretería)
  const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),DOWN=new THREE.Vector3(0,-1,0);
  const tpl={},pend={},vivos=[];let ldr=null,SRC=null;
  const loader=()=>{if(!ldr){ldr=new THREE.GLTFLoader();if(window.MeshoptDecoder)ldr.setMeshoptDecoder(window.MeshoptDecoder)}return ldr};
@@ -4315,7 +4322,7 @@ const TRP=(()=>{
   if(e.z<0)e.negate();// hacia la culata (+z)
   let lo=1e9,hi=-1e9;for(let i=0;i<n;i++){const t=(P[i*3]-c.x)*e.x+(P[i*3+1]-c.y)*e.y+(P[i*3+2]-c.z)*e.z;lo=Math.min(lo,t);hi=Math.max(hi,t)}
   return {c,e,L:hi-lo}}
- const BOCA_AJ={rosario:{y:.1,pelo:1},julio:{y:-.05},tirador:{y:.03}};// ajuste de la boca por modelo, en fracciones del alto de la cabeza
+ const BOCA_AJ={rosario:{y:.1,pelo:1},julio:{y:-.05},tirador:{y:.03},tomas:{y:.03},pedro:{y:.03}};// ajuste de la boca por modelo, en fracciones del alto de la cabeza
  const BOCA_G=new THREE.CircleGeometry(.5,28),BOCA_M=new THREE.MeshBasicMaterial({color:0x3b1213,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  // ---- boca: los modelos no tienen mandíbula; se añade una forma (morph target) en la que el labio inferior y la barbilla bajan ----
  function boca(sc,aj){let mesh=null;sc.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o});if(!mesh)return null;const G=mesh.geometry,pos=G.attributes.position,si=G.attributes.skinIndex,sw=G.attributes.skinWeight,uv=G.attributes.uv;if(!si||!sw)return null;
@@ -4402,10 +4409,11 @@ const TRP=(()=>{
   const I={root,av,T,P,B,par,parte,bq,hb,hp:hb.position.clone(),rest:B.map(b=>b.quaternion.clone()),prev:B.map(b=>b.quaternion.clone()),rq:B.map(()=>Q()),
    dq:{},snap:new Float32Array(ORD.length*4+1),ww:0,tk:0,ls:0,mz:0,man:0,k:Math.random()*4|0,acc:0,st:null,arma:null};for(const k of ORD)I.dq[k]=Q();
   if(T.clips){I.mx=new THREE.AnimationMixer(av);I.A={};for(const c of CL){const a=I.mx.clipAction(T.clips[c]);a.play();a.setEffectiveWeight(c==='idle'?1:0);a.time=Math.random()*T.clips[c].duration;I.A[c]=a}I.A.walk.timeScale=0}
-  if(T.boca){av.traverse(k=>{if(k.isSkinnedMesh&&k.morphTargetInfluences&&!I.malla)I.malla=k});const hb2=av.getObjectByName(T.boca.hueso);
-   if(hb2){const m=new THREE.Mesh(BOCA_G,BOCA_M);m.position.copy(T.boca.mp);m.quaternion.copy(T.boca.mq);m.scale.set(T.boca.ancho,.001,1);m.visible=false;m.raycast=()=>{};m.renderOrder=1;hb2.add(m);I.ab=m}}I.bo=0;
+  // al hablar solo baja la mandíbula (sin el disco oscuro de la boca, que quedaba como un punto pintado)
+  if(T.boca){av.traverse(k=>{if(k.isSkinnedMesh&&k.morphTargetInfluences&&!I.malla)I.malla=k})}I.bo=0;
   root.userData.trp=I;vivos.push(I);oculta(I);foto(I);
-  if(o.traje==='arcabucero')carga('arcabuz').then(()=>arcabuz(I))}
+  // el Tío de la Puncha lleva su puncha (la pica), no arcabuz
+  if(o.traje==='arcabucero'&&!o.puncha&&root.userData.nom!=='pascual')carga('arcabuz').then(()=>arcabuz(I))}
  function oculta(I){const r=I.root.userData.toon;if(r)for(const m of r)if(m.visible)m.visible=false}
  // ---- arcabuz de verdad en la mano derecha, en lugar del de piezas: siempre vertical, culata hacia el suelo y boca hacia arriba,
  // y cogido de verdad: el brazo derecho baja con el codo algo doblado, la mano cerrada en puño alrededor del arma ----
@@ -4476,7 +4484,7 @@ const TRP=(()=>{
  function visible(o){while(o){if(!o.visible)return false;o=o.parent}return true}
  function tick(cam,dt){dt=Math.min(.1,dt||.016);for(let i=0;i<vivos.length;i++){const I=vivos[i];I.acc+=dt;if(!I.root.parent||!visible(I.root))continue;
   I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;if(d<=3600)I.k++;paso(I,I.acc);I.acc=0}}
- function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero')return'tirador';if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n.replace(/\d+$/,'')]||null}
+ function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero')return'tirador';if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n]||MOD[n.replace(/\d+$/,'')]||null}
  function envuelve(root,o){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||/[?&]toon\b/.test(location.search))return root;
   // se decide un instante después, cuando tag() ya ha dado nombre al personaje (y TOON lo ha vestido con su diseño)
   Promise.resolve().then(()=>{const k=clave(root,o);if(!k)return;if(tpl[k])viste(root,k);else carga(k).then(()=>viste(root,k))});return root}
@@ -6237,7 +6245,7 @@ const NPC={
  gines:human({av:'Business_Male_04',top:0x5c5a54,bottom:0x3a3a40,hair:0x8f8a84,glasses:true,shirt:0xe0e0e0,jacketOpen:true}),
  fulgencio:human({av:'Gardener_Male_01',top:0x5a4a3a,bottom:0x3e3a33,hair:0xd8d4cc,cap:0x2a2a2e,h:.96}),
  rosa:human({top:0x2f5aa8,bottom:0x23252b,hair:0x3a2618,longHair:true,h:.96}),
- pascual:human({traje:'arcabucero',top:0x111114,bottom:0x111114,shirt:0xf4f4f4,hair:0xbdb7ad,h:.98}),
+ pascual:human({traje:'arcabucero',puncha:true,top:0x111114,bottom:0x111114,shirt:0xf4f4f4,hair:0xbdb7ad,h:.98}),
  paco:human({top:0x5d4a35,bottom:0x2e3a4c,hair:0x6d6a66,glasses:true,h:.97}),
  tomas:human({top:0x3d4a57,bottom:0x2b2b2b,hair:0xe2ded6,cap:0x3b3b3b,h:.95}),
  v1:human({top:0x8a3b4a,bottom:0x2b2b33,skirt:0x2b2b33,hair:0x9a9590,longHair:true,h:.93}),
