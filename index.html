@@ -4251,12 +4251,12 @@ const TOON=(()=>{
 // y trasladadas a cada personaje en el espacio del mundo: cada hueso gira lo mismo que el de Alex respecto a su reposo.
 // Si el juego fuerza una postura (sentarse, aplaudir, una escena), el modelo copia el esqueleto procedural, como AVT.
 const TRP=(()=>{
- const ALTO={alex:1.78,tirador:1.75,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
+ const ALTO={alex:1.78,tirador:1.75,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.72,transportista:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
   matias:1.77,anselmo:1.71,pilar:1.6,salvador:1.74};
  const BASE='modelos/',CL=['idle','walk','talk','listen'],FPS=30,TAU=Math.PI*2;
  // personaje del juego (nombre de tag() sin el número del capítulo) → modelo
  const MOD={alex:'alex',rocio:'rocio',remedios:'remedios',nuria:'nuria',joaquin:'joaquin',ines:'ines',dani:'dani',carmen:'carmen',rosario:'rosario',fulgencio:'fulgencio',
-  matias:'matias',anselmo:'anselmo',pilar:'pilar',salvador:'salvador',bar:'vicente',vicente:'julio'};
+  matias:'matias',anselmo:'anselmo',pilar:'pilar',salvador:'salvador',bar:'vicente',vicente:'transportista',julio:'julio'};
  const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),DOWN=new THREE.Vector3(0,-1,0);
  const tpl={},pend={},vivos=[];let ldr=null,SRC=null;
  const loader=()=>{if(!ldr){ldr=new THREE.GLTFLoader();if(window.MeshoptDecoder)ldr.setMeshoptDecoder(window.MeshoptDecoder)}return ldr};
