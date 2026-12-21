@@ -4305,11 +4305,52 @@ const TRP=(()=>{
   if(e.z<0)e.negate();// hacia la culata (+z)
   let lo=1e9,hi=-1e9;for(let i=0;i<n;i++){const t=(P[i*3]-c.x)*e.x+(P[i*3+1]-c.y)*e.y+(P[i*3+2]-c.z)*e.z;lo=Math.min(lo,t);hi=Math.max(hi,t)}
   return {c,e,L:hi-lo}}
+ const BOCA_AJ={rosario:{y:.1,pelo:1},julio:{y:-.05},tirador:{y:.03}};// ajuste de la boca por modelo, en fracciones del alto de la cabeza
+ const BOCA_G=new THREE.CircleGeometry(.5,28),BOCA_M=new THREE.MeshBasicMaterial({color:0x3b1213,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ // ---- boca: los modelos no tienen mandíbula; se añade una forma (morph target) en la que el labio inferior y la barbilla bajan ----
+ function boca(sc,aj){let mesh=null;sc.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o});if(!mesh)return null;const G=mesh.geometry,pos=G.attributes.position,si=G.attributes.skinIndex,sw=G.attributes.skinWeight,uv=G.attributes.uv;if(!si||!sw)return null;
+  sc.updateMatrixWorld(true);const inv=mesh.matrixWorld.clone().invert(),bones=mesh.skeleton.bones,cab=new Set();bones.forEach((b,i)=>{if(/Head|HeadTop/.test(b.name))cab.add(i)});
+  // todo en el espacio del mundo en la postura de enlace: ahí la Y sí es «arriba» (el de la malla puede venir girado)
+  const Bm=mesh.bindMatrix,BI=o=>mesh.skeleton.boneInverses[bones.indexOf(o)],loc=o=>V().setFromMatrixPosition(BI(o).clone().invert()),hd=bones.find(b=>/Head$/.test(b.name)),toe=bones.find(b=>/LeftToeBase$/.test(b.name)),ft=bones.find(b=>/LeftFoot$/.test(b.name));if(!hd||!toe||!ft)return null;
+  // delante: perpendicular a la línea de las caderas (los pies apuntan algo hacia fuera)
+  const uL=bones.find(b=>/LeftUpLeg$/.test(b.name)),uR=bones.find(b=>/RightUpLeg$/.test(b.name));if(!uL||!uR)return null;const lat=loc(uL).sub(loc(uR));lat.y=0;lat.normalize();const f=V().crossVectors(lat,UP);if(f.dot(loc(toe).sub(loc(ft)))<0)f.negate();lat.crossVectors(UP,f).normalize();const H=loc(hd);// delante (de la cara) y de lado, en el espacio de la malla
+  const n=pos.count,w=new Float32Array(n),v=V(),gv=i=>v.fromBufferAttribute(pos,i).applyMatrix4(Bm);let yT=-1e9,yB=1e9,sF=-1e9;
+  const gs=[si.getX,si.getY,si.getZ,si.getW],gw=[sw.getX,sw.getY,sw.getZ,sw.getW];// three r128: sin getComponent; los pesos pueden venir cuantizados
+  for(let i=0;i<n;i++){let a=0,t=0;for(let k=0;k<4;k++){const q=gw[k].call(sw,i);t+=q;if(cab.has(gs[k].call(si,i)))a+=q}a=t>0?a/t:0;w[i]=a;if(a>.5){gv(i);yT=Math.max(yT,v.y);yB=Math.min(yB,v.y);sF=Math.max(sF,v.clone().sub(H).dot(f))}}
+  if(yT<=yB)return null;{const hc=yT-H.y;if(yT-yB>1.4*hc&&!(aj&&aj.pelo))yB=H.y-.1*hc}const hh=yT-yB,hs=Math.min(hh,1.2*(yT-H.y));// el pelo largo pesado a la cabeza no cuenta como cara
+  // color de la textura en cada vértice de la parte baja de la cara: los labios son lo más oscuro
+  let px=null,W=0,Hh=0;const map=mesh.material&&mesh.material.map,img=map&&map.image;
+  try{if(img&&uv){W=img.width;Hh=img.height;const c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');x.drawImage(img,0,0);px=x.getImageData(0,0,W,Hh).data}}catch(e){px=null}
+  const lum=i=>{if(!px)return 1;let u=uv.getX(i)%1,t=uv.getY(i)%1;if(u<0)u+=1;if(t<0)t+=1;const o=((Math.min(Hh-1,t*Hh|0))*W+Math.min(W-1,u*W|0))*4;return(px[o]*.3+px[o+1]*.55+px[o+2]*.15)/255};
+  const red=i=>{if(!px)return 0;let u=uv.getX(i)%1,t=uv.getY(i)%1;if(u<0)u+=1;if(t<0)t+=1;const o=((Math.min(Hh-1,t*Hh|0))*W+Math.min(W-1,u*W|0))*4;return Math.max(0,(px[o]-px[o+1])/255-.08)};
+  let sx=0,sy=0,sz=0,sw2=0,zmin=1e9,zmax=-1e9;const d=V();
+  // la nariz: lo más adelantado de la cara en la línea central (por encima del cuello)
+  let nI=-1,nS=-1e9;for(let i=0;i<n;i++){if(w[i]<.5)continue;gv(i);if(v.y<yB+.25*hh||v.y>yB+.62*hh)continue;d.copy(v).sub(H);if(Math.abs(d.dot(lat))>.035*hh)continue;const s=d.dot(f);if(s>nS){nS=s;nI=i}}
+  const N=nI>=0?gv(nI).clone():H.clone().addScaledVector(f,sF).setY(yB+.45*hh),nl=N.clone().sub(H).dot(lat);
+  // la boca: a una distancia fija bajo la punta de la nariz, en la línea central y sobre la superficie de la cara
+  let my=N.y-.12*hh;if(aj)my+=(aj.y||0)*hh;let ms0=-1e9;
+  for(let i=0;i<n;i++){if(w[i]<.3)continue;gv(i);if(Math.abs(v.y-my)>.025*hh)continue;d.copy(v).sub(H);if(Math.abs(d.dot(lat)-nl)>.03*hh)continue;const q=d.dot(f);if(q>nS-.15*hh)ms0=Math.max(ms0,q)}
+  if(ms0<-1e8)ms0=nS-.05*hh;
+  for(let i=0;i<n;i++){if(w[i]<.3)continue;gv(i);if(Math.abs(v.y-my)>.02*hh)continue;d.copy(v).sub(H);const l=d.dot(lat);if(d.dot(f)<ms0-.05*hh)continue;zmin=Math.min(zmin,l);zmax=Math.max(zmax,l)}
+  sw2=zmax>zmin?1:0;const M=H.clone().addScaledVector(f,ms0).addScaledVector(lat,nl).setY(my);
+  const mw=sw2>0?Math.max(.08*hh,Math.min(.25*hh,(zmax-zmin)/2)):.12*hh,A=.05*hh,ml=M.clone().sub(H).dot(lat),ms=M.clone().sub(H).dot(f);
+  const del=new Float32Array(n*3),m3=new THREE.Matrix3().setFromMatrix4(mesh.bindMatrixInverse),dd=V();let cnt=0;const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  for(let i=0;i<n;i++){if(w[i]<.3)continue;gv(i);if(v.y>M.y)continue;d.copy(v).sub(H);const s=d.dot(f),l=d.dot(lat);
+   const g=sm(1-Math.abs(l-ml)/(mw*1.5))*sm((M.y-v.y)/(.035*hh))*sm(1-(M.y-v.y)/(.42*hh))*sm(1-(ms-s)/(.32*hh))*w[i];if(g<=0)continue;
+   dd.set(-f.x*A*.25*g,-A*g,-f.z*A*.25*g).applyMatrix3(m3);del[i*3]=dd.x;del[i*3+1]=dd.y;del[i*3+2]=dd.z;cnt++}
+  if(!cnt)return null;G.morphAttributes.position=[new THREE.BufferAttribute(del,3)];G.morphTargetsRelative=true;mesh.updateMorphTargets();
+  const ms2=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const m of ms2){m.morphTargets=true;m.needsUpdate=true}
+  // abertura de la boca (el interior oscuro), en el espacio del hueso de la cabeza: sobre los labios y mirando hacia delante
+  // en el espacio del hueso de la cabeza en la postura de enlace (la de los vértices), no en la postura animada
+  const K=BI(hd),mp=M.clone().addScaledVector(f,.012*hh).applyMatrix4(K),kq=Q(),ks=V();K.decompose(V(),kq,ks);
+  const mq=Q().setFromUnitVectors(new THREE.Vector3(0,0,1),f.clone().applyQuaternion(kq).normalize()),es=ks.x;
+  let vi=-1,vd=1e9;for(let i=0;i<n;i++){if(w[i]<.5)continue;gv(i);const q=v.distanceToSquared(M);if(q<vd){vd=q;vi=i}}
+  return {vi,hueso:hd.name,mp,mq,ancho:Math.max(.13*hs,Math.min(.19*hs,mw))*es,alto:.06*hs*es}}
  // ---- plantilla de cada modelo ----
  function prepara(key,gl,S){const sc=gl.scene;
   sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};const G=o.geometry;if(!G.boundingSphere)G.computeBoundingSphere();G.boundingSphere.radius*=1.6}});
   if(!huesos(sc).length){tpl[key]={g:sc,prop:1,eje:eje(sc)};return}
-  const clips=S?hornea(sc,S):null,g=new THREE.Group();g.add(sc);const B=n=>sc.getObjectByName('mixamorig'+n);g.updateMatrixWorld(true);
+  const clips=S?hornea(sc,S):null,g=new THREE.Group();let conBoca=null;try{conBoca=boca(sc,BOCA_AJ[key])}catch(e){console.warn('boca',key,e)}g.add(sc);const B=n=>sc.getObjectByName('mixamorig'+n);g.updateMatrixWorld(true);
   // de frente hacia +z, como el esqueleto del juego
   const pie=wp(B('LeftToeBase')).sub(wp(B('LeftFoot')));g.rotation.y=-Math.atan2(pie.x,pie.z);g.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(sc),alto=box.max.y-box.min.y;
@@ -4326,7 +4367,7 @@ const TRP=(()=>{
   for(const [o,q] of sv)o.quaternion.copy(q);g.updateMatrixWorld(true);
   const hip=B('Hips'),ps=hip.parent.getWorldScale(V()).y,pel=wp(hip).y/ps,upR=V().copy(UP).applyQuaternion(wq(hip.parent).invert()),cab=wp(B('Head')).y;
   // mano derecha (del personaje) para colgar el arcabuz
-  tpl[key]={g,MAP,q0,clips,alto,pel,upR,cab,mano:lado.R+'Hand'}}
+  tpl[key]={g,MAP,q0,clips,alto,pel,upR,cab,boca:conBoca,mano:lado.R+'Hand'}}
  function carga(k){if(tpl[k])return Promise.resolve();if(pend[k])return pend[k];
   return pend[k]=Promise.all([get(BASE+k+'.glb'),k==='arcabuz'?null:fuente().catch(e=>{console.warn('tripo anim',e);return null})])
    .then(([gl,S])=>{try{prepara(k,gl,S)}catch(e){console.warn('tripo',k,e)}}).catch(e=>console.warn('tripo',k,e))}
@@ -4348,6 +4389,8 @@ const TRP=(()=>{
   const I={root,av,T,P,B,par,parte,bq,hb,hp:hb.position.clone(),rest:B.map(b=>b.quaternion.clone()),prev:B.map(b=>b.quaternion.clone()),rq:B.map(()=>Q()),
    dq:{},snap:new Float32Array(ORD.length*4+1),ww:0,tk:0,ls:0,mz:0,man:0,k:Math.random()*4|0,acc:0,st:null,arma:null};for(const k of ORD)I.dq[k]=Q();
   if(T.clips){I.mx=new THREE.AnimationMixer(av);I.A={};for(const c of CL){const a=I.mx.clipAction(T.clips[c]);a.play();a.setEffectiveWeight(c==='idle'?1:0);a.time=Math.random()*T.clips[c].duration;I.A[c]=a}I.A.walk.timeScale=0}
+  if(T.boca){av.traverse(k=>{if(k.isSkinnedMesh&&k.morphTargetInfluences&&!I.malla)I.malla=k});const hb2=av.getObjectByName(T.boca.hueso);
+   if(hb2){const m=new THREE.Mesh(BOCA_G,BOCA_M);m.position.copy(T.boca.mp);m.quaternion.copy(T.boca.mq);m.scale.set(T.boca.ancho,.001,1);m.visible=false;m.raycast=()=>{};m.renderOrder=1;hb2.add(m);I.ab=m}}I.bo=0;
   root.userData.trp=I;vivos.push(I);oculta(I);foto(I);
   if(o.traje==='arcabucero')carga('arcabuz').then(()=>arcabuz(I))}
  function oculta(I){const r=I.root.userData.toon;if(r)for(const m of r)if(m.visible)m.visible=false}
@@ -4411,7 +4454,11 @@ const TRP=(()=>{
    I.mx.update(dt);devuelve(I);foto(I)}
   if(I.mz>0){const a=Math.min(1,dt/I.mz);I.mz=Math.max(0,I.mz-dt);for(let i=0;i<I.B.length;i++)I.B[i].quaternion.copy(t2.copy(I.prev[i]).slerp(I.B[i].quaternion,a))}
   for(let i=0;i<I.B.length;i++)I.prev[i].copy(I.B[i].quaternion);
-  sigue(I);if(I.k%30===0)oculta(I)}
+  sigue(I);
+  // la boca se abre y se cierra al ritmo de las sílabas que animate() da al muñeco (P.mouth)
+  if(I.malla){const m=P.mouth,o=m?Math.max(0,Math.min(1,(m.scale.y-1)/2.6)):0;I.bo+=(o-I.bo)*Math.min(1,dt*18);I.malla.morphTargetInfluences[0]=I.bo;
+   if(I.ab){I.ab.visible=I.bo>.04;I.ab.scale.y=Math.max(.001,I.bo*I.T.boca.alto)}}
+  if(I.k%30===0)oculta(I)}
  const _v=new THREE.Vector3();
  function visible(o){while(o){if(!o.visible)return false;o=o.parent}return true}
  function tick(cam,dt){dt=Math.min(.1,dt||.016);for(let i=0;i<vivos.length;i++){const I=vivos[i];I.acc+=dt;if(!I.root.parent||!visible(I.root))continue;
