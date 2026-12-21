@@ -310,7 +310,7 @@ body.touch #prompt kbd{padding:1px 7px}@media(pointer:coarse) and (orientation:p
 <div id="fade" style="position:fixed;inset:0;background:#0b1020;color:#f3ead6;display:none;align-items:center;justify-content:center;text-align:center;padding:40px;font:italic 24px Georgia,serif;opacity:0;transition:opacity .6s;z-index:60"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script>
 {
 // recargar la página mostrando antes la pantalla de carga, con el capítulo que se va a jugar
@@ -1001,7 +1001,7 @@ function spawn5(){if(C5)return;hideEnc();aparcados(false);if(self.C2){self.C2.vi
  // la Compañía: arcabuceros delante (solo los hombres disparan), el Capitán con su bastón y, detrás, el Alférez (Mayordomo de la Bandera)
  const pel=[0x2a2018,0x3a2a1e,0x1e1a16,0x5a4a3a,0x8a8580,0x2b1d14];
  // escuadras de arcabuceros formadas delante de la Virgen: cada una con su cabo al frente y sus tiradores en dos filas
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.userData.arma=1;g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
  const mBanda=M({color:0xb3261e,roughness:.7});let nT=0;
  for(let e=0;e<3;e++){const a0=6.6+e*6.4;
   {const h=mk({...trj,hair:pel[(e+3)%6],h:1},0,0);arma(h);add(h,a0+4.7,0,{arc:1})}
@@ -2588,7 +2588,7 @@ function castillo12(c){if(!FW.luz){FW.luz=new THREE.PointLight(0xffffff,0,160,1.
  for(let z=-3.2;z>-30;z-=2.2)for(const x of[-9.3,9.3])if(ok(x,z))pts.push([x,z]);for(let x=-8;x<=8;x+=2.2)if(ok(x,-27.5))pts.push([x,-27.5]);
  for(let x=-13;x<=13;x+=2.1)if(Math.abs(x)>3.2&&ok(x,-3))pts.push([x,-3]);
  const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7}),trj={top:0x1d1d24,bottom:0x1d1d24,shirt:0xf2f2f2,jacketOpen:true,cap:0x15151a,traje:'arcabucero'};
- const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
+ const arma=h=>{const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);g.userData.arma=1;g.scale.setScalar(.82);g.position.set(-.2,.84,.06);g.rotation.x=-1.5;h.add(g)/* en vertical, cogido con la mano derecha */};
  {const MX=56;if(pts.length>MX){const q=[];for(let i=0;i<MX;i++)q.push(pts[Math.floor(i*pts.length/MX)]);pts.length=0;pts.push(...q)}}
  let k=0;for(const [x,z] of pts){let m=ar[k++];if(!m){const h=human({...trj,hair:pel12[k%6],h:.94+(k%5)*.015});arma(h);sc.add(h);DYN.push(h);m={h,a:null,l:0,w:0,ph:0,arc:1};c.mem.push(m)}
   m.a=null;m.fijo=1;m.h.position.set(x,groundY(x,z),z);m.h.rotation.y=Math.atan2(PINO12.x-x,PINO12.z-z);animate(m.h,0,0,false,0)}
@@ -4245,7 +4245,183 @@ const TOON=(()=>{
   return root}
  return {human,LOOK,QUIEN}})();
 // las estatuas (bronce, piedra) siguen con su modelo; las personas, con el estilo de dibujo animado
-const human=o=>o.skin!=null?AVT.envuelve(HUM.human(o),o):TOON.human(o);
+// ================= PERSONAJES DE TRIPO =================
+// Modelos 3D con textura (modelos/*.glb, esqueleto Mixamo de 65 huesos) en lugar del muñeco de dibujo.
+// Se mueven con animaciones capturadas de personas reales (modelos/anim: reposo, andar, hablar, escuchar), hechas para Alex
+// y trasladadas a cada personaje en el espacio del mundo: cada hueso gira lo mismo que el de Alex respecto a su reposo.
+// Si el juego fuerza una postura (sentarse, aplaudir, una escena), el modelo copia el esqueleto procedural, como AVT.
+const TRP=(()=>{
+ const ALTO={alex:1.78,tirador:1.75,rocio:1.66,remedios:1.57,joaquin:1.72,julio:1.8,carmen:1.6,vicente:1.77,nuria:1.65,dani:1.74,ines:1.68,rosario:1.66,fulgencio:1.7,
+  matias:1.77,anselmo:1.71,pilar:1.6,salvador:1.74};
+ const BASE='modelos/',CL=['idle','walk','talk','listen'],FPS=30,TAU=Math.PI*2;
+ // personaje del juego (nombre de tag() sin el número del capítulo) → modelo
+ const MOD={alex:'alex',rocio:'rocio',remedios:'remedios',nuria:'nuria',joaquin:'joaquin',ines:'ines',dani:'dani',carmen:'carmen',rosario:'rosario',fulgencio:'fulgencio',
+  matias:'matias',anselmo:'anselmo',pilar:'pilar',salvador:'salvador',bar:'vicente',vicente:'julio'};
+ const V=()=>new THREE.Vector3(),Q=()=>new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),DOWN=new THREE.Vector3(0,-1,0);
+ const tpl={},pend={},vivos=[];let ldr=null,SRC=null;
+ const loader=()=>{if(!ldr){ldr=new THREE.GLTFLoader();if(window.MeshoptDecoder)ldr.setMeshoptDecoder(window.MeshoptDecoder)}return ldr};
+ const get=u=>new Promise((res,rej)=>loader().load(u,res,null,rej));
+ const huesos=sc=>{const L=[];sc.traverse(o=>{if(/^mixamorig/.test(o.name))L.push(o)});return L};
+ const wq=o=>o.getWorldQuaternion(Q()),wp=o=>o.getWorldPosition(V());
+ // ---- animaciones de origen (esqueleto de Alex): orientación en el mundo de cada hueso, fotograma a fotograma ----
+ function fuente(){if(SRC)return SRC;return SRC=Promise.all(CL.map(c=>get(BASE+'anim/'+c+'.glb'))).then(gs=>{const S={clips:{}};
+  gs.forEach((gl,ci)=>{const sc=gl.scene,B=huesos(sc),clip=gl.animations[0];sc.updateMatrixWorld(true);
+   if(!S.nom){S.nom=B.map(b=>b.name);S.idx={};S.nom.forEach((n,i)=>S.idx[n]=i);S.W0=B.map(wq);S.hip0=wp(B.find(b=>/Hips$/.test(b.name)))}
+   const mx=new THREE.AnimationMixer(sc);mx.clipAction(clip).play();const N=S.nom.length,n=Math.max(2,Math.round(clip.duration*FPS)+1);
+   const q=new Float32Array(n*N*4),p=new Float32Array(n*3),hip=B.find(b=>/Hips$/.test(b.name)),t=Q();
+   for(let f=0;f<n;f++){mx.setTime(f/(n-1)*clip.duration);sc.updateMatrixWorld(true);
+    for(const b of B){const j=S.idx[b.name];if(j!=null)b.getWorldQuaternion(t).toArray(q,(f*N+j)*4)}wp(hip).toArray(p,f*3)}
+   // en el sitio: fuera el avance de la cadera (el juego ya mueve al personaje) y el ciclo cierra sin saltos
+   for(const a of[0,2]){const d=p[(n-1)*3+a]-p[a];for(let f=0;f<n;f++)p[f*3+a]-=d*f/(n-1)}
+   S.clips[CL[ci]]={n,dur:clip.duration,q,p}});
+  return S})}
+ // ---- traslada las animaciones al esqueleto de un modelo (en su reposo, sin girar ni escalar) ----
+ function hornea(sc,S){sc.updateMatrixWorld(true);const nm=S.nom,N=nm.length,B=nm.map(n=>sc.getObjectByName(n)||null);
+  const W0=B.map(b=>b&&wq(b)),Di=S.W0.map(q=>q.clone().invert()),par=B.map(b=>b?nm.indexOf(b.parent.name):-1),pw=B.map(b=>b&&wq(b.parent));
+  const hi=nm.findIndex(n=>/Hips$/.test(n)),hb=B[hi],hp0=wp(hb),k=hp0.y/S.hip0.y,pinv=hb.parent.matrixWorld.clone().invert(),out={};let I0=null;
+  // los brazos de Tripo quedan algo separados del cuerpo: se bajan unos 6° (el brazo y todo lo que cuelga de él, igual)
+  const cor=B.map(()=>null);for(let j=0;j<N;j++){if(!B[j]||!/(Left|Right)Arm$/.test(nm[j]))continue;const lat=wp(B[j]).z,q=Q().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.sign(lat||1)*.1);
+   for(let i=0;i<N;i++){let x=i;while(x>=0&&x!==j)x=par[x];if(x===j)cor[i]=q}}
+  for(const c of CL){const C=S.clips[c],n=C.n,times=new Float32Array(n);for(let f=0;f<n;f++)times[f]=f/(n-1)*C.dur;
+   const vals=B.map(()=>new Float32Array(n*4)),pos=new Float32Array(n*3),Wt=B.map(()=>Q()),t=Q(),l=Q(),v=V();
+   for(let f=0;f<n;f++){for(let j=0;j<N;j++){if(!B[j])continue;t.fromArray(C.q,(f*N+j)*4);Wt[j].copy(t).multiply(Di[j]).multiply(W0[j]);if(cor[j])Wt[j].premultiply(cor[j]);
+     l.copy(par[j]>=0?Wt[par[j]]:pw[j]).invert().multiply(Wt[j]);const a=vals[j];
+     if(f){const o=(f-1)*4;if(a[o]*l.x+a[o+1]*l.y+a[o+2]*l.z+a[o+3]*l.w<0){l.x=-l.x;l.y=-l.y;l.z=-l.z;l.w=-l.w}}l.toArray(a,f*4)}
+    v.fromArray(C.p,f*3).sub(S.hip0).multiplyScalar(k).add(hp0).applyMatrix4(pinv).toArray(pos,f*3)}
+   if(c==='idle')I0=vals.map(a=>a.slice(0,4));
+   // hablar y escuchar, sin teatro: las piernas y la cadera siguen en reposo; al hablar gesticulan brazos, manos y cabeza y el tronco
+   // acompaña un poco; al escuchar solo asiente con la cabeza
+   const tr=[],q0=Q(),q1=Q();for(let j=0;j<N;j++){if(!B[j])continue;let f=1;
+    if(c==='talk'||c==='listen'){const bn=nm[j];f=/Neck|Head/.test(bn)?1:c==='listen'?0:/Spine/.test(bn)?.35:/Shoulder|Arm|Hand/.test(bn)?.85:0;
+     if(!f)continue;if(f<1)for(let i=0;i<n;i++){q0.fromArray(I0[j]);q1.fromArray(vals[j],i*4);q0.slerp(q1,f).toArray(vals[j],i*4)}}
+    tr.push(new THREE.QuaternionKeyframeTrack(B[j].name+'.quaternion',times,vals[j]))}
+   if(c!=='talk'&&c!=='listen')tr.push(new THREE.VectorKeyframeTrack(hb.name+'.position',times,pos));out[c]=new THREE.AnimationClip(c,C.dur,tr)}
+  return out}
+ // eje largo de un objeto (el arcabuz viene cruzado en diagonal): componente principal de sus vértices
+ function eje(sc){sc.updateMatrixWorld(true);const P=[],v=V();sc.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i+=3){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);P.push(v.x,v.y,v.z)}});
+  const n=P.length/3,c=V();for(let i=0;i<n;i++)c.x+=P[i*3]/n,c.y+=P[i*3+1]/n,c.z+=P[i*3+2]/n;const C=[0,0,0,0,0,0,0,0,0];
+  for(let i=0;i<n;i++){const d=[P[i*3]-c.x,P[i*3+1]-c.y,P[i*3+2]-c.z];for(let r=0;r<3;r++)for(let k=0;k<3;k++)C[r*3+k]+=d[r]*d[k]}
+  let e=V().set(.3,.2,1).normalize();for(let it=0;it<50;it++)e.set(C[0]*e.x+C[1]*e.y+C[2]*e.z,C[3]*e.x+C[4]*e.y+C[5]*e.z,C[6]*e.x+C[7]*e.y+C[8]*e.z).normalize();
+  if(e.z<0)e.negate();// hacia la culata (+z)
+  let lo=1e9,hi=-1e9;for(let i=0;i<n;i++){const t=(P[i*3]-c.x)*e.x+(P[i*3+1]-c.y)*e.y+(P[i*3+2]-c.z)*e.z;lo=Math.min(lo,t);hi=Math.max(hi,t)}
+  return {c,e,L:hi-lo}}
+ // ---- plantilla de cada modelo ----
+ function prepara(key,gl,S){const sc=gl.scene;
+  sc.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.raycast=()=>{};const G=o.geometry;if(!G.boundingSphere)G.computeBoundingSphere();G.boundingSphere.radius*=1.6}});
+  if(!huesos(sc).length){tpl[key]={g:sc,prop:1,eje:eje(sc)};return}
+  const clips=S?hornea(sc,S):null,g=new THREE.Group();g.add(sc);const B=n=>sc.getObjectByName('mixamorig'+n);g.updateMatrixWorld(true);
+  // de frente hacia +z, como el esqueleto del juego
+  const pie=wp(B('LeftToeBase')).sub(wp(B('LeftFoot')));g.rotation.y=-Math.atan2(pie.x,pie.z);g.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(sc),alto=box.max.y-box.min.y;
+  // lado del esqueleto (thL/upL quedan en x<0)
+  const lado=wp(B('LeftUpLeg')).x<0?{L:'Left',R:'Right'}:{L:'Right',R:'Left'};
+  const MAP=[['hips','Hips'],['torso','Spine'],['thL',lado.L+'UpLeg'],['shL',lado.L+'Leg'],['thR',lado.R+'UpLeg'],['shR',lado.R+'Leg'],['neck','Neck'],['head','Head'],
+   ['upL',lado.L+'Arm'],['foL',lado.L+'ForeArm'],['upR',lado.R+'Arm'],['foR',lado.R+'ForeArm']];
+  // reposo del esqueleto procedural (brazos caídos, piernas rectas) solo para calibrar; luego se vuelve a la postura original
+  const sv=[];sc.traverse(o=>sv.push([o,o.quaternion.clone()]));
+  const alinea=(b,hijo,dir)=>{g.updateMatrixWorld(true);const d=wp(hijo).sub(wp(b)).normalize(),q=Q().setFromUnitVectors(d,dir.clone().normalize()),w=q.multiply(wq(b));b.quaternion.copy(wq(b.parent).invert().multiply(w))};
+  for(const s of['L','R']){const sg=s==='L'?-1:1,dz=new THREE.Vector3(Math.sin(sg*.13),-Math.cos(sg*.13),0),sd=lado[s];
+   alinea(B(sd+'Arm'),B(sd+'ForeArm'),dz);alinea(B(sd+'ForeArm'),B(sd+'Hand'),dz);alinea(B(sd+'UpLeg'),B(sd+'Leg'),DOWN);alinea(B(sd+'Leg'),B(sd+'Foot'),DOWN)}
+  g.updateMatrixWorld(true);const q0={};for(const [p,b] of MAP)q0[p]=wq(B(b));
+  for(const [o,q] of sv)o.quaternion.copy(q);g.updateMatrixWorld(true);
+  const hip=B('Hips'),ps=hip.parent.getWorldScale(V()).y,pel=wp(hip).y/ps,upR=V().copy(UP).applyQuaternion(wq(hip.parent).invert()),cab=wp(B('Head')).y;
+  // mano derecha (del personaje) para colgar el arcabuz
+  tpl[key]={g,MAP,q0,clips,alto,pel,upR,cab,mano:lado.R+'Hand'}}
+ function carga(k){if(tpl[k])return Promise.resolve();if(pend[k])return pend[k];
+  return pend[k]=Promise.all([get(BASE+k+'.glb'),k==='arcabuz'?null:fuente().catch(e=>{console.warn('tripo anim',e);return null})])
+   .then(([gl,S])=>{try{prepara(k,gl,S)}catch(e){console.warn('tripo',k,e)}}).catch(e=>console.warn('tripo',k,e))}
+ // reposo del esqueleto procedural (relativo a la raíz): brazos con 0,08 rad de apertura, lo demás sin girar
+ const ORD=['hips','torso','thL','shL','thR','shR','neck','head','upL','foL','upR','foR'],CH={hips:null,torso:'hips',thL:'hips',shL:'thL',thR:'hips',shR:'thR',neck:'torso',head:'neck',upL:'torso',foL:'upL',upR:'torso',foR:'upR'};
+ const D0={};for(const k of ORD)D0[k]=Q();D0.upL.setFromAxisAngle(new THREE.Vector3(0,0,1),-.08);D0.upR.setFromAxisAngle(new THREE.Vector3(0,0,1),.08);D0.foL.copy(D0.upL);D0.foR.copy(D0.upR);
+ const D0i={};for(const k of ORD)D0i[k]=D0[k].clone().invert();
+ function viste(root,key){const T=tpl[key],P=root.userData.P;if(!T||T.prop||!P||root.userData.trp)return;const o=root.userData.o||{},ropa=root.userData.toon||[];
+  // estatura natural de cada uno (sin la escala de la raíz, que ya hace pequeños a los niños)
+  const H=ALTO[key]||1.72,av=THREE.SkeletonUtils.clone(T.g),es=H/T.alto;av.scale.multiplyScalar(es);
+  // de noche (luces de la escena encendidas) el muñeco brillaba: el modelo también
+  let lz=null;for(const m of ropa)m.traverse(k=>{if(k.isMesh&&k.material&&k.material.emissive&&k.material.emissiveIntensity>=.3&&k.material.emissive.getHex())lz=k.material.emissiveIntensity});
+  if(lz)av.traverse(k=>{if(k.isMesh){const f=m=>{const c=m.clone();c.emissive=new THREE.Color(0xffffff);c.emissiveMap=m.map;c.emissiveIntensity=lz*.75;return c};k.material=Array.isArray(k.material)?k.material.map(f):f(k.material)}});
+  root.add(av);
+  // lo que va colgado de la cabeza del esqueleto (pañuelos…), a la altura de la cabeza del modelo
+  P.neck.position.y=Math.max(.45,T.cab*es-.94-P.head.position.y);
+  const B=huesos(av),idx=new Map(B.map((b,i)=>[b,i])),par=B.map(b=>idx.has(b.parent)?idx.get(b.parent):-1),parte=B.map(b=>{const m=T.MAP.find(x=>'mixamorig'+x[1]===b.name);return m?m[0]:null});
+  const hb=B.find(b=>/Hips$/.test(b.name)),bq={};for(let i=0;i<B.length;i++)if(parte[i])bq[parte[i]]=B[i];
+  const I={root,av,T,P,B,par,parte,bq,hb,hp:hb.position.clone(),rest:B.map(b=>b.quaternion.clone()),prev:B.map(b=>b.quaternion.clone()),rq:B.map(()=>Q()),
+   dq:{},snap:new Float32Array(ORD.length*4+1),ww:0,tk:0,ls:0,mz:0,man:0,k:Math.random()*4|0,acc:0,st:null,arma:null};for(const k of ORD)I.dq[k]=Q();
+  if(T.clips){I.mx=new THREE.AnimationMixer(av);I.A={};for(const c of CL){const a=I.mx.clipAction(T.clips[c]);a.play();a.setEffectiveWeight(c==='idle'?1:0);a.time=Math.random()*T.clips[c].duration;I.A[c]=a}I.A.walk.timeScale=0}
+  root.userData.trp=I;vivos.push(I);oculta(I);foto(I);
+  if(o.traje==='arcabucero')carga('arcabuz').then(()=>arcabuz(I))}
+ function oculta(I){const r=I.root.userData.toon;if(r)for(const m of r)if(m.visible)m.visible=false}
+ // ---- arcabuz de verdad en la mano derecha, en lugar del de piezas: siempre vertical, culata hacia el suelo y boca hacia arriba,
+ // y cogido de verdad: el brazo derecho baja con el codo algo doblado, la mano cerrada en puño alrededor del arma ----
+ function arcabuz(I){const A=tpl.arcabuz;if(!A)return;const r=I.root;for(const c of r.children)if(c.userData.arma)c.visible=false;
+  const b=n=>I.av.getObjectByName('mixamorigRight'+n);if(!b('Hand')||!b('HandMiddle1'))return;
+  // 1,35 m de largo; su eje largo, en vertical exacta con la culata (+z del modelo) hacia el suelo
+  const E=A.eje,k=1.35/E.L,g=A.g.clone(),m=new THREE.Group();m.add(g);g.scale.setScalar(k);g.quaternion.setFromUnitVectors(E.e,DOWN);
+  g.position.copy(E.c).multiplyScalar(-k).applyQuaternion(g.quaternion);g.position.y+=.12;r.add(m);// la mano lo coge algo por debajo de la mitad
+  const dedos=[];for(const f of['Index','Middle','Ring','Pinky'])for(const j of[1,2,3]){const x=b('Hand'+f+j);if(x)dedos.push([x,j])}
+  const pul=[1,2,3].map(j=>b('HandThumb'+j)).filter(Boolean);
+  I.arma=m;I.ag={arm:b('Arm'),fo:b('ForeArm'),hand:b('Hand'),mid:b('HandMiddle1'),idx:b('HandIndex1'),pky:b('HandPinky1'),dedos,pul};sigue(I)}
+ const _a=V(),_b=V(),_c=V(),_d=V(),_e=V(),_f=V(),_q=Q(),_q2=Q(),_M=new THREE.Matrix4(),_N=new THREE.Matrix4();
+ const ponW=(o,q)=>{o.parent.getWorldQuaternion(_q2);o.quaternion.copy(_q2.invert().multiply(q));o.updateMatrixWorld(true)};// orientación en el mundo
+ const gira=(o,from,to)=>{_q.setFromUnitVectors(from,to);ponW(o,_q.multiply(o.getWorldQuaternion(_q2.clone())))};
+ function sigue(I){const G=I.ag;if(!G)return;const r=I.root;r.updateMatrixWorld(true);
+  const rq=r.getWorldQuaternion(Q()),fw=V().set(0,0,1).applyQuaternion(rq),up=V().set(0,1,0).applyQuaternion(rq),dentro=V().set(1,0,0).applyQuaternion(rq);// la mano derecha está en x<0: el cuerpo, hacia +x
+  const S=wp(G.arm),El=wp(G.fo),W=wp(G.hand),a=S.distanceTo(El),bb=El.distanceTo(W),hl=W.distanceTo(wp(G.mid));
+  // muñeca al costado, fuera del cuerpo y algo adelantada (como el arcabuz de piezas, en x≈-0,2); el codo hacia atrás y algo hacia fuera
+  const T=_a.copy(S).addScaledVector(up,-(a+bb)*.86).addScaledVector(fw,(a+bb)*.32).addScaledVector(dentro,-(a+bb)*.3);
+  const d=Math.min(T.distanceTo(S),(a+bb)*.999),u=_b.copy(T).sub(S).normalize(),ca=Math.max(-1,Math.min(1,(a*a+d*d-bb*bb)/(2*a*d))),sa=Math.sqrt(1-ca*ca);
+  const pole=_c.copy(fw).multiplyScalar(-1).addScaledVector(dentro,-.3);pole.addScaledVector(u,-pole.dot(u)).normalize();
+  const Ep=_d.copy(S).addScaledVector(u,a*ca).addScaledVector(pole,a*sa);
+  gira(G.arm,_e.copy(El).sub(S).normalize(),_f.copy(Ep).sub(S).normalize());
+  const E2=wp(G.fo);gira(G.fo,_e.copy(wp(G.hand)).sub(E2).normalize(),_f.copy(T).sub(E2).normalize());
+  // mano: dedos hacia delante (algo hacia abajo), palma hacia el cuerpo, pulgar arriba
+  G.hand.updateMatrixWorld(true);const hw=G.hand.getWorldQuaternion(Q()),hi=hw.clone().invert();
+  const fl=wp(G.mid).sub(wp(G.hand)).applyQuaternion(hi).normalize(),kl=wp(G.pky).sub(wp(G.idx)).applyQuaternion(hi);kl.addScaledVector(fl,-kl.dot(fl)).normalize();const nl=V().crossVectors(fl,kl);
+  const fW=V().copy(fw).addScaledVector(up,-.35).normalize(),nW=V().copy(dentro);nW.addScaledVector(fW,-nW.dot(fW)).normalize();const kW=V().crossVectors(nW,fW);
+  _M.makeBasis(fl,kl,nl);_N.makeBasis(fW,kW,nW);_N.multiply(_M.transpose());ponW(G.hand,Q().setFromRotationMatrix(_N));
+  // puño: cada falange se cierra hacia la palma (giro sobre el eje de los nudillos)
+  const ax=V().copy(kW).negate();for(const [x,j] of G.dedos){_q.setFromAxisAngle(ax,j===1?1.25:j===2?1.45:1.0);ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
+  for(const [i,x] of G.pul.entries()){_q.setFromAxisAngle(fW,-(i?.5:.35));ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
+  // el arma pasa por el hueco del puño: delante de los nudillos y hacia la palma
+  const P=wp(G.mid).addScaledVector(fW,hl*.25).addScaledVector(nW,hl*.55);r.worldToLocal(P);I.arma.position.copy(P)}
+ // estado de animate(): andar (0..1,3), fase del paso, hablar
+ function estado(hm,walk,talking,ph){const I=hm.userData.trp;if(!I)return;I.st={w:walk,talk:!!talking,ph,t:performance.now()};foto(I)}
+ function foto(I){const P=I.P,s=I.snap;let o=0;for(const k of ORD){const q=P[k].quaternion;s[o++]=q.x;s[o++]=q.y;s[o++]=q.z;s[o++]=q.w}s[o]=P.hips.position.y}
+ function cambiado(I){const P=I.P,s=I.snap;let o=0;for(const k of ORD){const q=P[k].quaternion;if(Math.abs(s[o]*q.x+s[o+1]*q.y+s[o+2]*q.z+s[o+3]*q.w)<.99999)return true;o+=4}return Math.abs(s[o]-P.hips.position.y)>1e-4}
+ const t1=Q(),t2=Q(),RQ=Q();
+ // copia el esqueleto procedural (como AVT.paso): para posturas que pone el juego a mano
+ function copia(I){const P=I.P,dq=I.dq,T=I.T;for(const k of ORD){const p=CH[k];dq[k].copy(p?dq[p]:t1.set(0,0,0,1)).multiply(P[k].quaternion)}
+  const B=I.B;for(let i=0;i<B.length;i++){const b=B[i],pi=I.par[i],pq=pi<0?base(I,b):I.rq[pi],pt=I.parte[i];
+   if(pt){I.rq[i].copy(dq[pt]).multiply(D0i[pt]).multiply(T.q0[pt]);b.quaternion.copy(t2.copy(pq).invert().multiply(I.rq[i]))}else{b.quaternion.copy(I.rest[i]);I.rq[i].copy(pq).multiply(b.quaternion)}}
+  I.hb.position.copy(I.hp).addScaledVector(T.upR,(P.hips.position.y-.94)*T.pel/.94)}
+ // orientación del padre del primer hueso, relativa a la raíz del personaje
+ function base(I,b){RQ.set(0,0,0,1);const L=[];for(let o=b.parent;o&&o!==I.root;o=o.parent)L.push(o);for(let j=L.length-1;j>=0;j--)RQ.multiply(L[j].quaternion);return RQ}
+ // y al revés: el esqueleto procedural sigue al modelo (lo que lleva colgado se mueve con él)
+ function devuelve(I){const P=I.P,dq=I.dq,T=I.T,B=I.B;for(let i=0;i<B.length;i++){const pi=I.par[i];I.rq[i].copy(pi<0?base(I,B[i]):I.rq[pi]).multiply(B[i].quaternion)}
+  for(const k of ORD){const i=I.B.indexOf(I.bq[k]);dq[k].copy(I.rq[i]).multiply(t1.copy(T.q0[k]).invert()).multiply(D0[k])}
+  for(const k of ORD){const p=CH[k];P[k].quaternion.copy(p?t1.copy(dq[p]).invert().multiply(dq[k]):dq[k])}}
+ function paso(I,dt){const now=performance.now(),s=I.st,rec=s&&now-s.t<400,P=I.P;
+  const man=cambiado(I);if(man!==!!I.man){I.man=man;I.mz=.35}// cambio de modo: unas décimas de transición
+  if(man||!I.mx){copia(I)}
+  else{const w=rec?Math.min(1,s.w):0,talk=rec&&s.talk,lis=!talk&&!!I.root.userData.listen,k=Math.min(1,dt*6);
+   I.ww+=(w-I.ww)*Math.min(1,dt*8);I.tk+=((talk?1:0)-I.tk)*k;I.ls+=((lis?1:0)-I.ls)*Math.min(1,dt*3);
+   const q=1-I.ww,wt=q*I.tk,wl=q*(1-I.tk)*I.ls,A=I.A;
+   A.walk.setEffectiveWeight(I.ww);A.talk.setEffectiveWeight(wt);A.listen.setEffectiveWeight(wl);A.idle.setEffectiveWeight(Math.max(0,q-wt-wl));
+   if(rec&&s.w>.02){const d=A.walk.getClip().duration;A.walk.time=(((s.ph/TAU)%1)+1)%1*d}
+   I.mx.update(dt);devuelve(I);foto(I)}
+  if(I.mz>0){const a=Math.min(1,dt/I.mz);I.mz=Math.max(0,I.mz-dt);for(let i=0;i<I.B.length;i++)I.B[i].quaternion.copy(t2.copy(I.prev[i]).slerp(I.B[i].quaternion,a))}
+  for(let i=0;i<I.B.length;i++)I.prev[i].copy(I.B[i].quaternion);
+  sigue(I);if(I.k%30===0)oculta(I)}
+ const _v=new THREE.Vector3();
+ function visible(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+ function tick(cam,dt){dt=Math.min(.1,dt||.016);for(let i=0;i<vivos.length;i++){const I=vivos[i];I.acc+=dt;if(!I.root.parent||!visible(I.root))continue;
+  I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;if(d<=3600)I.k++;paso(I,I.acc);I.acc=0}}
+ function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero')return'tirador';if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n.replace(/\d+$/,'')]||null}
+ function envuelve(root,o){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||/[?&]toon\b/.test(location.search))return root;
+  // se decide un instante después, cuando tag() ya ha dado nombre al personaje (y TOON lo ha vestido con su diseño)
+  Promise.resolve().then(()=>{const k=clave(root,o);if(!k)return;if(tpl[k])viste(root,k);else carga(k).then(()=>viste(root,k))});return root}
+ return {envuelve,tick,estado,carga,tpl,vivos}})();
+const human=o=>o.skin!=null?AVT.envuelve(HUM.human(o),o):TRP.envuelve(TOON.human(o),o);
 // Número de luces siempre fijo: en three.js, si cambia (una farola que se enciende, los faros del coche al subir, un grupo con luces que se oculta por distancia)
 // se recompilan TODOS los materiales, y en algunos ordenadores eso congela el juego decenas de segundos. Las luces que tocaría ocultar se
 // pintan aparcadas en un grupo siempre visible y con intensidad 0.
@@ -4271,7 +4447,8 @@ function animate(hm,t,walk,talking,ph){const P=hm.userData.P,a=Math.sin(ph)*.55*
   P.torso.rotation.x=.03*w+Math.sin(t*1.1)*.02*w;P.torso.rotation.y=Math.sin(t*.9)*.05*w}
  else if(l>.01){// escucha: asiente despacio, cabeza un poco ladeada
   P.head.rotation.x=(Math.max(0,Math.sin(t*2.4))*.08-.02)*l;P.head.rotation.z=.06*l;P.head.rotation.y*=.9;P.mouth.scale.y=1;P.upR.rotation.z+=(-.08-P.upR.rotation.z)*k;P.upL.rotation.z+=(.08-P.upL.rotation.z)*k}
- else{P.head.rotation.x*=.9;P.head.rotation.y*=.9;P.head.rotation.z*=.9;P.mouth.scale.y=1;P.upR.rotation.z+=(-.08-P.upR.rotation.z)*k;P.upL.rotation.z+=(.08-P.upL.rotation.z)*k}}
+ else{P.head.rotation.x*=.9;P.head.rotation.y*=.9;P.head.rotation.z*=.9;P.mouth.scale.y=1;P.upR.rotation.z+=(-.08-P.upR.rotation.z)*k;P.upL.rotation.z+=(.08-P.upL.rotation.z)*k}
+ if(ud.trp)TRP.estado(hm,walk,talking,ph)}
 let dt_anim=.016;
 const FACED=new Set(),DLG={t:0,len:0};
 // habla el personaje del diálogo: mientras suena su voz o, con las voces apagadas, el tiempo que se tarda en leer la frase
@@ -6128,7 +6305,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
- markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}pintaEscena();requestAnimationFrame(loop)}
+ markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}try{TRP.tick(cam,dt)}catch(e){}pintaEscena();requestAnimationFrame(loop)}
 let SHF=0;
 
 $('#start').onclick=()=>{ac();if(AMB.on)AMB.start();if(syn){const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}$('#intro').style.display='none';paused=false;renderHUD();
