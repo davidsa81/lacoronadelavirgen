@@ -5726,6 +5726,20 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
    const hz=gM-gm+1.2,zo=new THREE.Mesh(new THREE.BoxGeometry(dep-.02,hz,w-.02),M({color:new THREE.Color(cols[k]).multiplyScalar(.82),roughness:.95}));zo.position.y=-hz/2;g.add(zo);
    if(Math.random()<.7){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
    g.position.set(x,gM-.1,z);g.rotation.y=ry;g.userData.casa=[dep,w];sc.add(g);hechas.push([x,z])}}
+ // barrio al pie del cerro, frente a la última curva cerrada: manzanas de casas en la llanura para que desde la curva se vean tejados y calles y no campo vacío
+ {let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,ip=R.near(803,470),hx=R.x[ip],hz=R.z[ip],libre=(x,z)=>!(x>298&&z>200)&&z>Z1+4;
+  const cerca=[],lejos=[];
+  for(let gx=X0-30;gx<=312;gx+=13)for(let gz=Z1+8;gz<=Z1+200;gz+=13){if((Math.round((gx-X0)/13))%4===3||(Math.round((gz-Z1)/13))%3===2)continue;// calles entre manzanas
+   const x=gx+(rnd()-.5)*2.5,z=gz+(rnd()-.5)*2.5;if(!libre(x,z)||rnd()<.12)continue;const d=Math.hypot(x-hx,z-hz);(d<120?cerca:lejos).push([x,z,d])}
+  for(const [x,z] of cerca){const dep=8+rnd()*3,w=8+rnd()*3,H=rnd()<.35?9.6:6.6,k=Math.floor(rnd()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]}),ry=Math.atan2(hx-x,hz-z);
+   const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(dep,H,w),[pl,pl,pl,pl,fm,pl]);b.position.y=H/2;g.add(b);
+   if(rnd()<.75){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
+   g.position.set(x,-70,z);g.rotation.y=Math.round(ry/(Math.PI/2))*(Math.PI/2);sc.add(g)}
+  // más lejos, bloques sencillos (una sola malla) con tejado de teja
+  const n=lejos.length,im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M({roughness:1}),n),tj=new THREE.InstancedMesh(GROOF,tejaR,n),o=new THREE.Object3D(),col=new THREE.Color();
+  lejos.forEach(([x,z],i)=>{const w=8+rnd()*4,d=8+rnd()*4,h=5+rnd()*6;o.position.set(x,-70+h/2,z);o.rotation.set(0,0,0);o.scale.set(w,h,d);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,col.set(cols[i%cols.length]));
+   o.position.y=-70+h+.8;o.scale.set(w+.5,1.6,d+.5);o.updateMatrix();tj.setMatrixAt(i,o.matrix)});
+  sc.add(im,tj)}
  // cipreses de la calle Isabel la Católica, junto a la barandilla
  {const ids=[];for(let i=iIg-28;i<iIg+18;i+=3)ids.push(i);const cy=new THREE.InstancedMesh(new THREE.ConeGeometry(.9,7.5,8),M({color:0x2c4a24}),ids.length),o=new THREE.Object3D();
   ids.forEach((i,k)=>{const off=-5.2*U(i),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);o.position.set(R.x[i]+c*off,R.y[i]+3.4,R.z[i]-s*off);o.updateMatrix();cy.setMatrixAt(k,o.matrix)});sc.add(cy)}
