@@ -388,8 +388,10 @@ const ITEMS={
  testimonio:['Testimonio del tío Fulgencio','Anoche, sobre las 23:00, una linterna bajaba por el Paseo Barco de Ávila. Llevaba una bolsa amarilla de ferretería.']
 };
 const base={t:11*60+40,day:5,inv:[],f:{},cards:[]};
+// partida sin empezar: ni ha pasado el tiempo ni hay nada hecho (la hora sola no basta: el capítulo 4 empieza el día 7 a las 6:30)
+const partidaNueva=()=>(S.day||base.day)<=base.day&&S.t<=base.t&&!S.f.encarna&&!S.replay&&capActual()===1;
 let S;try{S=JSON.parse(localStorage.getItem('corona1'))||structuredClone(base)}catch(e){S=structuredClone(base)}
-if(S.t>base.t)$('#reset').hidden=false;
+if(S.t>base.t||(S.day||base.day)>base.day||S.f.encarna)$('#reset').hidden=false;
 const vidas=()=>S.vidas??3;
 const save=()=>{try{localStorage.setItem('corona1',JSON.stringify(S))}catch(e){}};
 const has=i=>S.inv.includes(i);
@@ -6819,8 +6821,8 @@ const PRESENTA=(()=>{const D=[
  return function(fin){if(el){cb=fin;return}cb=fin;i=0;if(!document.getElementById('presCss')){const st=document.createElement('style');st.id='presCss';st.textContent=css;document.head.appendChild(st)}
   el=document.createElement('div');el.id='pres';el.setAttribute('role','dialog');el.setAttribute('aria-label','Presentación');el.innerHTML='<div class="caja"></div><button class="btn salta">Saltar la presentación ⏭</button>';document.body.appendChild(el);
   el.querySelector('.salta').onclick=ev=>{ev.stopPropagation();cierra()};addEventListener('keydown',tecla,true);addEventListener('keyup',tecla,true);pinta()}})();
-// tras el vídeo: la presentación y, después, unos 3 segundos de pantalla de carga con el capítulo 1 mientras el juego arranca por debajo
-const TRAS_INTRO=cb=>()=>PRESENTA(()=>{try{CARGA.mostrar('Capítulo 1 - '+CAPS[0].t)}catch(e){}cb();setTimeout(()=>{try{CARGA.listo()}catch(e){}},2200)});
+// tras el vídeo: la presentación y, después, unos 3 segundos de pantalla de carga con el capítulo que toca mientras el juego arranca por debajo
+const TRAS_INTRO=cb=>()=>PRESENTA(()=>{try{const n=Math.min(S.replay||capActual(),CAPS.length);CARGA.mostrar(capActual()>CAPS.length&&!S.replay?'La Corona de la Virgen':'Capítulo '+n+' - '+CAPS[n-1].t)}catch(e){}cb();setTimeout(()=>{try{CARGA.listo()}catch(e){}},2200)});
 // ---- música de misterio, solo en la pantalla principal: bordón grave, acordes lentos en re menor y notas sueltas de caja de música con eco ----
 const MUSI=(()=>{let N=null,quiere=true,gesto=false;try{quiere=localStorage.getItem('corona1-musint')!=='0'}catch(e){}
  const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -6850,7 +6852,7 @@ const MUSI=(()=>{let N=null,quiere=true,gesto=false;try{quiere=localStorage.getI
  return {para}})();
 {const st=$('#start').onclick;window.__st0=st;$('#start').onclick=e=>{let vista=false;try{vista=!!localStorage.getItem('corona1-intro4')}catch(x){}
   // al empezar el capítulo 1 (partida nueva o rejugándolo) siempre se ve la introducción; se puede saltar
-  if(S.t>base.t)return st(e);try{ac()}catch(x){}INTRO.play(TRAS_INTRO(()=>st(e)))};
+  if(!partidaNueva())return st(e);try{ac()}catch(x){}INTRO.play(TRAS_INTRO(()=>st(e)))};
  $('#vintro').onclick=()=>INTRO.play(()=>PRESENTA(null))}
 // panel plegable y menú en pantallas pequeñas
 {const tl=$('#tl'),pill=tl.querySelector('.pill'),t=document.createElement('button');t.id='tlt';t.setAttribute('aria-label','Mostrar u ocultar el objetivo');pill.appendChild(t);
@@ -6917,7 +6919,7 @@ renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 // juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
 {let dir=false;try{dir=sessionStorage.getItem('corona-directo')==='1';sessionStorage.removeItem('corona-directo')}catch(e){}
  // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
- if(dir&&S.t<=base.t){try{CARGA.listo()}catch(e){}INTRO.play(TRAS_INTRO(()=>{try{__st0()}catch(e){console.warn(e)}try{ac();if(AMB.on)AMB.start()}catch(e){}}));dir=false}
+ if(dir&&partidaNueva()){try{CARGA.listo()}catch(e){}INTRO.play(TRAS_INTRO(()=>{try{__st0()}catch(e){console.warn(e)}try{ac();if(AMB.on)AMB.start()}catch(e){}}));dir=false}
  if(dir){try{__st0()}catch(e){console.warn(e)}const des=()=>{removeEventListener('pointerdown',des,true);removeEventListener('keydown',des,true);try{ac();if(AMB.on)AMB.start()}catch(e){}};addEventListener('pointerdown',des,true);addEventListener('keydown',des,true)}}
 requestAnimationFrame(()=>{try{conLuces(()=>R.compile(sc,cam))}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{try{CARGA.listo()}catch(e){}}))});
 }
