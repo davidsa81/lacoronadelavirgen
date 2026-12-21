@@ -4413,7 +4413,7 @@ const TRP=(()=>{
   if(T.boca){av.traverse(k=>{if(k.isSkinnedMesh&&k.morphTargetInfluences&&!I.malla)I.malla=k})}I.bo=0;
   root.userData.trp=I;vivos.push(I);oculta(I);foto(I);
   // el Tío de la Puncha lleva su puncha (la pica), no arcabuz
-  if(o.traje==='arcabucero'&&!o.puncha&&root.userData.nom!=='pascual')carga('arcabuz').then(()=>arcabuz(I))
+  if(o.traje==='arcabucero'&&!o.puncha&&!/^(pascual|capitan|alferez)$/.test(root.userData.nom||''))carga('arcabuz').then(()=>arcabuz(I))
   if(o.puncha||root.userData.nom==='pascual')puncha(I,0)}
  function oculta(I){const r=I.root.userData.toon;if(r)for(const m of r)if(m.visible)m.visible=false}
  // ---- arcabuz de verdad en la mano derecha, en lugar del de piezas: siempre vertical, culata hacia el suelo y boca hacia arriba,
@@ -6285,7 +6285,7 @@ function spawn3(){if(C3ON)return;C3ON=true;
  const mArc=M({color:0x4a2e1c,roughness:.6}),mCan=M({color:0x2a2a2e,metalness:.6,roughness:.4}),mLat=M({color:0xb8913a,metalness:.8,roughness:.3}),mCor=M({color:0xb3201f,roughness:.7});
  for(const k in D3){const [lx,z,r,o,lab]=D3[k];const h=human(o);const x=CX+lx;h.position.set(x,groundY(x,z),z);h.rotation.y=r;h.userData.r0=r;
   if(k.startsWith('t_')){const g=new THREE.Group();const cu=new THREE.Mesh(new THREE.LatheGeometry([[0,-.36],[.05,-.36],[.065,-.3],[.045,-.22],[.06,-.14],[.04,-.06],[.045,.02],[.032,.1],[0,.1]].map(([x,y])=>new THREE.Vector2(x,y)),10),mArc);cu.rotation.x=Math.PI/2;cu.scale.set(1,1,1.4);cu.position.z=-.12;g.add(cu);const ca=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,1.05,10),mLat);ca.rotation.x=Math.PI/2;ca.position.z=.5;g.add(ca);const bc=new THREE.Mesh(new THREE.CylinderGeometry(.032,.022,.09,10),mLat);bc.rotation.x=Math.PI/2;bc.position.z=1.03;g.add(bc);for(let i=0;i<3;i++){const cd=new THREE.Mesh(new THREE.TorusGeometry(.06+i*.012,.006,5,14),mCor);cd.position.set(0,-.07-i*.05,.05);cd.rotation.y=Math.PI/2;g.add(cd)}const cl=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.5,4),mCor);cl.position.set(0,-.3,.05);g.add(cl);
-   const zurdo=k==='t_lucia'||k==='t_julian';g.scale.setScalar(.82);g.position.set(zurdo?.2:-.2,.84,.06);g.rotation.x=-1.5;h.add(g);
+   const zurdo=k==='t_lucia'||k==='t_julian';g.scale.setScalar(.82);g.position.set(zurdo?.2:-.2,.84,.06);g.rotation.x=-1.5;g.userData.arma=1;h.add(g);
    const me=new THREE.Mesh(new THREE.TorusGeometry(.07,.018,6,12),M({color:0xd9c9a0}));me.position.set(zurdo?-.27:.27,.95,0);me.rotation.y=Math.PI/2;h.add(me)}
   if(k==='capitan'){const b=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.2,6),M({color:0x111111}));b.position.set(.32,.6,-.1);h.add(b);const pm=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M({color:0xd4af37,metalness:.7}));pm.position.set(.32,1.22,-.1);h.add(pm)}
   if(k==='alferez'){const po=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.2,6),mMadera);po.position.set(.32,1.5,-.1);h.add(po);
@@ -6374,7 +6374,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  dt_anim=dt;const dlgOn=$('#dlg').style.display==='block';for(const k in NPC){const n=NPC[k],isTgt=dlgOn&&fp.on&&fp.target&&fp.target.id===k,talking=VO.who===k||(isTgt&&npcSpeaks(t));n.userData.listen=isTgt;let want=n.userData.r0;if(fp.on&&fp.target&&fp.target.id===k)want=Math.atan2(P.x-n.position.x,P.z-n.position.z);let d=want-n.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));n.rotation.y+=d*Math.min(1,dt*5);animate(n,t+k.length,0,talking,0)}
  // cualquier otro personaje (procesión, vecinos, tiradores…): te mira de frente mientras habláis y gesticula al hablar; luego vuelve a su postura
  {let h=dlgOn&&fp.on&&fp.target&&fp.target.obj;while(h&&!(h.userData&&h.userData.P))h=h.parent;
-  if(h&&!NPCSET.has(h)){if(h.userData.rF0==null){h.userData.rF0=h.rotation.y;FACED.add(h)}h.userData.rFt=t;h.getWorldPosition(tmpV);let d=Math.atan2(P.x-tmpV.x,P.z-tmpV.z)-h.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));h.rotation.y+=d*Math.min(1,dt*5);h.userData.listen=true;animate(h,t,0,npcSpeaks(t),0)}
+  if(h&&!NPCSET.has(h)){if(h.userData.rF0==null){h.userData.rF0=h.rotation.y;FACED.add(h)}h.userData.rFt=t;h.getWorldPosition(tmpV);{let a=h;while(a&&a!==CG)a=a.parent;if(a)tmpV.sub(JT.TV)}/* en la ciudad los personajes cuelgan de CG, desplazado JT.TV: sin quitarlo miraban a otro punto y a veces daban la espalda */let d=Math.atan2(P.x-tmpV.x,P.z-tmpV.z)-h.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));h.rotation.y+=d*Math.min(1,dt*5);h.userData.listen=true;animate(h,t,0,npcSpeaks(t),0)}
   for(const f of FACED){if(f===h)continue;f.userData.listen=false;let d=f.userData.rF0-f.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));f.rotation.y+=d*Math.min(1,dt*3);if(paused)animate(f,t,0,false,0);if(Math.abs(d)<.02||t-f.userData.rFt>1.5){f.rotation.y=f.userData.rF0;f.userData.rF0=null;FACED.delete(f)}}}
  // cámara
  eye.set(ALEX.position.x,ALEX.position.y+1.62,ALEX.position.z);
