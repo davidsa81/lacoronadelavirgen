@@ -4485,8 +4485,8 @@ const TRP=(()=>{
  function tick(cam,dt){dt=Math.min(.1,dt||.016);for(let i=0;i<vivos.length;i++){const I=vivos[i];I.acc+=dt;if(!I.root.parent||!visible(I.root))continue;
   I.root.getWorldPosition(_v);const d=_v.distanceToSquared(cam.position);if(d>3600&&((I.k++)&3))continue;if(d<=3600)I.k++;paso(I,I.acc);I.acc=0}}
  // los tiradores no son todos el mismo: cada uno que se crea toma la siguiente cara; el traje es el mismo para todos
- const TIRV=['tirador','tirador2','tirador3','tirador4','tirador5','tirador6','tirador7','tirador8'];let tirN=0;// se irán añadiendo variantes (mismo traje, otra persona)
- function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero'){if(root.userData.nom==='pascual')return'tirador';return root.userData.tirv||(root.userData.tirv=TIRV[tirN++%TIRV.length])}if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n]||MOD[n.replace(/\d+$/,'')]||null}
+ const TIRV=['tirador','tirador2','tirador3','tirador4','tirador6','tirador7','tirador8'];/* el gordito (tirador5) es solo Pascual */let tirN=0;// se irán añadiendo variantes (mismo traje, otra persona)
+ function clave(root,o){if(o.look==='alex')return'alex';if(o.traje==='arcabucero'){if(root.userData.nom==='pascual')return'tirador5';/* el Tío de la Puncha es el gordito del bigote */return root.userData.tirv||(root.userData.tirv=TIRV[tirN++%TIRV.length])}if(o.traje)return null;const n=root.userData.nom;if(!n)return null;return MOD[n]||MOD[n.replace(/\d+$/,'')]||null}
  function envuelve(root,o){if(!THREE.GLTFLoader||!THREE.SkeletonUtils||/[?&]toon\b/.test(location.search))return root;
   // se decide un instante después, cuando tag() ya ha dado nombre al personaje (y TOON lo ha vestido con su diseño)
   Promise.resolve().then(()=>{const k=clave(root,o);if(!k)return;if(tpl[k])viste(root,k);else carga(k).then(()=>viste(root,k))});return root}
