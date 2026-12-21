@@ -4413,10 +4413,19 @@ const TRP=(()=>{
   if(T.boca){av.traverse(k=>{if(k.isSkinnedMesh&&k.morphTargetInfluences&&!I.malla)I.malla=k})}I.bo=0;
   root.userData.trp=I;vivos.push(I);oculta(I);foto(I);
   // el Tío de la Puncha lleva su puncha (la pica), no arcabuz
-  if(o.traje==='arcabucero'&&!o.puncha&&root.userData.nom!=='pascual')carga('arcabuz').then(()=>arcabuz(I))}
+  if(o.traje==='arcabucero'&&!o.puncha&&root.userData.nom!=='pascual')carga('arcabuz').then(()=>arcabuz(I))
+  if(o.puncha||root.userData.nom==='pascual')puncha(I,0)}
  function oculta(I){const r=I.root.userData.toon;if(r)for(const m of r)if(m.visible)m.visible=false}
  // ---- arcabuz de verdad en la mano derecha, en lugar del de piezas: siempre vertical, culata hacia el suelo y boca hacia arriba,
  // y cogido de verdad: el brazo derecho baja con el codo algo doblado, la mano cerrada en puño alrededor del arma ----
+ // la puncha (pica) en la mano derecha: el puño la rodea y el regatón queda en el suelo
+ function puncha(I,n){const r=I.root;const pu=r.children.find(c=>c.userData.puncha);if(!pu){if(n<40)setTimeout(()=>puncha(I,n+1),250);return}
+  const b=n=>I.av.getObjectByName('mixamorigRight'+n);if(!b('Hand')||!b('HandMiddle1'))return;
+  const dedos=[];for(const f of['Index','Middle','Ring','Pinky'])for(const j of[1,2,3]){const x=b('Hand'+f+j);if(x)dedos.push([x,j])}
+  const pul=[1,2,3].map(j=>b('HandThumb'+j)).filter(Boolean);
+  const m=new THREE.Group();r.add(m);pu.position.set(0,0,0);m.add(pu);
+  I.arma=m;I.ag={arm:b('Arm'),fo:b('ForeArm'),hand:b('Hand'),mid:b('HandMiddle1'),idx:b('HandIndex1'),pky:b('HandPinky1'),dedos,pul,baja:.62,ade:.36,fue:.26,hueco:1};sigue(I);
+  pu.position.y=-m.position.y}// la pica apoyada en el suelo justo debajo del puño
  function arcabuz(I){const A=tpl.arcabuz;if(!A)return;const r=I.root;for(const c of r.children)if(c.userData.arma)c.visible=false;
   const b=n=>I.av.getObjectByName('mixamorigRight'+n);if(!b('Hand')||!b('HandMiddle1'))return;
   // 1,35 m de largo; su eje largo, en vertical exacta con la culata (+z del modelo) hacia el suelo
@@ -4432,7 +4441,7 @@ const TRP=(()=>{
   const rq=r.getWorldQuaternion(Q()),fw=V().set(0,0,1).applyQuaternion(rq),up=V().set(0,1,0).applyQuaternion(rq),dentro=V().set(1,0,0).applyQuaternion(rq);// la mano derecha está en x<0: el cuerpo, hacia +x
   const S=wp(G.arm),El=wp(G.fo),W=wp(G.hand),a=S.distanceTo(El),bb=El.distanceTo(W),hl=W.distanceTo(wp(G.mid));
   // muñeca al costado, fuera del cuerpo y algo adelantada (como el arcabuz de piezas, en x≈-0,2); el codo hacia atrás y algo hacia fuera
-  const T=_a.copy(S).addScaledVector(up,-(a+bb)*.86).addScaledVector(fw,(a+bb)*.32).addScaledVector(dentro,-(a+bb)*.3);
+  const T=_a.copy(S).addScaledVector(up,-(a+bb)*(G.baja||.86)).addScaledVector(fw,(a+bb)*(G.ade||.32)).addScaledVector(dentro,-(a+bb)*(G.fue||.3));
   const d=Math.min(T.distanceTo(S),(a+bb)*.999),u=_b.copy(T).sub(S).normalize(),ca=Math.max(-1,Math.min(1,(a*a+d*d-bb*bb)/(2*a*d))),sa=Math.sqrt(1-ca*ca);
   const pole=_c.copy(fw).multiplyScalar(-1).addScaledVector(dentro,-.3);pole.addScaledVector(u,-pole.dot(u)).normalize();
   const Ep=_d.copy(S).addScaledVector(u,a*ca).addScaledVector(pole,a*sa);
@@ -4447,7 +4456,8 @@ const TRP=(()=>{
   const ax=V().copy(kW).negate();for(const [x,j] of G.dedos){_q.setFromAxisAngle(ax,j===1?1.25:j===2?1.45:1.0);ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
   for(const [i,x] of G.pul.entries()){_q.setFromAxisAngle(fW,-(i?.5:.35));ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
   // el arma pasa por el hueco del puño: delante de los nudillos y hacia la palma
-  const P=wp(G.mid).addScaledVector(fW,hl*.25).addScaledVector(nW,hl*.55);r.worldToLocal(P);I.arma.position.copy(P)}
+  let P;if(G.hueco){P=V();let n=0;for(const [x,j] of G.dedos)if(j>1){x.updateMatrixWorld(true);P.add(wp(x));n++}P.add(wp(G.mid));P.multiplyScalar(1/(n+1))}// el hueco del puño, entre la palma y los dedos cerrados
+  else P=wp(G.mid).addScaledVector(fW,hl*.25).addScaledVector(nW,hl*.55);r.worldToLocal(P);I.arma.position.copy(P)}
  // estado de animate(): andar (0..1,3), fase del paso, hablar
  function estado(hm,walk,talking,ph){const I=hm.userData.trp;if(!I)return;I.st={w:walk,talk:!!talking,ph,t:performance.now()};foto(I)}
  function foto(I){const P=I.P,s=I.snap;let o=0;for(const k of ORD){const q=P[k].quaternion;s[o++]=q.x;s[o++]=q.y;s[o++]=q.z;s[o++]=q.w}s[o]=P.hips.position.y}
@@ -6252,7 +6262,7 @@ const NPC={
  tomas:human({top:0x3d4a57,bottom:0x2b2b2b,hair:0xe2ded6,cap:0x3b3b3b,h:.95}),
  v1:human({top:0x8a3b4a,bottom:0x2b2b33,skirt:0x2b2b33,hair:0x9a9590,longHair:true,h:.93}),
  v2:human({top:0x6b7a58,bottom:0x3a3a40,hair:0x2d241d})};
-{const pu=new THREE.Group();const pl=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.3,6),mMadera);pl.position.y=1.15;pu.add(pl);const bl=new THREE.Mesh(new THREE.ConeGeometry(.08,.35,4),mHierro);bl.position.y=2.45;pu.add(bl);const ax=new THREE.Mesh(new THREE.BoxGeometry(.32,.12,.02),mHierro);ax.position.set(.1,2.15,0);pu.add(ax);pu.position.set(.34,0,.12);NPC.pascual.add(pu)}
+{const pu=new THREE.Group();const pl=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.3,6),mMadera);pl.position.y=1.15;pu.add(pl);const bl=new THREE.Mesh(new THREE.ConeGeometry(.08,.35,4),mHierro);bl.position.y=2.45;pu.add(bl);const ax=new THREE.Mesh(new THREE.BoxGeometry(.32,.12,.02),mHierro);ax.position.set(.1,2.15,0);pu.add(ax);pu.position.set(.34,0,.12);pu.userData.puncha=1;NPC.pascual.add(pu)}
 const NPOS={encarna:[-2.4,-5.7,.4],gines:[13,-4.4,-.3],fulgencio:[-1.1,11.4,.6],rosa:[CX-.3,17.2,-Math.PI],pascual:[CX+9.4,1.4,.2-Math.PI/2],paco:[CX-10.75,29.6,Math.PI/2],tomas:[CX-63.6,-6.5,Math.PI/2],v1:[CX+10.4,12.6,-Math.PI],v2:[CX-6.85,38,-Math.PI/2]};
 const NPCSET=new Set(Object.values(NPC));for(const k in NPC){const [x,z,r]=NPOS[k];NPC[k].position.set(x,groundY(x,z),z);NPC[k].rotation.y=r;NPC[k].userData.r0=r;sc.add(NPC[k]);COL.push({x1:x-.35,x2:x+.35,z1:z-.35,z2:z+.35});
  tag(NPC[k],k,{encarna:'Hablar con Encarna',gines:'Hablar con Ginés',fulgencio:'Hablar con el tío Fulgencio',rosa:'Hablar con Rosa',pascual:'Hablar con Pascual, el Tío de la Puncha',paco:'Hablar con Paco',tomas:'Hablar con Tomás',v1:'Hablar con una vecina',v2:'Hablar con un vecino'}[k],groundY(x,z)+1.62)}
