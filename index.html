@@ -3323,7 +3323,7 @@ const PXC=z=>-33.4-Math.max(0,z+80)*.3,PRL=z=>-7.44-Math.max(0,z+80)*.11;// tram
 const inLeg=(x,z)=>z>-79.4&&z<-36&&Math.abs(x-PXC(z))<2;
 const inL=(x,z)=>(x>-28.3&&x<-23.6&&z<-6.2&&z>-79.3)||(x>-35.3&&x<-23.6&&z<=-79.2&&z>-89.7)||inLeg(x,z);
 let MIRA=null,MALAP=null,RONDAG=null;// coche aparcado en el mirador del Paso de la Bandera: se puede bajar a pie a la explanada
-function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return inLeg(x,z)?PRL(z):LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
+function groundY(x,z){if(x>400)return GB(x-CX,z);if(MIRA&&RT.E&&Math.hypot(x-RT.E.x,z-RT.E.z)<RT.E.r+2)return RT.E.h(x,z)+(RT.monu?RT.monu.h(x,z):0);if(Math.abs(x)<6&&z<-1.4&&z>=-6.2){const t=Math.min(1,(-1.4-z)/3.8);return Math.min(FY,Math.ceil(t*6)/6*FY)}if(inL(x,z))return inLeg(x,z)?PRL(z):LY(x,z);if(x>22.3&&x<25.7&&z<-6.5&&z>-18.4)return Math.min(1.15,(-6.5-z)*.1);if(x>34&&x<66&&z<.6&&z>-10.4)return -(Math.max(37,x)-37)*.13;if(Math.abs(x)>=4.6&&Math.abs(x)<7.2&&z<-15.85&&z>-19.45)return FY;if(Math.abs(x)<4.6&&z<-6.2&&z>-24)return z<-18.8?FY+Math.min(3,Math.ceil((-18.8-z)/.3))*.15:FY;return 0}
 
 // cerro, explanada y llanura
 // el cerro y la explanada dejan libre el pasillo del Paseo Barco de Ávila, que baja desde z=-17,3 entre el pretil (x=-28,9) y el muro (x=-23): si no, tapan la calzada y forman un escalón
@@ -5830,11 +5830,13 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  // farolas de forja junto a la barandilla, una cada 22 m
  {const lamps=[];for(let i=iA+4;i<=R.N;i+=11)if(!cutS(i,-U(i)))lamps.push(i);const pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.06,.1,3.6,8),mHierro,lamps.length),lan=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.12,.5,6),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.35}),lamps.length),o=new THREE.Object3D();
   lamps.forEach((i,k)=>{const off=-3.55*U(i),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]),x=R.x[i]+c*off,z=R.z[i]-s*off;o.position.set(x,R.y[i]+1.8,z);o.updateMatrix();pole.setMatrixAt(k,o.matrix);o.position.y=R.y[i]+3.8;o.updateMatrix();lan.setMatrixAt(k,o.matrix)});sc.add(pole,lan)}
+ // obstáculos sólidos al ir a pie por el mirador: cajas orientadas {x,z,c,s,a,b} (semiancho a en x local, b en z local); b<0 = círculo de radio a
+ R.obs=[];R.solido=(x,z,th,a,b)=>R.obs.push({x,z,c:Math.cos(th),s:Math.sin(th),a,b});
  // hornacinas del Vía Crucis (amarillas, con el nicho rojo) a lo largo de la subida
  {const mNi=M({map:tex(64,96,(c,w,h)=>{c.fillStyle='#efe3bf';c.fillRect(0,0,w,h);c.fillStyle='#c0392b';c.beginPath();c.moveTo(14,h-14);c.lineTo(14,40);c.arc(32,40,18,Math.PI,0);c.lineTo(50,h-14);c.fill();c.fillStyle='#f2e9d6';c.beginPath();c.moveTo(22,h-20);c.lineTo(22,44);c.arc(32,44,10,Math.PI,0);c.lineTo(42,h-20);c.fill();c.fillStyle='#2b4a8a';c.fillRect(28,52,8,16)}),roughness:.7});
   for(let i=iA+20;i<iSC;i+=28){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.7,1.9,1.05),mAmar);b.position.y=.95;g.add(b);const f=new THREE.Mesh(new THREE.PlaneGeometry(1,1.6),mNi);f.position.set(-.36,1,0);f.rotation.y=-Math.PI/2;g.add(f);
    const t=new THREE.Mesh(new THREE.ConeGeometry(.78,.6,4),M({color:0xb3382c,roughness:.7}));t.rotation.y=Math.PI/4;t.position.y=2.15;g.add(t);
-   const off=4.35*U(i),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);g.position.set(R.x[i]+c*off,R.y[i]+.15,R.z[i]-s*off);g.rotation.y=R.h[i]+(U(i)>0?0:Math.PI);sc.add(g)}}
+   const off=4.35*U(i),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);g.position.set(R.x[i]+c*off,R.y[i]+.15,R.z[i]-s*off);g.rotation.y=R.h[i]+(U(i)>0?0:Math.PI);sc.add(g);R.solido(g.position.x,g.position.z,g.rotation.y,.36,.54)}}
  // casas a lo largo de la calle (fachada pintada hacia la calzada)
  const cols=['#efe6d6','#e9d3ad','#f2ede4','#d9a77a','#e6c48e','#e8b9a8','#f0d88a','#cfd9e6'];const FT2=cols.map((c,k)=>M({map:self.FT(9,6.6,{base:c,floors:['door','win'],cols:3,plinth:k%2?'#8a5a3c':'#7d6e5c'})}));const FT3=cols.map(c=>M({map:self.FT(9,9.6,{base:c,floors:['door','balc','win'],cols:3})}));
  const tejaR=mTeja;
@@ -5842,7 +5844,7 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
   const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(dep,H,w),side>0?[pl,fm,pl,pl,pl,pl]:[fm,pl,pl,pl,pl,pl]);b.position.y=H/2;b.castShadow=true;g.add(b);
   
   if(o.teja){const r=new THREE.Mesh(GROOF,tejaR);r.scale.set(dep+.5,1.6,w+.5);r.position.y=H+.8;g.add(r)}else{const pa=new THREE.Mesh(new THREE.BoxGeometry(dep,.6,w),M({color:0xf6f3ec}));pa.position.y=H+.3;g.add(pa)}
-  const off=side*((o.at||4.8)+dep/2),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);if(Math.hypot(R.x[i]+c*off-R.plaza.x,R.z[i]-s*off-R.plaza.z)<21)return;if(Math.hypot(R.x[i]+c*off-R.E.x,R.z[i]-s*off-R.E.z)<R.E.r+7)return;{const cx=R.x[i]+c*off,cz=R.z[i]-s*off;for(const a of [-.5,0,.5])for(const b of [-.5,0,.5]){const q=R.q(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b);if(q&&q.d<4.6)return}}{// zócalo hasta el terreno: si debajo hay un desnivel de más de 8 m, la casa de relleno no se pone
+  const off=side*((o.at||4.8)+dep/2),c=Math.cos(R.h[i]),s=Math.sin(R.h[i]);if(Math.hypot(R.x[i]+c*off-R.plaza.x,R.z[i]-s*off-R.plaza.z)<21)return;if(Math.hypot(R.x[i]+c*off-R.E.x,R.z[i]-s*off-R.E.z)<R.E.r+45)return;{const cx=R.x[i]+c*off,cz=R.z[i]-s*off;for(const a of [-.5,0,.5])for(const b of [-.5,0,.5]){const q=R.q(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b);if(q&&q.d<4.6)return}}{// zócalo hasta el terreno: si debajo hay un desnivel de más de 8 m, la casa de relleno no se pone
    const cx=R.x[i]+c*off,cz=R.z[i]-s*off,y0=R.y[i]+(o.dy||0);let gm=1e9;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])gm=Math.min(gm,terH(cx+c*dep*a+s*w*b,cz-s*dep*a+c*w*b));const caida=y0-gm;if(caida>(o.caida||8))return;
    if(caida>-.5){const hz=caida+1.2,zo=new THREE.Mesh(new THREE.BoxGeometry(dep-.02,hz,w-.02),M({color:new THREE.Color(cols[k]).multiplyScalar(.82),roughness:.95}));zo.position.y=-hz/2;g.add(zo)}}
   {const cx=R.x[i]+c*off,cz=R.z[i]-s*off;R.casas=R.casas||[];if(o.hueco&&R.casas.some(q=>(q[0]-cx)**2+(q[1]-cz)**2<o.hueco**2))return;R.casas.push([cx,cz])}
@@ -5856,10 +5858,10 @@ if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Ma
  // última curva cerrada: fila de casas estrechas en el borde de fuera, pegadas a la acera, para que la curva no parezca colgada sobre el llano
  {const ip=R.near(803,470),cx=(R.x[ip-15]+R.x[ip+15])/2,cz=(R.z[ip-15]+R.z[ip+15])/2;
   for(let i=ip-16;i<=ip+18;i+=2){const sd=Math.sign(Math.cos(R.h[i])*(R.x[i]-cx)-Math.sin(R.h[i])*(R.z[i]-cz))||1;casa(i,sd,{at:4.8,dy:-.3,w:6.4,d:7.5,H:Math.random()<.4?9.6:6.6,teja:Math.random()<.5,caida:22,hueco:6.2})}}
-// barrio bajo el Paso de la Bandera: casas escalonadas ladera abajo, con la fachada vuelta al mirador, para que la curva asome a tejados y no al vacío
+// barrio bajo el Paso de la Bandera: casas escalonadas ladera abajo (lejos y al menos 30 m por debajo de la explanada: junto al Paso de la Bandera no hay casas), con la fachada vuelta al mirador, para que la curva asome a tejados y no al vacío
  {const E=R.E,eh=E.h(E.x,E.z),hechas=[];let tries=0;
-  while(hechas.length<46&&tries++<2500){const a=Math.random()*Math.PI*2,d=E.r+10+Math.random()*75,x=E.x+Math.sin(a)*d,z=E.z+Math.cos(a)*d;
-   if(x<X0+6||x>X1-6||z<Z0+6||z>Z1-6)continue;const y=terH(x,z);if(y>eh-5||y<-68)continue;
+  while(hechas.length<46&&tries++<4000){const a=Math.random()*Math.PI*2,d=E.r+60+Math.random()*90,x=E.x+Math.sin(a)*d,z=E.z+Math.cos(a)*d;
+   if(x<X0+6||x>X1-6||z<Z0+6||z>Z1-6)continue;const y=terH(x,z);if(y>eh-30||y<-69)continue;// bien por debajo del mirador: desde arriba el pueblo se ve abajo, no a la misma altura
    const q=R.q(x,z);if(q&&q.d<13)continue;if(hechas.some(h=>(h[0]-x)**2+(h[1]-z)**2<11*11))continue;
    const dep=6.5+Math.random()*3,w=7+Math.random()*3,H=Math.random()<.35?9.6:6.6,k=Math.floor(Math.random()*cols.length),fm=(H>8?FT3:FT2)[k],pl=M({color:cols[k]}),ry=Math.atan2(E.x-x,E.z-z);
    let gm=1e9,gM=-1e9;for(const u of[-.5,.5])for(const v of[-.5,.5]){const cx=x+Math.cos(ry)*dep*u+Math.sin(ry)*w*v,cz=z-Math.sin(ry)*dep*u+Math.cos(ry)*w*v,g=terH(cx,cz);gm=Math.min(gm,g);gM=Math.max(gM,g)}
@@ -5899,7 +5901,7 @@ if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Ma
   const strip=(pts,y0,y1,mat,vS)=>{const pos=[],uv=[],idx=[];let L=0;pts.forEach((q,k)=>{if(k)L+=Math.hypot(q[0]-pts[k-1][0],q[2]-pts[k-1][2]);pos.push(q[0],q[1]+y0,q[2],q[0],q[1]+y1,q[2]);uv.push(L*vS,0,L*vS,1);if(k){const b=(k-1)*2;idx.push(b,b+2,b+1,b+1,b+2,b+3)}});
    const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));gg.setIndex(idx);gg.computeVertexNormals();const m=new THREE.Mesh(gg,mat);sc.add(m);return m};
   const mR=mRail.clone();mR.map=mRail.map.clone();mR.map.repeat.set(1,1);mR.map.wrapS=THREE.RepeatWrapping;mR.map.needsUpdate=true;
-  const mCal=M({map:tex(128,64,(c,w,h)=>{noise(c,w,h,'#d8ccb2',.18,1500);c.strokeStyle='rgba(90,80,60,.35)';for(let i=0;i<30;i++){c.beginPath();const x=Math.random()*w,y=Math.random()*h;c.ellipse(x,y,6+Math.random()*8,4+Math.random()*5,0,0,Math.PI*2);c.stroke()}}),roughness:.95,side:DS});
+  const mCal=M({map:tex(128,64,(c,w,h)=>{noise(c,w,h,'#cdb68c',.18,1500);c.strokeStyle='rgba(90,80,60,.35)';for(let i=0;i<30;i++){c.beginPath();const x=Math.random()*w,y=Math.random()*h;c.ellipse(x,y,6+Math.random()*8,4+Math.random()*5,0,0,Math.PI*2);c.stroke()}}),roughness:.95,side:DS});
   const mRoca=M({color:0xcdbf9f,roughness:1,flatShading:true});
   for(const sg of segs){if(sg.length<2)continue;strip(sg,-.05,-9,mMur,.35);
    if(sg.ap){strip(sg,-.05,.6,mCal,.4);strip(sg.map(q=>[q[0]+(E.x-q[0])*.012,q[1],q[2]+(E.z-q[2])*.012]),.6,.6,mCal,.4);
@@ -5907,25 +5909,54 @@ if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Ma
     continue}
    strip(sg,-.05,.55,mBord,.5);strip(sg,.55,1.6,mR,.9);
    for(let k=4;k<sg.length-2;k+=9){const [x,y,z]=sg[k],f=new THREE.Group();const po=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,3.6,8),mHierro);po.position.y=1.8;f.add(po);const l=new THREE.Mesh(new THREE.CylinderGeometry(.2,.12,.5,6),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.35}));l.position.y=3.8;f.add(l);f.position.set(x+(E.x-x)*.04,y+.5,z+(E.z-z)*.04);sc.add(f)}}
-  // monumento de mampostería blanca con su placa, en el vértice de la curva, y contenedores al lado
+  // monumento del Paso de la Bandera (según Street View): muro de mampostería ocre con la piedra vista y el remate redondeado, escalones de piedra
+  // subiendo por la izquierda y bajando a la derecha hasta el murete, placa de azulejos con el texto y, debajo, un pilar de piedra labrada; farola y contenedores a la izquierda
   {const a=Math.atan2(ax,az),x=E.x+Math.sin(a)*(E.r-1.6),z=E.z+Math.cos(a)*(E.r-1.6),y=E.h(x,z),mo=new THREE.Group();
-   const b=new THREE.Mesh(new THREE.CylinderGeometry(2.6,3.2,2.8,12,1,false,-Math.PI/2,Math.PI),mCal);b.position.y=1.4;mo.add(b);const cp=new THREE.Mesh(new THREE.SphereGeometry(2.6,12,6,-Math.PI/2,Math.PI,0,Math.PI/2),mCal);cp.position.y=2.8;cp.scale.y=.45;mo.add(cp);
-   const pq=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1),M({map:tex(88,80,(g,w,h)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,w,h);g.strokeStyle='#9a917f';g.lineWidth=3;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#4a4436';g.font='bold 9px Georgia';g.textAlign='center';g.fillText('PASO DE LA',w/2,26);g.fillText('BANDERA',w/2,40);g.font='8px Georgia';g.fillText('Yecla',w/2,58)}),roughness:.4}));pq.position.set(0,1.9,-2.75-.01);pq.rotation.y=Math.PI;mo.add(pq);
-   const st=new THREE.Mesh(new THREE.BoxGeometry(1.6,.5,.9),mCal);st.position.set(-1.6,.25,-2.6);mo.add(st);
-   mo.position.set(x,y,z);mo.rotation.y=a+Math.PI;mo.traverse(o=>o.castShadow=true);sc.add(mo);
-   ['#2f7a3a','#2f7a3a','#2f62b4'].forEach((col,k)=>{const t=a+.17+k*.035,cx=E.x+Math.sin(t)*(E.r-1.4),cz=E.z+Math.cos(t)*(E.r-1.4),c=new THREE.Mesh(new THREE.BoxGeometry(.75,1.1,.75),M({color:col,roughness:.6}));c.position.set(cx,E.h(cx,cz)+.55,cz);c.rotation.y=t;sc.add(c)})}
+   const mMam=M({map:tex(256,256,(g,w,h)=>{g.fillStyle='#cdb48a';g.fillRect(0,0,w,h);// llagas de mortero claro y piedras irregulares de tonos ocres
+     for(let r=0;r<11;r++)for(let c=0;c<7;c++){const cx=(c+(r%2)*.5)*w/6.4+Math.random()*8,cy=r*h/10.5+Math.random()*6,rw=14+Math.random()*12,rh=9+Math.random()*7,n=6+Math.floor(Math.random()*3);
+      const t=['#c9a978','#d8bd8e','#bf9d6c','#e0c9a0','#b8956a','#d2b285'][Math.floor(Math.random()*6)];g.fillStyle=t;g.strokeStyle='rgba(90,70,45,.55)';g.lineWidth=1.5;g.beginPath();
+      for(let k=0;k<n;k++){const q=k/n*Math.PI*2,rr=.75+Math.random()*.3;g.lineTo(cx+Math.cos(q)*rw*rr,cy+Math.sin(q)*rh*rr)}g.closePath();g.fill();g.stroke();
+      g.fillStyle='rgba(255,245,220,.25)';g.beginPath();g.ellipse(cx-rw*.25,cy-rh*.3,rw*.35,rh*.25,0,0,7);g.fill()}},.95,.95),roughness:.95});
+   const mLab=M({map:tex(64,64,(g,w,h)=>noise(g,w,h,'#d9c7a3',.12,500)),roughness:.85}),mCem=M({color:0xd8d2c4,roughness:.9});
+   // cuerpo: plataforma de mampostería a 2,4 m a la que se sube por escaleras a los dos lados; detrás, un pretil con el remate redondeado
+   const TOP=2.4,SW=.33,SN=8,X0=1.5,XS=X0+SW*SN;// escaleras de 8 peldaños de 30 cm desde |x|=4,14 hasta la plataforma
+   {const b=new THREE.Mesh(new THREE.BoxGeometry(2*X0,TOP,2.3),mMam);b.position.set(0,TOP/2,0);mo.add(b);const cap=new THREE.Mesh(new THREE.BoxGeometry(2*X0+.1,.08,1.7),mLab);cap.position.set(0,TOP+.04,-.25);mo.add(cap)}
+   {const sh=new THREE.Shape();sh.moveTo(-X0-.05,0);sh.lineTo(X0+.05,0);sh.lineTo(X0+.05,.4);sh.quadraticCurveTo(X0-.2,.76,0,.8);sh.quadraticCurveTo(-X0+.2,.76,-X0-.05,.4);sh.lineTo(-X0-.05,0);
+    const pr=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.4,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:2,curveSegments:12}),mMam);pr.position.set(0,TOP,.75);mo.add(pr)}
+   for(const sd of[-1,1])for(let k=1;k<=SN-1;k++){const hgt=.3*k,cx=sd*(XS-(k-.5)*SW),st=new THREE.Mesh(new THREE.BoxGeometry(SW+.01,hgt,1.3),mMam);st.position.set(cx,hgt/2,0);mo.add(st);
+    const hu=new THREE.Mesh(new THREE.BoxGeometry(SW+.03,.05,1.32),mLab);hu.position.set(cx,hgt+.025,0);mo.add(hu)}
+   // placa de azulejos: fondo blanco, cenefa azul y amarilla, título y renglones
+   const pq=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.9),M({map:tex(230,180,(g,w,h)=>{g.fillStyle='#f6f3ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5fae';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.fillRect(0,0,14,h);g.fillRect(w-14,0,14,h);
+     g.fillStyle='#e8b931';for(let i=7;i<w;i+=20){g.beginPath();g.arc(i,7,4,0,7);g.arc(i,h-7,4,0,7);g.fill()}for(let j=7;j<h;j+=20){g.beginPath();g.arc(7,j,4,0,7);g.arc(w-7,j,4,0,7);g.fill()}
+     g.strokeStyle='rgba(120,120,130,.35)';g.lineWidth=1;for(let i=0;i<w;i+=w/4){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke()}for(let j=0;j<h;j+=h/3){g.beginPath();g.moveTo(0,j);g.lineTo(w,j);g.stroke()}
+     g.fillStyle='#2f5fae';g.font='bold 15px Georgia';g.textAlign='center';g.fillText('PASO DE LA BANDERA',w/2,38);g.fillStyle='rgba(58,58,68,.55)';for(let i=0;i<5;i++){const lw=(i===4?.4:.78)*(w-50);g.fillRect((w-lw)/2,58+i*19,lw,4)}}),roughness:.25}));
+   pq.position.set(0,1.65,-1.16);pq.rotation.y=Math.PI;mo.add(pq);
+   // pilar de piedra labrada bajo la placa, con su repisa
+   {const pi=new THREE.Mesh(new THREE.BoxGeometry(.62,1.0,.32),mLab);pi.position.set(0,.5,-1.3);mo.add(pi);const rp=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,.42),mLab);rp.position.set(0,1.06,-1.3);mo.add(rp)}
+   // altura para caminar: escaleras y plataforma; el pretil y el pilar no se pisan
+   {const ca=Math.cos(a),sa=Math.sin(a);RT.monu={h(wx,wz){const dx=wx-x,dz=wz-z,lx=dx*ca-dz*sa,lz=dx*sa+dz*ca,ax=Math.abs(lx);
+     if(lz<-1.17&&lz>-1.52&&ax<.42)return 9;if(ax<=X0+.02&&Math.abs(lz)<=1.17)return lz>.68?9:TOP;if(ax<XS&&Math.abs(lz)<=.66)return Math.min(SN,Math.ceil((XS-ax)/SW))*.3;return 0},p:{x,y:y+TOP,z,a,px:x+Math.sin(a)*.5,pz:z+Math.cos(a)*.5}}}
+   mo.position.set(x,y,z);mo.rotation.y=a;mo.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});sc.add(mo);
+   // farola de forja delante, a la izquierda del monumento
+   {const p=new THREE.Vector3(-4.9,0,-1.6).applyAxisAngle(new THREE.Vector3(0,1,0),a).add(new THREE.Vector3(x,0,z)),f=new THREE.Group();
+    const ba=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.5,10),mHierro);ba.position.y=.25;f.add(ba);const po=new THREE.Mesh(new THREE.CylinderGeometry(.055,.085,3.4,8),mHierro);po.position.y=2;f.add(po);
+    const fa=new THREE.Mesh(new THREE.CylinderGeometry(.24,.13,.55,6),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.35}));fa.position.y=3.95;f.add(fa);const te=new THREE.Mesh(new THREE.ConeGeometry(.3,.25,6),mHierro);te.position.y=4.35;f.add(te);
+    f.position.set(p.x,E.h(p.x,p.z),p.z);sc.add(f);R.solido(p.x,p.z,0,.24,-1)}
+   // contenedores verde, amarillo y azul junto a la farola
+   ['#2f7a3a','#e1b52e','#2f62b4'].forEach((col,k)=>{const p=new THREE.Vector3(-5.6-k*.95,0,-.6).applyAxisAngle(new THREE.Vector3(0,1,0),a).add(new THREE.Vector3(x,0,z)),g=new THREE.Group();
+    const c=new THREE.Mesh(new THREE.BoxGeometry(.8,1.05,.8),M({color:col,roughness:.6}));c.position.y=.53;g.add(c);const t=new THREE.Mesh(new THREE.BoxGeometry(.86,.08,.86),M({color:new THREE.Color(col).multiplyScalar(.75),roughness:.6}));t.position.y=1.1;g.add(t);
+    g.position.set(p.x,E.h(p.x,p.z),p.z);g.rotation.y=a;sc.add(g);R.solido(p.x,p.z,a,.44,.44)})}
   // isleta con bordillo de piedra y farola entre la subida y la bajada
   {let bx=E.x,bz=E.z,bd=0;for(let gx=-E.r;gx<=E.r;gx+=1)for(let gz=-E.r;gz<=E.r;gz+=1){if(gx*gx+gz*gz>(E.r-2)**2)continue;const d=E.near(E.x+gx,E.z+gz).d;if(d>bd){bd=d;bx=E.x+gx;bz=E.z+gz}}
    const ri=bd-4.4;if(ri>1){const mPz=M({map:tex(64,64,(c,w,h)=>{noise(c,w,h,'#8e9196',.22,800);c.strokeStyle='rgba(30,30,30,.45)';c.lineWidth=2;for(let i=0;i<9;i++){c.beginPath();c.moveTo(Math.random()*w,Math.random()*h);c.lineTo(Math.random()*w,Math.random()*h);c.stroke()}}),roughness:.9});
     const yI=E.h(bx,bz),tg=new THREE.RingGeometry(.01,ri,48,8);tg.rotateX(-Math.PI/2);{const p=tg.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k)+bx,z=p.getZ(k)+bz;p.setXYZ(k,x,E.h(x,z)+.3,z)}tg.computeVertexNormals()}sc.add(new THREE.Mesh(tg,mPz));
     {const pts=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2,x=bx+Math.sin(a)*ri,z=bz+Math.cos(a)*ri;pts.push([x,E.h(x,z),z])}strip(pts,-.05,.3,M({color:0x9a8f7c,roughness:.95,side:DS}),.5)}
     const tw=E.near(bx,bz),ti=tw.i;const f=new THREE.Group();const po=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,3.8,8),mHierro);po.position.y=1.9;f.add(po);const l=new THREE.Mesh(new THREE.CylinderGeometry(.24,.13,.6,6),M({color:0xfff2c8,emissive:0xffd890,emissiveIntensity:.35}));l.position.y=4;f.add(l);
-    const tx=bx+(R.x[E.ia]-bx)/Math.hypot(R.x[E.ia]-bx,R.z[E.ia]-bz)*(ri-.8),tz=bz+(R.z[E.ia]-bz)/Math.hypot(R.x[E.ia]-bx,R.z[E.ia]-bz)*(ri-.8);f.position.set(tx,E.h(tx,tz)+.3,tz);sc.add(f);
-    for(let n=0;n<5;n++){const a=Math.random()*Math.PI*2,rr=Math.random()*(ri-1.5);const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,5,6),M({color:0x6b5038}));tr.position.y=2.5;t.add(tr);const cr=new THREE.Mesh(new THREE.SphereGeometry(2.4,9,6),M({color:0x47663a,roughness:.95}));cr.position.y=5.6;cr.scale.y=.6;t.add(cr);{const x=bx+Math.sin(a)*rr,z=bz+Math.cos(a)*rr;t.position.set(x,E.h(x,z)+.3,z)}sc.add(t)}
+    const tx=bx+(R.x[E.ia]-bx)/Math.hypot(R.x[E.ia]-bx,R.z[E.ia]-bz)*(ri-.8),tz=bz+(R.z[E.ia]-bz)/Math.hypot(R.x[E.ia]-bx,R.z[E.ia]-bz)*(ri-.8);f.position.set(tx,E.h(tx,tz)+.3,tz);sc.add(f);R.solido(tx,tz,0,.18,-1);
+    for(let n=0;n<5;n++){const a=Math.random()*Math.PI*2,rr=Math.random()*(ri-1.5);const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,5,6),M({color:0x6b5038}));tr.position.y=2.5;t.add(tr);const cr=new THREE.Mesh(new THREE.SphereGeometry(2.4,9,6),M({color:0x47663a,roughness:.95}));cr.position.y=5.6;cr.scale.y=.6;t.add(cr);{const x=bx+Math.sin(a)*rr,z=bz+Math.cos(a)*rr;t.position.set(x,E.h(x,z)+.3,z);R.solido(x,z,0,.3,-1)}sc.add(t)}
     R.isle={x:bx,z:bz,r:ri+.2}}}
-  // bancos mirando al pueblo
-  for(const t of[-.25,.25]){const a=Math.atan2(ax,az)+t,x=E.x+Math.sin(a)*(E.r-2.2),z=E.z+Math.cos(a)*(E.r-2.2);if(E.near(x,z).d<5)continue;const b=new THREE.Group();const st=new THREE.Mesh(new THREE.BoxGeometry(2,.12,.5),M({color:0x6b4a2e}));st.position.y=.48;b.add(st);const bk=new THREE.Mesh(new THREE.BoxGeometry(2,.5,.08),M({color:0x6b4a2e}));bk.position.set(0,.8,-.24);b.add(bk);
-   for(const sx of[-.85,.85]){const lg=new THREE.Mesh(new THREE.BoxGeometry(.08,.48,.5),mHierro);lg.position.set(sx,.24,0);b.add(lg)}b.position.set(x,E.h(x,z),z);b.rotation.y=a;sc.add(b)}}
+  // (en el Paso de la Bandera no hay bancos)
+}
 }
 self.BAJADA=sc.children.slice(_b0);
 // el centro, trasladado para empalmar con la carretera (ver JT)
@@ -6458,6 +6489,7 @@ const P={x:0,z:22,face:Math.PI,yaw:0,pitch:-.12,ph:0,spd:0};let K={},joy={x:0,y:
 if(S.pos){Object.assign(P,S.pos);if(S.f&&(S.f.ch8&&!S.f.lleg8&&!S.f.fin8||S.f.ch10&&!S.f.lleg10&&!S.f.fin10)&&P.x-CX>150||S.f&&S.f.ch11&&!S.f.lleg11&&!S.f.fin11&&P.x>CX&&P.z<-300)Object.assign(P,{x:CX-30,z:3,face:Math.PI/2,yaw:-Math.PI/2});if(S.f&&S.f.ch7&&P.x>CX+61&&P.x<CX+76.5&&P.z>23.5&&P.z<48.5)Object.assign(P,{x:CX+80.6,z:151,face:Math.PI/2,yaw:-Math.PI/2})}
 if(S.f.museo)openMuseo();
 const fp={on:false,target:null,k:0};
+const VISTA={on:false,t:0};// «Contemplar Yecla» desde lo alto del monumento del Paso de la Bandera
 addEventListener('keydown',e=>{if(ESC.ocupado())return;K[e.code]=1;if(e.code==='KeyS'&&e.altKey&&e.shiftKey){e.preventDefault();K.KeyS=0;saltarMision();return}if(isOpen()){if(/^Digit[1-9]$/.test(e.code)&&$('#dlg').style.display==='block'){const b=$('#opts').children[+e.code.slice(5)-1];b&&b.click()}if(e.code==='Escape'){closeModal();closeDlg()}return}
  if(e.code==='KeyH'&&DRV.on)claxon();if(e.code==='KeyE'||e.code==='Enter')use();if(e.code==='KeyN')notebook();if(e.code==='KeyI')toggleBag();if(e.code==='KeyF'){const k=fotoCerca();if(k&&!isOpen())hacerFoto(k)}if(e.code==='KeyL')album()});
 addEventListener('keyup',e=>K[e.code]=0);
@@ -6499,10 +6531,12 @@ function bajarMirador(){const D=DRV,E=RT.E;if(Math.abs(D.v)>.8){toast('Frena del
  // Álex se baja por el lado que queda más hacia dentro de la explanada
  const px=Math.cos(D.h),pz=-Math.sin(D.h);let best=null;for(const sg of[1,-1]){const x=D.x+px*2.1*sg,z=D.z+pz*2.1*sg,d=Math.hypot(x-E.x,z-E.z);if(!best||d<best.d)best={x,z,d}}
  Object.assign(P,{x:best.x,z:best.z,face:D.h,yaw:D.h+Math.PI,pitch:-.05});ALEX.visible=true;ALEX.position.set(P.x,groundY(P.x,P.z),P.z);camInit=false;
- INT.push({obj:CAR,id:'cocheM',label:'Tu coche · Subir',c:new THREE.Vector3(D.x,D.y+1.4,D.z)});renderHUD()}
-function subirMirador(){const i=INT.findIndex(o=>o.id==='cocheM');if(i>=0)INT.splice(i,1);MIRA=null;Object.assign(DRV,{on:true,v:0});P.x=DRV.x;P.z=DRV.z;ALEX.visible=false;camInit=false;fp.on=false;fp.target=null;renderHUD()}
+ INT.push({obj:CAR,id:'cocheM',label:'Tu coche · Subir',c:new THREE.Vector3(D.x,D.y+1.4,D.z)});
+ {const m=RT.monu&&RT.monu.p;if(m&&!INT.some(o=>o.id==='vistaY'))INT.push({obj:null,id:'vistaY',label:'Contemplar Yecla',c:new THREE.Vector3(m.px,m.y+1.3,m.pz),on:()=>MIRA&&RT.monu.h(P.x,P.z)>=2}),ACT.vistaY=()=>{fp.on=false;fp.target=null;VISTA.on=true;VISTA.t=0;
+  toast('Desde lo alto del Paso de la Bandera se ve Yecla entera, con sus tejados y campanarios; al fondo destaca la cúpula azul y blanca, en espiral, de la Basílica de la Purísima.')}}renderHUD()}
+function subirMirador(){const i=INT.findIndex(o=>o.id==='cocheM');if(i>=0)INT.splice(i,1);{const j=INT.findIndex(o=>o.id==='vistaY');if(j>=0)INT.splice(j,1)}VISTA.on=false;MIRA=null;Object.assign(DRV,{on:true,v:0});P.x=DRV.x;P.z=DRV.z;ALEX.visible=false;camInit=false;fp.on=false;fp.target=null;renderHUD()}
 function use(){if(DRV.on){if(paused||isOpen())return;if(DRV.x<400){if(DRV.pk2)return aparcarCastillo();if(enMirador())return bajarMirador();toast(DRV.up?'Sigue subiendo hasta el Santuario y aparca en la explanada, donde estaba el coche.':'Primero baja con el coche hasta el centro: no hay atajos.');return}aparcar();return}if(paused||!hover)return;ac();fp.target=hover;fp.on=true;const it=hover;P.face=Math.atan2(it.c.x-P.x,it.c.z-P.z);ACT[it.id]&&ACT[it.id]()}
-function collide(x,z){const r=.32;if(MIRA){const E=RT.E;if(Math.hypot(x-E.x,z-E.z)>E.r-1.1)return true;const c=Math.cos(MIRA.h),s=Math.sin(MIRA.h),dx=x-MIRA.x,dz=z-MIRA.z,a=dx*s+dz*c,b=dx*c-dz*s;return Math.abs(a)<2.5&&Math.abs(b)<1.4}if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;
+function collide(x,z){const r=.32;if(MIRA){const E=RT.E,mh=RT.monu?RT.monu.h(x,z):0;if(Math.hypot(x-E.x,z-E.z)>E.r-1.1&&!(mh>0&&mh<9))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;if(RT.obs&&RT.obs.some(o=>{const dx=x-o.x,dz=z-o.z;if(o.b<0)return dx*dx+dz*dz<(o.a+r)**2;return Math.abs(dx*o.c-dz*o.s)<o.a+r&&Math.abs(dx*o.s+dz*o.c)<o.b+r}))return true;const c=Math.cos(MIRA.h),s=Math.sin(MIRA.h),dx=x-MIRA.x,dz=z-MIRA.z,a=dx*s+dz*c,b=dx*c-dz*s;return Math.abs(a)<2.5&&Math.abs(b)<1.4}if(x>400){const lx=x-CX;if(!CRECTS.some(q=>lx>q[0]&&lx<q[1]&&z>q[2]&&z<q[3]))return true;if(Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35)return true;return COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)}if(inL(x,z))return Math.abs(groundY(P.x,P.z)-groundY(x,z))>.35||COL.some(c=>x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r);if(z<-25.2)return true;
  // el pretil del Paseo Barco de Ávila (recto en x=-28,85 y en diagonal hasta la explanada) cierra el paso: no se puede salir del camino por detrás
  if(x<-28.3&&z<-6)return true;if(x<-28&&(6.81*(z+1.52)+4.56*(x+35.5))/8.2<.35)return true;if(Math.hypot(x,z)>35&&!(x>30&&x<63&&z<.25&&z>(x<48.6?-6.3:-9.9)))return true;const gy=groundY(x,z);for(const c of COL)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;
  if(Math.abs(groundY(P.x,P.z)-gy)>.35)return true;return false}
@@ -6528,11 +6562,12 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  let moving=0;
  if(!paused)vivo(dt,t);if(!paused&&!open)TRAF.tick(dt);AMB.duck(open||$('#dlg').style.display==='block');if(!paused)AMB.tick(dt);engTick(DRV.on&&!paused&&!open&&!DRV.dead,dt);
  if(DRV.on){if(!paused&&!open)drive(dt)}
- else if(!paused&&!fp.on&&!(self.CINE&&CINE.on)){let f=0,s=0;if(K.KeyW||K.ArrowUp)f++;if(K.KeyS||K.ArrowDown)f--;if(K.KeyA)s--;if(K.KeyD)s++;if(K.ArrowLeft)P.yaw+=1.8*dt;if(K.ArrowRight)P.yaw-=1.8*dt;
+ else if(!paused&&!fp.on&&!VISTA.on&&!(self.CINE&&CINE.on)){let f=0,s=0;if(K.KeyW||K.ArrowUp)f++;if(K.KeyS||K.ArrowDown)f--;if(K.KeyA)s--;if(K.KeyD)s++;if(K.ArrowLeft)P.yaw+=1.8*dt;if(K.ArrowRight)P.yaw-=1.8*dt;
   f-=joy.y;s+=joy.x;const run=K.ShiftLeft||K.ShiftRight,l=Math.hypot(f,s);if(l>1){f/=l;s/=l}
   const sp=(run?5.2:2.6)*dt;const dx=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*s),dz=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*s);
   if(Math.hypot(dx,dz)>.05){moving=Math.min(1,Math.hypot(dx,dz))*(run?1.6:1);const tf=Math.atan2(dx,dz);let d=tf-P.face;d=Math.atan2(Math.sin(d),Math.cos(d));P.face+=d*Math.min(1,dt*10);
    if(!collide(P.x+dx*sp,P.z))P.x+=dx*sp;if(!collide(P.x,P.z+dz*sp))P.z+=dz*sp}
+  {const fF=MIRA?(GQ.hi?1050:900):(GQ.hi?620:460);if(Math.abs(sc.fog.far-fF)>1)sc.fog.far+=(fF-sc.fog.far)*Math.min(1,dt*1.5)}// desde el mirador se ve todo el pueblo, hasta la cúpula de la Basílica
   saveT+=dt;if(saveT>3&&!MIRA){saveT=0;S.pos={x:P.x,z:P.z,yaw:P.yaw,pitch:P.pitch,face:P.face};save()}
   ambT-=dt;if(ambT<0){ambT=14+Math.random()*25;shot(.08+Math.random()*.08)}}
  P.spd+=(moving-P.spd)*Math.min(1,dt*8);P.ph+=dt*P.spd*7.5;
@@ -6561,8 +6596,12 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
   const want=origin.clone().addScaledVector(dir,dist);if(!camInit){camPos.copy(want);camInit=true}camPos.lerp(want,Math.min(1,dt*10));cam.position.copy(camPos);
   camLook.copy(origin).addScaledVector(dir,-10);cam.lookAt(camLook);ALEX.visible=true}
  if(self.CINE&&CINE.on){CINE.t+=dt;const a=CINE.a0+CINE.t*.05,r=7.5;cam.position.set(CINE.x+Math.sin(a)*r,CINE.y+2.7,CINE.z+Math.cos(a)*r);cam.lookAt(CINE.x,CINE.y+1.3,CINE.z);ALEX.visible=true}
+ if(VISTA.on){const m=RT.monu&&RT.monu.p;VISTA.t+=dt;if(!m||!MIRA||VISTA.t>14||(VISTA.t>1&&Object.values(K).some(Boolean))){VISTA.on=false;camInit=false}else{
+   // giro lento desde los tejados del pueblo hasta la cúpula de la Basílica
+   const ad=Math.atan2(570.5-m.x,332.5-m.z),u=Math.min(1,VISTA.t/10),e=u*u*(3-2*u),yw=ad+.85*(1-e),pt=.13-.06*e;
+   const cy=m.y+2.9+(VISTA.dy||0);cam.position.set(m.px,cy,m.pz);cam.lookAt(m.px+Math.sin(yw)*100,cy-pt*100,m.pz+Math.cos(yw)*100);ALEX.visible=false}}
  const inC=P.x>400;if(inC){cam.position.add(JT.TV);cam.lookAt(tmpV.copy(camLook).add(JT.TV))}
- {const sC=inC||(P.x>230&&P.z>150),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
+ {const sC=inC||(P.x>230&&P.z>150)||!!(MIRA&&RT.monu&&RT.monu.h(P.x,P.z)>0),sB=!inC||P.x-CX<-90;if(sC!==self._sC){self._sC=sC;CG.visible=sC}if(sB!==self._sB){self._sB=sB;BAJADA.forEach(o=>o.visible=sB)}}
  syncDyn();
  {const wx=inC?P.x+JT.t.x:P.x,wz=inC?P.z+JT.t.z:P.z,wy=inC?JT.t.y:0;SKY.position.copy(cam.position);LUZ.tick(dt,wx,wy,wz);viento(performance.now()/1000);sun.position.set(wx+LUZ.L.x*70,wy+LUZ.L.y*70,wz+LUZ.L.z*70);sun.target.position.set(wx,wy,wz)}sun.target.updateMatrixWorld();
  markTarget();try{MAPA.tick()}catch(e){}try{tick8(dt)}catch(e){}try{basTick()}catch(e){}try{zonaObj()}catch(e){}pick();if(TOUCH&&!GQ.hi){R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=!(SHF=(SHF+1)%2)}else R.shadowMap.autoUpdate=true;try{AVT.tick(cam)}catch(e){}try{TRP.tick(cam,dt)}catch(e){}pintaEscena();requestAnimationFrame(loop)}
