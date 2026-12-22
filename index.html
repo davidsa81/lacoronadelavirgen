@@ -4563,23 +4563,26 @@ const TRP=(()=>{
   I.arma=m;I.ag={arm:b('Arm'),fo:b('ForeArm'),hand:b('Hand'),mid:b('HandMiddle1'),idx:b('HandIndex1'),pky:b('HandPinky1'),L:{arm:I.av.getObjectByName('mixamorigLeftArm'),fo:I.av.getObjectByName('mixamorigLeftForeArm'),hand:I.av.getObjectByName('mixamorigLeftHand')},dedos,pul,baja:.62,ade:.36,fue:.26,hueco:1};sigue(I);
   pu.position.y=-m.position.y}// la pica apoyada en el suelo justo debajo del puño
  function arcabuz(I){const A=tpl.arcabuz;if(!A)return;const r=I.root;for(const c of r.children)if(c.userData.arma)c.visible=false;
-  const b=n=>I.av.getObjectByName('mixamorigRight'+n);if(!b('Hand')||!b('HandMiddle1'))return;
+  // los zurdos de la escuadra (Luis y Julián) lo llevan en la mano izquierda: es una pista de la investigación
+  const zu=/^t_(lucia|julian)$/.test(r.userData.nom||''),LA=zu?'Left':'Right',OT=zu?'Right':'Left';
+  const b=n=>I.av.getObjectByName('mixamorig'+LA+n);if(!b('Hand')||!b('HandMiddle1'))return;
   // 1,35 m de largo; su eje largo, en vertical exacta con la culata (+z del modelo) hacia el suelo
   const E=A.eje,k=1.35/E.L,g=A.g.clone(),m=new THREE.Group();m.add(g);g.scale.setScalar(k);g.quaternion.setFromUnitVectors(E.e,DOWN);
   g.position.copy(E.c).multiplyScalar(-k).applyQuaternion(g.quaternion);g.position.y+=.12;r.add(m);// la mano lo coge algo por debajo de la mitad
   const dedos=[];for(const f of['Index','Middle','Ring','Pinky'])for(const j of[1,2,3]){const x=b('Hand'+f+j);if(x)dedos.push([x,j])}
   const pul=[1,2,3].map(j=>b('HandThumb'+j)).filter(Boolean);
-  I.arma=m;I.ag={arm:b('Arm'),fo:b('ForeArm'),hand:b('Hand'),mid:b('HandMiddle1'),idx:b('HandIndex1'),pky:b('HandPinky1'),L:{arm:I.av.getObjectByName('mixamorigLeftArm'),fo:I.av.getObjectByName('mixamorigLeftForeArm'),hand:I.av.getObjectByName('mixamorigLeftHand')},dedos,pul};sigue(I)}
+  I.arma=m;I.ag={arm:b('Arm'),fo:b('ForeArm'),hand:b('Hand'),mid:b('HandMiddle1'),idx:b('HandIndex1'),pky:b('HandPinky1'),s:zu?-1:1,L:{arm:I.av.getObjectByName('mixamorig'+OT+'Arm'),fo:I.av.getObjectByName('mixamorig'+OT+'ForeArm'),hand:I.av.getObjectByName('mixamorig'+OT+'Hand')},dedos,pul};sigue(I)}
  const _a=V(),_b=V(),_c=V(),_d=V(),_e=V(),_f=V(),_q=Q(),_q2=Q(),_M=new THREE.Matrix4(),_N=new THREE.Matrix4();
  const ponW=(o,q)=>{o.parent.getWorldQuaternion(_q2);o.quaternion.copy(_q2.invert().multiply(q));o.updateMatrixWorld(true)};// orientación en el mundo
  const gira=(o,from,to)=>{_q.setFromUnitVectors(from,to);ponW(o,_q.multiply(o.getWorldQuaternion(_q2.clone())))};
  function sigue(I){const G=I.ag;if(!G)return;const r=I.root;r.updateMatrixWorld(true);
   const rq=r.getWorldQuaternion(Q()),fw=V().set(0,0,1).applyQuaternion(rq),up=V().set(0,1,0).applyQuaternion(rq),dentro=V().set(1,0,0).applyQuaternion(rq);// la mano derecha está en x<0: el cuerpo, hacia +x
+  const sg=G.s||1;// 1: el arma en la mano derecha; -1: en la izquierda (zurdos), todo lo lateral en espejo
   const S=wp(G.arm),El=wp(G.fo),W=wp(G.hand),a=S.distanceTo(El),bb=El.distanceTo(W),hl=W.distanceTo(wp(G.mid));
   // muñeca al costado, fuera del cuerpo y algo adelantada (como el arcabuz de piezas, en x≈-0,2); el codo hacia atrás y algo hacia fuera
-  const T=_a.copy(S).addScaledVector(up,-(a+bb)*(G.baja||.86)).addScaledVector(fw,(a+bb)*(G.ade||.32)).addScaledVector(dentro,-(a+bb)*(G.fue||.3));
+  const T=_a.copy(S).addScaledVector(up,-(a+bb)*(G.baja||.86)).addScaledVector(fw,(a+bb)*(G.ade||.32)).addScaledVector(dentro,-sg*(a+bb)*(G.fue||.3));
   const d=Math.min(T.distanceTo(S),(a+bb)*.999),u=_b.copy(T).sub(S).normalize(),ca=Math.max(-1,Math.min(1,(a*a+d*d-bb*bb)/(2*a*d))),sa=Math.sqrt(1-ca*ca);
-  const pole=_c.copy(fw).multiplyScalar(-1).addScaledVector(dentro,-.3);pole.addScaledVector(u,-pole.dot(u)).normalize();
+  const pole=_c.copy(fw).multiplyScalar(-1).addScaledVector(dentro,-.3*sg);pole.addScaledVector(u,-pole.dot(u)).normalize();
   const Ep=_d.copy(S).addScaledVector(u,a*ca).addScaledVector(pole,a*sa);
   gira(G.arm,_e.copy(El).sub(S).normalize(),_f.copy(Ep).sub(S).normalize());
   const E2=wp(G.fo);gira(G.fo,_e.copy(wp(G.hand)).sub(E2).normalize(),_f.copy(T).sub(E2).normalize());
@@ -4589,16 +4592,16 @@ const TRP=(()=>{
   const fW=V().copy(fw).addScaledVector(up,-.35).normalize(),nW=V().copy(dentro);nW.addScaledVector(fW,-nW.dot(fW)).normalize();const kW=V().crossVectors(nW,fW);
   _M.makeBasis(fl,kl,nl);_N.makeBasis(fW,kW,nW);_N.multiply(_M.transpose());ponW(G.hand,Q().setFromRotationMatrix(_N));
   // puño: cada falange se cierra hacia la palma (giro sobre el eje de los nudillos)
-  const ax=V().copy(kW).negate();for(const [x,j] of G.dedos){_q.setFromAxisAngle(ax,j===1?1.25:j===2?1.45:1.0);ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
-  for(const [i,x] of G.pul.entries()){_q.setFromAxisAngle(fW,-(i?.5:.35));ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
+  const ax=V().copy(kW).multiplyScalar(-sg);for(const [x,j] of G.dedos){_q.setFromAxisAngle(ax,j===1?1.25:j===2?1.45:1.0);ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
+  for(const [i,x] of G.pul.entries()){_q.setFromAxisAngle(fW,-sg*(i?.5:.35));ponW(x,_q.multiply(x.getWorldQuaternion(_q2.clone())))}
   // el arma pasa por el hueco del puño: delante de los nudillos y hacia la palma
   let P;if(G.hueco){P=V();let n=0;for(const [x,j] of G.dedos)if(j>1){x.updateMatrixWorld(true);P.add(wp(x));n++}P.add(wp(G.mid));P.multiplyScalar(1/(n+1))}// el hueco del puño, entre la palma y los dedos cerrados
-  else P=wp(G.mid).addScaledVector(fW,hl*.25).addScaledVector(nW,hl*.55);r.worldToLocal(P);I.arma.position.copy(P);
+  else P=wp(G.mid).addScaledVector(fW,hl*.25).addScaledVector(nW,sg*hl*.55);r.worldToLocal(P);I.arma.position.copy(P);
   // brazo izquierdo: colgando al costado, en posición de firmes (la animación de reposo lo dejaba escondido detrás de la cadera)
   const L=G.L;if(L&&L.arm&&L.fo&&L.hand){const S=wp(L.arm),El=wp(L.fo),a=S.distanceTo(El),bb=El.distanceTo(wp(L.hand));
-   const T=V().copy(S).addScaledVector(up,-(a+bb)*.95).addScaledVector(fw,(a+bb)*.1).addScaledVector(dentro,(a+bb)*.1);
+   const T=V().copy(S).addScaledVector(up,-(a+bb)*.95).addScaledVector(fw,(a+bb)*.1).addScaledVector(dentro,sg*(a+bb)*.1);
    const d=Math.min(T.distanceTo(S),(a+bb)*.999),u=V().copy(T).sub(S).normalize(),ca=Math.max(-1,Math.min(1,(a*a+d*d-bb*bb)/(2*a*d))),sa=Math.sqrt(1-ca*ca);
-   const pole=V().copy(fw).multiplyScalar(-1).addScaledVector(dentro,.4);pole.addScaledVector(u,-pole.dot(u)).normalize();
+   const pole=V().copy(fw).multiplyScalar(-1).addScaledVector(dentro,.4*sg);pole.addScaledVector(u,-pole.dot(u)).normalize();
    const Ep=V().copy(S).addScaledVector(u,a*ca).addScaledVector(pole,a*sa);
    gira(L.arm,V().copy(El).sub(S).normalize(),V().copy(Ep).sub(S).normalize());
    const E2=wp(L.fo);gira(L.fo,V().copy(wp(L.hand)).sub(E2).normalize(),V().copy(T).sub(E2).normalize())}}
