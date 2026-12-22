@@ -625,6 +625,8 @@ function dialog(name,role,text,opts,o={}){paused=true;armUI();$('#dlg').style.di
   b.onclick=()=>{closeDlg();if(op[2])pendingSay=op[2]===true?op[0]:op[2];op[1]&&op[1]();if(pendingSay){talk([['alex',pendingSay]]);pendingSay=null}else if(!isOpen())stopVoice()};ol.appendChild(b)});ol.firstChild&&ol.firstChild.focus()}
 function closeDlg(){$('#dlg').style.display='none';$('#inv').style.visibility='';paused=false}
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
+// carteles y rótulos: si un texto no cabe en el lienzo, se estrecha para que no se corte por el borde
+{const fT=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y,mw){if(mw===undefined&&this.canvas&&this.canvas.width){const tr=this.getTransform?this.getTransform():null,W=this.canvas.width/(tr&&tr.a>0?tr.a:1),al=this.textAlign,av=(al==='center'?2*Math.min(x,W-x):al==='right'||al==='end'?x:W-x)-8;if(av>20&&this.measureText(t).width>av)mw=av}return mw===undefined?fT.call(this,t,x,y):fT.call(this,t,x,y,mw)}}
 // ---- animación de final de capítulo: una escena ilustrada de unos segundos con lo que se ha conseguido (se salta con un clic o una tecla) ----
 const ESC=(()=>{let on=false,hasta=0;
  const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,seg=(t,a,b)=>cl((t-a)/(b-a)),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2,back=x=>{const c=1.6;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
@@ -5569,7 +5571,7 @@ function coche(color){const g=new THREE.Group();const mc=CARM[color]||(CARM[colo
  for(const [z1,z2,h,b,f] of ESTE)casa(11.4,z1,18,z2,h,{face:'x-',base:b,floors:f,roof:h>10?'plano':'teja',plinth:'#b9ad99'});
  for(const z of[13,21,29.5,37,45,54]){if(z>17.5)balcon(6.6,3.6,z,1.6,Math.PI/2);if(z+3>27)balcon(11.4,3.6,z+3,1.6,-Math.PI/2)}
  // rótulos de comercios
- const rotulo=(lx,z,ry,txt,bg,fg)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(3,.5),M({map:tex(240,40,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font='bold 22px Arial';g.textAlign='center';g.fillText(txt,w/2,28)}),roughness:.5}));p.position.set(W(lx),2.85,z);p.rotation.y=ry;sc.add(p);return p};
+ const rotulo=(lx,z,ry,txt,bg,fg)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(3,.5),M({map:tex(480,80,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;let fs=46;g.font='bold '+fs+'px Arial';while(fs>16&&g.measureText(txt).width>w-28){fs-=2;g.font='bold '+fs+'px Arial'}g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+2)}),roughness:.5}));p.position.set(W(lx),2.85,z);p.rotation.y=ry;sc.add(p);return p};
  const fer=rotulo(6.62,29.5,Math.PI/2,'FERRETERÍA CORREDERA','#f2c81f','#1f2b4a');rotulo(11.38,37.5,-Math.PI/2,'PANADERÍA','#efe3c9','#7a3b1d');rotulo(11.38,44.5,-Math.PI/2,'PLATERÍA LORENZO','#ece6d6','#3c3a36');rotulo(11.38,29,-Math.PI/2,'BAR EL ARCABUZ','#7a1f22','#f6e7c8');rotulo(11.38,47,-Math.PI/2,'MERCERÍA','#2f5aa8','#f3eee2');rotulo(6.62,45.5,Math.PI/2,'ZAPATERÍA','#2e2e2e','#e7d9bf');
  // escaparate de la ferretería: herramientas y bolsas amarillas
  {for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.25,.45,.35),M({color:0xf2c81f,roughness:.6}));b.scale.x=.4;b.position.set(W(6.72),1.1,28.4+i*.5);sc.add(b)}
