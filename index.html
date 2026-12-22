@@ -5835,7 +5835,7 @@ const coneH=(x,z)=>Math.max(-70,-(Math.hypot(x,z)-37)*1.207);
  rib(i=>i<iA||i>iIC||cutP(i,-U(i))||inB(i)?null:[-3.55*U(i),1.55,-3.55*U(i),.5],mRail,.9);
  {const mBal=M({map:tex(64,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#ead9c4';c.fillRect(0,h-9,w,9);for(let x=2;x<w;x+=16){c.beginPath();c.ellipse(x+6,h*.55,5.5,13,0,0,Math.PI*2);c.fill();c.fillRect(x+3,4,6,h-8)}c.fillRect(0,0,w,5)}),transparent:true,alphaTest:.5,side:DS,roughness:.8});
   const mCope=M({color:0xe6d3bc,roughness:.8,side:DS});
-  rib(i=>inB(i)?[-3.55*U(i),1.12,-3.55*U(i),.5]:null,mBal,.9);rib(i=>inB(i)?[-3.3*U(i),1.15,-3.85*U(i),1.15]:null,mCope,.5);
+  rib(i=>inB(i)?[-3.55*U(i),1.12,-3.55*U(i),.5]:null,mBal,.9);ribS(i=>inB(i)?secU(-U(i),[[3.28,1.07],[3.28,1.2],[3.87,1.2],[3.87,1.07]]):null,mCope,.5);
   for(const i of [iB0,iB0+9,iB0+18,iB1]){const pi=new THREE.Mesh(new THREE.BoxGeometry(.6,1.3,.6),mCope);const o=-3.55*U(i);pi.position.set(R.x[i]+Math.cos(R.h[i])*o,R.y[i]+1.15,R.z[i]-Math.sin(R.h[i])*o);pi.rotation.y=R.h[i];sc.add(pi)}}
  // (el muro bajo la acera ya va en la pieza maciza de arriba)
  ribS(i=>i<=iIC?null:secU(-U(i),[[3.25,.16],[4.7,.16],[4.7,-.45],[3.25,-.45]]),[mAce,mMur,mBord,mBord],.5);rib(i=>i<=iIC?null:[-3.25*U(i),.17,-3.25*U(i),-.4],mBord,.5);
