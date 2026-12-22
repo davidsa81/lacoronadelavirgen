@@ -5921,24 +5921,41 @@ if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Ma
       for(let k=0;k<n;k++){const q=k/n*Math.PI*2,rr=.75+Math.random()*.3;g.lineTo(cx+Math.cos(q)*rw*rr,cy+Math.sin(q)*rh*rr)}g.closePath();g.fill();g.stroke();
       g.fillStyle='rgba(255,245,220,.25)';g.beginPath();g.ellipse(cx-rw*.25,cy-rh*.3,rw*.35,rh*.25,0,0,7);g.fill()}},.95,.95),roughness:.95});
    const mLab=M({map:tex(64,64,(g,w,h)=>noise(g,w,h,'#d9c7a3',.12,500)),roughness:.85}),mCem=M({color:0xd8d2c4,roughness:.9});
-   // cuerpo: plataforma de mampostería a 2,4 m a la que se sube por escaleras a los dos lados; detrás, un pretil con el remate redondeado
-   const TOP=2.4,SW=.33,SN=8,X0=1.5,XS=X0+SW*SN;// escaleras de 8 peldaños de 30 cm desde |x|=4,14 hasta la plataforma
-   {const b=new THREE.Mesh(new THREE.BoxGeometry(2*X0,TOP,2.3),mMam);b.position.set(0,TOP/2,0);mo.add(b);const cap=new THREE.Mesh(new THREE.BoxGeometry(2*X0+.1,.08,1.7),mLab);cap.position.set(0,TOP+.04,-.25);mo.add(cap)}
-   {const sh=new THREE.Shape();sh.moveTo(-X0-.05,0);sh.lineTo(X0+.05,0);sh.lineTo(X0+.05,.4);sh.quadraticCurveTo(X0-.2,.76,0,.8);sh.quadraticCurveTo(-X0+.2,.76,-X0-.05,.4);sh.lineTo(-X0-.05,0);
-    const pr=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.4,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:2,curveSegments:12}),mMam);pr.position.set(0,TOP,.75);mo.add(pr)}
-   for(const sd of[-1,1])for(let k=1;k<=SN-1;k++){const hgt=.3*k,cx=sd*(XS-(k-.5)*SW),st=new THREE.Mesh(new THREE.BoxGeometry(SW+.01,hgt,1.3),mMam);st.position.set(cx,hgt/2,0);mo.add(st);
-    const hu=new THREE.Mesh(new THREE.BoxGeometry(SW+.03,.05,1.32),mLab);hu.position.set(cx,hgt+.025,0);mo.add(hu)}
+   // cuerpo central de mampostería con la plataforma arriba (2,4 m); delante, el muro sube en arco por encima de la placa; detrás, un pretil bajo para mirar el pueblo.
+   // A cada lado, pegada al cuerpo, una escalera que sube de delante hacia atrás entre el cuerpo y un murete en rampa, y arriba gira 90º hacia la plataforma
+   const TOP=2.4,X0=1.8,W=1.0,ZF=-1.2,ZB=1.6,SN=8,SR=.32,ZS=-2.2,ZL=ZS+SN*SR,XO=X0+W+.3;
+   {const b=new THREE.Mesh(new THREE.BoxGeometry(2*X0,TOP,ZB-ZF),mMam);b.position.set(0,TOP/2,(ZF+ZB)/2);mo.add(b);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(2*(X0+W),.06,1.3-(ZF+.3)),mLab);cap.position.set(0,TOP+.03,(ZF+.3+1.3)/2);mo.add(cap)}
+   // remate en arco del muro delantero
+   {const sh=new THREE.Shape();sh.moveTo(-X0,0);sh.lineTo(X0,0);sh.lineTo(X0,.22);sh.quadraticCurveTo(X0*.55,.85,0,.88);sh.quadraticCurveTo(-X0*.55,.85,-X0,.22);sh.lineTo(-X0,0);
+    const ar=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2,curveSegments:14}),mMam);ar.position.set(0,TOP,ZF);mo.add(ar)}
+   // pretil trasero, bajo, a todo lo ancho
+   {const pb=new THREE.Mesh(new THREE.BoxGeometry(2*XO,.8,.3),mMam);pb.position.set(0,TOP+.4,ZB-.15);mo.add(pb);const cb=new THREE.Mesh(new THREE.BoxGeometry(2*XO+.06,.06,.38),mLab);cb.position.set(0,TOP+.83,ZB-.15);mo.add(cb)}
+   for(const sd of[-1,1]){const cx=sd*(X0+W/2);
+    // peldaños de piedra (macizos hasta el suelo) con su huella labrada
+    for(let k=1;k<=SN;k++){const hg=.3*k,zc=ZS+(k-.5)*SR,st=new THREE.Mesh(new THREE.BoxGeometry(W,hg,SR+.01),mMam);st.position.set(cx,hg/2,zc);mo.add(st);
+     const hu=new THREE.Mesh(new THREE.BoxGeometry(W,.05,SR+.03),mLab);hu.position.set(cx,hg+.025,zc);mo.add(hu)}
+    // rellano arriba, que gira hacia la plataforma
+    {const la=new THREE.Mesh(new THREE.BoxGeometry(W,TOP,ZB-ZL),mMam);la.position.set(cx,TOP/2,(ZL+ZB)/2);mo.add(la)}
+    // murete exterior en rampa, siguiendo la escalera
+    {const sh=new THREE.Shape();sh.moveTo(ZS,0);sh.lineTo(ZB,0);sh.lineTo(ZB,TOP+.85);sh.lineTo(ZL,TOP+.85);sh.lineTo(ZS,.55);sh.lineTo(ZS,0);
+     const mu=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:1}),mMam);mu.rotation.y=-Math.PI/2;mu.position.set(sd>0?XO:-(X0+W),0,0);mo.add(mu)}}
    // placa de azulejos: fondo blanco, cenefa azul y amarilla, título y renglones
    const pq=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.9),M({map:tex(230,180,(g,w,h)=>{g.fillStyle='#f6f3ea';g.fillRect(0,0,w,h);g.fillStyle='#2f5fae';g.fillRect(0,0,w,14);g.fillRect(0,h-14,w,14);g.fillRect(0,0,14,h);g.fillRect(w-14,0,14,h);
      g.fillStyle='#e8b931';for(let i=7;i<w;i+=20){g.beginPath();g.arc(i,7,4,0,7);g.arc(i,h-7,4,0,7);g.fill()}for(let j=7;j<h;j+=20){g.beginPath();g.arc(7,j,4,0,7);g.arc(w-7,j,4,0,7);g.fill()}
      g.strokeStyle='rgba(120,120,130,.35)';g.lineWidth=1;for(let i=0;i<w;i+=w/4){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke()}for(let j=0;j<h;j+=h/3){g.beginPath();g.moveTo(0,j);g.lineTo(w,j);g.stroke()}
      g.fillStyle='#2f5fae';g.font='bold 15px Georgia';g.textAlign='center';g.fillText('PASO DE LA BANDERA',w/2,38);g.fillStyle='rgba(58,58,68,.55)';for(let i=0;i<5;i++){const lw=(i===4?.4:.78)*(w-50);g.fillRect((w-lw)/2,58+i*19,lw,4)}}),roughness:.25}));
-   pq.position.set(0,1.65,-1.16);pq.rotation.y=Math.PI;mo.add(pq);
-   // pilar de piedra labrada bajo la placa, con su repisa
-   {const pi=new THREE.Mesh(new THREE.BoxGeometry(.62,1.0,.32),mLab);pi.position.set(0,.5,-1.3);mo.add(pi);const rp=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,.42),mLab);rp.position.set(0,1.06,-1.3);mo.add(rp)}
+   pq.position.set(0,1.65,-1.215);pq.rotation.y=Math.PI;mo.add(pq);
+   // fuente bajo la placa: frontal de piedra labrada con su remate, grifo de latón en la pared y pila de piedra abajo
+   {const fr=new THREE.Mesh(new THREE.BoxGeometry(.66,1.05,.12),mLab);fr.position.set(0,.525,-1.21);mo.add(fr);const rp=new THREE.Mesh(new THREE.BoxGeometry(.8,.1,.2),mLab);rp.position.set(0,1.1,-1.23);mo.add(rp);
+    const mLat=M({color:0xb8913a,metalness:.7,roughness:.35});const gb=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16,10),mLat);gb.rotation.x=Math.PI/2;gb.position.set(0,.78,-1.33);mo.add(gb);
+    const gc=new THREE.Mesh(new THREE.CylinderGeometry(.03,.025,.09,10),mLat);gc.position.set(0,.73,-1.4);mo.add(gc);const gl=new THREE.Mesh(new THREE.BoxGeometry(.11,.025,.025),mLat);gl.position.set(0,.85,-1.33);mo.add(gl);
+    const pw=.72,pd=.42,ph=.38,pz=-1.27-pd/2;for(const [w,d,x2,z2] of[[pw,.07,0,pz-pd/2+.035],[.07,pd,-pw/2+.035,pz],[.07,pd,pw/2-.035,pz]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,ph,d),mLab);b.position.set(x2,ph/2,z2);mo.add(b)}
+    const fo=new THREE.Mesh(new THREE.BoxGeometry(pw,.08,pd),mLab);fo.position.set(0,.04,pz);mo.add(fo);const ag=new THREE.Mesh(new THREE.PlaneGeometry(pw-.14,pd-.07),M({color:0x5f8fa0,roughness:.1,metalness:.2,transparent:true,opacity:.85}));ag.rotation.x=-Math.PI/2;ag.position.set(0,ph-.08,pz+.02);mo.add(ag)}
    // altura para caminar: escaleras y plataforma; el pretil y el pilar no se pisan
    {const ca=Math.cos(a),sa=Math.sin(a);RT.monu={h(wx,wz){const dx=wx-x,dz=wz-z,lx=dx*ca-dz*sa,lz=dx*sa+dz*ca,ax=Math.abs(lx);
-     if(lz<-1.17&&lz>-1.52&&ax<.42)return 9;if(ax<=X0+.02&&Math.abs(lz)<=1.17)return lz>.68?9:TOP;if(ax<XS&&Math.abs(lz)<=.66)return Math.min(SN,Math.ceil((XS-ax)/SW))*.3;return 0},p:{x,y:y+TOP,z,a,px:x+Math.sin(a)*.5,pz:z+Math.cos(a)*.5}}}
+     if(lz<ZF&&lz>-1.73&&ax<.42)return 9;if(lz<ZS||lz>ZB||ax>XO)return 0;if(ax>X0+W)return 9;if(lz>1.3)return 9;
+     if(ax<=X0){if(lz<ZF)return 0;return lz<ZF+.3?9:TOP}if(lz<ZL)return Math.min(SN,Math.floor((lz-ZS)/SR)+1)*.3;return TOP},p:{x,y:y+TOP,z,a,px:x+Math.sin(a)*.5,pz:z+Math.cos(a)*.5}}}
    mo.position.set(x,y,z);mo.rotation.y=a;mo.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});sc.add(mo);
    // farola de forja delante, a la izquierda del monumento
    {const p=new THREE.Vector3(-4.9,0,-1.6).applyAxisAngle(new THREE.Vector3(0,1,0),a).add(new THREE.Vector3(x,0,z)),f=new THREE.Group();
