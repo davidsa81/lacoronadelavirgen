@@ -4527,7 +4527,7 @@ const TRP=(()=>{
   tpl[key]={g,MAP,q0,clips,alto,pel,upR,cab,boca:conBoca,mano:lado.R+'Hand'}}
  function carga(k){if(tpl[k])return Promise.resolve();if(pend[k])return pend[k];
   return pend[k]=Promise.all([get(BASE+k+'.glb'),k==='arcabuz'?null:fuente().catch(e=>{console.warn('tripo anim',e);return null})])
-   .then(([gl,S])=>{try{prepara(k,gl,S)}catch(e){console.warn('tripo',k,e)}}).catch(e=>console.warn('tripo',k,e))}
+   .then(([gl,S])=>{try{prepara(k,gl,S)}catch(e){console.warn('tripo',k,e)}self.PRECAL&&PRECAL()}).catch(e=>console.warn('tripo',k,e))}
  // reposo del esqueleto procedural (relativo a la raíz): brazos con 0,08 rad de apertura, lo demás sin girar
  const ORD=['hips','torso','thL','shL','thR','shR','neck','head','upL','foL','upR','foR'],CH={hips:null,torso:'hips',thL:'hips',shL:'thL',thR:'hips',shR:'thR',neck:'torso',head:'neck',upL:'torso',foL:'upL',upR:'torso',foR:'upR'};
  const D0={};for(const k of ORD)D0[k]=Q();D0.upL.setFromAxisAngle(new THREE.Vector3(0,0,1),-.08);D0.upR.setFromAxisAngle(new THREE.Vector3(0,0,1),.08);D0.foL.copy(D0.upL);D0.foR.copy(D0.upR);
@@ -6657,10 +6657,14 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;DRS.step((n
  // cámara
  eye.set(ALEX.position.x,ALEX.position.y+1.62,ALEX.position.z);
  if(DRV.on){const fw=new THREE.Vector3(Math.sin(DRV.h),0,Math.cos(DRV.h)),want=new THREE.Vector3(DRV.x,DRV.y+3.3,DRV.z).addScaledVector(fw,-7.8);
-  {const cc=DRV.x>60?RT.q(DRV.x,DRV.z):null;if(cc&&cc.d<4){const fwd=Math.cos(cc.h-DRV.h)>=0,j=Math.max(0,Math.min(RT.N,Math.round(cc.i)+(fwd?-4:4))),hj=RT.h[j],o=cc.off*.6;want.set(RT.x[j]+Math.cos(hj)*o,RT.y[j]+3.3,RT.z[j]-Math.sin(hj)*o)}
+  {const cc=DRV.x>60?RT.q(DRV.x,DRV.z):null;if(cc&&cc.d<4){// punto de la carretera 4 tramos por detrás, interpolado (sin saltar de un punto a otro: eso daba tirones)
+   const fwd=Math.cos(cc.h-DRV.h)>=0,fi=Math.max(0,Math.min(RT.N-1e-3,cc.i+(fwd?-4:4))),j=Math.floor(fi),u=fi-j,j2=Math.min(RT.N,j+1),dh=Math.atan2(Math.sin(RT.h[j2]-RT.h[j]),Math.cos(RT.h[j2]-RT.h[j])),hj=RT.h[j]+dh*u,o=cc.off*.6;
+   want.set(RT.x[j]+(RT.x[j2]-RT.x[j])*u+Math.cos(hj)*o,RT.y[j]+(RT.y[j2]-RT.y[j])*u+3.3,RT.z[j]+(RT.z[j2]-RT.z[j])*u-Math.sin(hj)*o)}
   else{const cq=RT.q(want.x,want.z);if(cq){if(Math.abs(cq.off)>2.8){const k=cq.off-Math.sign(cq.off)*2.8;want.x-=Math.cos(cq.h)*k;want.z+=Math.sin(cq.h)*k}want.y=Math.max(want.y,cq.y+2.6)}}}
   if(DRV.x>400){const o=new THREE.Vector3(DRV.x,DRV.y+1.8,DRV.z),dv=want.clone().sub(o),L=dv.length();dv.normalize();rc.set(o.clone().add(JT.TV),dv);rc.far=L;const hh=rc.intersectObjects(SOLID,false);if(hh.length)want.copy(o).addScaledVector(dv,Math.max(1.5,hh[0].distance-.4))}
-  if(!camInit){camPos.copy(want);camInit=true}camPos.lerp(want,Math.min(1,dt*3.5));cam.position.copy(camPos);camLook.set(DRV.x+fw.x*6,DRV.y+1.1,DRV.z+fw.z*6);cam.lookAt(camLook);ALEX.visible=false}
+  if(!camInit){camPos.copy(want);camLook.set(DRV.x+fw.x*6,DRV.y+1.1,DRV.z+fw.z*6);camInit=true}camPos.lerp(want,1-Math.exp(-dt*3.5));cam.position.copy(camPos);
+  // el punto al que mira también se suaviza: el coche no 'tiembla' en pantalla aunque el rumbo cambie a saltitos
+  camLook.lerp(tmpV.set(DRV.x+fw.x*6,DRV.y+1.1,DRV.z+fw.z*6),1-Math.exp(-dt*9));cam.lookAt(camLook);ALEX.visible=false}
  else if(fp.on&&fp.target){const fx=fp.target.c;camPos.lerp(eye,Math.min(1,dt*6));tmpV.copy(fx);
   // si hablamos con una persona: se mira a su cabeza de verdad (los modelos de Tripo tienen otras medidas), algo por debajo, para que la cara
   // quede en la mitad de arriba de la pantalla y no la tape el cuadro del diálogo
@@ -7055,6 +7059,18 @@ var ARCOS=(()=>{const G=new THREE.Group();G.visible=false;CG.add(G);
  return {init,tick,G,get n(){return n}}})();
 try{ARCOS.init()}catch(e){console.warn(e)}
 renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
+// cada personaje que termina de cargarse (modelos con esqueleto) se prepara al momento, con el pueblo entero a la vista, en vez de la primera vez
+// que sale en pantalla (eso congelaba el coche junto a la Iglesia Vieja); se agrupan las cargas seguidas en una sola preparación
+let _precT=0;function PRECAL(){clearTimeout(_precT);_precT=setTimeout(()=>{try{const vC=CG.visible,vB=BAJADA.map(o=>o.visible);CG.visible=true;BAJADA.forEach(o=>o.visible=true);
+ conLuces(()=>R.compile(sc,cam));if(R.initTexture){const vt=new Set();sc.traverseVisible(o=>{if(!o.material)return;for(const m of[].concat(o.material))for(const k of['map','normalMap','emissiveMap','alphaMap','roughnessMap'])if(m[k]&&!vt.has(m[k])){vt.add(m[k]);R.initTexture(m[k])}})}
+ CG.visible=vC;BAJADA.forEach((o,i)=>o.visible=vB[i])}catch(e){console.warn('precal',e)}},700)}
+self.PRECAL=PRECAL;
+// precalentar: el centro del pueblo y la bajada se preparan una vez al cargar (materiales y texturas en la tarjeta gráfica), en la portada;
+// si no, al aparecer de golpe el pueblo junto a la Iglesia Vieja el juego se quedaba varios segundos parado
+setTimeout(()=>{const _t0=performance.now();try{const vC=CG.visible,vB=BAJADA.map(o=>o.visible),fc=[];CG.visible=true;BAJADA.forEach(o=>o.visible=true);
+ sc.traverse(o=>{if(o.isMesh||o.isInstancedMesh||o.isPoints||o.isLine){fc.push([o,o.frustumCulled]);o.frustumCulled=false}});
+ const rt=new THREE.WebGLRenderTarget(64,64);R.setRenderTarget(rt);conLuces(()=>R.render(sc,cam));R.setRenderTarget(null);rt.dispose();
+ fc.forEach(([o,f])=>o.frustumCulled=f);CG.visible=vC;BAJADA.forEach((o,i)=>o.visible=vB[i]);self.__precal=performance.now()-_t0}catch(e){console.warn('precalentar',e);self.__precal='error '+e}},400);
 // juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
 {let dir=false;try{dir=sessionStorage.getItem('corona-directo')==='1';sessionStorage.removeItem('corona-directo')}catch(e){}
  // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
