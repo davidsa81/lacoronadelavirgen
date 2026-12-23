@@ -5917,7 +5917,7 @@ if(i>iIC&&Math.random()<.7&&(i<iIg-6||i>iIg+20))casa(i,-U(i),{at:4.2,dy:-.3,H:Ma
   const mE=M({map:tex(128,128,(c,w,h)=>noise(c,w,h,'#8d8981',.2,4000),10,10),roughness:.95});const ex=new THREE.Mesh(g,mE);ex.receiveShadow=true;sc.add(ex);
   // borde: puntos del círculo que no tocan la carretera y que miran hacia fuera de la curva
   const ax=R.x[E.ia]-E.x,az=R.z[E.ia]-E.z,al=Math.hypot(ax,az),segs=[];let cur=null;
-  for(let k=0;k<=144;k++){const a=k/144*Math.PI*2,x=E.x+Math.sin(a)*E.r,z=E.z+Math.cos(a)*E.r,dt=(Math.sin(a)*ax+Math.cos(a)*az)/al,out=dt>-.35,nr=E.near(x,z).d>3.45,ap=dt>.8;// llega hasta el pretil de la carretera: sin hueco entre los dos
+  for(let k=0;k<=144;k++){const a=k/144*Math.PI*2,x=E.x+Math.sin(a)*E.r,z=E.z+Math.cos(a)*E.r,dt=(Math.sin(a)*ax+Math.cos(a)*az)/al,out=dt>-.84,nr=E.near(x,z).d>3.45,ap=dt>.8;// el murete sigue hasta tocar el pretil de la carretera en las dos bocas (antes se cortaba antes y dejaba un hueco); solo queda abierto donde pasa la carretera y en el lado de la ladera
    if(out&&nr){if(!cur||cur.ap!==ap){const pv=cur&&cur[cur.length-1];cur=[];cur.ap=ap;segs.push(cur);if(pv)cur.push(pv)}cur.push([x,E.h(x,z),z])}else cur=null}
   const strip=(pts,y0,y1,mat,vS)=>{const pos=[],uv=[],idx=[];let L=0;pts.forEach((q,k)=>{if(k)L+=Math.hypot(q[0]-pts[k-1][0],q[2]-pts[k-1][2]);pos.push(q[0],q[1]+y0,q[2],q[0],q[1]+y1,q[2]);uv.push(L*vS,0,L*vS,1);if(k){const b=(k-1)*2;idx.push(b,b+2,b+1,b+1,b+2,b+3)}});
    const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));gg.setIndex(idx);gg.computeVertexNormals();const m=new THREE.Mesh(gg,mat);sc.add(m);return m};
@@ -7062,15 +7062,12 @@ renderAlb();TRAF.init();LUZ.init();renderHUD();requestAnimationFrame(loop);
 // cada personaje que termina de cargarse (modelos con esqueleto) se prepara al momento, con el pueblo entero a la vista, en vez de la primera vez
 // que sale en pantalla (eso congelaba el coche junto a la Iglesia Vieja); se agrupan las cargas seguidas en una sola preparación
 let _precT=0;function PRECAL(){clearTimeout(_precT);_precT=setTimeout(()=>{try{const vC=CG.visible,vB=BAJADA.map(o=>o.visible);CG.visible=true;BAJADA.forEach(o=>o.visible=true);
- conLuces(()=>R.compile(sc,cam));if(R.initTexture){const vt=new Set();sc.traverseVisible(o=>{if(!o.material)return;for(const m of[].concat(o.material))for(const k of['map','normalMap','emissiveMap','alphaMap','roughnessMap'])if(m[k]&&!vt.has(m[k])){vt.add(m[k]);R.initTexture(m[k])}})}
+ conLuces(()=>R.compile(sc,cam));
  CG.visible=vC;BAJADA.forEach((o,i)=>o.visible=vB[i])}catch(e){console.warn('precal',e)}},700)}
 self.PRECAL=PRECAL;
-// precalentar: el centro del pueblo y la bajada se preparan una vez al cargar (materiales y texturas en la tarjeta gráfica), en la portada;
-// si no, al aparecer de golpe el pueblo junto a la Iglesia Vieja el juego se quedaba varios segundos parado
-setTimeout(()=>{const _t0=performance.now();try{const vC=CG.visible,vB=BAJADA.map(o=>o.visible),fc=[];CG.visible=true;BAJADA.forEach(o=>o.visible=true);
- sc.traverse(o=>{if(o.isMesh||o.isInstancedMesh||o.isPoints||o.isLine){fc.push([o,o.frustumCulled]);o.frustumCulled=false}});
- const rt=new THREE.WebGLRenderTarget(64,64);R.setRenderTarget(rt);conLuces(()=>R.render(sc,cam));R.setRenderTarget(null);rt.dispose();
- fc.forEach(([o,f])=>o.frustumCulled=f);CG.visible=vC;BAJADA.forEach((o,i)=>o.visible=vB[i]);self.__precal=performance.now()-_t0}catch(e){console.warn('precalentar',e);self.__precal='error '+e}},400);
+// precalentar: al cargar solo se preparan los programas de dibujo del centro y la bajada (R.compile), sin subir texturas
+// (subir de golpe las de todo el juego dejaba sin textura el suelo en tarjetas con poca memoria); las texturas se suben al verse, como siempre
+setTimeout(()=>self.PRECAL&&PRECAL(),400);
 // juego construido: se compilan ya los shaders de lo visible (así no hay parón al empezar) y se quita la pantalla de carga
 {let dir=false;try{dir=sessionStorage.getItem('corona-directo')==='1';sessionStorage.removeItem('corona-directo')}catch(e){}
  // entrada directa: se arranca el capítulo bajo la pantalla de carga; el sonido se activa con el primer toque o tecla (el navegador no deja antes)
